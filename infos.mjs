@@ -80,7 +80,7 @@ async function commune(c, ancien) {
   const actus = new Map(), evts = new Map(), notes = []
   const actu = (brut, url, date, genre) => {
     const titre = propreTitre(brut)
-    if (/obseques|deces\b|condoleances|naissances?\b|mariages?\b|\bpacs\b/.test(norme(titre))) return // vie privée : jamais republié
+    if (/\b(obseques|deces|condoleances|avis de naissance|naissances|carnet)\b/.test(norme(titre))) return // vie privée : jamais republié
     if (titre.length < 5 || titreVide(titre) || VAGUE.test(norme(titre)) || !/^https?:/.test(url)) return
     // Un titre qui parle d'une année passée est une archive.
     const annees = [...titre.matchAll(/\b20[0-3]\d\b/g)].map((m) => +m[0])
