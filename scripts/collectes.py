@@ -415,6 +415,13 @@ def publier():
     for c in NOM:
         x = RES.get(c); f = f'v1/collectes/{c}.json'
         if avant.get(c, {}).get('collectes') and avant[c]['source']['n'] in pannes: x = avant[c]
+        # En décembre, un collecteur remplace souvent son calendrier par celui de l'année suivante : on garde les dernières dates de l'ancien.
+        elif x and x['collectes'] and avant.get(c, {}).get('source', {}).get('n') == x['source']['n']:
+            for y in x['collectes']:
+                debut = min(y['dates'] or [y['debut']])
+                for z in avant[c]['collectes']:
+                    if (z['type'], z['secteur']) == (y['type'], y['secteur']) and y['type'] in ('ordures', 'jaune', 'verre') and debut > str(AUJ + 7 * JOUR):
+                        y['dates'] = sorted({*y['dates'], *[d for d in z['dates'] if str(AUJ - 7 * JOUR) <= d < debut and d <= z['confirmeJusque']]})
         # Trop vieux pour être prolongé : mieux vaut le lien seul.
         if x and max(y['confirmeJusque'] for y in x['collectes']) < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}
         if not x:
