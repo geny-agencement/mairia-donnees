@@ -329,21 +329,57 @@ def coeuryvelines(S="Communauté de communes Cœur d'Yvelines", U='https://www.c
     h = page(U); a = re.search(r'Calendrier (20\d\d)', h)
     if not a: doute(S, 'page changée'); return
     annee = int(a[1]); fin = dt.date(annee, 12, 31)
-    for v, nom in re.findall(r'<option value="(\d+)"[^>]*>\s*(.*?)\s*</option>', h, re.S):
-        x = page(f'{U}?commune={v}'); l, bon = [], True
+    for v, nom in re.findall(r'<option value="(\d+)"[^>]*>\s*([^<>]*?)\s*</option>', h[h.find('id="Informations_collectes"'):]):
+        x = page(f'{U}?commune={v}'); l, ailleurs, hameau, bon = [], [], '', True
         for bloc in re.split(r'<div class="tpl_Jours_ramassage">', x)[1:]:
-            quoi = plat((re.search(r'<h3>(.*?)</h3>', bloc, re.S) or ['', ''])[1]); periode = plat(re.sub(r'<[^>]+>', ' ', (re.search(r'class="periode">(.*?)</p>', bloc, re.S) or ['', ''])[1]))
+            quoi = plat((re.search(r'<h3>(.*?)</h3>', bloc, re.S) or ['', ''])[1]); brut = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (re.search(r'class="periode">(.*?)</p>', bloc, re.S) or ['', ''])[1]))); periode = plat(brut)
             jours = [i for i, y in enumerate(re.findall(r'<span( class="checked")?>[LMJVSD]</span>', bloc)[:7]) if y]
             texte = sansaccent(html.unescape(re.sub(r'<[^>]+>', ' ', (re.search(r'</div>\s*<p>(.*?)</p>', bloc, re.S) or ['', ''])[1])))
             t = 'ordures' if 'menagers' in quoi and 'emballage' not in quoi else 'jaune' if 'emballage' in quoi else 'encombrants' if 'encombrant' in quoi else None
             if t in ('ordures', 'jaune'):
+                # « Tous les mardis et les lundis pour les habitants du hameau La Haute Perruche »
+                h2 = re.match(r'\s*tous les (.+?) et les (\w+) pour les habitants (.+?)\s*$', sansaccent(brut), re.S)
+                if h2 and len(re.findall(NOM_DU_JOUR, h2[1])) == len(jours):
+                    hameau = re.sub(r'(?i)^(du |de la |de l.)', '', re.search(r'(?i)pour les habitants (.+)', brut)[1].strip()); hameau = hameau[0].upper() + hameau[1:]
+                    ailleurs.append(ligne(t, tous(JOURS.index(h2[2].rstrip('s')), None, dt.date(annee, 1, 1), fin), fin, rythme=7)); periode = 'toute l annee'
                 if periode != 'toute l annee' or not jours or len(jours) > 3 or re.search(r'secteur|zone|paire|quinz|sauf|hameau|semaine|une fois sur', texte): bon = False; doute(S, f'{nom} {t} : {periode} {jours} {re.sub(chr(10), " ", texte)[:120]}'); continue
                 l += [ligne(t, tous(j, None, dt.date(annee, 1, 1), fin), fin, rythme=7) for j in jours]
             elif t == 'encombrants' and len(jours) == 1:
                 d = [dt.date(annee, [sansaccent(y) for y in MOIS].index(m[2]) + 1, int(m[1])) for m in re.finditer(r'- ?(\d{1,2}) (' + '|'.join(MOIS) + ')', texte)]
                 if d and all(y.weekday() == jours[0] for y in d) and max(d) >= AUJ: l.append(ligne(t, d, fin, suite=False))
-        if bon and {'ordures', 'jaune'} <= {y['type'] for y in l}: poser(S, code(nom), '', l, U, nom)
+        if bon and {'ordures', 'jaune'} <= {y['type'] for y in l}:
+            if ailleurs: poser(S, code(nom), 'Toute la commune, sauf ' + hameau, l, U, nom); poser(S, code(nom), hameau, ailleurs, U, nom)
+            else: poser(S, code(nom), '', l, U, nom)
         elif bon: doute(S, f'{nom} : page incomplète')
+
+# Affiches 2027 de Saint-Quentin-en-Yvelines, relues à l'œil : leur mise en page ne se lit pas par programme.
+# ordures pavillons, ordures immeubles, tri, végétaux (premier, dernier, tous les 15 jours), sapins, verre et encombrants (secteur : rang, jour du mois)
+SQY = {
+    'Coignières': ('lun', 'lun ven', 'jeu', '04-05 11-29', '01-15', {}, {'': '3 jeu'}), 'Élancourt': ('mer', 'mar ven', 'jeu', '03-31 11-24', '01-06', {}, {'': '4 mar'}),
+    'Guyancourt': ('mar', 'mar ven', 'jeu', '04-05 11-29', '01-15', {}, {'1': '1 jeu', '2': '3 mer', '3': '4 mer'}), 'La Verrière': ('mer', 'lun ven', 'jeu', '04-05 11-29', '01-15', {'': '1 ven'}, {'': '3 jeu'}),
+    'Les Clayes-sous-Bois': ('ven', 'mar ven', 'jeu', '04-07 12-01', '01-06', {}, {'': '1 mer'}), 'Magny-les-Hameaux': ('mar', 'mar ven', 'lun', '03-29 11-22', '01-08', {'1': '1 lun', '2': '2 lun'}, {'': '1 jeu'}),
+    'Maurepas': ('mer', 'mar ven', 'jeu', '04-05 11-29', '01-11', {}, {'1': '3 mar', '2': '4 mar'}), 'Montigny-le-Bretonneux': ('jeu', 'lun jeu', 'mer', '03-30 11-23', '01-05', {'1': '2 ven', '2': '3 ven'}, {'1': '1 mer', '2': '2 mer'}),
+    'Plaisir': ('lun', 'lun ven', 'mar', '04-01 11-25', '01-07', {}, {'1': '1 mar', '2': '2 mar'}), 'Trappes': ('ven', {'1': 'lun jeu', '2': 'mar ven', '3': 'mar ven', '4': 'lun jeu'}, 'mer', '04-05 11-29', '01-08', {}, {'1': '1 mar', '2': '3 mar', '3': '2 mar', '4': '3 mar'}),
+    'Villepreux': ('jeu', {'2': 'mar ven', '3': 'mar ven'}, 'mer', '03-29 11-22', '01-11', {'3': '1 ven'}, {'2': '2 mer', '3': '2 mer'}), 'Voisins-le-Bretonneux': ('mar', 'mar ven', 'mer', '03-29 11-22', '01-12', {'': '4 ven'}, {'': '2 jeu'}),
+}
+SQY_PLUS = {'La Verrière': ('Résidences Bois de l\'Étang et Orly Parc', 'lun mer ven', 'jeu', {'': '1 ven'}, {'': '3 jeu'}), 'Plaisir': ('Quartier du Valibout', 'lun mer ven', 'mar', {}, {})}
+def saintquentin(S='Saint-Quentin-en-Yvelines', U='https://saint-quentin-en-yvelines.fr/vivre-ici/dechets/calendriers-de-collectes/', annee=2027):
+    pdf = {code(t): u for t, u in liens(page(U), U) if u.endswith('.pdf') and f'collecte-{annee}' in u}
+    if not pdf: doute(S, 'affiches 2027 introuvables : une nouvelle année est à relire'); return
+    a, fin = dt.date(annee, 1, 1), dt.date(annee, 12, 31); court = [j[:3] for j in JOURS]
+    def rang(x):
+        n, j = x.split(); return [[d for d in tous(court.index(j), None, dt.date(annee, m, 1), dt.date(annee, m, 28) + 3 * JOUR) if d.month == m][int(n) - 1] for m in range(1, 13)]
+    def jour(md): return dt.date(annee, *map(int, md.split('-')))
+    sem = lambda t, js: [ligne(t, tous(court.index(j), None, a, fin), fin, rythme=7) for j in js.split()]
+    mois = lambda t, d, s: [ligne(t, rang(d.get(s) or d['']), fin, suite=False)] if s in d or '' in d else []
+    for nom, (op, oi, tri, vege, sapin, verre, enc) in SQY.items():
+        c = code(nom); u = pdf.get(c, U); x, z = map(jour, vege.split())
+        verts = [ligne('vegetaux', tous(x.weekday(), None, x, z)[::2], fin, suite=False), ligne('vegetaux', [jour(sapin)], fin, note='Sapins de Noël, sans sac et non floqués', suite=False)]
+        for s in sorted(verre) or ['']: poser(S, c, 'Pavillon' + (f', secteur {s}' if s else ''), sem('ordures', op) + sem('jaune', tri) + mois('verre', verre, s) + verts, u, nom)
+        if nom == 'Villepreux': poser(S, c, 'Pavillon, secteurs 1 et 2', sem('ordures', op) + sem('jaune', tri) + verts, u, nom)
+        for s in sorted({*verre, *enc, *(oi if isinstance(oi, dict) else [])} - {''}) or ['']:
+            poser(S, c, 'Immeuble' + (f', secteur {s}' if s else ''), sem('ordures', oi[s] if isinstance(oi, dict) else oi) + sem('jaune', tri) + mois('verre', verre, s) + mois('encombrants', enc, s) + verts[1:], u, nom)
+        if nom in SQY_PLUS: q, o, t, v, e = SQY_PLUS[nom]; poser(S, c, q, sem('ordures', o) + sem('jaune', t) + mois('verre', v, '') + mois('encombrants', e, '') + verts[1:], u, nom)
 
 # À défaut de calendrier lisible, le lien vers celui du collecteur : souvent, il faut y donner son adresse.
 LIENS = {
@@ -363,7 +399,7 @@ LIENS = {
 LIENS_COMMUNES = {**{c: ('SIOM de la Vallée de Chevreuse', 'https://www.siom.fr/infos-pratiques/jours-et-points-de-collecte/') for c in ('78160', '78575')},
     '28140': LIENS['CA Rambouillet Territoires'], '78397': LIENS['CA Rambouillet Territoires'], **{c: LIENS['CC du Bonnevalais'] for c in ('28061', '28123', '28182', '28398', '28424')}}
 
-SOURCES = ['courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'ccpif']
+SOURCES = ['courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif']
 def publier():
     os.makedirs('v1/collectes', exist_ok=True)
     epci = {c: x.get('epci') for c, x in json.load(open('sources/rubriques.json'))['communes'].items()}

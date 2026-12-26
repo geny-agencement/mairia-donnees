@@ -8,5 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pip install -q pdfplumber && python3 scripts/collectes.py
-      - run: mkdir -p essai; for c in COI ELA GUY VER CLA MAG MAU MON PLA TRA VIL VOI; do n=calendrier-collecte-2027; [ $c = COI ] && n=$n-OMR-2-jours; curl -sfA "MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees)" -o essai/$c.pdf https://saint-quentin-en-yvelines.fr/wp-content/uploads/2026/12/$c-$n.pdf; sleep 1; done; sudo apt-get install -yq poppler-utils >/dev/null; cd essai; for f in *.pdf; do pdftoppm -r 75 -jpeg -f 1 -l 2 $f ${f%.pdf}; done; rm -f *.pdf; ls
-      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A v1 essai; git commit -qm essai; git pull -q --rebase; git push -q
+      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A v1; git commit -qm essai; git pull -q --rebase; git push -q
