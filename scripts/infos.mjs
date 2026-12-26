@@ -1,10 +1,10 @@
 // Lecture quotidienne : infos.json (actualités et événements) et commerces.json.
 // Des sites de communes, on ne garde que titre, date, lieu et lien vers la page d'origine.
-// Autres sources : OpenAgenda (événements publics), OpenStreetMap (commerces, licence ODbL).
+// Autres sources : OpenAgenda et DATAtourisme (événements), OpenStreetMap (commerces, licence ODbL), annuaires RGE (ADEME) et Agence Bio.
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import * as cheerio from 'cheerio'
 import { analyserDate, categorieActu, categorieEvenement, cleTitre, estEvenement, propreTitre as nettoyer, titreVide } from './dates-fr.mjs'
-import { cadre, chercheur, communesDe, ecrireJson, zoneDe } from './outils.mjs'
+import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, zoneDe } from './outils.mjs'
 
 const AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees ; annuaire de liens vers les sites de mairie)'
 const JOUR = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
@@ -222,6 +222,52 @@ try {
 const cle = (e) => (e.c || cleTitre(e.v ?? '').replace(/^saint/, 'st')) + (e.d < JOUR ? JOUR : e.d) + (e.t === 'Don du sang' || /^collecte de sang/i.test(e.t) ? 'sang' : cleTitre(e.t).slice(0, 10))
 const pris = new Set(evenements.map(cle))
 for (const e of oa) { const k = cle(e); if (!pris.has(k)) { pris.add(k); evenements.push(e) } }
+
+/* DATAtourisme : fêtes et manifestations des offices de tourisme */
+const MARCHES = []
+let dt = []
+try {
+  const fiche = await lire('https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/', 60000)
+  const source = JSON.parse(fiche.corps).resources.find((x) => x.title === 'datatourisme-fma.csv')
+  const r = await lire(source.url, 300000)
+  if (!r.ok) throw new Error(r.statut)
+  const [x0, y0, x1, y1] = cadre(communes, 0.12), LOIN = plus(JOUR, 400), vus = new Set()
+  for (const l of r.corps.split('\n')) {
+    if (!/^("|[^,]).*datatourisme\.fr/.test(l) || l.startsWith('Nom_du_POI')) continue
+    const ch = [...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2] ?? '').replace(/""/g, '"'))
+    const [nom, types, lat, lon, adresse, ville, periodes, , , , , contacts] = ch, p = { lon: +lon, lat: +lat }
+    if (!nom || !(p.lon > x0 && p.lon < x1 && p.lat > y0 && p.lat < y1)) continue
+    const proche = plusProche(p)
+    if (proche[0] > 8) continue
+    const nomVille = ville.split('#')[1] ?? '', chezNous = norme(nomVille) === norme(proche[1].nom) ? proche[1] : communes.find((c) => norme(c.nom) === norme(nomVille) && c.codesPostaux.includes(ville.split('#')[0])) ?? null
+    const u = contacts.match(/https?:\/\/[^<>|#\s]+/)?.[0] ?? ''
+    // La prochaine date, et non la première de la saison.
+    const dates = periodes.split('|').map((x) => x.split('<->')).map(([a, b]) => [a, b || a]).filter(([a, b]) => /^\d{4}-\d\d-\d\d$/.test(a) && b >= JOUR && a <= LOIN).sort((a, b) => a[0].localeCompare(b[0]))
+    if (!dates.length || /conference on|m[ée]ditation|webinaire|en ligne|book club|^bar /i.test(nom) || /^75/.test(ville)) continue
+    const [d, f] = dates[0], long = Date.parse(f) - Date.parse(d) > 200 * 864e5, point = [+p.lon.toFixed(4), +p.lat.toFixed(4)]
+    // Un marché de toute l'année est un commerce, pas une sortie.
+    if (long) { if (/#Market\b/.test(types) && /march[ée]/i.test(nom)) MARCHES.push({ i: 'd' + cleTitre(nom + nomVille), n: nettoyer(nom), k: 'Marché', g: 'manger', p: point, v: nomVille, a: adresse, u }); continue }
+    const t = propreTitre(nom.replace(/\s*[–-]\s*(saison \d{4}.*|bicentenaire de la photographie|conservatoire)$/i, '')), k = d + cleTitre(t) + nomVille
+    if (vus.has(k) || t.length < 4) continue
+    vus.add(k)
+    let g = categorieEvenement(t)
+    if (g === 'autre' && /#(CulturalEvent|Concert|Theater\w*|ShowEvent|Exhibition\w*|Festival|Recital|ScreeningEvent|ArtistSigning|Reading|Conference|VisualArtsEvent)\b/.test(types)) g = 'spectacle'
+    if (g === 'autre' && /#(SportsEvent|SportsCompetition|Rambling)\b/.test(types)) g = 'sport'
+    dt.push({ t, d, f: f > d ? f : '', h: '', l: adresse.length < 60 ? adresse : '', c: chezNous?.code ?? '', ...(chezNous ? {} : { v: nomVille }), p: point, g, u, s: 'datatourisme' })
+  }
+  console.log('@ DATAtourisme', dt.length, 'marchés', MARCHES.length)
+  if (!dt.length) throw new Error('fichier illisible')
+} catch (e) { console.log('@ DATAtourisme ECHEC', e.message); dt = ancien.evenements.filter((e) => e.s === 'datatourisme' && (e.f || e.d) >= JOUR) }
+// Même jour, même commune et des mots rares en commun : c'est la même sortie, écrite autrement.
+const BANALS = /^(spectacle|concert|theatre|exposition|visite|guidee|atelier|conference|festival|soiree|marche|grande?|petite?|annee|nouvel|salle|enfants?|famille|jeunes?|musique|musical|danse|chartres|chateaudun|versailles|dreux|rambouillet|pour|dans|avec|janvier|fevrier|mars|avril|juin|juillet|aout|septembre|octobre|novembre|decembre)$/
+const rares = (t) => new Set(norme(t).split(/[^a-z0-9]+/).filter((m) => m.length > 3 && !BANALS.test(m)))
+const parJour = new Map(); for (const e of evenements) { const k = e.d + (e.c || norme(e.v ?? '')); if (!parJour.has(k)) parJour.set(k, []); parJour.get(k).push(rares(e.t)) }
+let doublons = 0
+for (const e of dt) {
+  const k = cle(e), m = rares(e.t), memes = (parJour.get(e.d + (e.c || norme(e.v ?? ''))) ?? []).some((x) => { const n = [...m].filter((y) => x.has(y)).length; return n >= 2 || (n === 1 && Math.min(m.size, x.size) === 1) })
+  if (pris.has(k) || memes) doublons++; else { pris.add(k); evenements.push(e) }
+}
+console.log('@ DATAtourisme en double', doublons)
 evenements.sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t))
 writeFileSync(FICHIER, JSON.stringify({ date: JOUR, communes: sortie, evenements })) // état complet, lu aussi par les anciennes versions de l'appli
 
@@ -238,17 +284,79 @@ mkdirSync('v1/actus', { recursive: true })
 for (const [code, x] of Object.entries(sortie)) ecrireJson(`v1/actus/${code}.json`, x)
 parZone('evenements', evenements, (e) => e.p ?? (parCode.has(e.c) ? [parCode.get(e.c).lon, parCode.get(e.c).lat] : null), 'evenements')
 
+/* Annuaires officiels : artisans certifiés RGE (ADEME) et producteurs ou commerces bio qui vendent aux particuliers (Agence Bio) */
+const PETITS = /^(de|du|des|la|le|les|et|en|au|aux|sur|sous|rue|bio|eco|chez|aux|d|l)$/i
+const joli = (s) => s.trim().replace(/\s+/g, ' ').split(' ').map((m, i) => {
+  if (m !== m.toUpperCase() || !/\p{L}/u.test(m)) return m
+  if (/^STE?$/.test(m)) return m[0] + m.slice(1).toLowerCase()
+  if (PETITS.test(m) && s !== m) return i && !/^(bio|eco)$/i.test(m) ? m.toLowerCase() : m[0] + m.slice(1).toLowerCase()
+  if (m.length < 4 || /^\(?(SARL|EURL|SASU|SCEA|EARL|GAEC)\)?$|\d|\./.test(m)) return m
+  return m.toLowerCase().replace(/(^|[-'’&(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/([-'’])(De|Du|Des|La|Le|Les|Et|En|Sur)(?=[-'’])/g, (_, a, b) => a + b.toLowerCase())
+}).join(' ')
+const METIER_RGE = [[/pompe|chauffe-eau|chaudi|radiateur|chauffage et/i, 'Chauffagiste'], [/poêle|bois$/i, 'Poêles et cheminées'], [/fen[êe]tre|vitr/i, 'Fenêtres et volets'], [/isol/i, 'Isolation'], [/photovolt|solaire/i, 'Panneaux solaires'], [/ventil/i, 'Ventilation'], [/projet complet|vente et pose/i, 'Rénovation'], [/audit/i, 'Audit énergétique'], [/architecte/i, 'Architecte']]
+async function annuaires(osm) {
+  const json = async (u) => { for (let i = 0; ; i++) try { const r = await lire(u, 90000); if (!r.ok) throw new Error(r.statut); return JSON.parse(r.corps) } catch (e) { if (i > 1) throw e; await attendre(15000) } }
+  const sansMots = (n) => norme(n).replace(/[^a-z0-9 ]/g, ' ').replace(/\b(sarl|eurl|sas|sasu|earl|gaec|scea|ets|etablissements?|entreprise|societe|la|le|les|l|de|du|des|d|et|au|aux|bio)\b/g, '').replace(/\s+/g, '')
+  const parCodeP = new Map(), res = []
+  // Un annuaire en panne : on garde ce qu'il avait donné la dernière fois.
+  const avant = existsSync('v1/commerces') ? readdirSync('v1/commerces').flatMap((f) => JSON.parse(readFileSync('v1/commerces/' + f, 'utf8')).commerces) : []
+  const garder = (lettre) => res.push(...avant.filter((x) => x.i.startsWith(lettre)))
+  for (const c of communes) for (const p of c.codesPostaux) parCodeP.set(p + sansMots(c.nom), c)
+  const connus = new Map(osm.map((x) => [x, sansMots(x.n)]))
+  const deja = (n, p, km) => { const q = sansMots(n); return [...connus].some(([x, m]) => Math.abs(x.p[0] - p[0]) < km / 73 && Math.abs(x.p[1] - p[1]) < km / 111 && (m === q || (Math.min(m.length, q.length) > 5 && (m.includes(q) || q.includes(m))))) }
+  const ajouter = (x, km) => { if (x.n && !deja(x.n, x.p, km)) { res.push(x); connus.set(x, sansMots(x.n)) } }
+  try {
+    const parSiret = new Map()
+    for (const d of DEPARTEMENTS) for (let u = `https://data.ademe.fr/data-fair/api/v1/datasets/liste-des-entreprises-rge-2/lines?size=2000&code_postal_starts=${d}`; u; ) {
+      const r = await json(u); u = r.results.length ? r.next : null
+      for (const x of r.results) { if (!x.particulier || !x.siret || (x.lien_date_fin && x.lien_date_fin < JOUR)) continue; const y = parSiret.get(x.siret) ?? { ...x, metiers: new Set() }; for (const [re, m] of METIER_RGE) if (re.test(x.domaine ?? '')) { y.metiers.add(m); break } parSiret.set(x.siret, y) }
+    }
+    let n = 0
+    for (const x of parSiret.values()) {
+      const c = parCodeP.get(x.code_postal + sansMots(x.commune ?? ''))
+      // Beaucoup d'artisans travaillent chez eux : la commune et le téléphone suffisent, jamais l'adresse.
+      if (!c || !x.metiers.size) continue
+      n++; ajouter({ i: 'r' + x.siret, n: joli(x.nom_entreprise), k: [...x.metiers].slice(0, 3).join(', ') + ' (RGE)', g: 'artisans', p: [c.lon, c.lat], v: c.nom, a: '', t: x.telephone ?? '', u: /^https?:\/\/(?!wwww)/.test(x.site_internet ?? '') ? x.site_internet : '', h: '' }, 6)
+    }
+    if (n < 200) throw new Error(`${n} artisans seulement`)
+    console.log('@ RGE', n)
+  } catch (e) { console.log('@ RGE ECHEC', e.message); garder('r') }
+  try {
+    const FERME = /culture|maraîchage|elevage|apiculture|arboriculture|producteurs/i, COMMERCE = /boulangerie|boucherie|chocolaterie|brasserie|magasin|proxi|epicerie|primeur|éventaires|cave|fromagerie/i
+    let n = 0
+    for (const d of DEPARTEMENTS) for (let i = 0; i < 5000; i += 100) {
+      const { items } = await json(`https://opendata.agencebio.org/api/gouv/operateurs?departements=${d}&nb=100&debut=${i}`)
+      for (const x of items) {
+        const a = (x.annuaireActivites ?? []).map((y) => y.nom).join(' '), l = x.adressesOperateurs?.find((y) => y.active && y.typeAdresseOperateurs?.includes('Lieux de vente')) ?? x.adressesOperateurs?.find((y) => y.active && y.typeAdresseOperateurs?.some((t) => /activité/.test(t)))
+        if (!x.venteAnnuaire?.venteParticuliers || !l?.lat || !(x.certificats ?? []).some((y) => y.etatCertification === 'ENGAGEE' && !y.dateArret && !y.dateSuspension)) continue
+        const ferme = FERME.test(a), k = ferme ? 'Producteur bio' : /boulangerie/i.test(a) ? 'Boulangerie bio' : /boucherie/i.test(a) ? 'Boucherie bio' : /brasserie/i.test(a) ? 'Brasserie bio' : COMMERCE.test(a) ? 'Commerce bio' : ''
+        const c = parCode.get(l.codeCommune)
+        if (!k || !c || x.reseau === 'Carrefour' || /grande surface/i.test(a)) continue
+        const web = (x.siteWebs ?? []).map((y) => y.url).find((y) => /^https?:\/\//.test(y ?? '')) ?? ''
+        n++; ajouter({ i: 'b' + x.numeroBio + '-' + l.id, n: joli(x.denominationcourante || x.raisonSociale || ''), k, g: 'manger', p: [+(+l.long).toFixed(4), +(+l.lat).toFixed(4)], v: c.nom, a: joli((l.lieu ?? '').replace(/\s*\d{5}.*$/, '')), t: x.telephoneCommerciale || x.telephone || '', u: web, h: '' }, 0.4)
+      }
+      if (items.length < 100) break
+      await attendre(400)
+    }
+    console.log('@ Bio', n)
+  } catch (e) { console.log('@ Bio ECHEC', e.message); garder('b') }
+  for (const m of MARCHES) if (![...connus].some(([x]) => x.k === 'Marché' && Math.abs(x.p[0] - m.p[0]) < 0.006 && Math.abs(x.p[1] - m.p[1]) < 0.004)) { res.push({ ...m, t: '', h: '' }); connus.set(m, '') }
+  console.log('@ Annuaires ajoutés', res.length, JSON.stringify(res.reduce((a, x) => ((a[x.k] = (a[x.k] ?? 0) + 1), a), {})))
+  if (process.argv.includes('--voir')) for (const x of res.filter((_, i) => i % 12 === 0)) console.log('@C', JSON.stringify(x))
+  return res
+}
+
 /* Commerces et artisans : une fois par semaine suffit */
 const TEMOIN = 'sources/commerces.json'
 const vieux = existsSync(TEMOIN) ? JSON.parse(readFileSync(TEMOIN, 'utf8')) : null
 if (!vieux || vieux.date <= plus(JOUR, -7) || process.argv.includes('--commerces')) {
-  const NOMS = { bakery: ['Boulangerie', 'manger'], pastry: ['Pâtisserie', 'manger'], butcher: ['Boucherie', 'manger'], supermarket: ['Supermarché', 'manger'], convenience: ['Épicerie', 'manger'], farm: ['Vente à la ferme', 'manger'], greengrocer: ['Primeur', 'manger'], cheese: ['Fromagerie', 'manger'], deli: ['Traiteur', 'manger'], chocolate: ['Chocolatier', 'manger'], wine: ['Caviste', 'manger'], alcohol: ['Caviste', 'manger'], seafood: ['Poissonnerie', 'manger'], frozen_food: ['Surgelés', 'manger'], beverages: ['Boissons', 'manger'], restaurant: ['Restaurant', 'restaurant'], cafe: ['Café', 'restaurant'], bar: ['Bar', 'restaurant'], pub: ['Bar', 'restaurant'], fast_food: ['Restauration rapide', 'restaurant'], pharmacy: ['Pharmacie', 'services'], hairdresser: ['Coiffeur', 'services'], beauty: ['Institut de beauté', 'services'], optician: ['Opticien', 'services'], florist: ['Fleuriste', 'boutiques'], garden_centre: ['Jardinerie', 'boutiques'], doityourself: ['Bricolage', 'boutiques'], hardware: ['Quincaillerie', 'boutiques'], books: ['Librairie', 'boutiques'], newsagent: ['Presse', 'boutiques'], tobacco: ['Tabac', 'boutiques'], clothes: ['Vêtements', 'boutiques'], shoes: ['Chaussures', 'boutiques'], jewelry: ['Bijouterie', 'boutiques'], furniture: ['Meubles', 'boutiques'], second_hand: ['Occasion', 'boutiques'], antiques: ['Antiquités', 'boutiques'], bicycle: ['Vélos', 'boutiques'], pet: ['Animalerie', 'boutiques'], toys: ['Jouets', 'boutiques'], gift: ['Cadeaux', 'boutiques'], sports: ['Sport', 'boutiques'], car_repair: ['Garage', 'services'], laundry: ['Laverie', 'services'], dry_cleaning: ['Pressing', 'services'], travel_agency: ['Agence de voyages', 'services'], pet_grooming: ['Toilettage', 'services'], marketplace: ['Marché', 'manger'] }
+  const NOMS = { bakery: ['Boulangerie', 'manger'], pastry: ['Pâtisserie', 'manger'], butcher: ['Boucherie', 'manger'], supermarket: ['Supermarché', 'manger'], convenience: ['Épicerie', 'manger'], farm: ['Vente à la ferme', 'manger'], greengrocer: ['Primeur', 'manger'], cheese: ['Fromagerie', 'manger'], deli: ['Traiteur', 'manger'], chocolate: ['Chocolatier', 'manger'], wine: ['Caviste', 'manger'], alcohol: ['Caviste', 'manger'], seafood: ['Poissonnerie', 'manger'], frozen_food: ['Surgelés', 'manger'], beverages: ['Boissons', 'manger'], restaurant: ['Restaurant', 'restaurant'], cafe: ['Café', 'restaurant'], bar: ['Bar', 'restaurant'], pub: ['Bar', 'restaurant'], fast_food: ['Restauration rapide', 'restaurant'], pharmacy: ['Pharmacie', 'services'], hairdresser: ['Coiffeur', 'services'], beauty: ['Institut de beauté', 'services'], optician: ['Opticien', 'services'], florist: ['Fleuriste', 'boutiques'], garden_centre: ['Jardinerie', 'boutiques'], doityourself: ['Bricolage', 'boutiques'], hardware: ['Quincaillerie', 'boutiques'], books: ['Librairie', 'boutiques'], newsagent: ['Presse', 'boutiques'], tobacco: ['Tabac', 'boutiques'], clothes: ['Vêtements', 'boutiques'], shoes: ['Chaussures', 'boutiques'], jewelry: ['Bijouterie', 'boutiques'], furniture: ['Meubles', 'boutiques'], second_hand: ['Occasion', 'boutiques'], antiques: ['Antiquités', 'boutiques'], bicycle: ['Vélos', 'boutiques'], pet: ['Animalerie', 'boutiques'], toys: ['Jouets', 'boutiques'], gift: ['Cadeaux', 'boutiques'], sports: ['Sport', 'boutiques'], car_repair: ['Garage', 'services'], laundry: ['Laverie', 'services'], dry_cleaning: ['Pressing', 'services'], travel_agency: ['Agence de voyages', 'services'], pet_grooming: ['Toilettage', 'services'], marketplace: ['Marché', 'manger'], recycling: ['Déchèterie', 'services'] }
   const METIERS = { plumber: 'Plombier', electrician: 'Électricien', carpenter: 'Menuisier', joiner: 'Menuisier', roofer: 'Couvreur', painter: 'Peintre', gardener: 'Jardinier', caterer: 'Traiteur', brewery: 'Brasserie', photographer: 'Photographe', upholsterer: 'Tapissier', dressmaker: 'Couturier', shoemaker: 'Cordonnier', window_construction: 'Fenêtres', tiler: 'Carreleur', stonemason: 'Tailleur de pierre', metal_construction: 'Métallerie', hvac: 'Chauffagiste', locksmith: 'Serrurier', pottery: 'Potier', builder: 'Maçon', beekeeper: 'Apiculteur', winery: 'Vigneron', sawmill: 'Scierie', blacksmith: 'Ferronnier', jeweller: 'Bijoutier', glaziery: 'Vitrier', handicraft: 'Artisanat', interior_decorator: 'Décorateur', chimney_sweeper: 'Ramoneur', cleaning: 'Nettoyage' }
   try {
     const [x0, y0, x1, y1] = cadre(communes, 0.08), e = [], BANDES = 6, vus = new Set()
     for (let b = 0; b < BANDES; b++) {
       const zone = `(${y0 + ((y1 - y0) * b) / BANDES},${x0},${y0 + ((y1 - y0) * (b + 1)) / BANDES},${x1})`
-      const q = `[out:json][timeout:170];(nwr["shop"]["name"]${zone};nwr["craft"]["name"]${zone};nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food|pharmacy|marketplace)$"]["name"]${zone};);out tags center;`
+      const q = `[out:json][timeout:170];(nwr["shop"]["name"]${zone};nwr["craft"]["name"]${zone};nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food|pharmacy|marketplace)$"]["name"]${zone};nwr["amenity"="recycling"]["recycling_type"="centre"]${zone};);out tags center;`
       let recu
       for (let i = 0; i < 4 && !recu; i++) {
         const s = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'][i % 2]
@@ -260,14 +368,15 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || process.argv.includes('--commerces
     }
     const l = e.flatMap(({ type, id, lat, lon, center, tags: t }) => {
       const metier = METIERS[t.craft], [nom, genre] = metier ? [metier, 'artisans'] : NOMS[(t.shop ?? t.amenity ?? '').split(';')[0]] ?? NOMS[t.amenity] ?? []
-      if (!nom || t.amenity === 'fuel' || t.disused || t['disused:shop']) return []
+      if (!nom || t.amenity === 'fuel' || /private|no/.test(t.access ?? '') || t.disused || t['disused:shop']) return []
       const p = { lat: lat ?? center?.lat, lon: lon ?? center?.lon }
       const proche = plusProche(p)
       if (proche[0] > 8) return []
       const site = t.website ?? t['contact:website'] ?? ''
-      return [{ i: type[0] + id, n: t.name, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:/.test(site) ? site : '', h: t.opening_hours ?? '' }]
-    }).map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== '')))
-    parZone('commerces', l, (x) => x.p, 'commerces')
+      return [{ i: type[0] + id, n: t.name ?? nom, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:/.test(site) ? site : '', h: t.opening_hours ?? '' }]
+    })
+    l.push(...(await annuaires(l)))
+    parZone('commerces', l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
     ecrireJson(TEMOIN, { date: JOUR, nombre: l.length })
     console.log('@ Commerces', l.length)
   } catch (e) { console.log('@ Commerces ECHEC', e.message) }
