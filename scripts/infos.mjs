@@ -198,54 +198,6 @@ try {
     if (!r.ok) throw new Error(r.statut)
     const l = JSON.parse(r.corps)
     for (const x of l) {
-        if (genre === 'agenda') { if (x.date.debut >= JOUR || x.date.fin >= JOUR) { evt(x.titre, x.url, x.date); n++ } }
-        else if (genre === 'actu') {
-          // Sans date, on n'accepte qu'un article rangé sous la page d'actualités : le reste est le menu du site.
-          const racine = new URL(page.url).pathname.replace(/\/$|\.html?$/, ''), chemin = new URL(x.url).pathname
-          const date = x.date?.debut === JOUR ? null : x.date
-          if (!date && x.titre.split(' ').length < 3) continue
-          if (!date && !(racine.length > 1 && chemin.startsWith(racine) && chemin.length > racine.length + 1) && !/actualit|\/actus?\/|\/news\/|\/nw\//.test(chemin)) continue
-          actu(x.titre, x.url, date && date.debut <= JOUR && !date.fin ? date.debut : undefined); n++ }
-        // Page d'accueil : on n'en retient que les annonces datées dans le futur qui sont clairement des événements.
-        else if (x.date && x.date.debut >= JOUR && x.date.debut <= plus(JOUR, 200) && estEvenement(x.titre)) { evt(x.titre, x.url, x.date); n++ }
-      }
-      notes.push(`${genre} ${n}/${l.length}`)
-    } catch (e) { notes.push(`${genre} ${e.name}`) }
-  }
-  // Une actualité sans date garde le jour où on l'a vue pour la première fois.
-  const avant = new Map((ancien?.actus ?? []).map((x) => [x.u, x]))
-  const l = [...actus.values()].map((x) => { const v = avant.get(x.u); return x.d ? x : { ...x, v: v?.v ?? (ancien?.actus ? JOUR : '') } })
-  return { actus: l.sort((a, b) => (b.d || b.v || '').localeCompare(a.d || a.v || '')).slice(0, 25), evts: [...evts.values()], ok: true, note: notes.join(', ') }
-}
-
-const FICHIER = 'infos.json'
-const ancien = existsSync(FICHIER) ? JSON.parse(readFileSync(FICHIER, 'utf8')) : { communes: {}, evenements: [] }
-// Deuxième passage du jour : seulement les communes qui n'ont pas répondu au premier.
-const faites = new Set(ancien.date === JOUR ? Object.entries(ancien.communes).filter(([, x]) => x.lu === JOUR).map(([c]) => c) : [])
-const res = {}, file = communes.filter((c) => !faites.has(c.code))
-await Promise.all(Array.from({ length: 24 }, async () => { for (let c; (c = file.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }))
-
-// Seconde chance pour les sites lents.
-await Promise.all(Array.from({ length: 12 }, ((l) => async () => { for (let c; (c = l.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) })(communes.filter((c) => res[c.code] && !res[c.code].ok && /injoignable/.test(res[c.code].note)))))
-
-const evenements = [], sortie = {}
-for (const c of communes) {
-  const r = res[c.code] ?? { ok: false, note: 'déjà lue aujourd’hui' }, v = ancien.communes[c.code]
-  // Site en panne aujourd'hui : on garde la dernière lecture.
-  sortie[c.code] = r.ok ? { lu: JOUR, actus: r.actus } : { lu: v?.lu ?? '', actus: v?.actus ?? [] }
-  evenements.push(...(r.ok ? r.evts : ancien.evenements.filter((e) => e.s === 'site' && e.c === c.code && (e.f || e.d) >= JOUR)))
-  console.log(`@ ${c.nom} : ${r.ok ? `${r.actus.length} actus, ${r.evts.length} événements` : faites.has(c.code) ? 'à jour' : 'ECHEC'} [${r.note}]`)
-}
-
-/* OpenAgenda */
-let oa = []
-try {
-  const ou = encodeURIComponent(`within_distance(location_coordinates, geom'POINT(${centre.lon} ${centre.lat})', 30km) and lastdate_end >= date'${JOUR}'`)
-  for (let o = 0; o < 1000; o += 100) {
-    const r = await lire(`https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/records?limit=100&offset=${o}&order_by=firstdate_begin&where=${ou}`, 60000)
-    if (!r.ok) throw new Error(r.statut)
-    const l = JSON.parse(r.corps).results
-    for (const x of l) {
       if (!x.title_fr || !x.location_coordinates || /version demo|c[ée]libataires/i.test(`${x.title_fr} ${x.longdescription_fr ?? ''}`)) continue
       if (/webinaire|en ligne|appel à candidature|fermeture|sensibilisation à la sécurité|scolaires?\b|march[ée] du travail/i.test(x.title_fr) || /^(en ligne|france)$/i.test(x.location_name ?? '')) continue
       const paris = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }).format(new Date(d))
