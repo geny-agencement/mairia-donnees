@@ -1,11 +1,20 @@
-# Infos des communes
+# Données de Mairia
 
-Titres, dates, lieux et liens relevés chaque matin sur les sites de 47 communes autour de Saint-Hilarion (78), pour l'appli Mairia.
+Infos publiques des communes des Yvelines et d'Eure-et-Loir, pour l'appli Mairia. La page ou le document d'origine fait foi.
 
-- `infos.json` : actualités et événements. La page d'origine fait foi.
-- `commerces.json` : commerces et artisans, mis à jour chaque semaine.
+| Fichiers | Contenu | Mise à jour |
+|---|---|---|
+| `v1/index.json` | Liste des communes | Lundi |
+| `v1/c/<code>.json` | Fiche : mairie, écoles, hameaux, liens et documents, PLU | Lundi |
+| `v1/actus/<code>.json` | Titres d'actualités relevés sur le site de la commune | Chaque jour |
+| `v1/evenements/<zone>.json` | Événements, par carré de 0,5° × 0,3° | Chaque jour |
+| `v1/commerces/<zone>.json` | Commerces et artisans | Chaque semaine |
+| `v1/cadastre/<code>.json`, `v1/permis/<code>.json` | Parcelles par adresse, autorisations d'urbanisme | Le 5 du mois |
 
-Le robot respecte `robots.txt` et attend entre deux pages. Les textes des sites ne sont pas copiés, ni les annonces d'état civil.
+`infos.json` est l'état complet du robot. `commerces.json`, à la racine, ne sert qu'aux versions 13 et 14 de l'appli.
+Pour ajouter un département : `zone.json`, puis lancer « Fiches des communes », « Cadastre et permis » et « Infos du jour » dans **Actions**. `scripts/controler.mjs` bloque l'enregistrement si une collecte est anormale.
+
+Le robot respecte `robots.txt` et attend entre deux pages. Des sites, il ne garde que titres, dates, lieux et liens, sans avis d'état civil.
 Une commune ne veut plus être lue, ou une information est fausse ? Ouvrez une demande dans l'onglet **Issues**.
 
-Sources : sites des communes, [OpenAgenda](https://openagenda.com), et © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright). `commerces.json` est sous licence [ODbL](https://opendatacommons.org/licenses/odbl/).
+Sources : sites des communes ; geo.api.gouv.fr, annuaire de Service-public, Répertoire national des élus, annuaire de l'éducation, Base Adresse Nationale, cadastre (DGFiP, Etalab), Géoportail de l'urbanisme, Sitadel (SDES), IGN, sous Licence Ouverte ; [OpenAgenda](https://openagenda.com) ; © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) pour les commerces.

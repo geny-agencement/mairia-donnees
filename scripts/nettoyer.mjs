@@ -1,4 +1,4 @@
-// Nettoie src/data/rubriques.json : intitulés parasites, doublons, documents périmés ou mal classés.
+// Nettoie sources/rubriques.json : intitulés parasites, doublons, documents périmés ou mal classés.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -12,7 +12,7 @@ const titre = (s) => {
   return t && t[0].toUpperCase() + t.slice(1)
 }
 const MAUVAIS_LIEN = { demarches: /dommages|secheresse|resultats? d/, intercommunalite: /plan local|urbanisme|petite enfance/, salles: /skatepark|loisirs pres/, solidarite: /commissions ccas|conseil consultatif/, publications: /inscription/, decouvrir: /chenilles|projet|journees du patrimoine 20/, commerces: /quelles demarches/, urbanisme: /^nouveaux|^nouvelle/, transports: /^nouvelle|subway/, ecole: /^transports?/ }
-const VAGUE = /^(ici|en cliquant ici|formulaire ici|le guide|guide|reglement|annexe|photos?|le rapport|telecharger|consultez ce document|programme.*pdf|document|affiche|lien|fichier|version|avis|convocation)$|https?:|^skm|scan|tampon|signe\b|[ãâ]\S*[âã]|^\d+$|convocation|nominati|subvention|^listes? (pour|des eleves|dossiers|des dossiers)|membres|proclamation|scrutin|arr?ete|^ar \d/
+const VAGUE = /^(ici|en cliquant ici|formulaire ici|le guide|guide|reglement|annexe|photos?|le rapport|telecharger|consultez ce document|programme.*pdf|document|affiche|lien|fichier|version|avis|convocation)$|https?:|^skm|scan|tampon|signe\b|[ãâ]\S*[âã]|^\d+$|convocation|nominati|subvention|^listes? (pour|des eleves|dossiers|des dossiers)|listes? (de |des |d )?(dossiers|affichage|decisions? d urba|permis)|dossiers (traites|deposes)|\b(madame|monsieur|mme|mlle)\b|membres|proclamation|scrutin|arr?ete|^ar \d/
 const MINIMUM = { conseil: 2025, ecole: 2025, salles: 2020, publications: 2023, transports: 2024, demarches: 2020, solidarite: 2020 }
 const DOCS_MAX = { conseil: 6, urbanisme: 8 }
 const annee = (s) => Math.max(0, ...[...s.matchAll(/20[012]\d/g)].map((m) => +m[0]).filter((a) => a <= 2027))

@@ -45,14 +45,14 @@ function heure(t) {
 export const propreTitre = (s) => {
   let t = s.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200B}-\u{200D}]/gu, '').replace(/\s+/g, ' ').replace(/^[\s:;,.|–-]+|[\s:;,|–-]+$/g, '').trim()
   // Date recopiée derrière ou devant le titre : « Bal country17 janvier 2027 - 14h00 », « 31.01.27 : grand loto ».
-  t = t.replace(/^permalien vers /i, '').replace(/^\[[^\]]{3,20}\] ?/, '').replace(/(\S*\D)? ?\d{1,2}(?:er)? ?(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d\d(?: ?[-–à] ?\d{1,2} ?h ?\d{0,2})?$/i, (m, avant) => (!avant?.trim() || /^(du|le|au|et|dès|avant|depuis|compter|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i.test(avant.trim()) ? m : avant))
+  t = t.replace(/^permalien vers /i, '').replace(/\*\*/g, '').replace(/,? le \d{1,2}\/\d{1,2}\/20\d\d$/i, '').replace(/^\[[^\]]{3,20}\] ?/, '').replace(/(\S*\D)? ?\d{1,2}(?:er)? ?(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d\d(?: ?[-–à] ?\d{1,2} ?h ?\d{0,2})?$/i, (m, avant) => (!avant?.trim() || /^(du|le|au|et|dès|avant|depuis|compter|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)$/i.test(avant.trim()) ? m : avant))
   t = t.replace(/(?:(?<=[^\d\s/]) ?|(?<=\d) )\d{1,2}\/\d{1,2}\/20\d\d$/, (m, i, tout) => (/\b(du|le|au|dès)$/i.test(tout.slice(0, i)) ? m : '')).replace(/^\d{1,2}[./]\d{1,2}[./]\d{2,4} ?[:–-] ?/, '').trim()
   // Titre tout en capitales : on le rend lisible.
   if (t.length > 8 && t === t.toUpperCase() && /[A-Z]{4}/.test(t)) t = t.charAt(0) + t.slice(1).toLowerCase()
   return t.length > 120 ? t.slice(0, 117).replace(/\s+\S*$/, '') + '…' : t
 }
 /** Un titre réduit à une date ou à une formule ne dit rien. */
-export const titreVide = (s) => plat(s).replace(new RegExp(`\\b(${M}|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|jusqu|du|au|le|a partir|aujourd'hui|demain|ne manquez pas|a venir|a la une)\\b`, 'g'), '').replace(/[^a-z]/g, '').length < 4
+export const titreVide = (s) => plat(s).replace(new RegExp(`\\b(${M}|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|jusqu|du|au|le|a partir|aujourd'hui|demain|ne manquez pas|a venir|a la une|\\d+ evenements?|\\d+ ?h|min|de|a|et)\\b`, 'g'), '').replace(/[^a-z]/g, '').length < 3
 export const cleTitre = (s) => plat(s).replace(/[^a-z0-9]/g, '')
 
 const EVT = [
