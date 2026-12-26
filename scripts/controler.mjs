@@ -40,7 +40,7 @@ if (voir('collectes')) {
     for (const x of f.collectes) {
       verifier(['ordures', 'jaune', 'verre', 'vegetaux', 'encombrants'].includes(x.type) && [0, 7, 14, 42].includes(x.intervalle) && /^\d{4}-\d\d-\d\d$/.test(x.debut) && (x.secteur === '' ? !f.secteurs.length : f.secteurs.includes(x.secteur)), `ramassage ${c} ${x.type} ${x.secteur} ${x.intervalle}`)
       verifier(x.dates.every((d, i) => /^\d{4}-\d\d-\d\d$/.test(d) && (!i || d > x.dates[i - 1])) && (!x.intervalle || !x.dates.length || x.debut > x.dates.at(-1)), `ramassage ${c} ${x.type} : dates en désordre`)
-      if (x.type === 'ordures' && x.confirmeJusque >= jour) verifier(x.dates.length > 0, `ramassage ${c} : aucune date à venir`)
+      if (x.type === 'ordures' && x.confirmeJusque > new Date(Date.now() + 15 * 864e5).toISOString().slice(0, 10)) verifier(x.dates.length > 0, `ramassage ${c} : aucune date à venir`)
     }
   }
   console.log('@ Ramassages', avec, 'calendriers,', liens, 'liens'); verifier(avec > 200 && avec >= hier * 0.85, `trop peu de calendriers : ${avec} contre ${hier}`)

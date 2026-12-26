@@ -223,6 +223,7 @@ def portes(S='Communauté de communes des Portes Euréliennes', U='https://www.p
                 if len(js) > 1:
                     for j in js: lg.append(ligne(t2, [x for x in d if x.weekday() == j or (x.weekday() not in js and min(js, key=lambda q: (x.weekday() - q) % 7) == j)], fin, rythme=7))
                 else: lg.append(ligne(t2, d, fin))
+            if nom.startswith('Bleury'): s = nom  # une partie seulement de la commune nouvelle
             poser(S, code(m[1] if m else nom), s, lg, U, nom)
 
 def regle(texte): 

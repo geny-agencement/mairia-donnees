@@ -243,7 +243,7 @@ try {
     const u = contacts.match(/https?:\/\/[^<>|#\s]+/)?.[0] ?? ''
     // La prochaine date, et non la première de la saison.
     const dates = periodes.split('|').map((x) => x.split('<->')).map(([a, b]) => [a, b || a]).filter(([a, b]) => /^\d{4}-\d\d-\d\d$/.test(a) && b >= JOUR && a <= LOIN).sort((a, b) => a[0].localeCompare(b[0]))
-    if (!dates.length || /conference on|m[ée]ditation|webinaire|en ligne|book club|^bar /i.test(nom)) continue
+    if (!dates.length || /conference on|m[ée]ditation|webinaire|en ligne|book club|^bar /i.test(nom) || /^75/.test(ville)) continue
     const [d, f] = dates[0], long = Date.parse(f) - Date.parse(d) > 200 * 864e5, point = [+p.lon.toFixed(4), +p.lat.toFixed(4)]
     // Un marché de toute l'année est un commerce, pas une sortie.
     if (long) { if (/#Market\b/.test(types) && /march[ée]/i.test(nom)) MARCHES.push({ i: 'd' + cleTitre(nom + nomVille), n: nettoyer(nom), k: 'Marché', g: 'manger', p: point, v: nomVille, a: adresse, u }); continue }
@@ -285,7 +285,14 @@ for (const [code, x] of Object.entries(sortie)) ecrireJson(`v1/actus/${code}.jso
 parZone('evenements', evenements, (e) => e.p ?? (parCode.has(e.c) ? [parCode.get(e.c).lon, parCode.get(e.c).lat] : null), 'evenements')
 
 /* Annuaires officiels : artisans certifiés RGE (ADEME) et producteurs ou commerces bio qui vendent aux particuliers (Agence Bio) */
-const joli = (s) => s.trim().replace(/\s+/g, ' ').split(' ').map((m) => (m.length > 3 && m === m.toUpperCase() && !/^(SARL|EURL|SASU|SCEA|EARL|GAEC)$|\d|\./.test(m) ? m.toLowerCase().replace(/(^|[-'’&])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()) : m)).join(' ')
+const PETITS = /^(de|du|des|la|le|les|et|en|au|aux|sur|sous|rue|bio|eco|chez|aux|d|l)$/i
+const joli = (s) => s.trim().replace(/\s+/g, ' ').split(' ').map((m, i) => {
+  if (m !== m.toUpperCase() || !/\p{L}/u.test(m)) return m
+  if (/^STE?$/.test(m)) return m[0] + m.slice(1).toLowerCase()
+  if (PETITS.test(m) && s !== m) return i && !/^(bio|eco)$/i.test(m) ? m.toLowerCase() : m[0] + m.slice(1).toLowerCase()
+  if (m.length < 4 || /^\(?(SARL|EURL|SASU|SCEA|EARL|GAEC)\)?$|\d|\./.test(m)) return m
+  return m.toLowerCase().replace(/(^|[-'’&(])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/([-'’])(De|Du|Des|La|Le|Les|Et|En|Sur)(?=[-'’])/g, (_, a, b) => a + b.toLowerCase())
+}).join(' ')
 const METIER_RGE = [[/pompe|chauffe-eau|chaudi|radiateur|chauffage et/i, 'Chauffagiste'], [/poêle|bois$/i, 'Poêles et cheminées'], [/fen[êe]tre|vitr/i, 'Fenêtres et volets'], [/isol/i, 'Isolation'], [/photovolt|solaire/i, 'Panneaux solaires'], [/ventil/i, 'Ventilation'], [/projet complet|vente et pose/i, 'Rénovation'], [/audit/i, 'Audit énergétique'], [/architecte/i, 'Architecte']]
 async function annuaires(osm) {
   const json = async (u) => { for (let i = 0; ; i++) try { const r = await lire(u, 90000); if (!r.ok) throw new Error(r.statut); return JSON.parse(r.corps) } catch (e) { if (i > 1) throw e; await attendre(15000) } }
