@@ -1,0 +1,5064 @@
+{
+ "source": "geo.api.gouv.fr, annuaire de service-public, BD TOPO (IGN)",
+ "date": "2026-12-23",
+ "communes": [
+  {
+   "code": "78557",
+   "nom": "Saint-Hilarion",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 0,
+   "population": 999,
+   "lon": 1.7326,
+   "lat": 48.6202,
+   "adresse": "40 route de Rambouillet, 78125 Saint-Hilarion",
+   "tel": "01 34 83 57 15",
+   "email": "mairie@saint-hilarion.fr",
+   "site": "https://www.saint-hilarion.fr/fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 11h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 11h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "15h à 17h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "16h à 17h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Fosseuil",
+     "lon": 1.70563,
+     "lat": 48.62324
+    },
+    {
+     "nom": "La Bellanderie",
+     "lon": 1.73478,
+     "lat": 48.61765
+    },
+    {
+     "nom": "La Ganivelle",
+     "lon": 1.74072,
+     "lat": 48.60978
+    },
+    {
+     "nom": "Le Bois Billard",
+     "lon": 1.74547,
+     "lat": 48.61222
+    },
+    {
+     "nom": "Le Bois de Saint-Sec",
+     "lon": 1.71641,
+     "lat": 48.62
+    },
+    {
+     "nom": "Le Fléau",
+     "lon": 1.73429,
+     "lat": 48.6141
+    },
+    {
+     "nom": "Le Grand Goulet",
+     "lon": 1.71888,
+     "lat": 48.61563
+    },
+    {
+     "nom": "Le Moulin Neuf",
+     "lon": 1.72051,
+     "lat": 48.61422
+    },
+    {
+     "nom": "Le Pavé de Séry",
+     "lon": 1.6873,
+     "lat": 48.61332
+    },
+    {
+     "nom": "Le Petit Goulet",
+     "lon": 1.72588,
+     "lat": 48.616
+    },
+    {
+     "nom": "Le Rossay",
+     "lon": 1.74016,
+     "lat": 48.62484
+    },
+    {
+     "nom": "Les Belles Vues",
+     "lon": 1.73075,
+     "lat": 48.61856
+    },
+    {
+     "nom": "Les Bruyères",
+     "lon": 1.73039,
+     "lat": 48.62224
+    },
+    {
+     "nom": "Les Buttes Noires",
+     "lon": 1.71854,
+     "lat": 48.60822
+    },
+    {
+     "nom": "Les Grands Genets",
+     "lon": 1.70795,
+     "lat": 48.61624
+    },
+    {
+     "nom": "Les Hautes Bruyères",
+     "lon": 1.71988,
+     "lat": 48.63372
+    },
+    {
+     "nom": "Les Trois Barrières",
+     "lon": 1.74318,
+     "lat": 48.61471
+    },
+    {
+     "nom": "Les Vignes",
+     "lon": 1.73473,
+     "lat": 48.62812
+    },
+    {
+     "nom": "Peut-Être",
+     "lon": 1.71958,
+     "lat": 48.62582
+    },
+    {
+     "nom": "Saint-Antoine",
+     "lon": 1.69991,
+     "lat": 48.61486
+    },
+    {
+     "nom": "Séry",
+     "lon": 1.68917,
+     "lat": 48.61416
+    }
+   ]
+  },
+  {
+   "code": "28135",
+   "nom": "Droue-sur-Drouette",
+   "codesPostaux": [
+    "28230"
+   ],
+   "km": 3,
+   "population": 1212,
+   "lon": 1.7031,
+   "lat": 48.6013,
+   "adresse": "1 rue de la Mairie, 28230 Droue-sur-Drouette",
+   "tel": "02 37 18 08 25",
+   "email": "accueil@mairie-droue-sur-drouette.fr",
+   "site": "https://www.mairie-droue-sur-drouette.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h (Ouvert uniquement les semaines impaires)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "L'Étang Neuf",
+     "lon": 1.7084,
+     "lat": 48.60961
+    },
+    {
+     "nom": "La Butte Noire",
+     "lon": 1.7131,
+     "lat": 48.61
+    },
+    {
+     "nom": "La Chevalerie",
+     "lon": 1.68744,
+     "lat": 48.60756
+    },
+    {
+     "nom": "La Croix de Droue",
+     "lon": 1.70173,
+     "lat": 48.59941
+    },
+    {
+     "nom": "La Queue d'Hirondelle",
+     "lon": 1.69477,
+     "lat": 48.59398
+    },
+    {
+     "nom": "La Sapinière",
+     "lon": 1.71413,
+     "lat": 48.61359
+    },
+    {
+     "nom": "Le Bois du Hameau",
+     "lon": 1.70246,
+     "lat": 48.60889
+    },
+    {
+     "nom": "Le Hameau",
+     "lon": 1.70566,
+     "lat": 48.61059
+    },
+    {
+     "nom": "Le Haut de la Folie",
+     "lon": 1.695,
+     "lat": 48.60137
+    },
+    {
+     "nom": "Le Moulin de Crochet",
+     "lon": 1.68673,
+     "lat": 48.60893
+    },
+    {
+     "nom": "Le Moulin Louvet",
+     "lon": 1.69514,
+     "lat": 48.60398
+    },
+    {
+     "nom": "Le Petit Droue",
+     "lon": 1.69087,
+     "lat": 48.60463
+    },
+    {
+     "nom": "Les Carrières",
+     "lon": 1.68686,
+     "lat": 48.60519
+    },
+    {
+     "nom": "Les Côtes de Crochet",
+     "lon": 1.70114,
+     "lat": 48.60756
+    },
+    {
+     "nom": "Les Marmouzets",
+     "lon": 1.70153,
+     "lat": 48.60747
+    },
+    {
+     "nom": "Les Prés de Séry",
+     "lon": 1.69236,
+     "lat": 48.61413
+    },
+    {
+     "nom": "Les Roches",
+     "lon": 1.70583,
+     "lat": 48.60255
+    }
+   ]
+  },
+  {
+   "code": "78209",
+   "nom": "Émancé",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 3.5,
+   "population": 872,
+   "lon": 1.73,
+   "lat": 48.5887,
+   "adresse": "Place de la Mairie, 78125 Émancé",
+   "tel": "01 34 85 92 09",
+   "email": "mairie.emance@orange.fr",
+   "site": "https://www.emance.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h30 à 17h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h30 à 17h30"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 11h30 (Ouvert un amedi sur deux, voir l'affiche en mairie)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Bourdignon",
+     "lon": 1.71795,
+     "lat": 48.58027
+    },
+    {
+     "nom": "Chaleine",
+     "lon": 1.71475,
+     "lat": 48.59247
+    },
+    {
+     "nom": "La Fosse du Moulin à Vent",
+     "lon": 1.7292,
+     "lat": 48.58514
+    },
+    {
+     "nom": "La Malmaison",
+     "lon": 1.72333,
+     "lat": 48.60453
+    },
+    {
+     "nom": "Le Grand Bel-Air",
+     "lon": 1.73464,
+     "lat": 48.59462
+    },
+    {
+     "nom": "Le Mousseau",
+     "lon": 1.7212,
+     "lat": 48.59695
+    },
+    {
+     "nom": "Le Petit Bel-Air",
+     "lon": 1.74692,
+     "lat": 48.58862
+    },
+    {
+     "nom": "Les Bochets",
+     "lon": 1.71271,
+     "lat": 48.59489
+    },
+    {
+     "nom": "Les Rochers",
+     "lon": 1.73221,
+     "lat": 48.59085
+    },
+    {
+     "nom": "Moreau Voisin",
+     "lon": 1.72167,
+     "lat": 48.59228
+    },
+    {
+     "nom": "Sauvage",
+     "lon": 1.74003,
+     "lat": 48.58507
+    }
+   ]
+  },
+  {
+   "code": "78269",
+   "nom": "Gazeran",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 3.6,
+   "population": 1492,
+   "lon": 1.7753,
+   "lat": 48.6363,
+   "adresse": "Rue de la Mairie, 78125 Gazeran",
+   "tel": "01 34 83 19 15",
+   "email": "accueil@mairie-gazeran.fr",
+   "site": "https://www.mairie-gazeran.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "16h à 18h (Accueil fermé le lundi en juillet-août)"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "16h à 18h (Accueil fermé le lundi en juillet-août)"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "16h à 18h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h15"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "16h à 18h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "8h30 à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Arbouville",
+     "lon": 1.81792,
+     "lat": 48.63344
+    },
+    {
+     "nom": "Batonceau",
+     "lon": 1.77365,
+     "lat": 48.61602
+    },
+    {
+     "nom": "Cutesson",
+     "lon": 1.82058,
+     "lat": 48.62335
+    },
+    {
+     "nom": "Ferme d'Edvilliers",
+     "lon": 1.79485,
+     "lat": 48.62238
+    },
+    {
+     "nom": "Guéville",
+     "lon": 1.79039,
+     "lat": 48.63472
+    },
+    {
+     "nom": "Haras de la Sandrinière",
+     "lon": 1.74414,
+     "lat": 48.64305
+    },
+    {
+     "nom": "L'Essart",
+     "lon": 1.75438,
+     "lat": 48.63499
+    },
+    {
+     "nom": "La Mare",
+     "lon": 1.80477,
+     "lat": 48.62311
+    },
+    {
+     "nom": "Le Bray",
+     "lon": 1.78064,
+     "lat": 48.62911
+    },
+    {
+     "nom": "Le Buissonnet",
+     "lon": 1.77294,
+     "lat": 48.63836
+    },
+    {
+     "nom": "Le Gâteau",
+     "lon": 1.76636,
+     "lat": 48.64197
+    },
+    {
+     "nom": "Le Petit Parc",
+     "lon": 1.77586,
+     "lat": 48.62833
+    },
+    {
+     "nom": "Les Badelins",
+     "lon": 1.76868,
+     "lat": 48.628
+    },
+    {
+     "nom": "Les Douze Arpents",
+     "lon": 1.77437,
+     "lat": 48.62678
+    },
+    {
+     "nom": "Les Mandreuses",
+     "lon": 1.81293,
+     "lat": 48.62191
+    },
+    {
+     "nom": "Moulin de Reculée",
+     "lon": 1.76404,
+     "lat": 48.63611
+    },
+    {
+     "nom": "Puits Fondu",
+     "lon": 1.75587,
+     "lat": 48.63976
+    },
+    {
+     "nom": "Résidence de la Gare",
+     "lon": 1.77174,
+     "lat": 48.62834
+    }
+   ]
+  },
+  {
+   "code": "78516",
+   "nom": "Raizeux",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 3.7,
+   "population": 970,
+   "lon": 1.683,
+   "lat": 48.6241,
+   "adresse": "2 route des Ponts, 78125 Raizeux",
+   "tel": "01 34 83 56 06",
+   "email": "accueil@raizeux.fr",
+   "site": "https://mairie-raizeux.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h à 17h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h à 17h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Boulard",
+     "lon": 1.67815,
+     "lat": 48.61893
+    },
+    {
+     "nom": "Cady",
+     "lon": 1.67706,
+     "lat": 48.6199
+    },
+    {
+     "nom": "La Goulbaudière",
+     "lon": 1.68432,
+     "lat": 48.63801
+    },
+    {
+     "nom": "La Trouverie",
+     "lon": 1.71101,
+     "lat": 48.6539
+    },
+    {
+     "nom": "Le Petit Luat",
+     "lon": 1.69516,
+     "lat": 48.64551
+    },
+    {
+     "nom": "Les Chaises",
+     "lon": 1.69225,
+     "lat": 48.6466
+    },
+    {
+     "nom": "Les Piffaudières",
+     "lon": 1.70631,
+     "lat": 48.65458
+    },
+    {
+     "nom": "Les Roches",
+     "lon": 1.68502,
+     "lat": 48.63079
+    },
+    {
+     "nom": "Les Samsons",
+     "lon": 1.68288,
+     "lat": 48.62077
+    }
+   ]
+  },
+  {
+   "code": "28140",
+   "nom": "Épernon",
+   "codesPostaux": [
+    "28230"
+   ],
+   "km": 4.4,
+   "population": 5715,
+   "lon": 1.674,
+   "lat": 48.6103,
+   "adresse": "8 rue du Général-Leclerc, 28230 Épernon",
+   "tel": "02 37 83 40 67",
+   "email": "contact@ville-epernon.fr",
+   "site": "https://ville-epernon.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "13h30 à 17h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h, 13h30 à 17h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 17h30 (sans interruption)"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h, 13h30 à 19h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h, 13h30 à 16h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h (1er et 3ème de chaque mois)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Faubourg de la Madeleine",
+     "lon": 1.68448,
+     "lat": 48.61163
+    },
+    {
+     "nom": "Faubourg du Grand Pont",
+     "lon": 1.68047,
+     "lat": 48.6082
+    },
+    {
+     "nom": "Faubourg Saint-Thomas",
+     "lon": 1.67271,
+     "lat": 48.61068
+    },
+    {
+     "nom": "Houdreville",
+     "lon": 1.69212,
+     "lat": 48.58189
+    },
+    {
+     "nom": "La Diane",
+     "lon": 1.67817,
+     "lat": 48.61253
+    },
+    {
+     "nom": "La Garenne au Moine",
+     "lon": 1.66793,
+     "lat": 48.60771
+    },
+    {
+     "nom": "La Guesle",
+     "lon": 1.67021,
+     "lat": 48.61343
+    },
+    {
+     "nom": "La Haute Terre",
+     "lon": 1.66429,
+     "lat": 48.60424
+    },
+    {
+     "nom": "Les Charrons",
+     "lon": 1.68336,
+     "lat": 48.60792
+    },
+    {
+     "nom": "Les Graviers",
+     "lon": 1.66641,
+     "lat": 48.60399
+    },
+    {
+     "nom": "Les Longs Réages",
+     "lon": 1.68698,
+     "lat": 48.60336
+    },
+    {
+     "nom": "Les Quatre Filles",
+     "lon": 1.6889,
+     "lat": 48.59633
+    },
+    {
+     "nom": "Les Sablons Croches",
+     "lon": 1.68177,
+     "lat": 48.59675
+    },
+    {
+     "nom": "Savonnière",
+     "lon": 1.67832,
+     "lat": 48.60439
+    }
+   ]
+  },
+  {
+   "code": "78307",
+   "nom": "Hermeray",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 4.6,
+   "population": 1007,
+   "lon": 1.688,
+   "lat": 48.6496,
+   "adresse": "4 rue de la Mairie, 78125 Hermeray",
+   "tel": "01 34 83 50 38",
+   "email": "mairie@hermeray.fr",
+   "site": "https://hermeray.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h30 à 12h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h30 à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "14h à 18h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Amblaincourt",
+     "lon": 1.68092,
+     "lat": 48.63573
+    },
+    {
+     "nom": "Béchereau",
+     "lon": 1.68689,
+     "lat": 48.6491
+    },
+    {
+     "nom": "Guiperreux",
+     "lon": 1.6945,
+     "lat": 48.65768
+    },
+    {
+     "nom": "L'Orme",
+     "lon": 1.68471,
+     "lat": 48.64616
+    },
+    {
+     "nom": "La Berthière",
+     "lon": 1.65568,
+     "lat": 48.64578
+    },
+    {
+     "nom": "La Grande Brèche",
+     "lon": 1.69588,
+     "lat": 48.66911
+    },
+    {
+     "nom": "La Villeneuve",
+     "lon": 1.67636,
+     "lat": 48.65409
+    },
+    {
+     "nom": "Le Bois Dieu",
+     "lon": 1.72095,
+     "lat": 48.64762
+    },
+    {
+     "nom": "Le Château Rouge",
+     "lon": 1.65442,
+     "lat": 48.65183
+    },
+    {
+     "nom": "Le Gros Taillis",
+     "lon": 1.69289,
+     "lat": 48.66661
+    },
+    {
+     "nom": "Le Theil",
+     "lon": 1.67923,
+     "lat": 48.62508
+    },
+    {
+     "nom": "Le Vieux Pressoir",
+     "lon": 1.67924,
+     "lat": 48.64282
+    },
+    {
+     "nom": "Les Creusets",
+     "lon": 1.67212,
+     "lat": 48.64904
+    },
+    {
+     "nom": "Saint-Magloire",
+     "lon": 1.68987,
+     "lat": 48.65772
+    },
+    {
+     "nom": "Sainte-Catherine",
+     "lon": 1.70127,
+     "lat": 48.65957
+    }
+   ]
+  },
+  {
+   "code": "78470",
+   "nom": "Orphin",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 5.8,
+   "population": 875,
+   "lon": 1.7798,
+   "lat": 48.5784,
+   "adresse": "22 Grande rue, 78125 Orphin",
+   "tel": "01 34 85 91 05",
+   "email": "mairie@orphin.fr",
+   "site": "https://www.orphin.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 11h45"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 11h45"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 11h45"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 11h45"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Beauvais",
+     "lon": 1.76171,
+     "lat": 48.57256
+    },
+    {
+     "nom": "Bouchigny",
+     "lon": 1.78437,
+     "lat": 48.55848
+    },
+    {
+     "nom": "Cerqueuse",
+     "lon": 1.78992,
+     "lat": 48.56163
+    },
+    {
+     "nom": "Ferme du Chêne",
+     "lon": 1.77162,
+     "lat": 48.56796
+    },
+    {
+     "nom": "Haute Maison",
+     "lon": 1.7687,
+     "lat": 48.5678
+    },
+    {
+     "nom": "La Cantine",
+     "lon": 1.75863,
+     "lat": 48.57966
+    },
+    {
+     "nom": "La Plaine",
+     "lon": 1.77912,
+     "lat": 48.59456
+    },
+    {
+     "nom": "La Vigne",
+     "lon": 1.78677,
+     "lat": 48.57904
+    },
+    {
+     "nom": "Le Haut Orphin",
+     "lon": 1.78548,
+     "lat": 48.58418
+    },
+    {
+     "nom": "Le Mesnil Roland",
+     "lon": 1.81135,
+     "lat": 48.58116
+    },
+    {
+     "nom": "Le Pavillon",
+     "lon": 1.77689,
+     "lat": 48.58556
+    },
+    {
+     "nom": "Les Maisons Rouges",
+     "lon": 1.77169,
+     "lat": 48.57967
+    },
+    {
+     "nom": "Les Nonnes",
+     "lon": 1.80715,
+     "lat": 48.57417
+    },
+    {
+     "nom": "Maison Blanche",
+     "lon": 1.76668,
+     "lat": 48.57995
+    },
+    {
+     "nom": "Pourras",
+     "lon": 1.75334,
+     "lat": 48.57474
+    },
+    {
+     "nom": "Poyers",
+     "lon": 1.75915,
+     "lat": 48.58315
+    },
+    {
+     "nom": "Villa Léon",
+     "lon": 1.76109,
+     "lat": 48.58188
+    }
+   ]
+  },
+  {
+   "code": "78464",
+   "nom": "Orcemont",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 6.8,
+   "population": 985,
+   "lon": 1.8108,
+   "lat": 48.587,
+   "adresse": "1 rue de la Mairie, 78125 Orcemont",
+   "tel": "01 34 85 91 68",
+   "email": "mairie-orcemont@wanadoo.fr",
+   "site": "https://www.mairie-orcemont.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h à 17h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "16h à 19h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h (2ème samedi du mois)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Bel Ébat",
+     "lon": 1.79497,
+     "lat": 48.6014
+    },
+    {
+     "nom": "Briquesard",
+     "lon": 1.82314,
+     "lat": 48.59749
+    },
+    {
+     "nom": "L'Épinay",
+     "lon": 1.82288,
+     "lat": 48.58329
+    },
+    {
+     "nom": "L'Étang Guillemet",
+     "lon": 1.80647,
+     "lat": 48.60684
+    },
+    {
+     "nom": "Le Grand Racinay",
+     "lon": 1.81752,
+     "lat": 48.60754
+    },
+    {
+     "nom": "Le Petit Racinay",
+     "lon": 1.81852,
+     "lat": 48.61337
+    },
+    {
+     "nom": "Les Champs Roux",
+     "lon": 1.80279,
+     "lat": 48.60705
+    },
+    {
+     "nom": "Les Châtelliers",
+     "lon": 1.80937,
+     "lat": 48.59221
+    },
+    {
+     "nom": "Les Rôtis",
+     "lon": 1.8016,
+     "lat": 48.59734
+    }
+   ]
+  },
+  {
+   "code": "28191",
+   "nom": "Hanches",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 7,
+   "population": 2696,
+   "lon": 1.6426,
+   "lat": 48.6006,
+   "adresse": "30 rue de la Barre, 28130 Hanches",
+   "tel": "02 37 83 42 29",
+   "email": "accueil@ville-hanches.fr",
+   "site": "https://www.ville-hanches.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 15h45 à 17h45"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "10h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "10h à 12h, 15h45 à 17h45"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "10h à 12h, 15h45 à 17h45"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Au Chemin de la Tour Neuve",
+     "lon": 1.6669,
+     "lat": 48.61191
+    },
+    {
+     "nom": "Beau Regard",
+     "lon": 1.64791,
+     "lat": 48.6056
+    },
+    {
+     "nom": "Cavée du Moulin",
+     "lon": 1.64674,
+     "lat": 48.60418
+    },
+    {
+     "nom": "La Basse Cour",
+     "lon": 1.65121,
+     "lat": 48.59391
+    },
+    {
+     "nom": "La Petite Vallée",
+     "lon": 1.62883,
+     "lat": 48.58725
+    },
+    {
+     "nom": "La Tour Neuve",
+     "lon": 1.646,
+     "lat": 48.62638
+    },
+    {
+     "nom": "Le Bois des Fourches",
+     "lon": 1.62498,
+     "lat": 48.58852
+    },
+    {
+     "nom": "Le Cochonnet",
+     "lon": 1.6581,
+     "lat": 48.61906
+    },
+    {
+     "nom": "Le Loreau",
+     "lon": 1.6715,
+     "lat": 48.59626
+    },
+    {
+     "nom": "Le Paty",
+     "lon": 1.66449,
+     "lat": 48.59605
+    },
+    {
+     "nom": "Le Petit Ouencé",
+     "lon": 1.6438,
+     "lat": 48.60597
+    },
+    {
+     "nom": "Le Poirier de Sauge",
+     "lon": 1.65612,
+     "lat": 48.60208
+    },
+    {
+     "nom": "Le Val des Granges",
+     "lon": 1.63981,
+     "lat": 48.60224
+    },
+    {
+     "nom": "Les Cinquante Arpents",
+     "lon": 1.63643,
+     "lat": 48.60261
+    },
+    {
+     "nom": "Les Gâts",
+     "lon": 1.65338,
+     "lat": 48.60237
+    },
+    {
+     "nom": "Les Graviers de Vinerville",
+     "lon": 1.66471,
+     "lat": 48.60438
+    },
+    {
+     "nom": "Les Sables",
+     "lon": 1.65139,
+     "lat": 48.60822
+    },
+    {
+     "nom": "Les Travers",
+     "lon": 1.64556,
+     "lat": 48.60794
+    },
+    {
+     "nom": "Morville",
+     "lon": 1.65546,
+     "lat": 48.59656
+    },
+    {
+     "nom": "Ouencé",
+     "lon": 1.64062,
+     "lat": 48.60631
+    },
+    {
+     "nom": "Savonnières",
+     "lon": 1.67351,
+     "lat": 48.60213
+    },
+    {
+     "nom": "Sous les Graviers de Vinerville",
+     "lon": 1.66231,
+     "lat": 48.60041
+    },
+    {
+     "nom": "Vinarville",
+     "lon": 1.6634,
+     "lat": 48.60087
+    }
+   ]
+  },
+  {
+   "code": "78517",
+   "nom": "Rambouillet",
+   "codesPostaux": [
+    "78120"
+   ],
+   "km": 7,
+   "population": 27724,
+   "lon": 1.8197,
+   "lat": 48.6451,
+   "adresse": "2 place de la Libération, 78120 Rambouillet",
+   "tel": "01 75 03 40 00",
+   "email": "accueil@rambouillet.fr",
+   "site": "https://rambouillet.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h45 à 12h15, 13h30 à 17h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h45 à 12h15, 13h30 à 17h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "8h45 à 12h15, 13h30 à 17h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "10h15 à 12h15, 13h30 à 17h30 (Pendant les vacances scolaires fermeture le jeudi à 17h30)"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h45 à 12h15, 13h30 à 17h30"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "8h45 à 12h15 (Sauf de mi-juillet à mi-août)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Ancienne Maison Forestière de Mocquesouris",
+     "lon": 1.79806,
+     "lat": 48.64126
+    },
+    {
+     "nom": "Beau Soleil",
+     "lon": 1.83649,
+     "lat": 48.64924
+    },
+    {
+     "nom": "Château Bazin",
+     "lon": 1.85035,
+     "lat": 48.64934
+    },
+    {
+     "nom": "Château du Terrier",
+     "lon": 1.87175,
+     "lat": 48.65017
+    },
+    {
+     "nom": "Clairbois",
+     "lon": 1.8629,
+     "lat": 48.65438
+    },
+    {
+     "nom": "Ferme de Clairbois",
+     "lon": 1.86155,
+     "lat": 48.65906
+    },
+    {
+     "nom": "Grenonvilliers",
+     "lon": 1.8361,
+     "lat": 48.65393
+    },
+    {
+     "nom": "Grille de Guéville",
+     "lon": 1.79445,
+     "lat": 48.63848
+    },
+    {
+     "nom": "Groussay",
+     "lon": 1.82311,
+     "lat": 48.65185
+    },
+    {
+     "nom": "L'Ermitage",
+     "lon": 1.80235,
+     "lat": 48.6404
+    },
+    {
+     "nom": "L'Étang d'Or",
+     "lon": 1.83323,
+     "lat": 48.63502
+    },
+    {
+     "nom": "La Chaumière aux Coquillages",
+     "lon": 1.80519,
+     "lat": 48.64237
+    },
+    {
+     "nom": "La Clairière",
+     "lon": 1.85662,
+     "lat": 48.65098
+    },
+    {
+     "nom": "La Croisée des Bois",
+     "lon": 1.8656,
+     "lat": 48.64967
+    },
+    {
+     "nom": "La Faisanderie",
+     "lon": 1.80394,
+     "lat": 48.64835
+    },
+    {
+     "nom": "La Garenne",
+     "lon": 1.83289,
+     "lat": 48.63864
+    },
+    {
+     "nom": "La Giroderie",
+     "lon": 1.84276,
+     "lat": 48.64291
+    },
+    {
+     "nom": "La Gommerie",
+     "lon": 1.82338,
+     "lat": 48.65656
+    },
+    {
+     "nom": "La Guitonnerie",
+     "lon": 1.86962,
+     "lat": 48.66245
+    },
+    {
+     "nom": "La Laiterie de la Reine",
+     "lon": 1.80521,
+     "lat": 48.64473
+    },
+    {
+     "nom": "La Louvière",
+     "lon": 1.84085,
+     "lat": 48.64752
+    },
+    {
+     "nom": "La Villeneuve",
+     "lon": 1.85081,
+     "lat": 48.64281
+    },
+    {
+     "nom": "Le Bel-Air",
+     "lon": 1.8277,
+     "lat": 48.63223
+    },
+    {
+     "nom": "Le Pâtis",
+     "lon": 1.85263,
+     "lat": 48.65591
+    },
+    {
+     "nom": "Le Petit Parc",
+     "lon": 1.85227,
+     "lat": 48.64136
+    },
+    {
+     "nom": "Les Sénioriales",
+     "lon": 1.86986,
+     "lat": 48.65144
+    },
+    {
+     "nom": "Pierrefitte",
+     "lon": 1.82132,
+     "lat": 48.64141
+    },
+    {
+     "nom": "Porte de Houdan",
+     "lon": 1.80252,
+     "lat": 48.66715
+    },
+    {
+     "nom": "Racinay",
+     "lon": 1.82363,
+     "lat": 48.63681
+    },
+    {
+     "nom": "Résidence Curie",
+     "lon": 1.82699,
+     "lat": 48.65412
+    },
+    {
+     "nom": "Vieilles Bergeries",
+     "lon": 1.79809,
+     "lat": 48.66584
+    }
+   ]
+  },
+  {
+   "code": "78497",
+   "nom": "Poigny-la-Forêt",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 7.3,
+   "population": 957,
+   "lon": 1.758,
+   "lat": 48.6839,
+   "adresse": "11 route de la Butte du Moulin, 78125 Poigny-la-Forêt",
+   "tel": "01 34 84 71 20",
+   "email": "mairie@poigny78.fr",
+   "site": "https://www.poigny-la-foret.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "15h à 18h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "15h à 18h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "15h à 19h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "La Bergerie",
+     "lon": 1.77362,
+     "lat": 48.69696
+    },
+    {
+     "nom": "La Brunetterie",
+     "lon": 1.78383,
+     "lat": 48.69625
+    },
+    {
+     "nom": "La Clairière",
+     "lon": 1.77697,
+     "lat": 48.68137
+    },
+    {
+     "nom": "La Haie de Houx",
+     "lon": 1.76444,
+     "lat": 48.67614
+    },
+    {
+     "nom": "La Mare des Grès",
+     "lon": 1.76966,
+     "lat": 48.69857
+    },
+    {
+     "nom": "La Mare Mahée",
+     "lon": 1.75926,
+     "lat": 48.67597
+    },
+    {
+     "nom": "La Mare Paris",
+     "lon": 1.78855,
+     "lat": 48.69269
+    },
+    {
+     "nom": "La Noisetterie",
+     "lon": 1.78425,
+     "lat": 48.69517
+    },
+    {
+     "nom": "Le Clos des Bois",
+     "lon": 1.77858,
+     "lat": 48.69916
+    },
+    {
+     "nom": "Le Parc des Feuillettes",
+     "lon": 1.76403,
+     "lat": 48.68417
+    },
+    {
+     "nom": "Le Petit Paris",
+     "lon": 1.76889,
+     "lat": 48.69402
+    },
+    {
+     "nom": "Le Vieux Château",
+     "lon": 1.7515,
+     "lat": 48.67318
+    },
+    {
+     "nom": "Les Basses Masures",
+     "lon": 1.7759,
+     "lat": 48.69596
+    },
+    {
+     "nom": "Les Bouleaux",
+     "lon": 1.74328,
+     "lat": 48.67239
+    },
+    {
+     "nom": "Les Buttes du Pressoir",
+     "lon": 1.75041,
+     "lat": 48.67026
+    },
+    {
+     "nom": "Les Cuillères",
+     "lon": 1.74482,
+     "lat": 48.67064
+    },
+    {
+     "nom": "Les Fainiers",
+     "lon": 1.78014,
+     "lat": 48.69041
+    },
+    {
+     "nom": "Les Révérends",
+     "lon": 1.74817,
+     "lat": 48.67583
+    }
+   ]
+  },
+  {
+   "code": "28172",
+   "nom": "Gas",
+   "codesPostaux": [
+    "28320"
+   ],
+   "km": 7.7,
+   "population": 718,
+   "lon": 1.6649,
+   "lat": 48.5677,
+   "adresse": "10 rue de l'École, 28320 Gas",
+   "tel": "02 37 31 55 13",
+   "email": "mairiedegas@gmail.com",
+   "site": "https://www.gas-mairie.info/",
+   "horaires": [],
+   "hameaux": [
+    {
+     "nom": "Bellou",
+     "lon": 1.66022,
+     "lat": 48.56883
+    },
+    {
+     "nom": "Berchères",
+     "lon": 1.6933,
+     "lat": 48.56574
+    },
+    {
+     "nom": "Le Désert",
+     "lon": 1.65759,
+     "lat": 48.57733
+    },
+    {
+     "nom": "Les Sablons",
+     "lon": 1.65756,
+     "lat": 48.56439
+    },
+    {
+     "nom": "Lotissement de la Sablière",
+     "lon": 1.66469,
+     "lat": 48.56881
+    },
+    {
+     "nom": "Marolles",
+     "lon": 1.68626,
+     "lat": 48.56797
+    },
+    {
+     "nom": "Moineaux",
+     "lon": 1.62986,
+     "lat": 48.55272
+    },
+    {
+     "nom": "Vendôme",
+     "lon": 1.63132,
+     "lat": 48.55224
+    }
+   ]
+  },
+  {
+   "code": "28137",
+   "nom": "Écrosnes",
+   "codesPostaux": [
+    "28320"
+   ],
+   "km": 8.4,
+   "population": 869,
+   "lon": 1.7273,
+   "lat": 48.545,
+   "adresse": "2 rue de la Mairie, 28320 Écrosnes",
+   "tel": "02 37 31 56 07",
+   "email": "contact@ecrosnes.com",
+   "site": "https://ecrosnes.com/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "15h à 17h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h30 à 11h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "15h à 17h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h30 à 12h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 11h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Chagny",
+     "lon": 1.73169,
+     "lat": 48.57126
+    },
+    {
+     "nom": "Écrignolles",
+     "lon": 1.71702,
+     "lat": 48.54134
+    },
+    {
+     "nom": "Giroudet",
+     "lon": 1.7578,
+     "lat": 48.55014
+    },
+    {
+     "nom": "Jonvilliers",
+     "lon": 1.70404,
+     "lat": 48.56044
+    },
+    {
+     "nom": "La Chaudière",
+     "lon": 1.75254,
+     "lat": 48.53671
+    },
+    {
+     "nom": "La Croix de Bois",
+     "lon": 1.72254,
+     "lat": 48.5443
+    },
+    {
+     "nom": "La Mare Pêche",
+     "lon": 1.72997,
+     "lat": 48.56125
+    },
+    {
+     "nom": "La Policherie",
+     "lon": 1.72365,
+     "lat": 48.54134
+    },
+    {
+     "nom": "Le Moulin",
+     "lon": 1.73235,
+     "lat": 48.55053
+    },
+    {
+     "nom": "Les Arbres à Couvée",
+     "lon": 1.76095,
+     "lat": 48.56701
+    }
+   ]
+  },
+  {
+   "code": "28349",
+   "nom": "Saint-Lucien",
+   "codesPostaux": [
+    "28210"
+   ],
+   "km": 8.5,
+   "population": 283,
+   "lon": 1.6253,
+   "lat": 48.6487,
+   "adresse": "1 chemin de la Tour, 28210 Saint-Lucien",
+   "tel": "02 37 82 58 07",
+   "email": "mairie.stlucien@orange.fr",
+   "site": "https://www.saint-lucien.fr/fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h à 17h45"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h à 16h45"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Chenicourt",
+     "lon": 1.59761,
+     "lat": 48.64187
+    },
+    {
+     "nom": "La Louvière",
+     "lon": 1.62546,
+     "lat": 48.63009
+    },
+    {
+     "nom": "Le Grand Aunaie",
+     "lon": 1.61574,
+     "lat": 48.64743
+    },
+    {
+     "nom": "Le Poirier Pilon",
+     "lon": 1.62477,
+     "lat": 48.64554
+    },
+    {
+     "nom": "Petit Orme",
+     "lon": 1.6247,
+     "lat": 48.64411
+    },
+    {
+     "nom": "Saugis",
+     "lon": 1.63099,
+     "lat": 48.63883
+    }
+   ]
+  },
+  {
+   "code": "28352",
+   "nom": "Saint-Martin-de-Nigelles",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 9,
+   "population": 1587,
+   "lon": 1.6107,
+   "lat": 48.6115,
+   "adresse": "14 rue Jean-Moulin, 28130 Saint-Martin-de-Nigelles",
+   "tel": "02 37 82 50 13",
+   "email": "contact@villesmdn.fr",
+   "site": "https://www.villesmdn.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h à 16h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 11h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "14h à 18h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Cote de Paradis",
+     "lon": 1.59977,
+     "lat": 48.61565
+    },
+    {
+     "nom": "Églancourt",
+     "lon": 1.59116,
+     "lat": 48.61708
+    },
+    {
+     "nom": "Ferme du Châtillon",
+     "lon": 1.59989,
+     "lat": 48.62848
+    },
+    {
+     "nom": "Fervache",
+     "lon": 1.61093,
+     "lat": 48.61454
+    },
+    {
+     "nom": "La Vallée Beslet",
+     "lon": 1.62141,
+     "lat": 48.61815
+    },
+    {
+     "nom": "La Villeneuve",
+     "lon": 1.61726,
+     "lat": 48.6119
+    },
+    {
+     "nom": "Le Bois d'Olivet",
+     "lon": 1.60758,
+     "lat": 48.61678
+    },
+    {
+     "nom": "Le Clos des Champs",
+     "lon": 1.59274,
+     "lat": 48.62089
+    },
+    {
+     "nom": "Le Coudray",
+     "lon": 1.59252,
+     "lat": 48.61446
+    },
+    {
+     "nom": "Les Glands du Coudray",
+     "lon": 1.5922,
+     "lat": 48.60979
+    },
+    {
+     "nom": "Les Godets",
+     "lon": 1.62503,
+     "lat": 48.61293
+    },
+    {
+     "nom": "Les Hauts Luisants",
+     "lon": 1.59465,
+     "lat": 48.61722
+    },
+    {
+     "nom": "Les Saulx",
+     "lon": 1.6173,
+     "lat": 48.61501
+    },
+    {
+     "nom": "Nigelles",
+     "lon": 1.59798,
+     "lat": 48.61468
+    },
+    {
+     "nom": "Ouencé",
+     "lon": 1.63838,
+     "lat": 48.6089
+    },
+    {
+     "nom": "Ponceaux",
+     "lon": 1.62862,
+     "lat": 48.61518
+    },
+    {
+     "nom": "Val de Nigelles",
+     "lon": 1.59952,
+     "lat": 48.61379
+    }
+   ]
+  },
+  {
+   "code": "78077",
+   "nom": "La Boissière-École",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 9.2,
+   "population": 747,
+   "lon": 1.6482,
+   "lat": 48.6811,
+   "adresse": "21 rue des Écoles, 78125 La Boissière-École",
+   "tel": "01 34 85 01 25",
+   "email": "mairie@mairie-boissiere-ecole.fr",
+   "site": "https://www.mairie-boissiere-ecole.fr/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "9h à 11h, 16h30 à 17h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 11h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 11h, 16h30 à 17h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 11h, 16h30 à 17h30"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 11h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Ferme des Épines",
+     "lon": 1.65482,
+     "lat": 48.70683
+    },
+    {
+     "nom": "Hameau de Souvigny",
+     "lon": 1.70206,
+     "lat": 48.6959
+    },
+    {
+     "nom": "L'Aunay",
+     "lon": 1.65736,
+     "lat": 48.68613
+    },
+    {
+     "nom": "La Basse Boissière",
+     "lon": 1.65036,
+     "lat": 48.68033
+    },
+    {
+     "nom": "La Faisanderie",
+     "lon": 1.66624,
+     "lat": 48.67794
+    },
+    {
+     "nom": "La Futaie",
+     "lon": 1.67553,
+     "lat": 48.69532
+    },
+    {
+     "nom": "La Gâtine",
+     "lon": 1.61405,
+     "lat": 48.68373
+    },
+    {
+     "nom": "La Grande Vallée",
+     "lon": 1.6344,
+     "lat": 48.68179
+    },
+    {
+     "nom": "La Louve",
+     "lon": 1.69051,
+     "lat": 48.69126
+    },
+    {
+     "nom": "La Petite Vallée",
+     "lon": 1.63956,
+     "lat": 48.67911
+    },
+    {
+     "nom": "La Vallée au Guerrier",
+     "lon": 1.65059,
+     "lat": 48.68839
+    },
+    {
+     "nom": "La Vallée des Grès",
+     "lon": 1.69538,
+     "lat": 48.68401
+    },
+    {
+     "nom": "Le Buisson Bréan",
+     "lon": 1.65083,
+     "lat": 48.69727
+    },
+    {
+     "nom": "Le Passoir",
+     "lon": 1.67805,
+     "lat": 48.69242
+    },
+    {
+     "nom": "Mauzaise",
+     "lon": 1.6341,
+     "lat": 48.68381
+    },
+    {
+     "nom": "Saint-Michel",
+     "lon": 1.65515,
+     "lat": 48.70387
+    },
+    {
+     "nom": "Toulifaut",
+     "lon": 1.67013,
+     "lat": 48.6717
+    }
+   ]
+  },
+  {
+   "code": "78407",
+   "nom": "Mittainville",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 9.5,
+   "population": 659,
+   "lon": 1.6235,
+   "lat": 48.6653,
+   "adresse": "5 rue de la Mairie, 78125 Mittainville",
+   "tel": "01 34 85 01 62",
+   "email": "secretariat@mairie-mittainville.fr",
+   "site": "https://www.mairie-mittainville.fr/fr/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "16h à 18h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "15h à 18h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Haras d'Éclimemont",
+     "lon": 1.63085,
+     "lat": 48.66469
+    },
+    {
+     "nom": "La Grenouillère",
+     "lon": 1.62696,
+     "lat": 48.66286
+    },
+    {
+     "nom": "Launay",
+     "lon": 1.62482,
+     "lat": 48.65175
+    },
+    {
+     "nom": "Le Bungalow",
+     "lon": 1.65197,
+     "lat": 48.66994
+    },
+    {
+     "nom": "Le Val",
+     "lon": 1.63513,
+     "lat": 48.65432
+    },
+    {
+     "nom": "Les Pâtis",
+     "lon": 1.62646,
+     "lat": 48.6644
+    },
+    {
+     "nom": "Les Ruelles",
+     "lon": 1.62622,
+     "lat": 48.66743
+    },
+    {
+     "nom": "Lotissement du Champ Fetu",
+     "lon": 1.62121,
+     "lat": 48.66283
+    },
+    {
+     "nom": "Vacheresse",
+     "lon": 1.61744,
+     "lat": 48.66263
+    }
+   ]
+  },
+  {
+   "code": "28195",
+   "nom": "Houx",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 10.2,
+   "population": 746,
+   "lon": 1.62,
+   "lat": 48.5662,
+   "adresse": "10 rue de la Mairie, 28130 Houx",
+   "tel": "02 37 32 31 54",
+   "email": "mairie@houx.fr",
+   "site": "https://www.ville-houx.com/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h, 14h à 19h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h, 14h à 16h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "La Maison Blanche",
+     "lon": 1.62432,
+     "lat": 48.56238
+    },
+    {
+     "nom": "La Villeneuve",
+     "lon": 1.60291,
+     "lat": 48.56884
+    },
+    {
+     "nom": "Le Merisier",
+     "lon": 1.61515,
+     "lat": 48.56719
+    },
+    {
+     "nom": "Le Parc aux Bœufs",
+     "lon": 1.63192,
+     "lat": 48.56833
+    },
+    {
+     "nom": "Moulin des Gres",
+     "lon": 1.62266,
+     "lat": 48.56164
+    }
+   ]
+  },
+  {
+   "code": "28423",
+   "nom": "Yermenonville",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 10.9,
+   "population": 621,
+   "lon": 1.6199,
+   "lat": 48.5565,
+   "adresse": "2 rue de Gallardon, 28130 Yermenonville",
+   "tel": "02 37 32 32 14",
+   "email": "mairie@yermenonville.fr",
+   "site": "https://www.yermenonville.fr/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "18h à 19h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "18h à 19h30 (Uniquement sur rendez-vous à prendre sur le site internet)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Boigneville",
+     "lon": 1.63559,
+     "lat": 48.54903
+    },
+    {
+     "nom": "La Corvée",
+     "lon": 1.63985,
+     "lat": 48.54011
+    },
+    {
+     "nom": "La Gallardière",
+     "lon": 1.63988,
+     "lat": 48.54027
+    },
+    {
+     "nom": "La Grande Voie",
+     "lon": 1.62565,
+     "lat": 48.55042
+    },
+    {
+     "nom": "La Malfosse",
+     "lon": 1.63205,
+     "lat": 48.54629
+    },
+    {
+     "nom": "Les Alliés",
+     "lon": 1.62862,
+     "lat": 48.5488
+    }
+   ]
+  },
+  {
+   "code": "28168",
+   "nom": "Gallardon",
+   "codesPostaux": [
+    "28320"
+   ],
+   "km": 11,
+   "population": 3530,
+   "lon": 1.6899,
+   "lat": 48.5254,
+   "adresse": "Place du Jeu-de-Paume, 28320 Gallardon",
+   "tel": "02 37 31 40 72",
+   "email": "contact@ville-gallardon.fr",
+   "site": "https://www.ville-gallardon.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h30 à 12h, 13h30 à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h30 à 12h, 13h30 à 19h (Sur rendez-vous de 19h à 19h30)"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "8h30 à 12h, 13h30 à 17h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h30 à 12h, 13h30 à 17h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 12h, 13h30 à 16h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Baglainval",
+     "lon": 1.65922,
+     "lat": 48.53448
+    },
+    {
+     "nom": "Faubourg de la Bretonnière",
+     "lon": 1.69299,
+     "lat": 48.52724
+    },
+    {
+     "nom": "Germonval",
+     "lon": 1.7047,
+     "lat": 48.53027
+    },
+    {
+     "nom": "La Butte Loreau",
+     "lon": 1.6799,
+     "lat": 48.5339
+    },
+    {
+     "nom": "La Roche",
+     "lon": 1.70347,
+     "lat": 48.51807
+    },
+    {
+     "nom": "La Ruelle des Mares",
+     "lon": 1.68231,
+     "lat": 48.52837
+    },
+    {
+     "nom": "Le Mesnil",
+     "lon": 1.67737,
+     "lat": 48.52742
+    },
+    {
+     "nom": "Le Mont Blanc",
+     "lon": 1.70713,
+     "lat": 48.5352
+    },
+    {
+     "nom": "Le Pont de Pierre",
+     "lon": 1.70032,
+     "lat": 48.52013
+    },
+    {
+     "nom": "Le Vasseau",
+     "lon": 1.66648,
+     "lat": 48.53088
+    },
+    {
+     "nom": "Les Vignes de Saint-Mathieu",
+     "lon": 1.68428,
+     "lat": 48.53111
+    },
+    {
+     "nom": "Montlouet",
+     "lon": 1.70806,
+     "lat": 48.51921
+    },
+    {
+     "nom": "Résidence de l'Ocre",
+     "lon": 1.6964,
+     "lat": 48.52752
+    },
+    {
+     "nom": "Résidence de la Butte de Paris",
+     "lon": 1.69544,
+     "lat": 48.52697
+    },
+    {
+     "nom": "Résidence Saint-Pierre",
+     "lon": 1.68852,
+     "lat": 48.52558
+    },
+    {
+     "nom": "Richenou",
+     "lon": 1.66944,
+     "lat": 48.52887
+    },
+    {
+     "nom": "Saint-Léonard",
+     "lon": 1.6985,
+     "lat": 48.51844
+    },
+    {
+     "nom": "Saint-Mathieu",
+     "lon": 1.6813,
+     "lat": 48.53094
+    }
+   ]
+  },
+  {
+   "code": "78506",
+   "nom": "Prunay-en-Yvelines",
+   "codesPostaux": [
+    "78660"
+   ],
+   "km": 11.2,
+   "population": 808,
+   "lon": 1.7943,
+   "lat": 48.5278,
+   "adresse": "4 rue d'Andret, 78660 Prunay-en-Yvelines",
+   "tel": "01 30 46 07 20",
+   "email": "mairie@prunay-en-yvelines.fr",
+   "site": "https://prunay-en-yvelines.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h, 14h à 16h30"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Craches",
+     "lon": 1.81029,
+     "lat": 48.55625
+    },
+    {
+     "nom": "Ferme du Bas Prunay",
+     "lon": 1.79552,
+     "lat": 48.52419
+    },
+    {
+     "nom": "Ferme la Chesnaye",
+     "lon": 1.80957,
+     "lat": 48.55183
+    },
+    {
+     "nom": "Gourville",
+     "lon": 1.79277,
+     "lat": 48.51447
+    },
+    {
+     "nom": "L'Abbé",
+     "lon": 1.83089,
+     "lat": 48.56681
+    },
+    {
+     "nom": "La Belle Image",
+     "lon": 1.83171,
+     "lat": 48.56627
+    },
+    {
+     "nom": "La Chapelle",
+     "lon": 1.80384,
+     "lat": 48.49996
+    },
+    {
+     "nom": "Marchais Parfond",
+     "lon": 1.7889,
+     "lat": 48.5412
+    },
+    {
+     "nom": "Presles",
+     "lon": 1.82733,
+     "lat": 48.54604
+    },
+    {
+     "nom": "Villiers Landoue",
+     "lon": 1.80099,
+     "lat": 48.4918
+    }
+   ]
+  },
+  {
+   "code": "28023",
+   "nom": "Bailleau-Armenonville",
+   "codesPostaux": [
+    "28320"
+   ],
+   "km": 11.4,
+   "population": 1299,
+   "lon": 1.6532,
+   "lat": 48.5322,
+   "adresse": "15 bis rue de la Mairie, 28320 Bailleau-Armenonville",
+   "tel": "02 37 31 43 54",
+   "email": "communebailleauarmenonville@wanadoo.fr",
+   "site": "https://www.mairie-bailleau-armenonville.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "17h à 19h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h, 14h à 16h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "14h à 16h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Armenonville",
+     "lon": 1.6466,
+     "lat": 48.54438
+    },
+    {
+     "nom": "Bailleau sous Gallardon",
+     "lon": 1.65148,
+     "lat": 48.53319
+    },
+    {
+     "nom": "Baillolet",
+     "lon": 1.67295,
+     "lat": 48.52372
+    },
+    {
+     "nom": "Commune de Bailleau-Armenonville",
+     "lon": 1.647,
+     "lat": 48.52292
+    },
+    {
+     "nom": "Ferme des Bordes",
+     "lon": 1.64487,
+     "lat": 48.51222
+    },
+    {
+     "nom": "Harleville",
+     "lon": 1.62818,
+     "lat": 48.5255
+    },
+    {
+     "nom": "La Butte à Querte",
+     "lon": 1.65323,
+     "lat": 48.54052
+    },
+    {
+     "nom": "La Mare des Sauts",
+     "lon": 1.64494,
+     "lat": 48.51457
+    },
+    {
+     "nom": "La Sente de Montflube",
+     "lon": 1.68612,
+     "lat": 48.51751
+    },
+    {
+     "nom": "Le Bois de la Dame",
+     "lon": 1.63879,
+     "lat": 48.51776
+    },
+    {
+     "nom": "Le Moulin des Bordes",
+     "lon": 1.63672,
+     "lat": 48.51292
+    },
+    {
+     "nom": "Les Gâtineaux",
+     "lon": 1.65458,
+     "lat": 48.53738
+    },
+    {
+     "nom": "Les Ouches de Pont",
+     "lon": 1.68113,
+     "lat": 48.52052
+    },
+    {
+     "nom": "Pont",
+     "lon": 1.68377,
+     "lat": 48.51898
+    },
+    {
+     "nom": "Pont sous Gallardon",
+     "lon": 1.67857,
+     "lat": 48.52156
+    }
+   ]
+  },
+  {
+   "code": "78108",
+   "nom": "Les Bréviaires",
+   "codesPostaux": [
+    "78610"
+   ],
+   "km": 11.4,
+   "population": 1302,
+   "lon": 1.814,
+   "lat": 48.708,
+   "adresse": "12 route des Haras, 78610 Les Bréviaires",
+   "tel": "01 34 57 83 10",
+   "email": "secretariat@mairie-breviaires78.fr",
+   "site": "https://mairie-breviaires78.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h30 à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h30 à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h30 à 12h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 12h, 14h à 17h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Corbet",
+     "lon": 1.83183,
+     "lat": 48.72494
+    },
+    {
+     "nom": "Domaine de la Mare",
+     "lon": 1.81122,
+     "lat": 48.71913
+    },
+    {
+     "nom": "Haras des Bréviaires",
+     "lon": 1.81808,
+     "lat": 48.70567
+    },
+    {
+     "nom": "La Cahinerie",
+     "lon": 1.83955,
+     "lat": 48.74122
+    },
+    {
+     "nom": "La Canarderie",
+     "lon": 1.83263,
+     "lat": 48.71973
+    },
+    {
+     "nom": "La Cour aux Chemins",
+     "lon": 1.81205,
+     "lat": 48.70332
+    },
+    {
+     "nom": "La Croix Rouge",
+     "lon": 1.81015,
+     "lat": 48.69999
+    },
+    {
+     "nom": "La Graineterie",
+     "lon": 1.84702,
+     "lat": 48.7369
+    },
+    {
+     "nom": "La Grange du Bois",
+     "lon": 1.84177,
+     "lat": 48.73943
+    },
+    {
+     "nom": "La Polisserie",
+     "lon": 1.8123,
+     "lat": 48.71157
+    },
+    {
+     "nom": "La Renardière",
+     "lon": 1.81473,
+     "lat": 48.69543
+    },
+    {
+     "nom": "La Route de Mantes",
+     "lon": 1.83403,
+     "lat": 48.73416
+    },
+    {
+     "nom": "Le Matz",
+     "lon": 1.79854,
+     "lat": 48.70809
+    },
+    {
+     "nom": "Le Moulin",
+     "lon": 1.83109,
+     "lat": 48.71175
+    },
+    {
+     "nom": "Le Village",
+     "lon": 1.81044,
+     "lat": 48.70941
+    },
+    {
+     "nom": "Les Petites Yvelines",
+     "lon": 1.82448,
+     "lat": 48.72969
+    },
+    {
+     "nom": "Villarceau",
+     "lon": 1.83265,
+     "lat": 48.72175
+    }
+   ]
+  },
+  {
+   "code": "78562",
+   "nom": "Saint-Léger-en-Yvelines",
+   "codesPostaux": [
+    "78610"
+   ],
+   "km": 11.5,
+   "population": 1468,
+   "lon": 1.7656,
+   "lat": 48.7211,
+   "adresse": "6 place de la Mairie, 78610 Saint-Léger-en-Yvelines",
+   "tel": "01 34 86 30 61",
+   "email": "sg@st-leger.fr",
+   "site": "https://saint-leger-en-yvelines.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Clos de la Ferme",
+     "lon": 1.76171,
+     "lat": 48.71792
+    },
+    {
+     "nom": "L'Alisier",
+     "lon": 1.7613,
+     "lat": 48.71213
+    },
+    {
+     "nom": "L'Archet",
+     "lon": 1.74406,
+     "lat": 48.72492
+    },
+    {
+     "nom": "La Ducambarderie",
+     "lon": 1.7363,
+     "lat": 48.71801
+    },
+    {
+     "nom": "La Mare aux Chiens",
+     "lon": 1.76961,
+     "lat": 48.7148
+    },
+    {
+     "nom": "La Mare aux Oiseaux",
+     "lon": 1.75027,
+     "lat": 48.71205
+    },
+    {
+     "nom": "La Pimentière",
+     "lon": 1.73418,
+     "lat": 48.71787
+    },
+    {
+     "nom": "La Touffe",
+     "lon": 1.75839,
+     "lat": 48.71422
+    },
+    {
+     "nom": "La Vallée Moussue",
+     "lon": 1.73451,
+     "lat": 48.73063
+    },
+    {
+     "nom": "La Vesgre",
+     "lon": 1.72669,
+     "lat": 48.72526
+    },
+    {
+     "nom": "La Vignerie",
+     "lon": 1.75289,
+     "lat": 48.70175
+    },
+    {
+     "nom": "Le Bois Dormant",
+     "lon": 1.74418,
+     "lat": 48.71429
+    },
+    {
+     "nom": "Le Clos Noir",
+     "lon": 1.74355,
+     "lat": 48.70819
+    },
+    {
+     "nom": "Le Clos Renard",
+     "lon": 1.76814,
+     "lat": 48.72783
+    },
+    {
+     "nom": "Le Désert",
+     "lon": 1.77086,
+     "lat": 48.71669
+    },
+    {
+     "nom": "Le Montpas",
+     "lon": 1.75107,
+     "lat": 48.71702
+    },
+    {
+     "nom": "Le Parc d'en haut",
+     "lon": 1.78222,
+     "lat": 48.7525
+    },
+    {
+     "nom": "Le Petit Produit",
+     "lon": 1.72045,
+     "lat": 48.73094
+    },
+    {
+     "nom": "Le Pressoir",
+     "lon": 1.75667,
+     "lat": 48.70735
+    },
+    {
+     "nom": "Les Bruyères",
+     "lon": 1.76269,
+     "lat": 48.7319
+    },
+    {
+     "nom": "Les Écuries du Planet",
+     "lon": 1.72436,
+     "lat": 48.72071
+    },
+    {
+     "nom": "Les Grandes Brèches",
+     "lon": 1.75038,
+     "lat": 48.72046
+    },
+    {
+     "nom": "Les Grands Coins",
+     "lon": 1.74753,
+     "lat": 48.70926
+    },
+    {
+     "nom": "Les Graviers",
+     "lon": 1.76569,
+     "lat": 48.7173
+    },
+    {
+     "nom": "Les Petits Coins",
+     "lon": 1.75921,
+     "lat": 48.7098
+    },
+    {
+     "nom": "Pavillon de Chartres",
+     "lon": 1.76871,
+     "lat": 48.75796
+    },
+    {
+     "nom": "Résidence le Pré de Nogent",
+     "lon": 1.75983,
+     "lat": 48.7213
+    }
+   ]
+  },
+  {
+   "code": "28372",
+   "nom": "Senantes",
+   "codesPostaux": [
+    "28210"
+   ],
+   "km": 11.6,
+   "population": 528,
+   "lon": 1.5818,
+   "lat": 48.6524,
+   "adresse": "1 rue du Plat-d'Étain, 28210 Senantes",
+   "tel": "02 37 82 76 54",
+   "email": "mairie@senantes28210.fr",
+   "site": "https://senantes28210.fr/fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "10h à 12h, 16h à 18h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "10h à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "10h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Chenicourt",
+     "lon": 1.59498,
+     "lat": 48.64037
+    },
+    {
+     "nom": "Dancourt",
+     "lon": 1.5834,
+     "lat": 48.65192
+    },
+    {
+     "nom": "La Vallée",
+     "lon": 1.59646,
+     "lat": 48.64749
+    },
+    {
+     "nom": "La Vallée de Rutz",
+     "lon": 1.55568,
+     "lat": 48.66404
+    },
+    {
+     "nom": "Le Coudray",
+     "lon": 1.5663,
+     "lat": 48.66665
+    },
+    {
+     "nom": "Les Fils Omers",
+     "lon": 1.60007,
+     "lat": 48.64744
+    },
+    {
+     "nom": "Les Longues Raies",
+     "lon": 1.57516,
+     "lat": 48.65862
+    }
+   ]
+  },
+  {
+   "code": "78601",
+   "nom": "Sonchamp",
+   "codesPostaux": [
+    "78120"
+   ],
+   "km": 11.7,
+   "population": 1678,
+   "lon": 1.8766,
+   "lat": 48.5764,
+   "adresse": "42 rue André-Thome, 78120 Sonchamp",
+   "tel": "01 34 84 41 08",
+   "email": "mairie@sonchamp.fr",
+   "site": "https://www.sonchamp.fr/fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h30 à 12h, 16h à 18h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h30 à 12h, 16h à 18h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h30 à 12h, 16h à 18h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 12h, 16h à 18h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h (Le 1er et le 3e samedi du mois)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Baudicourt",
+     "lon": 1.85306,
+     "lat": 48.56708
+    },
+    {
+     "nom": "Chatonville",
+     "lon": 1.87083,
+     "lat": 48.55685
+    },
+    {
+     "nom": "Épainville",
+     "lon": 1.8526,
+     "lat": 48.6005
+    },
+    {
+     "nom": "Greffiers",
+     "lon": 1.83915,
+     "lat": 48.61458
+    },
+    {
+     "nom": "Jarrieux",
+     "lon": 1.89016,
+     "lat": 48.57777
+    },
+    {
+     "nom": "L'Ardillier",
+     "lon": 1.87517,
+     "lat": 48.57569
+    },
+    {
+     "nom": "La Butte des Bordes",
+     "lon": 1.87864,
+     "lat": 48.56987
+    },
+    {
+     "nom": "La Butte Saint-Georges",
+     "lon": 1.87079,
+     "lat": 48.58475
+    },
+    {
+     "nom": "La Chaudière",
+     "lon": 1.9123,
+     "lat": 48.57959
+    },
+    {
+     "nom": "La Cheraille",
+     "lon": 1.84393,
+     "lat": 48.59233
+    },
+    {
+     "nom": "La Grand-Ville",
+     "lon": 1.87666,
+     "lat": 48.58634
+    },
+    {
+     "nom": "La Guêpière",
+     "lon": 1.83884,
+     "lat": 48.58161
+    },
+    {
+     "nom": "La Hunière",
+     "lon": 1.86258,
+     "lat": 48.59884
+    },
+    {
+     "nom": "La Jumelle",
+     "lon": 1.8965,
+     "lat": 48.59497
+    },
+    {
+     "nom": "La Maison Jaune",
+     "lon": 1.87737,
+     "lat": 48.5898
+    },
+    {
+     "nom": "La Malmaison",
+     "lon": 1.88849,
+     "lat": 48.54703
+    },
+    {
+     "nom": "La Mare des Champs",
+     "lon": 1.84285,
+     "lat": 48.58996
+    },
+    {
+     "nom": "La Prairie de Sonchamp",
+     "lon": 1.89089,
+     "lat": 48.56704
+    },
+    {
+     "nom": "La Reverderie",
+     "lon": 1.87588,
+     "lat": 48.60744
+    },
+    {
+     "nom": "La Sandellerie",
+     "lon": 1.86325,
+     "lat": 48.59738
+    },
+    {
+     "nom": "Le Coin du Bois",
+     "lon": 1.863,
+     "lat": 48.6155
+    },
+    {
+     "nom": "Le Louvre",
+     "lon": 1.8978,
+     "lat": 48.56564
+    },
+    {
+     "nom": "Les Bordes",
+     "lon": 1.88158,
+     "lat": 48.54735
+    },
+    {
+     "nom": "Les Chênes Secs",
+     "lon": 1.8781,
+     "lat": 48.59719
+    },
+    {
+     "nom": "Les Meurgers",
+     "lon": 1.91069,
+     "lat": 48.5721
+    },
+    {
+     "nom": "Les Monts",
+     "lon": 1.90243,
+     "lat": 48.57065
+    },
+    {
+     "nom": "Les Monts Gras",
+     "lon": 1.90732,
+     "lat": 48.57027
+    },
+    {
+     "nom": "Les Rentes",
+     "lon": 1.88351,
+     "lat": 48.54087
+    },
+    {
+     "nom": "Loireux",
+     "lon": 1.89743,
+     "lat": 48.58917
+    },
+    {
+     "nom": "Mon Idée",
+     "lon": 1.90408,
+     "lat": 48.56735
+    },
+    {
+     "nom": "Pavillon du Bois Jabineau",
+     "lon": 1.85174,
+     "lat": 48.61447
+    },
+    {
+     "nom": "Petit Loireux",
+     "lon": 1.90135,
+     "lat": 48.58804
+    },
+    {
+     "nom": "Renonvilliers",
+     "lon": 1.85773,
+     "lat": 48.58391
+    }
+   ]
+  },
+  {
+   "code": "78655",
+   "nom": "Vieille-Église-en-Yvelines",
+   "codesPostaux": [
+    "78125"
+   ],
+   "km": 11.9,
+   "population": 652,
+   "lon": 1.8753,
+   "lat": 48.6702,
+   "adresse": "21 bis route de l'Étang-de-la-Tour, 78125 Vieille-Église-en-Yvelines",
+   "tel": "01 30 41 16 13",
+   "email": "contact@vieilleglise-yvelines.fr",
+   "site": "https://www.vieilleglise-yvelines.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "10h à 12h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h30 à 12h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h30 à 17h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Clos des Forges",
+     "lon": 1.87699,
+     "lat": 48.66252
+    },
+    {
+     "nom": "La Coiqueterie",
+     "lon": 1.87271,
+     "lat": 48.6772
+    },
+    {
+     "nom": "La Haute Borne",
+     "lon": 1.87966,
+     "lat": 48.68342
+    },
+    {
+     "nom": "Les Brûlins",
+     "lon": 1.88107,
+     "lat": 48.66712
+    },
+    {
+     "nom": "Les Cailloux",
+     "lon": 1.87997,
+     "lat": 48.66376
+    },
+    {
+     "nom": "Les Rouches",
+     "lon": 1.87706,
+     "lat": 48.68423
+    }
+   ]
+  },
+  {
+   "code": "28227",
+   "nom": "Maintenon",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 12,
+   "population": 4494,
+   "lon": 1.5771,
+   "lat": 48.5865,
+   "adresse": "7 place Aristide-Briand, 28133 Maintenon",
+   "tel": "02 37 23 00 45",
+   "email": "mairie@maintenon.fr",
+   "site": "https://www.maintenon.fr/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "8h45 à 12h, 13h30 à 17h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "8h45 à 12h, 13h30 à 17h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h45 à 12h, 13h30 à 17h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h45 à 12h, 13h30 à 17h30"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h (Accueil ouvert uniquement pour la permanence de l'état civil)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Bellevue",
+     "lon": 1.58934,
+     "lat": 48.59077
+    },
+    {
+     "nom": "La Barrerie",
+     "lon": 1.57896,
+     "lat": 48.59145
+    },
+    {
+     "nom": "La Ferme du Parc",
+     "lon": 1.60198,
+     "lat": 48.58528
+    },
+    {
+     "nom": "La Feuillette",
+     "lon": 1.57561,
+     "lat": 48.59887
+    },
+    {
+     "nom": "La Folie",
+     "lon": 1.58408,
+     "lat": 48.57201
+    },
+    {
+     "nom": "La Fosse et Tranguillon",
+     "lon": 1.59566,
+     "lat": 48.57784
+    },
+    {
+     "nom": "La Garenne",
+     "lon": 1.57419,
+     "lat": 48.57971
+    },
+    {
+     "nom": "La Genetière",
+     "lon": 1.59909,
+     "lat": 48.59487
+    },
+    {
+     "nom": "La Guaise aux Serpes",
+     "lon": 1.57874,
+     "lat": 48.59456
+    },
+    {
+     "nom": "La Pierre Frite",
+     "lon": 1.59093,
+     "lat": 48.59508
+    },
+    {
+     "nom": "La Rue",
+     "lon": 1.58047,
+     "lat": 48.59202
+    },
+    {
+     "nom": "La Sablonnière",
+     "lon": 1.61113,
+     "lat": 48.58829
+    },
+    {
+     "nom": "Le Bois de Sauny",
+     "lon": 1.57695,
+     "lat": 48.59848
+    },
+    {
+     "nom": "Le Château",
+     "lon": 1.58009,
+     "lat": 48.58612
+    },
+    {
+     "nom": "Le Haras",
+     "lon": 1.58193,
+     "lat": 48.5718
+    },
+    {
+     "nom": "Le Parc",
+     "lon": 1.60757,
+     "lat": 48.58554
+    },
+    {
+     "nom": "Le Parc du Château",
+     "lon": 1.58591,
+     "lat": 48.58052
+    },
+    {
+     "nom": "Les Fouilles",
+     "lon": 1.56418,
+     "lat": 48.57182
+    },
+    {
+     "nom": "Les Gloriettes",
+     "lon": 1.58834,
+     "lat": 48.59524
+    },
+    {
+     "nom": "Les Îles",
+     "lon": 1.57516,
+     "lat": 48.58722
+    },
+    {
+     "nom": "Maingournois",
+     "lon": 1.59037,
+     "lat": 48.5788
+    },
+    {
+     "nom": "Saint-Mamert",
+     "lon": 1.6024,
+     "lat": 48.58304
+    },
+    {
+     "nom": "Sous le Bois de Sauny",
+     "lon": 1.57848,
+     "lat": 48.59532
+    }
+   ]
+  },
+  {
+   "code": "78486",
+   "nom": "Le Perray-en-Yvelines",
+   "codesPostaux": [
+    "78610"
+   ],
+   "km": 12.2,
+   "population": 6480,
+   "lon": 1.8545,
+   "lat": 48.6945,
+   "adresse": "Place de la Mairie, 78610 Le Perray-en-Yvelines",
+   "tel": "01 30 46 31 24",
+   "email": "mairie@leperray.fr",
+   "site": "https://leperray.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h30 à 11h45, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h30 à 11h45"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "8h30 à 11h45"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h30 à 11h45, 14h à 19h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 11h45, 14h à 17h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 11h30 (Uniquement le serice de l'état civil)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Clos Cadet",
+     "lon": 1.85524,
+     "lat": 48.6985
+    },
+    {
+     "nom": "Clos des Marguilliers",
+     "lon": 1.85619,
+     "lat": 48.69529
+    },
+    {
+     "nom": "L'Archangerie",
+     "lon": 1.85431,
+     "lat": 48.6837
+    },
+    {
+     "nom": "La Barantonnerie",
+     "lon": 1.84525,
+     "lat": 48.686
+    },
+    {
+     "nom": "La Croix Saint-Jacques",
+     "lon": 1.84287,
+     "lat": 48.68265
+    },
+    {
+     "nom": "La Ferme du Roseau",
+     "lon": 1.83456,
+     "lat": 48.69899
+    },
+    {
+     "nom": "La Forêt Verte",
+     "lon": 1.84789,
+     "lat": 48.68385
+    },
+    {
+     "nom": "La Grande Rue Verte",
+     "lon": 1.83866,
+     "lat": 48.68915
+    },
+    {
+     "nom": "La Grimace",
+     "lon": 1.85167,
+     "lat": 48.68431
+    },
+    {
+     "nom": "La Mare Neuve",
+     "lon": 1.81987,
+     "lat": 48.69055
+    },
+    {
+     "nom": "La Martinerie",
+     "lon": 1.84285,
+     "lat": 48.69581
+    },
+    {
+     "nom": "La Méroterie",
+     "lon": 1.84771,
+     "lat": 48.71691
+    },
+    {
+     "nom": "La Petite Rue Verte",
+     "lon": 1.84812,
+     "lat": 48.69495
+    },
+    {
+     "nom": "La Rougerie",
+     "lon": 1.85134,
+     "lat": 48.68749
+    },
+    {
+     "nom": "La Rue du Rotoir",
+     "lon": 1.83688,
+     "lat": 48.69097
+    },
+    {
+     "nom": "La Touche",
+     "lon": 1.82392,
+     "lat": 48.69494
+    },
+    {
+     "nom": "Le Chemin du Vieux Moulin",
+     "lon": 1.86198,
+     "lat": 48.6994
+    },
+    {
+     "nom": "Le Chemin Vert",
+     "lon": 1.85979,
+     "lat": 48.7005
+    },
+    {
+     "nom": "Le Grand Amiral",
+     "lon": 1.84779,
+     "lat": 48.68832
+    },
+    {
+     "nom": "Le Pont Marquant",
+     "lon": 1.85214,
+     "lat": 48.69059
+    },
+    {
+     "nom": "Le Pré aux Moines",
+     "lon": 1.86845,
+     "lat": 48.68702
+    },
+    {
+     "nom": "Le Roseau",
+     "lon": 1.83605,
+     "lat": 48.69733
+    },
+    {
+     "nom": "Les Cottages du Perray",
+     "lon": 1.86555,
+     "lat": 48.69064
+    },
+    {
+     "nom": "Les Fourneaux",
+     "lon": 1.83151,
+     "lat": 48.69363
+    },
+    {
+     "nom": "Les Îles",
+     "lon": 1.86068,
+     "lat": 48.7047
+    }
+   ]
+  },
+  {
+   "code": "28417",
+   "nom": "Villiers-le-Morhier",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 12.4,
+   "population": 1351,
+   "lon": 1.5645,
+   "lat": 48.6186,
+   "adresse": "9 rue de la Mairie, 28130 Villiers-le-Morhier",
+   "tel": "02 37 82 50 60",
+   "email": "mairievillierslemorhier@orange.fr",
+   "site": "https://villiers-le-morhier.com/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "15h à 19h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "14h à 16h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Aunaies de Rocfoin",
+     "lon": 1.56338,
+     "lat": 48.60433
+    },
+    {
+     "nom": "Bas Bourray",
+     "lon": 1.54961,
+     "lat": 48.61674
+    },
+    {
+     "nom": "Chandelles",
+     "lon": 1.55796,
+     "lat": 48.63562
+    },
+    {
+     "nom": "Gobienne",
+     "lon": 1.58727,
+     "lat": 48.62082
+    },
+    {
+     "nom": "Haut Bourray",
+     "lon": 1.54865,
+     "lat": 48.61597
+    },
+    {
+     "nom": "La Baronnerie",
+     "lon": 1.565,
+     "lat": 48.61515
+    },
+    {
+     "nom": "La Butte aux Pauvres",
+     "lon": 1.56139,
+     "lat": 48.62515
+    },
+    {
+     "nom": "La Commune",
+     "lon": 1.55611,
+     "lat": 48.62088
+    },
+    {
+     "nom": "La Gibonnerie",
+     "lon": 1.55734,
+     "lat": 48.63123
+    },
+    {
+     "nom": "La Malmaison",
+     "lon": 1.56689,
+     "lat": 48.60747
+    },
+    {
+     "nom": "La Mare Vignot",
+     "lon": 1.57492,
+     "lat": 48.60592
+    },
+    {
+     "nom": "La Quinzaine",
+     "lon": 1.55181,
+     "lat": 48.61883
+    },
+    {
+     "nom": "La Saussaie",
+     "lon": 1.55464,
+     "lat": 48.62329
+    },
+    {
+     "nom": "La Tournachère",
+     "lon": 1.58119,
+     "lat": 48.6207
+    },
+    {
+     "nom": "Le Clos Verdelet",
+     "lon": 1.57432,
+     "lat": 48.61814
+    },
+    {
+     "nom": "Le Fosse Maillard",
+     "lon": 1.55605,
+     "lat": 48.60784
+    },
+    {
+     "nom": "Le Huchoir",
+     "lon": 1.56898,
+     "lat": 48.6067
+    },
+    {
+     "nom": "Les Fontaines",
+     "lon": 1.55848,
+     "lat": 48.6102
+    },
+    {
+     "nom": "Les Gains",
+     "lon": 1.55884,
+     "lat": 48.62513
+    },
+    {
+     "nom": "Les Grandes Aunaies",
+     "lon": 1.55695,
+     "lat": 48.62406
+    },
+    {
+     "nom": "Les Grands Prés",
+     "lon": 1.55751,
+     "lat": 48.61415
+    },
+    {
+     "nom": "Les Graviers de Plaisance",
+     "lon": 1.56994,
+     "lat": 48.62592
+    },
+    {
+     "nom": "Les Hauts Pâtis",
+     "lon": 1.55937,
+     "lat": 48.60309
+    },
+    {
+     "nom": "Les Îlots",
+     "lon": 1.54891,
+     "lat": 48.61166
+    },
+    {
+     "nom": "Les Monts Rouges",
+     "lon": 1.56826,
+     "lat": 48.62411
+    },
+    {
+     "nom": "Les Parfonds",
+     "lon": 1.55445,
+     "lat": 48.63036
+    },
+    {
+     "nom": "Les Roches",
+     "lon": 1.59621,
+     "lat": 48.63742
+    },
+    {
+     "nom": "Rocfoin",
+     "lon": 1.56907,
+     "lat": 48.60341
+    },
+    {
+     "nom": "Sainte-Joie",
+     "lon": 1.55833,
+     "lat": 48.62916
+    },
+    {
+     "nom": "Sur la Garenne",
+     "lon": 1.56653,
+     "lat": 48.61824
+    },
+    {
+     "nom": "Villiers",
+     "lon": 1.57448,
+     "lat": 48.61891
+    }
+   ]
+  },
+  {
+   "code": "28425",
+   "nom": "Ymeray",
+   "codesPostaux": [
+    "28320"
+   ],
+   "km": 12.5,
+   "population": 615,
+   "lon": 1.7006,
+   "lat": 48.5099,
+   "adresse": "Place de l'Église, 28320 Ymeray",
+   "tel": "02 37 31 40 86",
+   "email": "mairie@ymeray.fr",
+   "site": "https://ymeray.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "15h30 à 17h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h30 à 11h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h30 à 11h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "15h30 à 17h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "L'Ormail",
+     "lon": 1.70216,
+     "lat": 48.51049
+    },
+    {
+     "nom": "Les Bordes",
+     "lon": 1.70805,
+     "lat": 48.50935
+    },
+    {
+     "nom": "Les Bouterres",
+     "lon": 1.69576,
+     "lat": 48.5119
+    },
+    {
+     "nom": "Les Cuillers",
+     "lon": 1.69949,
+     "lat": 48.51767
+    },
+    {
+     "nom": "Talvoisin",
+     "lon": 1.71037,
+     "lat": 48.51115
+    }
+   ]
+  },
+  {
+   "code": "78302",
+   "nom": "La Hauteville",
+   "codesPostaux": [
+    "78113"
+   ],
+   "km": 12.5,
+   "population": 157,
+   "lon": 1.6182,
+   "lat": 48.704,
+   "adresse": "Place du Village, 78113 La Hauteville",
+   "tel": "01 34 85 02 06",
+   "email": "mairie@lahauteville.fr",
+   "site": "http://www.lahauteville.fr/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "9h à 11h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 11h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 11h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 11h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 11h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "L'Épinette",
+     "lon": 1.63995,
+     "lat": 48.69987
+    }
+   ]
+  },
+  {
+   "code": "28298",
+   "nom": "Pierres",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 12.6,
+   "population": 2788,
+   "lon": 1.5671,
+   "lat": 48.59,
+   "adresse": "1 place Jean-Moulin, 28130 Pierres",
+   "tel": "02 37 27 66 50",
+   "email": "mairie@mairie-pierres.fr",
+   "site": "https://www.mairie-pierres.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h, 14h à 17h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Bois Richeux",
+     "lon": 1.53268,
+     "lat": 48.5791
+    },
+    {
+     "nom": "Côte de la Vallée Villette",
+     "lon": 1.55298,
+     "lat": 48.60185
+    },
+    {
+     "nom": "La Ferté",
+     "lon": 1.5748,
+     "lat": 48.58394
+    },
+    {
+     "nom": "La Gauthière",
+     "lon": 1.55203,
+     "lat": 48.60268
+    },
+    {
+     "nom": "La Vallée de Rocfoin",
+     "lon": 1.57049,
+     "lat": 48.6004
+    },
+    {
+     "nom": "La Vallée Villette",
+     "lon": 1.5522,
+     "lat": 48.60223
+    },
+    {
+     "nom": "Les Grandes Vignes",
+     "lon": 1.5671,
+     "lat": 48.58601
+    },
+    {
+     "nom": "Les Hautes Perreuses",
+     "lon": 1.56478,
+     "lat": 48.58798
+    },
+    {
+     "nom": "Les Petites Aunaies",
+     "lon": 1.56987,
+     "lat": 48.58963
+    },
+    {
+     "nom": "Moulin de Robefoin",
+     "lon": 1.56974,
+     "lat": 48.59659
+    },
+    {
+     "nom": "Prairie de la Croix",
+     "lon": 1.569,
+     "lat": 48.59136
+    },
+    {
+     "nom": "Presle",
+     "lon": 1.55616,
+     "lat": 48.6023
+    },
+    {
+     "nom": "Rocfoin",
+     "lon": 1.57217,
+     "lat": 48.60171
+    },
+    {
+     "nom": "Sauny",
+     "lon": 1.57622,
+     "lat": 48.60123
+    },
+    {
+     "nom": "Théneuse",
+     "lon": 1.55883,
+     "lat": 48.59546
+    }
+   ]
+  },
+  {
+   "code": "78006",
+   "nom": "Adainville",
+   "codesPostaux": [
+    "78113"
+   ],
+   "km": 12.8,
+   "population": 673,
+   "lon": 1.653,
+   "lat": 48.7227,
+   "adresse": "1 Grande rue, 78113 Adainville",
+   "tel": "01 34 87 03 24",
+   "email": "mairie@mairie-adainville.fr",
+   "site": "http://www.mairie-adainville.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "14h à 19h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h à 17h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h (Accueil ouvert uniquement un samedi sur deux)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Bel-Air",
+     "lon": 1.67206,
+     "lat": 48.72541
+    },
+    {
+     "nom": "Bruyère des Vallées",
+     "lon": 1.65021,
+     "lat": 48.71824
+    },
+    {
+     "nom": "Fréville",
+     "lon": 1.66653,
+     "lat": 48.72407
+    },
+    {
+     "nom": "La Basse Jaunière",
+     "lon": 1.67593,
+     "lat": 48.72424
+    },
+    {
+     "nom": "La Briqueterie",
+     "lon": 1.6947,
+     "lat": 48.72248
+    },
+    {
+     "nom": "La Houssine",
+     "lon": 1.69429,
+     "lat": 48.714
+    },
+    {
+     "nom": "La Jaunière",
+     "lon": 1.67532,
+     "lat": 48.71852
+    },
+    {
+     "nom": "La Nisoterie",
+     "lon": 1.67971,
+     "lat": 48.71791
+    },
+    {
+     "nom": "La Noue",
+     "lon": 1.6578,
+     "lat": 48.72104
+    },
+    {
+     "nom": "La Roulière",
+     "lon": 1.65389,
+     "lat": 48.7194
+    },
+    {
+     "nom": "La Tuilerie",
+     "lon": 1.65679,
+     "lat": 48.73272
+    },
+    {
+     "nom": "La Vallée des Saules",
+     "lon": 1.67627,
+     "lat": 48.71214
+    },
+    {
+     "nom": "Le Coudray",
+     "lon": 1.63946,
+     "lat": 48.71745
+    },
+    {
+     "nom": "Le Mesle",
+     "lon": 1.68631,
+     "lat": 48.71459
+    },
+    {
+     "nom": "Les Genêts",
+     "lon": 1.65556,
+     "lat": 48.71729
+    },
+    {
+     "nom": "Les Sergontières",
+     "lon": 1.66001,
+     "lat": 48.71672
+    }
+   ]
+  },
+  {
+   "code": "28249",
+   "nom": "Mévoisins",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 13,
+   "population": 615,
+   "lon": 1.5926,
+   "lat": 48.5491,
+   "adresse": "7 rue de la République, 28130 Mévoisins",
+   "tel": "02 37 32 34 10",
+   "email": "mairie.mevoisins@outlook.com",
+   "site": "https://mevoisins.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "15h à 18h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "14h à 17h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Boissey",
+     "lon": 1.59095,
+     "lat": 48.54482
+    },
+    {
+     "nom": "Chimay",
+     "lon": 1.58881,
+     "lat": 48.55581
+    },
+    {
+     "nom": "Les Segognières",
+     "lon": 1.58844,
+     "lat": 48.55185
+    }
+   ]
+  },
+  {
+   "code": "78164",
+   "nom": "Clairefontaine-en-Yvelines",
+   "codesPostaux": [
+    "78120"
+   ],
+   "km": 13.1,
+   "population": 850,
+   "lon": 1.9101,
+   "lat": 48.6122,
+   "adresse": "1 place de la Mairie, 78120 Clairefontaine-en-Yvelines",
+   "tel": "01 34 84 50 68",
+   "email": "mairie@clairefontaine-yvelines.fr",
+   "site": "https://clairefontaine-en-yvelines.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h (ouvert 2 samedis par mois)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "L'Abbaye",
+     "lon": 1.90897,
+     "lat": 48.61165
+    },
+    {
+     "nom": "La Chaumière",
+     "lon": 1.92112,
+     "lat": 48.59973
+    },
+    {
+     "nom": "La Croix",
+     "lon": 1.90475,
+     "lat": 48.61976
+    },
+    {
+     "nom": "La Marlotterie",
+     "lon": 1.90024,
+     "lat": 48.60968
+    },
+    {
+     "nom": "La Petite Verrerie",
+     "lon": 1.90368,
+     "lat": 48.62521
+    },
+    {
+     "nom": "La Poussarderie",
+     "lon": 1.89435,
+     "lat": 48.61364
+    },
+    {
+     "nom": "Le Four à Chaux",
+     "lon": 1.87606,
+     "lat": 48.61336
+    },
+    {
+     "nom": "Le Mesnil",
+     "lon": 1.92278,
+     "lat": 48.60237
+    },
+    {
+     "nom": "Le Pavillon",
+     "lon": 1.90549,
+     "lat": 48.60118
+    },
+    {
+     "nom": "Le Rosier Clair",
+     "lon": 1.92405,
+     "lat": 48.60803
+    },
+    {
+     "nom": "Les Châtaigniers",
+     "lon": 1.91453,
+     "lat": 48.61493
+    },
+    {
+     "nom": "Les Frémillons",
+     "lon": 1.91016,
+     "lat": 48.62042
+    },
+    {
+     "nom": "Paincourt",
+     "lon": 1.89421,
+     "lat": 48.6175
+    },
+    {
+     "nom": "Poste de Saint-Benoît",
+     "lon": 1.92276,
+     "lat": 48.58617
+    },
+    {
+     "nom": "Saint-Rémy des Landes",
+     "lon": 1.87984,
+     "lat": 48.61733
+    }
+   ]
+  },
+  {
+   "code": "78606",
+   "nom": "Le Tartre-Gaudran",
+   "codesPostaux": [
+    "78113"
+   ],
+   "km": 13.3,
+   "population": 37,
+   "lon": 1.5957,
+   "lat": 48.6991,
+   "adresse": "Place Aristide-Bieuville, 78113 Le Tartre-Gaudran",
+   "tel": "01 34 85 04 53",
+   "email": "mairiedutartre@orange.fr",
+   "site": "",
+   "horaires": [
+    {
+     "jour": "Mercredi",
+     "heures": "14h30 à 18h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Queue Noire",
+     "lon": 1.62436,
+     "lat": 48.69207
+    }
+   ]
+  },
+  {
+   "code": "28188",
+   "nom": "Le Gué-de-Longroi",
+   "codesPostaux": [
+    "28700"
+   ],
+   "km": 13.4,
+   "population": 860,
+   "lon": 1.7177,
+   "lat": 48.5003,
+   "adresse": "19 rue de la Mairie, 28700 Le Gué-de-Longroi",
+   "tel": "02 37 31 42 13",
+   "email": "mairieguedelongroi@gmail.com",
+   "site": "http://guedelongroi.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Ancien Moulin de Longreaux",
+     "lon": 1.72468,
+     "lat": 48.49806
+    },
+    {
+     "nom": "Angles",
+     "lon": 1.72713,
+     "lat": 48.49457
+    },
+    {
+     "nom": "Occonville",
+     "lon": 1.71402,
+     "lat": 48.48682
+    },
+    {
+     "nom": "Saint-Chéron du Chemin",
+     "lon": 1.69334,
+     "lat": 48.49352
+    }
+   ]
+  },
+  {
+   "code": "28146",
+   "nom": "Faverolles",
+   "codesPostaux": [
+    "28210"
+   ],
+   "km": 13.5,
+   "population": 820,
+   "lon": 1.5798,
+   "lat": 48.6874,
+   "adresse": "10 route de Rambouillet, 28210 Faverolles",
+   "tel": "02 37 51 48 21",
+   "email": "mairie-faverolles@orange.fr",
+   "site": "https://commune-faverolles.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h30 à 12h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "14h à 16h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "8h30 à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "14h à 16h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Entre les Deux Chemins",
+     "lon": 1.58637,
+     "lat": 48.68094
+    },
+    {
+     "nom": "La Butte d'Auvergne",
+     "lon": 1.5701,
+     "lat": 48.67825
+    },
+    {
+     "nom": "La Potence",
+     "lon": 1.57728,
+     "lat": 48.68869
+    },
+    {
+     "nom": "La Thibaudière",
+     "lon": 1.57325,
+     "lat": 48.68416
+    },
+    {
+     "nom": "Le Bout au Duhay",
+     "lon": 1.57003,
+     "lat": 48.68369
+    },
+    {
+     "nom": "Le Cotrillot",
+     "lon": 1.5719,
+     "lat": 48.68027
+    },
+    {
+     "nom": "Le Haut Fauchard",
+     "lon": 1.58883,
+     "lat": 48.68782
+    },
+    {
+     "nom": "Le Mesnil Condit",
+     "lon": 1.59762,
+     "lat": 48.68245
+    },
+    {
+     "nom": "Le Thuilay",
+     "lon": 1.58463,
+     "lat": 48.67453
+    },
+    {
+     "nom": "Les Jardins",
+     "lon": 1.59071,
+     "lat": 48.68532
+    },
+    {
+     "nom": "Les Oseraies",
+     "lon": 1.58468,
+     "lat": 48.68548
+    },
+    {
+     "nom": "Les Trois Mines",
+     "lon": 1.57672,
+     "lat": 48.68655
+    }
+   ]
+  },
+  {
+   "code": "28357",
+   "nom": "Saint-Piat",
+   "codesPostaux": [
+    "28130"
+   ],
+   "km": 13.6,
+   "population": 1120,
+   "lon": 1.5847,
+   "lat": 48.5471,
+   "adresse": "2 place Marcel-Binet, 28130 Saint-Piat",
+   "tel": "02 37 32 30 20",
+   "email": "secretariat@saint-piat.fr",
+   "site": "https://saint-piat.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h, 14h à 17h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h, 14h à 17h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Changé",
+     "lon": 1.58367,
+     "lat": 48.56472
+    },
+    {
+     "nom": "Dionval",
+     "lon": 1.58535,
+     "lat": 48.53993
+    },
+    {
+     "nom": "Grogneul",
+     "lon": 1.57817,
+     "lat": 48.55771
+    },
+    {
+     "nom": "L'Orme Hâlé",
+     "lon": 1.58883,
+     "lat": 48.56224
+    },
+    {
+     "nom": "Le Gland",
+     "lon": 1.59928,
+     "lat": 48.53037
+    },
+    {
+     "nom": "Les Aridoux",
+     "lon": 1.58256,
+     "lat": 48.56433
+    },
+    {
+     "nom": "Les Gros Ormes",
+     "lon": 1.58639,
+     "lat": 48.54225
+    },
+    {
+     "nom": "Les Louaîtres",
+     "lon": 1.59835,
+     "lat": 48.53992
+    },
+    {
+     "nom": "Les Noues de Dionval",
+     "lon": 1.5784,
+     "lat": 48.52915
+    },
+    {
+     "nom": "Moulin de Chartainvilliers",
+     "lon": 1.57432,
+     "lat": 48.52523
+    },
+    {
+     "nom": "Oseraie des Martels",
+     "lon": 1.57881,
+     "lat": 48.53269
+    }
+   ]
+  },
+  {
+   "code": "78003",
+   "nom": "Ablis",
+   "codesPostaux": [
+    "78660"
+   ],
+   "km": 13.6,
+   "population": 3913,
+   "lon": 1.833,
+   "lat": 48.5172,
+   "adresse": "8 rue de la Mairie, 78660 Ablis",
+   "tel": "01 30 46 06 06",
+   "email": "mairie@ablis.fr",
+   "site": "https://ablis.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h30 à 12h, 15h à 18h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h30 à 12h, 15h à 18h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h30 à 12h, 15h à 18h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 12h, 15h à 18h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h à 12h (Semaine paire uniquement)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Boiteaux",
+     "lon": 1.86491,
+     "lat": 48.54658
+    },
+    {
+     "nom": "Dimancheville",
+     "lon": 1.84824,
+     "lat": 48.52853
+    },
+    {
+     "nom": "Guéherville",
+     "lon": 1.87677,
+     "lat": 48.53493
+    },
+    {
+     "nom": "La Castaigne",
+     "lon": 1.83883,
+     "lat": 48.51541
+    },
+    {
+     "nom": "La Chapelle Sainte-Madeleine",
+     "lon": 1.83114,
+     "lat": 48.5186
+    },
+    {
+     "nom": "La Croix des Vignes",
+     "lon": 1.83879,
+     "lat": 48.51993
+    },
+    {
+     "nom": "La Maison des Prés",
+     "lon": 1.83736,
+     "lat": 48.52358
+    },
+    {
+     "nom": "La Mare",
+     "lon": 1.87075,
+     "lat": 48.53812
+    },
+    {
+     "nom": "Les Genêts",
+     "lon": 1.83946,
+     "lat": 48.51195
+    },
+    {
+     "nom": "Les Trois Moulins",
+     "lon": 1.84034,
+     "lat": 48.51055
+    },
+    {
+     "nom": "Long Orme",
+     "lon": 1.89163,
+     "lat": 48.52791
+    },
+    {
+     "nom": "Mainguérin",
+     "lon": 1.84712,
+     "lat": 48.53764
+    },
+    {
+     "nom": "Ménainville",
+     "lon": 1.84116,
+     "lat": 48.55335
+    },
+    {
+     "nom": "Provelu",
+     "lon": 1.85946,
+     "lat": 48.51394
+    },
+    {
+     "nom": "Villas du Beau Luisant",
+     "lon": 1.84207,
+     "lat": 48.51273
+    }
+   ]
+  },
+  {
+   "code": "78283",
+   "nom": "Grandchamp",
+   "codesPostaux": [
+    "78113"
+   ],
+   "km": 13.7,
+   "population": 300,
+   "lon": 1.6054,
+   "lat": 48.7106,
+   "adresse": "10 route de Nogent, 78113 Grandchamp",
+   "tel": "01 34 85 06 03",
+   "email": "mairie@grandchamp78.fr",
+   "site": "https://www.grandchamp78.fr/",
+   "horaires": [
+    {
+     "jour": "Mercredi",
+     "heures": "10h à 12h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "10h à 12h (Un samedi sur deux)"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Champeau",
+     "lon": 1.61916,
+     "lat": 48.72657
+    },
+    {
+     "nom": "Curé",
+     "lon": 1.59881,
+     "lat": 48.7115
+    },
+    {
+     "nom": "Les Bouleaux",
+     "lon": 1.59987,
+     "lat": 48.71727
+    },
+    {
+     "nom": "Paincourt",
+     "lon": 1.60417,
+     "lat": 48.70929
+    }
+   ]
+  },
+  {
+   "code": "28113",
+   "nom": "Coulombs",
+   "codesPostaux": [
+    "28210"
+   ],
+   "km": 14.4,
+   "population": 1363,
+   "lon": 1.5419,
+   "lat": 48.6506,
+   "adresse": "2 place de la Mairie, 28210 Coulombs",
+   "tel": "02 37 51 40 27",
+   "email": "mairiecoulombs28@wanadoo.fr",
+   "site": "https://mairie-coulombs-28.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "13h30 à 16h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "13h30 à 16h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "13h30 à 17h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Bréchanteau",
+     "lon": 1.53318,
+     "lat": 48.66554
+    },
+    {
+     "nom": "Chandelette",
+     "lon": 1.55269,
+     "lat": 48.6416
+    },
+    {
+     "nom": "Chandelles",
+     "lon": 1.5549,
+     "lat": 48.63816
+    },
+    {
+     "nom": "Ferme de Bréchanteau",
+     "lon": 1.53703,
+     "lat": 48.66494
+    },
+    {
+     "nom": "Ferme Héliot",
+     "lon": 1.57227,
+     "lat": 48.65241
+    },
+    {
+     "nom": "Héliot",
+     "lon": 1.57212,
+     "lat": 48.65283
+    },
+    {
+     "nom": "La Canarderie",
+     "lon": 1.55279,
+     "lat": 48.66499
+    },
+    {
+     "nom": "La Ribordière",
+     "lon": 1.54334,
+     "lat": 48.65595
+    },
+    {
+     "nom": "Le Bois Caillot",
+     "lon": 1.54183,
+     "lat": 48.67937
+    },
+    {
+     "nom": "Le Bois Midi",
+     "lon": 1.56349,
+     "lat": 48.65554
+    },
+    {
+     "nom": "Le Haut Murger",
+     "lon": 1.55056,
+     "lat": 48.64669
+    },
+    {
+     "nom": "Le Mesnil",
+     "lon": 1.53819,
+     "lat": 48.67919
+    },
+    {
+     "nom": "Les Bois de Chandelles",
+     "lon": 1.56502,
+     "lat": 48.63946
+    },
+    {
+     "nom": "Les Bois de Ruffin",
+     "lon": 1.53166,
+     "lat": 48.65767
+    },
+    {
+     "nom": "Les Bourbiers",
+     "lon": 1.54283,
+     "lat": 48.64723
+    },
+    {
+     "nom": "Les Chapons Blancs",
+     "lon": 1.5575,
+     "lat": 48.65035
+    },
+    {
+     "nom": "Les Étangs de Chandelles",
+     "lon": 1.55399,
+     "lat": 48.63088
+    },
+    {
+     "nom": "Les Marques Bouteilles",
+     "lon": 1.55066,
+     "lat": 48.64737
+    },
+    {
+     "nom": "Les Murgers de Rutz",
+     "lon": 1.55456,
+     "lat": 48.66376
+    },
+    {
+     "nom": "Les Obus",
+     "lon": 1.56115,
+     "lat": 48.63623
+    },
+    {
+     "nom": "Les Plantes",
+     "lon": 1.55448,
+     "lat": 48.64136
+    },
+    {
+     "nom": "Les Sablons",
+     "lon": 1.55909,
+     "lat": 48.6323
+    },
+    {
+     "nom": "Rutz",
+     "lon": 1.553,
+     "lat": 48.66445
+    },
+    {
+     "nom": "Terres au Levant Bois Mesnil",
+     "lon": 1.54083,
+     "lat": 48.67595
+    },
+    {
+     "nom": "Terres au Midi du Bois de Rutz",
+     "lon": 1.54404,
+     "lat": 48.65685
+    }
+   ]
+  },
+  {
+   "code": "78030",
+   "nom": "Auffargis",
+   "codesPostaux": [
+    "78610"
+   ],
+   "km": 14.4,
+   "population": 1963,
+   "lon": 1.8875,
+   "lat": 48.7002,
+   "adresse": "Place de la Mairie, 78610 Auffargis",
+   "tel": "01 34 57 86 20",
+   "email": "affaires.generales@mairie-auffargis.com",
+   "site": "https://www.mairie-auffargis.com/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "8h30 à 12h, 14h à 17h30"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "8h30 à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "8h30 à 12h"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "8h30 à 12h, 14h à 17h30"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "8h30 à 12h, 14h à 16h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Joly Mardelle",
+     "lon": 1.871,
+     "lat": 48.70554
+    },
+    {
+     "nom": "La Bichonnerie",
+     "lon": 1.86818,
+     "lat": 48.69577
+    },
+    {
+     "nom": "La Calotte",
+     "lon": 1.90064,
+     "lat": 48.69703
+    },
+    {
+     "nom": "La Ferme Blanche",
+     "lon": 1.89678,
+     "lat": 48.6799
+    },
+    {
+     "nom": "La Grande Hogue",
+     "lon": 1.91124,
+     "lat": 48.6591
+    },
+    {
+     "nom": "La Guicharderie",
+     "lon": 1.86524,
+     "lat": 48.70044
+    },
+    {
+     "nom": "La Mare Gagnée",
+     "lon": 1.91174,
+     "lat": 48.67774
+    },
+    {
+     "nom": "La Petite Hogue",
+     "lon": 1.89609,
+     "lat": 48.66514
+    },
+    {
+     "nom": "La Rafale",
+     "lon": 1.87125,
+     "lat": 48.69867
+    },
+    {
+     "nom": "La Renardière",
+     "lon": 1.87493,
+     "lat": 48.70477
+    },
+    {
+     "nom": "La Tuilerie",
+     "lon": 1.92961,
+     "lat": 48.68065
+    },
+    {
+     "nom": "Le Bois Laurie",
+     "lon": 1.91173,
+     "lat": 48.69736
+    },
+    {
+     "nom": "Le Bois Robinet",
+     "lon": 1.88853,
+     "lat": 48.69032
+    },
+    {
+     "nom": "Le Buisson",
+     "lon": 1.87328,
+     "lat": 48.69452
+    },
+    {
+     "nom": "Le Feu de Saint-Jean",
+     "lon": 1.878,
+     "lat": 48.70012
+    },
+    {
+     "nom": "Le Hameau d'Auffargis",
+     "lon": 1.89143,
+     "lat": 48.70069
+    },
+    {
+     "nom": "Les Brûlins",
+     "lon": 1.89261,
+     "lat": 48.6725
+    },
+    {
+     "nom": "Les Carrières",
+     "lon": 1.86924,
+     "lat": 48.69658
+    },
+    {
+     "nom": "Les Côtes",
+     "lon": 1.89401,
+     "lat": 48.70323
+    },
+    {
+     "nom": "Les Déserts",
+     "lon": 1.90874,
+     "lat": 48.69762
+    },
+    {
+     "nom": "Les Petites Vallées",
+     "lon": 1.91884,
+     "lat": 48.68915
+    },
+    {
+     "nom": "Les Vaux de Cernay",
+     "lon": 1.93477,
+     "lat": 48.68299
+    },
+    {
+     "nom": "Les Vindrins",
+     "lon": 1.89612,
+     "lat": 48.69523
+    },
+    {
+     "nom": "Saint-Benoît",
+     "lon": 1.91384,
+     "lat": 48.67563
+    },
+    {
+     "nom": "Villequoy",
+     "lon": 1.88057,
+     "lat": 48.69649
+    }
+   ]
+  },
+  {
+   "code": "78171",
+   "nom": "Condé-sur-Vesgre",
+   "codesPostaux": [
+    "78113"
+   ],
+   "km": 14.5,
+   "population": 1279,
+   "lon": 1.6611,
+   "lat": 48.7414,
+   "adresse": "37 rue de la Vesgre, 78113 Condé-sur-Vesgre",
+   "tel": "01 34 87 04 30",
+   "email": "mairie@condesurvesgre.fr",
+   "site": "https://www.mairie-condesurvesgre.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h, 14h à 17h30"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Houel",
+     "lon": 1.6591,
+     "lat": 48.74303
+    },
+    {
+     "nom": "La Chesnaie",
+     "lon": 1.69881,
+     "lat": 48.72382
+    },
+    {
+     "nom": "La Christinière",
+     "lon": 1.67557,
+     "lat": 48.73653
+    },
+    {
+     "nom": "La Colonie",
+     "lon": 1.70273,
+     "lat": 48.72506
+    },
+    {
+     "nom": "La Pillaiserie",
+     "lon": 1.6481,
+     "lat": 48.74057
+    },
+    {
+     "nom": "La Poterie",
+     "lon": 1.66567,
+     "lat": 48.73932
+    },
+    {
+     "nom": "La Vallée Guérin",
+     "lon": 1.65674,
+     "lat": 48.73743
+    },
+    {
+     "nom": "Le Bas Breuil",
+     "lon": 1.6467,
+     "lat": 48.73499
+    },
+    {
+     "nom": "Le Breuil",
+     "lon": 1.63828,
+     "lat": 48.7331
+    },
+    {
+     "nom": "Le Faité",
+     "lon": 1.68179,
+     "lat": 48.73512
+    },
+    {
+     "nom": "Le Gué Porcherel",
+     "lon": 1.67756,
+     "lat": 48.72986
+    },
+    {
+     "nom": "Le Hallier",
+     "lon": 1.66669,
+     "lat": 48.74092
+    },
+    {
+     "nom": "Le Rohard",
+     "lon": 1.65876,
+     "lat": 48.7403
+    },
+    {
+     "nom": "Le Tabor",
+     "lon": 1.66842,
+     "lat": 48.73709
+    },
+    {
+     "nom": "Les Brières",
+     "lon": 1.68242,
+     "lat": 48.73938
+    },
+    {
+     "nom": "Poulampont",
+     "lon": 1.67683,
+     "lat": 48.74168
+    }
+   ]
+  },
+  {
+   "code": "28213",
+   "nom": "Lormaye",
+   "codesPostaux": [
+    "28210"
+   ],
+   "km": 14.5,
+   "population": 686,
+   "lon": 1.5397,
+   "lat": 48.6469,
+   "adresse": "9 rue de la Tour, 28210 Lormaye",
+   "tel": "02 37 51 41 88",
+   "email": "mairie.lormaye@wanadoo.fr",
+   "site": "https://lormaye.fr/",
+   "horaires": [
+    {
+     "jour": "Lundi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Mardi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Mercredi",
+     "heures": "9h à 12h, 14h à 16h30"
+    },
+    {
+     "jour": "Jeudi",
+     "heures": "9h à 12h"
+    },
+    {
+     "jour": "Vendredi",
+     "heures": "9h à 12h"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Ancien Moulin de Chandres",
+     "lon": 1.5421,
+     "lat": 48.63854
+    },
+    {
+     "nom": "Beauvais",
+     "lon": 1.53786,
+     "lat": 48.64351
+    },
+    {
+     "nom": "Chandres",
+     "lon": 1.53838,
+     "lat": 48.64143
+    },
+    {
+     "nom": "Le Gland",
+     "lon": 1.53423,
+     "lat": 48.63817
+    }
+   ]
+  },
+  {
+   "code": "28208",
+   "nom": "Levainville",
+   "codesPostaux": [
+    "28700"
+   ],
+   "km": 14.6,
+   "population": 379,
+   "lon": 1.7434,
+   "lat": 48.4895,
+   "adresse": "3 rue de la Mairie, 28700 Levainville",
+   "tel": "02 37 31 42 93",
+   "email": "mairielevainville@wanadoo.fr",
+   "site": "https://levainville28.fr/",
+   "horaires": [
+    {
+     "jour": "Mardi",
+     "heures": "17h30 à 19h"
+    },
+    {
+     "jour": "Samedi",
+     "heures": "9h30 à 11h30"
+    }
+   ],
+   "hameaux": [
+    {
+     "nom": "Garnet",
+     "lon": 1.74175,
+     "lat": 48.48936
+    },
+    {
+     "nom": "La Garenne",
+     "lon": 1.73723,
+     "lat": 48.48912
+    },
+    {
+     "nom": "La Girafe",
+     "lon": 1.72636,
+     "lat": 48.501
+    },
+    {
+     "nom": "Le Moulin de Ville",
+     "lon": 1.73288,
+     "lat": 48.49056
+    },
+    {
+     "nom": "Les Fosses",
+     "lon": 1.73589,
+     "lat": 48.48922
+    },
+    {
+     "nom": "Monjudé",
+     "lon": 1.72811,
+     "lat": 48.49959
+    }
+   ]
+  }
+ ]
+}
