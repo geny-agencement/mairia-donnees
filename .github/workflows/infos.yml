@@ -2,6 +2,9 @@ name: Infos du jour
 on:
   schedule:
     - cron: '23 3 * * *'
+    # Rattrapage des sites qui n'ont pas répondu le matin.
+    - cron: '47 9 * * *'
+    - cron: '47 15 * * *'
   workflow_dispatch:
 permissions:
   contents: write

@@ -168,19 +168,21 @@ async function commune(c, ancien) {
 
 const FICHIER = 'infos.json'
 const ancien = existsSync(FICHIER) ? JSON.parse(readFileSync(FICHIER, 'utf8')) : { communes: {}, evenements: [] }
-const res = {}, file = [...communes]
+// Deuxième passage du jour : seulement les communes qui n'ont pas répondu au premier.
+const faites = new Set(ancien.date === JOUR ? Object.entries(ancien.communes).filter(([, x]) => x.lu === JOUR).map(([c]) => c) : [])
+const res = {}, file = communes.filter((c) => !faites.has(c.code))
 await Promise.all(Array.from({ length: 6 }, async () => { for (let c; (c = file.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }))
 
 // Seconde chance pour les sites lents.
-for (const c of communes) if (!res[c.code].ok && /injoignable/.test(res[c.code].note)) { await attendre(1500); res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }
+for (const c of communes) if (res[c.code] && !res[c.code].ok && /injoignable/.test(res[c.code].note)) { await attendre(1500); res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }
 
 const evenements = [], sortie = {}
 for (const c of communes) {
-  const r = res[c.code], v = ancien.communes[c.code]
+  const r = res[c.code] ?? { ok: false, note: 'déjà lue aujourd’hui' }, v = ancien.communes[c.code]
   // Site en panne aujourd'hui : on garde la dernière lecture.
   sortie[c.code] = r.ok ? { lu: JOUR, actus: r.actus } : { lu: v?.lu ?? '', actus: v?.actus ?? [] }
   evenements.push(...(r.ok ? r.evts : ancien.evenements.filter((e) => e.s === 'site' && e.c === c.code && (e.f || e.d) >= JOUR)))
-  console.log(`@ ${c.nom} : ${r.ok ? `${r.actus.length} actus, ${r.evts.length} événements` : 'ECHEC'} [${r.note}]`)
+  console.log(`@ ${c.nom} : ${r.ok ? `${r.actus.length} actus, ${r.evts.length} événements` : faites.has(c.code) ? 'à jour' : 'ECHEC'} [${r.note}]`)
 }
 
 /* OpenAgenda */
