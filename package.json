@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node infos.mjs"
+    "infos": "node scripts/infos.mjs",
+    "fiches": "node scripts/communes.mjs && node scripts/rubriques.mjs && node scripts/assembler.mjs",
+    "cadastre": "node scripts/urbanisme.mjs && node scripts/permis.mjs && node scripts/assembler.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0"
