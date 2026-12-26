@@ -20,7 +20,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/infos.mjs
+      - run: node scripts/infos.mjs --voir
+      - run: node scripts/controler.mjs infos
       - name: Enregistrer
         run: |
           git config user.name "github-actions[bot]"
