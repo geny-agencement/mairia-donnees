@@ -1,11 +1,20 @@
 name: Essai
-on: { push: { branches: [sources-larges], paths: ['scripts/collectes.py', '.github/workflows/essai.yml'] } }
+on: { push: { branches: [sources-larges], paths: ['scripts/*', '.github/workflows/essai.yml'] } }
 permissions: { contents: write }
+concurrency: { group: essai, cancel-in-progress: true }
 jobs:
-  a:
+  collectes:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
-      - run: pip install -q pdfplumber && python3 scripts/collectes.py
-      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A v1; git commit -qm essai; git pull -q --rebase; git push -q
+      - run: pip install -q pdfplumber==0.11.10 && python3 scripts/collectes.py && node scripts/controler.mjs collectes
+      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A v1/collectes sources; git commit -qm "Calendriers de ramassage relevés"; git pull -q --rebase; git push -q
+  infos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci >/dev/null && node scripts/infos.mjs --commerces --voir && node scripts/controler.mjs infos
+      - uses: actions/upload-artifact@v4
+        with: { name: v1, path: v1 }

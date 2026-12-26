@@ -1,6 +1,6 @@
 // Dernière vérification avant d'enregistrer : en cas d'anomalie, la collecte échoue et les fichiers en ligne ne changent pas.
 import { existsSync, readdirSync } from 'node:fs'
-import { lireJson } from './outils.mjs'
+import { ecrireJson, lireJson } from './outils.mjs'
 const erreurs = [], quoi = process.argv.slice(2), voir = (n) => quoi.includes(n) || !quoi.length
 const verifier = (ok, m) => { if (!ok) erreurs.push(m) }
 const { communes } = lireJson('v1/index.json'), codes = communes.map((c) => c[0])
@@ -26,6 +26,25 @@ if (voir('infos')) {
   for (const f of readdirSync('v1/evenements')) for (const x of lireJson('v1/evenements/' + f).evenements) { e++; verifier(/^\d{4}-\d\d-\d\d$/.test(x.d) && x.t && (x.u === '' || /^https?:\/\//.test(x.u ?? '')), `événement ${f} ${x.t}`) }
   for (const c of codes) if (existsSync(`v1/actus/${c}.json`)) for (const x of lireJson(`v1/actus/${c}.json`).actus) { a++; verifier(/^https?:\/\//.test(x.u) && x.t, `actu ${c} ${x.t}`) }
   console.log('@ Événements', e, 'actualités', a); verifier(e > 100 && a > 300, 'lecture trop pauvre')
+}
+if (voir('collectes')) {
+  let avec = 0, liens = 0
+  const jour = new Date().toISOString().slice(0, 10), hier = existsSync('sources/collectes.json') ? lireJson('sources/collectes.json').avec : 0
+  for (const c of codes) {
+    if (!existsSync(`v1/collectes/${c}.json`)) continue
+    const f = lireJson(`v1/collectes/${c}.json`)
+    verifier(f.source?.n && /^https?:\/\//.test(f.source.u), `ramassage ${c} : source`)
+    if (!f.collectes.length) { liens++; continue }
+    avec++
+    verifier(new Set(f.collectes.map((x) => x.id)).size === f.collectes.length, `ramassage ${c} : identifiants`)
+    for (const x of f.collectes) {
+      verifier(['ordures', 'jaune', 'verre', 'vegetaux', 'encombrants'].includes(x.type) && [0, 7, 14, 42].includes(x.intervalle) && /^\d{4}-\d\d-\d\d$/.test(x.debut) && (x.secteur === '' ? !f.secteurs.length : f.secteurs.includes(x.secteur)), `ramassage ${c} ${x.type} ${x.secteur} ${x.intervalle}`)
+      verifier(x.dates.every((d, i) => /^\d{4}-\d\d-\d\d$/.test(d) && (!i || d > x.dates[i - 1])) && (!x.intervalle || !x.dates.length || x.debut > x.dates.at(-1)), `ramassage ${c} ${x.type} : dates en désordre`)
+      if (x.type === 'ordures' && x.confirmeJusque >= jour) verifier(x.dates.length > 0, `ramassage ${c} : aucune date à venir`)
+    }
+  }
+  console.log('@ Ramassages', avec, 'calendriers,', liens, 'liens'); verifier(avec > 200 && avec >= hier * 0.85, `trop peu de calendriers : ${avec} contre ${hier}`)
+  if (!erreurs.length) ecrireJson('sources/collectes.json', { date: jour, avec })
 }
 if (erreurs.length) { console.log(`@ ECHEC ${erreurs.length} anomalies\n` + erreurs.slice(0, 30).join('\n')); process.exit(1) }
 console.log('@ Contrôle bon')
