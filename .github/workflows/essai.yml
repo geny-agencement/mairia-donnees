@@ -1,0 +1,12 @@
+name: Essai
+on: { push: { branches: [sources-larges], paths: ['scripts/collectes.py', '.github/workflows/essai.yml'] } }
+permissions: { contents: write }
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q pdfplumber && python3 scripts/collectes.py
+      - run: mkdir -p essai && cp /tmp/cy-1.html /tmp/cy-2.html /tmp/cy-8.html essai/ || true
+      - run: git config user.name bot; git config user.email bot@users.noreply.github.com; git add -A sources essai; git commit -qm essai; git pull -q --rebase; git push -q
