@@ -64,6 +64,9 @@ async function mairie(c) {
 async function siteVivant(url) {
   try {
     const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; mairia-donnees)' } })
+    // Nom de domaine perdu par la mairie et repris par un site de jeux ou de vente : on n'y envoie personne.
+    const titre = (await r.text()).match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? ''
+    if (/casino|slot|togel|poker|\bbet\b|betting|\d{3}manis|judi|gacor|viagra|porn|domain (is )?for sale|domaine (est )?à vendre/i.test(titre + ' ' + r.url)) { console.log('@ SITE DÉTOURNÉ', url, '->', r.url); return { statut: 0, url: '', detourne: true } }
     return { statut: r.status, url: r.url }
   } catch (e) { return { statut: 0, url, erreur: e.cause?.code ?? e.message } }
 }
@@ -106,7 +109,7 @@ await ensemble(communes, 10, async (c) => {
   res.push({
     code: c.code, nom: c.nom, codesPostaux: c.codesPostaux, population: c.population, lon: arrondi(lon), lat: arrondi(lat),
     adresse: a ? [[a.complement1, a.complement2, a.numero_voie, a.service_distribution].filter(Boolean).join(', '), `${a.code_postal} ${a.nom_commune}`].filter(Boolean).join(', ') : '',
-    tel: json(m?.telephone)[0]?.valeur ?? '', email: (m?.adresse_courriel ?? '').split(';')[0].trim(), site: v?.statut === 200 ? v.url : brut,
+    tel: json(m?.telephone)[0]?.valeur ?? '', email: (m?.adresse_courriel ?? '').split(';')[0].trim(), site: v?.detourne ? '' : v?.statut === 200 ? v.url : brut,
     horaires: horaires(json(m?.plage_ouverture)), hameaux,
   })
   await pause(200)

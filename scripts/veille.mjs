@@ -22,6 +22,7 @@ suivre('Bureaux de poste', 'Bureaux de poste et relais colis', existsSync('v1/po
 suivre('Relais colis', 'Bureaux de poste et relais colis', existsSync('v1/relais.json') ? [lireJson('v1/relais.json').date] : [], 9)
 suivre('Ramassages', 'Calendriers de ramassage', [lireJson('sources/collectes.json').date], 9)
 suivre('Artisans', 'Artisans (Sirene)', [lireJson('sources/artisans.json').edition], 70)
+suivre('Commerces Sirene', 'Artisans (Sirene)', existsSync('sources/etablissements.json') ? [lireJson('sources/etablissements.json').edition] : [], 70)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
 // Calendriers finis depuis plus de deux semaines : le collecteur a sans doute changé son document de place.
@@ -31,6 +32,17 @@ for (const [n, f] of fins) { const p = (parSource[n] ??= [0, 0]); p[1]++; if (f 
 const bientot = Object.entries(parSource).filter(([, [n]]) => n)
 bilan.push(`Calendriers finis depuis plus de 14 jours : ${bientot.reduce((s, [, [n]]) => s + n, 0)} sur ${fins.length}`)
 if (bientot.length) soucis.push(`**Calendriers de ramassage périmés** : ${bientot.map(([n, [a, b]]) => `${n} (${a} sur ${b})`).join(', ')}. Le nouveau document est à chercher ; en attendant, l'appli affiche ces dates « à confirmer ».`)
+
+// Couverture : une source qui s'effondre d'un coup, même si le robot dit que tout va bien.
+if (existsSync('sources/couverture.json')) {
+  const l = lireJson('sources/couverture.json'), x = l.at(-1), avant = l.slice(0, -1), milieu = (v) => v.sort((a, b) => a - b)[Math.floor(v.length / 2)]
+  if (avant.length > 2) {
+    for (const k of new Set(avant.flatMap((y) => Object.keys(y.evenements)))) { const m = milieu(avant.map((y) => y.evenements[k] ?? 0)), n = x.evenements[k] ?? 0; if (m > 40 && n < m * 0.5) soucis.push(`**Événements, ${k}** : ${n} le ${x.jour}, contre ${m} d'habitude.`) }
+    for (const [k, nom] of [['actualites', 'Actualités'], ['communesLues', 'Sites de communes lus'], ['agendasLus', 'Autres agendas lus']]) { const m = milieu(avant.map((y) => y[k])); if (x[k] < m * 0.6) soucis.push(`**${nom}** : ${x[k]} le ${x.jour}, contre ${m} d'habitude.`) }
+  }
+  if (x.detournes.length) soucis.push(`**Site de mairie détourné** : ${x.detournes.join(', ')}. Le nom de domaine mène à un site sans rapport.`)
+  bilan.push(`Couverture du ${x.jour} : ${JSON.stringify(x.evenements)}, ${x.communesLues} sites sur ${x.communesAvecSite}`)
+}
 
 // Dernier passage de chaque robot.
 const { GH_TOKEN, GITHUB_REPOSITORY } = process.env

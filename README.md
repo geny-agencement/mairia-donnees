@@ -15,6 +15,9 @@ Infos publiques des communes des Yvelines et d'Eure-et-Loir, pour l'appli Mairia
 | `sources/ajouts.json` | Ajouts à la main, à la demande des intéressés (`c` : code de la commune) | Le lendemain |
 | `v1/poste.json` | Bureaux de poste, agences et relais, avec horaires (La Poste, ODbL) | Lundi et jeudi |
 | `v1/relais.json` | Consignes et relais colis recensés dans OpenStreetMap (liste partielle) | Lundi et jeudi |
+| `sources/agendas.json` | Sites de salles, musées, médiathèques, offices de tourisme et intercommunalités lus chaque jour | Chaque semaine |
+| `sources/etablissements.json` | Commerces de proximité (Sirene) | Chaque mois |
+| `sources/couverture.json` | Nombre d'événements et de sites lus chaque jour | Chaque jour |
 | `v1/version.json` | Dernière version de l'appli, pour l'alerte de mise à jour | À chaque version |
 | `sources/calendriers.json` | Calendriers recopiés à la main depuis une affiche officielle | À la main |
 | `v1/collectes/<code>.json` | Ramassages : dates officielles et source, ou seulement le lien du collecteur | Mercredi |
