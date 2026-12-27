@@ -2,6 +2,8 @@ name: Calendriers de ramassage
 on:
   schedule:
     - cron: '23 2 * * 3'
+    # Les calendriers de la nouvelle année paraissent en décembre et janvier : lecture plus fréquente.
+    - cron: '23 2 * 1,12 1,5'
   workflow_dispatch:
 permissions:
   contents: write

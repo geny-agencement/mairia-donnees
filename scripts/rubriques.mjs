@@ -123,11 +123,17 @@ const infos = {}
 for (const c of communes) infos[c.code] = {}
 for (const d of DEPARTEMENTS) for (const x of (await json(`https://geo.api.gouv.fr/departements/${d}/communes?fields=code,epci`)) ?? []) if (infos[x.code]) infos[x.code].epci = x.epci?.nom
 const q = encodeURIComponent(`code_departement in (${DEPARTEMENTS.map((d) => `"${d.padStart(3, '0')}"`).join(',')}) and etat="OUVERT"`)
+// Sans ordre fixé, des fiches sautent d'une page à l'autre et d'autres reviennent deux fois.
+let attendues = 0, lues = new Set()
 for (let o = 0; ; o += 100) {
-  const x = await json(`https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?where=${q}&limit=100&offset=${o}&select=nom_etablissement,type_etablissement,statut_public_prive,adresse_1,code_postal,telephone,mail,web,code_commune,restauration`)
+  const x = await json(`https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?where=${q}&limit=100&offset=${o}&order_by=identifiant_de_l_etablissement&select=identifiant_de_l_etablissement,nom_etablissement,type_etablissement,statut_public_prive,adresse_1,code_postal,telephone,mail,web,code_commune,restauration`)
   for (const e of x?.results ?? []) if (/ecole|coll|lyc/i.test(norme(e.type_etablissement ?? '')) && infos[e.code_commune]) (infos[e.code_commune].ecoles ??= []).push({ nom: e.nom_etablissement, type: e.type_etablissement, statut: e.statut_public_prive, adresse: e.adresse_1 ?? '', tel: e.telephone ?? '', mail: e.mail ?? '', site: /^https?:\/\//.test(e.web ?? '') ? e.web : '', cantine: Number(e.restauration) === 1 })
+  attendues = x?.total_count ?? attendues
+  for (const e of x?.results ?? []) lues.add(e.identifiant_de_l_etablissement)
   if (!x || x.results.length < 100) break
 }
+console.log('@ Annuaire éducation', lues.size, 'sur', attendues)
+if (!attendues || lues.size !== attendues) throw new Error(`annuaire de l'éducation incomplet : ${lues.size} sur ${attendues}`)
 const jeu = await json('https://www.data.gouv.fr/api/1/datasets/repertoire-national-des-elus-1/')
 const f = jeu?.resources.find((r) => /maires/i.test(r.title) && !/delegu/i.test(norme(r.title)))
 if (f) {

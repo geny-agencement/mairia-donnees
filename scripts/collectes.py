@@ -401,6 +401,7 @@ LIENS_COMMUNES = {**{c: ('SIOM de la Vallée de Chevreuse', 'https://www.siom.fr
     '28140': LIENS['CA Rambouillet Territoires'], '78397': LIENS['CA Rambouillet Territoires'], **{c: LIENS['CC du Bonnevalais'] for c in ('28061', '28123', '28182', '28398', '28424')}}
 
 SOURCES = ['courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif']
+AFFICHES = json.load(open('sources/calendriers.json'))
 def publier():
     os.makedirs('v1/collectes', exist_ok=True)
     epci = {c: x.get('epci') for c, x in json.load(open('sources/rubriques.json'))['communes'].items()}
@@ -431,6 +432,14 @@ def publier():
                 continue
             x = {'source': {'n': n[0], 'u': n[1]}, 'secteurs': [], 'collectes': []}
         if x['collectes']: x['secteurs'] = [*[s for s in x['secteurs'] if s not in AUTRES_SECTEURS.get(c, [])], *AUTRES_SECTEURS.get(c, [])]
+        # Affiche recopiée à la main : elle fait foi tant que le collecteur n'a pas publié une période au moins aussi longue.
+        main = AFFICHES.get(c)
+        for y in x['collectes'] if main else []:
+            if y['secteur'] or y['type'] not in main['dates'] or y['confirmeJusque'] >= main['au']: continue
+            l = [d for d in y['dates'] if d < main['du']] + [d for d in main['dates'][y['type']] if d >= str(AUJ - 7 * JOUR)]
+            prevu, pas = dt.date.fromisoformat(y['debut']), y['intervalle'] * JOUR
+            if pas and any((dt.date.fromisoformat(d) - prevu) % pas for d in main['dates'][y['type']]): print('@ AFFICHE', NOM[c], y['type'], "ne suit pas le rythme de l'année passée")
+            y.update(dates=l, confirmeJusque=main['au'], debut=str(dt.date.fromisoformat(main['dates'][y['type']][-1]) + pas))
         x['collectes'] = [{'id': f"{y['type']}{i}", **{k: v for k, v in y.items() if k != 'id'}} for i, y in enumerate(sorted(x['collectes'], key=lambda y: (x['secteurs'].index(y['secteur']) if y['secteur'] else 0, y['type'], y['debut'])))]
         open(f, 'w').write(json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '\n')
 
