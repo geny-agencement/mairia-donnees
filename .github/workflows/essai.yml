@@ -1,0 +1,17 @@
+name: Essai agendas
+on: { push: { branches: [agendas] } }
+permissions: { contents: write }
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node scripts/agendas.mjs
+      - run: node scripts/infos.mjs --voir --agendas && node scripts/controler.mjs infos
+      - if: always()
+        run: |
+          git config user.name x; git config user.email x@x; git checkout -q --orphan agendas-resultat; git rm -rqf --cached .; git add -f sources/agendas.json v1/evenements; git commit -qm resultat; git push -qf origin agendas-resultat

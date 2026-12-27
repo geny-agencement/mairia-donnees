@@ -77,6 +77,42 @@ function blocs(html, base, agenda) {
   return [...res.values()]
 }
 
+// Retrouver la commune d'une annonce : le nom le plus long d'abord ; les noms qui sont aussi des mots courants sont écartés.
+const COURANTS = new Set(['bu', 'is', 'nonvilliers', 'marcq', 'mere', 'thoiry lumieres', 'la ville', 'fontaine', 'brou', 'vert', 'us', 'janvier', 'moisson', 'issou', 'flins'])
+const LIEUX = communes.map((c) => [norme(c.nom).replace(/^st /, 'saint '), c]).filter(([n]) => n.length > 3 && !COURANTS.has(n)).sort((a, b) => b[0].length - a[0].length).map(([n, c]) => [new RegExp(`(?<![a-z])${n.replace(/[^a-z0-9 ]/g, '.')}(?![a-z])`), c])
+const communeDans = (t) => { const x = norme(t).replace(/\bst(e?) /g, 'saint$1 '); return LIEUX.find(([re]) => re.test(x))?.[1] }
+const parPostal = new Map(); for (const c of communes) for (const p of c.codesPostaux) parPostal.set(p, [...(parPostal.get(p) ?? []), c])
+/** Dans la page d'une annonce : adresse déclarée, sinon code postal suivi du nom. */
+function lieuDePage(html) {
+  const $ = cheerio.load(html), ville = $('[itemprop=addressLocality]').first().text() || html.match(/"addressLocality"\s*:\s*"([^"]+)"/)?.[1]
+  const v = ville && communeDans(ville)
+  if (v) return v
+  $('script,style,nav,footer,header,form,aside').remove()
+  const t = texte($('main').html() ?? $('body').html())
+  for (const m of t.matchAll(/\b(\d{5})\b(.{0,45})/g)) { const l = parPostal.get(m[1]), c = l && (communeDans(m[2]) ?? (l.length === 1 ? l[0] : null)); if (c && l.includes(c)) return c }
+  return null
+}
+
+/** Événements déclarés pour les moteurs de recherche (schema.org). */
+function declares(html) {
+  const res = [], voir = (x) => {
+    if (Array.isArray(x)) return x.forEach(voir)
+    if (!x || typeof x !== 'object') return
+    if (/Event$/.test([x['@type']].flat().join(' ')) && x.name && /^\d{4}-\d\d-\d\d/.test(x.startDate ?? '') && !/Cancelled|Online/.test(`${x.eventStatus} ${x.eventAttendanceMode}`)) {
+      const l = [x.location].flat()[0] ?? {}
+      res.push({ titre: texte(x.name), url: /^https?:/.test(x.url ?? '') ? x.url : '', date: { debut: x.startDate.slice(0, 10), fin: String(x.endDate ?? '').slice(0, 10), heure: x.startDate.slice(11, 16).replace('00:00', '') }, lieu: texte(l.name ?? ''), ville: texte(l.address?.addressLocality ?? (typeof l.address === 'string' ? l.address : '')) })
+    }
+    for (const k of ['@graph', 'itemListElement', 'item', 'subEvent']) if (x[k]) voir(x[k])
+  }
+  for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) try { voir(JSON.parse(m[1])) } catch { /* déclaration mal écrite */ }
+  return res
+}
+/** Lien vers la page suivante d'une liste. */
+function suivante(html, base) {
+  const $ = cheerio.load(html), a = $('link[rel=next],a[rel=next],a.next,li.next a,.pagination-next a,.pager__item--next a').first().attr('href') ?? $('a[href]').filter((_, x) => /^(page )?suivante?s?( ?[»›>])?$|^[»›]$/.test(norme(`${$(x).text()}`.trim() || $(x).attr('aria-label') || $(x).attr('title') || ''))).first().attr('href')
+  try { const u = new URL(a, base); u.hash = ''; return a && u.origin === new URL(base).origin && u.href !== base ? u.href : null } catch { return null }
+}
+
 const TYPES_ACTU = /^(actualites?|news|a-la-une|flash-info|actus?)$/, TYPES_EVT = /^(evenements?|events?|agendas?|representations)$/
 async function commune(c, ancien) {
   const actus = new Map(), evts = new Map(), notes = []
@@ -94,13 +130,23 @@ async function commune(c, ancien) {
     const k = cleTitre(titre)
     if (!actus.has(k)) actus.set(k, { t: titre, u: url, d: date ?? '', g: genre ?? categorieActu(titre) })
   }
-  const evt = (titre, url, d, lieu = '') => {
-    titre = propreTitre(titre)
+  const sansLieu = []
+  const evt = (titre, url, d, lieu = '', autour = '') => {
+    titre = propreTitre(titre.replace(/^(?:janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)\.? \d{1,2} .*?\d\d\/\d\d\/20\d\d(?: \d\d:\d\d)? /i, ''))
+    if (/^[\w-]*\d{4,}[\w-]*( copie)?$|^\w+_\w*\d{3,}\w*$/.test(titre)) return // nom de fichier image
+    if (c.pages && /scolaires?\b|\bcomplet$|\b(cm1|cm2|ce1|ce2)\b/i.test(titre)) return
     if (/^(fermeture|ferme\b|exposition virtuelle)/i.test(titre)) return
     if (titreVide(titre) || /panneau ?pocket|illiwap/i.test(titre) || (d.fin && Date.parse(d.fin) - Date.parse(d.debut) > 200 * 864e5)) return
     if (titre.length < 4 || (d.fin || d.debut) < JOUR || d.debut > plus(JOUR, 400)) return
     const k = d.debut + cleTitre(titre)
-    if (!evts.has(k)) evts.set(k, { t: titre, d: d.debut, f: d.fin && d.fin !== d.debut ? d.fin : '', h: d.heure ?? '', l: lieu, c: c.code, g: categorieEvenement(titre), u: url, s: 'site' })
+    if (evts.has(k)) return
+    if (c.t) {
+      const v = communeDans(titre) ?? communeDans(lieu) ?? communeDans(autour)
+      if (!v) { sansLieu.push(k) }
+      evts.set(k, { t: titre.replace(/\s*[-–|]\s*([^-–|]{3,})$/, (m, x) => (v && norme(x) === norme(v.nom) ? '' : m)), d: d.debut, f: d.fin && d.fin !== d.debut ? d.fin : '', h: d.heure && d.heure >= '06' ? d.heure : '', l: lieu, c: v?.code ?? '', g: categorieEvenement(titre), u: url, s: 'site' })
+      return
+    }
+    if (!evts.has(k)) evts.set(k, { t: titre, d: d.debut, f: d.fin && d.fin !== d.debut ? d.fin : '', h: d.heure && d.heure >= '06' ? d.heure : '', l: lieu || (c.pages && !c.t ? c.nom : ''), c: c.code, g: categorieEvenement(titre), u: url, s: 'site' })
   }
   if (!c.site) return { actus: [], evts: [], ok: true, note: 'pas de site' }
   let accueil, libre
@@ -115,7 +161,7 @@ async function commune(c, ancien) {
 
   if (/wp-content|wp-json/.test(accueil.corps)) {
     const agenda = await json(`/wp-json/tribe/events/v1/events?per_page=50&start_date=${JOUR}`)
-    for (const e of agenda?.events ?? []) evt(texte(e.title), e.url, { debut: e.start_date.slice(0, 10), fin: e.end_date?.slice(0, 10) ?? '', heure: e.all_day ? '' : e.start_date.slice(11, 16) }, texte(e.venue?.venue ?? ''))
+    for (const e of agenda?.events ?? []) evt(texte(e.title), e.url, { debut: e.start_date.slice(0, 10), fin: e.end_date?.slice(0, 10) ?? '', heure: e.all_day ? '' : e.start_date.slice(11, 16) }, texte(e.venue?.venue ?? ''), texte(e.venue?.city ?? ''))
     if (agenda) notes.push(`agenda ${agenda.events?.length ?? 0}`)
     const types = (await json('/wp-json/wp/v2/types')) ?? {}
     for (const [nom, t] of [['post', { rest_base: 'posts' }], ...Object.entries(types)]) {
@@ -134,22 +180,33 @@ async function commune(c, ancien) {
     const n = norme(texte($(a).html())); let u
     try { u = new URL($(a).attr('href'), accueil.url) } catch { return }
     u.hash = ''
-    if (n.length > 60 || !/^https?:$/.test(u.protocol) || u.hostname.replace(/^www\./, '') !== new URL(org).hostname.replace(/^www\./, '') || u.pathname === '/' || /\.(pdf|png|jpe?g|ics)$/i.test(u.pathname)) return
+    if (n.length > 60 || !n || !/^https?:$/.test(u.protocol) || u.hostname.replace(/^www\./, '') !== new URL(org).hostname.replace(/^www\./, '') || u.pathname === '/' || /\.(pdf|png|jpe?g|ics)$/i.test(u.pathname)) return
     if (/collecte|dechet|chasse|scolaire|comite|salle|organiser|declarer|association|exterieur/.test(n)) return
-    const genre = /\bagendas?\b|evenements?\b|manifestations?$/.test(n) ? 'agenda' : /actualit|\bactus?\b|^infos$/.test(n) ? 'actu' : ''
+    const genre = (/\bagendas?\b|evenements?\b|manifestations?$/.test(n) || (c.pages && /programm|spectacles?\b|\bsaison\b|concerts?\b|expositions?\b|que faire|\bsortir\b|a l'affiche|calendrier|rendez vous/.test(n))) ? 'agenda' : /actualit|\bactus?\b|^infos$/.test(n) ? 'actu' : ''
     if (genre && !pages.has(u.href)) pages.set(u.href, genre)
   })
-  const retenues = ['agenda', 'actu'].flatMap((g) => [...pages].filter(([, x]) => x === g).sort((a, b) => a[0].length - b[0].length).slice(0, g === 'agenda' ? 3 : 2))
+  const retenues = ['agenda', 'actu'].flatMap((g) => [...pages].filter(([, x]) => x === g).sort((a, b) => a[0].length - b[0].length).slice(0, g === 'agenda' ? (c.pages ? 6 : 3) : c.pages ? 0 : 2))
   const parApi = actus.size >= 3
-  for (const [u, genre] of [[accueil.url, 'accueil'], ...retenues]) {
+  // Un site ajouté pour sa page d'agenda (« …/agenda/ ») commence par elle.
+  if (c.pages && new URL(c.site).pathname.length > 1 && !retenues.some(([u]) => u === accueil.url)) retenues.unshift([accueil.url, 'agenda'])
+  const aLire = [[accueil.url, 'accueil'], ...retenues], lues = new Set()
+  for (let i = 0; i < aLire.length; i++) {
+    const [u, genre, rang = 1] = aLire[i]
+    if (lues.has(u + genre)) continue
+    lues.add(u + genre)
     if (!libre(u) || (genre === 'actu' && parApi)) continue
     try {
       const page = genre === 'accueil' ? accueil : (await attendre(700), await lire(u))
       if (!page.ok) continue
       const l = blocs(page.corps, page.url, genre === 'agenda')
+      if (genre === 'agenda') {
+        for (const e of declares(page.corps)) evt(e.titre, e.url || page.url, e.date, e.lieu, e.ville)
+        // La suite de la liste, tant qu'elle apporte des dates à venir.
+        if (rang < 5 && l.some((x) => (x.date.fin || x.date.debut) >= JOUR)) { const s = suivante(page.corps, page.url); if (s && !lues.has(s + genre)) aLire.splice(i + 1, 0, [s, genre, rang + 1]) }
+      }
       let n = 0
       for (const x of l) {
-        if (genre === 'agenda') { if (x.date.debut >= JOUR || x.date.fin >= JOUR) { evt(x.titre, x.url, x.date); n++ } }
+        if (genre === 'agenda') { if (x.date.debut >= JOUR || x.date.fin >= JOUR) { evt(x.titre, x.url, x.date, '', x.texte); n++ } }
         else if (genre === 'actu') {
           // Sans date, on n'accepte qu'un article rangé sous la page d'actualités : le reste est le menu du site.
           const racine = new URL(page.url).pathname.replace(/\/$|\.html?$/, ''), chemin = new URL(x.url).pathname
@@ -158,11 +215,20 @@ async function commune(c, ancien) {
           if (!date && !(racine.length > 1 && chemin.startsWith(racine) && chemin.length > racine.length + 1) && !/actualit|\/actus?\/|\/news\/|\/nw\//.test(chemin)) continue
           actu(x.titre, x.url, date && date.debut <= JOUR && !date.fin ? date.debut : undefined); n++ }
         // Page d'accueil : on n'en retient que les annonces datées dans le futur qui sont clairement des événements.
-        else if (x.date && x.date.debut >= JOUR && x.date.debut <= plus(JOUR, 200) && estEvenement(x.titre)) { evt(x.titre, x.url, x.date); n++ }
+        else if (x.date && x.date.debut >= JOUR && x.date.debut <= plus(JOUR, 200) && estEvenement(x.titre)) { evt(x.titre, x.url, x.date, '', x.texte); n++ }
       }
       notes.push(`${genre} ${n}/${l.length}`)
     } catch (e) { notes.push(`${genre} ${e.name}`) }
   }
+  // Site d'un territoire : la commune est cherchée dans la page de l'annonce. Introuvable, l'annonce est écartée.
+  let perdus = 0
+  for (const [i, k] of sansLieu.entries()) {
+    const e = evts.get(k), garde = i < 60 && new URL(e.u).origin === org && libre(e.u)
+    let v = null
+    if (garde) try { await attendre(400); const p = await lire(e.u); if (p.ok) v = lieuDePage(p.corps) } catch { /* page injoignable */ }
+    if (v) e.c = v.code; else { evts.delete(k); perdus++ }
+  }
+  if (perdus) notes.push(`sans commune ${perdus}`)
   // Une actualité sans date garde le jour où on l'a vue pour la première fois.
   const avant = new Map((ancien?.actus ?? []).map((x) => [x.u, x]))
   const l = [...actus.values()].map((x) => { const v = avant.get(x.u); return x.d ? x : { ...x, v: v?.v ?? (ancien?.actus ? JOUR : '') } })
@@ -184,8 +250,26 @@ for (const c of communes) {
   const r = res[c.code] ?? { ok: false, note: 'déjà lue aujourd’hui' }, v = ancien.communes[c.code]
   // Site en panne aujourd'hui : on garde la dernière lecture.
   sortie[c.code] = r.ok ? { lu: JOUR, actus: r.actus } : { lu: v?.lu ?? '', actus: v?.actus ?? [] }
-  evenements.push(...(r.ok ? r.evts : ancien.evenements.filter((e) => e.s === 'site' && e.c === c.code && (e.f || e.d) >= JOUR)))
+  evenements.push(...(r.ok ? r.evts : ancien.evenements.filter((e) => e.s === 'site' && !e.x && e.c === c.code && (e.f || e.d) >= JOUR)))
   console.log(`@ ${c.nom} : ${r.ok ? `${r.actus.length} actus, ${r.evts.length} événements` : faites.has(c.code) ? 'à jour' : 'ECHEC'} [${r.note}]`)
+}
+
+/* Salles, musées, médiathèques, offices de tourisme, intercommunalités */
+const hote = (u) => new URL(u).hostname.replace(/^www\./, '')
+const agendas = {}, extras = [], AGENDAS = existsSync('sources/agendas.json') ? lireJson('sources/agendas.json') : []
+{
+  const l = [...AGENDAS]
+  await Promise.all(Array.from({ length: 24 }, async () => {
+    for (let x; (x = l.shift()); ) {
+      const h = hote(x.u), vu = ancien.agendas?.[h], garder = () => ancien.evenements.filter((e) => e.x === h && (e.f || e.d) >= JOUR)
+      if (vu === JOUR && ancien.date === JOUR && !process.argv.includes('--agendas')) { agendas[h] = vu; extras.push(...garder()); continue }
+      const r = await commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t }).catch((e) => ({ ok: false, note: e.message }))
+      agendas[h] = r.ok ? JOUR : vu ?? ''
+      extras.push(...(r.ok ? r.evts.map((e) => ({ ...e, ...(e.c === x.c && !x.t && { p: x.p }), x: h })) : garder()))
+      console.log(`@+ ${h} (${x.n}) : ${r.ok ? r.evts.length + ' événements' : 'ECHEC'} [${r.note}]`)
+    }
+  }))
+  console.log('@ Autres agendas', AGENDAS.length, 'sites,', extras.length, 'événements')
 }
 
 /* OpenAgenda */
@@ -262,14 +346,19 @@ try {
 const BANALS = /^(spectacle|concert|theatre|exposition|visite|guidee|atelier|conference|festival|soiree|marche|grande?|petite?|annee|nouvel|salle|enfants?|famille|jeunes?|musique|musical|danse|chartres|chateaudun|versailles|dreux|rambouillet|pour|dans|avec|janvier|fevrier|mars|avril|juin|juillet|aout|septembre|octobre|novembre|decembre)$/
 const rares = (t) => new Set(norme(t).split(/[^a-z0-9]+/).filter((m) => m.length > 3 && !BANALS.test(m)))
 const parJour = new Map(); for (const e of evenements) { const k = e.d + (e.c || norme(e.v ?? '')); if (!parJour.has(k)) parJour.set(k, []); parJour.get(k).push(rares(e.t)) }
-let doublons = 0
-for (const e of dt) {
+let doublons = 0, ajoutes = 0
+const inscrire = (e) => {
   const k = cle(e), m = rares(e.t), memes = (parJour.get(e.d + (e.c || norme(e.v ?? ''))) ?? []).some((x) => { const n = [...m].filter((y) => x.has(y)).length; return n >= 2 || (n === 1 && Math.min(m.size, x.size) === 1) })
-  if (pris.has(k) || memes) doublons++; else { pris.add(k); evenements.push(e) }
+  if (pris.has(k) || memes) { doublons++; return false }
+  pris.add(k); evenements.push(e); parJour.set(e.d + (e.c || norme(e.v ?? '')), [...(parJour.get(e.d + (e.c || norme(e.v ?? ''))) ?? []), m]); return true
 }
+// Les salles d'abord : leur page est la plus juste. Puis les sites de territoire.
+for (const e of extras.sort((a, b) => !!b.p - !!a.p)) if (inscrire(e)) ajoutes++
+console.log('@ Autres agendas ajoutés', ajoutes, 'en double', doublons); doublons = 0
+for (const e of dt) inscrire(e)
 console.log('@ DATAtourisme en double', doublons)
 evenements.sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t))
-writeFileSync(FICHIER, JSON.stringify({ date: JOUR, communes: sortie, evenements })) // état complet, lu aussi par les anciennes versions de l'appli
+writeFileSync(FICHIER, JSON.stringify({ date: JOUR, communes: sortie, agendas, evenements })) // état complet, lu aussi par les anciennes versions de l'appli
 
 /* Découpage pour l'appli : actualités par commune, événements par zone */
 const parCode = new Map(communes.map((c) => [c.code, c]))
