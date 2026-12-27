@@ -4,7 +4,6 @@ on:
     # L'Assurance maladie publie dans la nuit du dimanche au lundi.
     - cron: '17 3 * * 2'
   workflow_dispatch:
-  push: { branches: [sante] } # essai
 permissions:
   contents: write
 concurrency: sante
