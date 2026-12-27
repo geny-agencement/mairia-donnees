@@ -1,0 +1,4789 @@
+{
+ "28151": {
+  "nom": "Fessanvilliers-Mattanvilliers",
+  "source": {
+   "n": "Agglo du Pays de Dreux",
+   "u": "https://www.dreux-agglomeration.fr/au-quotidien/gerer-les-dechets/collectes-des-dechets-et-consignes-de-tri/"
+  },
+  "lignes": [],
+  "tel": "02 37 48 40 48",
+  "email": "mairie.fessanvilliers@gmail.com",
+  "site": "",
+  "horaires": [
+   "Mercredi 9h à 12h"
+  ],
+  "maire": "Eric Depuydt",
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "28082": {
+  "nom": "Charpont",
+  "source": {
+   "n": "Agglo du Pays de Dreux",
+   "u": "https://www.dreux-agglomeration.fr/au-quotidien/gerer-les-dechets/collectes-des-dechets-et-consignes-de-tri/"
+  },
+  "lignes": [],
+  "tel": "02 37 43 71 81",
+  "email": "mairie-charpont@wanadoo.fr",
+  "site": "https://www.mairiedecharpont.fr/",
+  "horaires": [
+   "Mardi 16h à 18h",
+   "Jeudi 9h à 12h",
+   "Vendredi 16h à 18h",
+   "Samedi 9h à 12h (Accueil ouvert uniquement le 1er samedi du mois)"
+  ],
+  "maire": "Patrick Houvet",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": false,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 22,
+  "casses": []
+ },
+ "78605": {
+  "nom": "Tacoignières",
+  "source": {
+   "n": "Communauté de communes du Pays Houdanais",
+   "u": "https://www.cc-payshoudanais.fr/gerer-le-quotidien/dechets/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-01",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-25"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-01",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-25"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "docs": [
+   "https://www.cc-payshoudanais.fr/wp-content/uploads/2026/03/Calendrier-de-collecte-2026-MAJ-fev-26.pdf"
+  ],
+  "tel": "01 34 87 22 24",
+  "email": "contact@mairietacoignieres.fr",
+  "site": "https://www.mairie-tacoignieres.fr/",
+  "horaires": [
+   "Lundi 9h à 12h, 14h à 17h30",
+   "Mardi 9h à 12h, 14h à 18h30",
+   "Mercredi 9h à 12h",
+   "Jeudi 9h à 12h, 14h à 17h30",
+   "Vendredi 9h à 12h, 14h à 17h30",
+   "Samedi 9h à 12h"
+  ],
+  "maire": "Thierry Levacher",
+  "siteStatut": "<urlopen error [Errno -2] Name or service not known>",
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole primaire Les Hirondelles",
+    "0134872744"
+   ]
+  ],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "78034": {
+  "nom": "Auteuil",
+  "source": {
+   "n": "Communauté de communes Cœur d'Yvelines",
+   "u": "https://www.coeur-yvelines.fr/environnement/calendriers-de-collecte-des-dechets/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-21",
+     "2026-12-28"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "texte": " Déchets ménagers Toute l'année [L] M M J V S D Déchets ménagers : restes de repas, couches culottes, litières, vaisselles cassées, cassettes vhs, … Déchets végétaux Tous les jeudis du 2 avril au 10 décembre L M M [J] V S D Gazon, feuilles, fleurs coupées, élagage en fagots (branches de moins d’ 1,5 m de long et diamètre inférieur à 5 cm) Passage des déchets végétaux en juillet et août : 16 et 30 juillet + 13 et 27 août Emballages et papiers Toute l'année L M M [J] V S D TOUS les emballages ménagers : en métal, en carton ou en plastiques et les papiers Encombrants Prise de rendez-vous en ligne sur votre espace dédié [L] [M] [M] [J] [V] S D Objets volumineux des ménages : matelas, meubles, moquette, plâtre, laine de verre. Calendrier 2026 Communauté de commu",
+  "tel": "01 34 87 43 15",
+  "email": "mairie@auteuil-le-roi.fr",
+  "site": "https://www.auteuil-le-roi.fr/",
+  "horaires": [
+   "Mardi 16h à 19h",
+   "Jeudi 14h à 17h"
+  ],
+  "maire": "Patrick Joniec",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole primaire Sully",
+    "0130885219"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École primaire Sully",
+    "01 30 88 52 19"
+   ]
+  ],
+  "liens": 34,
+  "casses": [
+   "https://www.auteuil-le-roi.fr/wp-content/uploads/2020/04/guide_du_mariage.pdf HTTP Error 404: Not Found"
+  ]
+ },
+ "28144": {
+  "nom": "Les Étilleux",
+  "source": {
+   "n": "SICTOM de Nogent-le-Rotrou",
+   "u": "https://www.sictom-nogentlerotrou.fr/les-collectes-ordures-menageres/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2028-02-04",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2027-01-02",
+     "2027-01-08",
+     "2027-01-22",
+     "2027-02-05",
+     "2027-02-19",
+     "2027-03-05",
+     "2027-03-19",
+     "2027-04-03",
+     "2027-04-16",
+     "2027-04-30",
+     "2027-05-14",
+     "2027-05-28",
+     "2027-06-11",
+     "2027-06-25",
+     "2027-07-09",
+     "2027-07-23",
+     "2027-08-06",
+     "2027-08-20",
+     "2027-09-03",
+     "2027-09-17",
+     "2027-10-01",
+     "2027-10-15",
+     "2027-10-29",
+     "2027-11-13",
+     "2027-11-26",
+     "2027-12-10",
+     "2027-12-24",
+     "2028-01-07",
+     "2028-01-21"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2028-02-11",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-26",
+     "2027-01-15",
+     "2027-01-29",
+     "2027-02-12",
+     "2027-02-26",
+     "2027-03-12",
+     "2027-03-26",
+     "2027-04-09",
+     "2027-04-23",
+     "2027-05-08",
+     "2027-05-22",
+     "2027-06-04",
+     "2027-06-18",
+     "2027-07-02",
+     "2027-07-17",
+     "2027-07-30",
+     "2027-08-13",
+     "2027-08-27",
+     "2027-09-10",
+     "2027-09-24",
+     "2027-10-08",
+     "2027-10-22",
+     "2027-11-06",
+     "2027-11-19",
+     "2027-12-03",
+     "2027-12-17",
+     "2027-12-31",
+     "2028-01-14",
+     "2028-01-28"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "texte": {
+   "ordures": [],
+   "jaune": []
+  },
+  "tel": "02 37 29 12 02",
+  "email": "mairie.lesetilleux@wanadoo.fr",
+  "site": "",
+  "horaires": [
+   "Lundi 14h à 18h",
+   "Jeudi 10h à 12h, 14h à 18h"
+  ],
+  "maire": "Rudy Buard",
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "28269": {
+  "nom": "Morancez",
+  "source": {
+   "n": "Chartres Métropole",
+   "u": "https://www.chartres-metropole.fr/dechets/collectes"
+  },
+  "lignes": [],
+  "tel": "02 37 28 49 71",
+  "email": "mairie@morancez.fr",
+  "site": "https://morancez.fr/",
+  "horaires": [
+   "Lundi 9h à 12h",
+   "Mardi 9h à 12h, 16h30 à 18h30",
+   "Mercredi 9h à 12h",
+   "Jeudi 9h à 12h, 16h30 à 18h30",
+   "Vendredi 9h à 12h, 13h30 à 16h"
+  ],
+  "maire": "Gérard Besnard",
+  "siteStatut": "<urlopen error timed out>",
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole primaire Eugène Delacroix",
+    "0237287926"
+   ],
+   [
+    "Médico-social",
+    "ITEP de Morancez",
+    "0234400100"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École primaire Eugène Delacroix",
+    "02 37 28 79 26"
+   ]
+  ],
+  "liens": 0,
+  "casses": []
+ },
+ "28336": {
+  "nom": "Saint-Éman",
+  "source": {
+   "n": "SICTOM Brou, Bonneval, Illiers-Combray",
+   "u": "https://sictombbi.fr/"
+  },
+  "lignes": [],
+  "tel": "02 37 24 13 67",
+  "email": "mairiesteman28@orange.fr",
+  "site": "",
+  "horaires": [
+   "Lundi 13h à 17h"
+  ],
+  "maire": "Sylvia Pré",
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "78162": {
+  "nom": "Choisel",
+  "source": {
+   "n": "SICTOM Sud Yvelines",
+   "u": "https://www.sictomsudyvelines.fr/date-des-collectes/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-04",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-21"
+    ],
+    "confirmeJusque": "2026-12-31",
+    "note": "Couvercle bleu ou jaune"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-06",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2026-12-30"
+    ],
+    "confirmeJusque": "2026-12-31",
+    "note": "Couvercle vert ou gris"
+   },
+   {
+    "id": "verre2",
+    "type": "verre",
+    "secteur": "",
+    "debut": "2027-01-25",
+    "intervalle": 42,
+    "exceptions": {},
+    "dates": [],
+    "confirmeJusque": "2026-12-31",
+    "note": "Couvercle vert, marqué recyclage"
+   }
+  ],
+  "docs": [
+   "https://www.sictomsudyvelines.fr/wp-content/uploads/2025/12/Choisel.pdf"
+  ],
+  "tel": "01 30 52 42 15",
+  "email": "mairie.choisel@wanadoo.fr",
+  "site": "https://www.choisel.fr/",
+  "horaires": [
+   "Lundi 14h à 19h",
+   "Mardi 14h à 19h",
+   "Mercredi 14h à 17h",
+   "Jeudi 14h à 19h",
+   "Vendredi 14h à 19h"
+  ],
+  "maire": "Stéphanie Varin Gahren",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 16,
+  "casses": [
+   "https://www.chevreuse.fr/images/1-Menu/enfance_et_jeunesse/petite_enfance_/assistantes-maternelles_2026.pdf [Errno 104] Connection reset by peer"
+  ]
+ },
+ "28302": {
+  "nom": "Pontgouin",
+  "source": {
+   "n": "SIRTOM de Courville-sur-Eure",
+   "u": "https://www.sirtom-courville.fr/mes-dechets/jours-de-collecte/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2028-01-03",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-18",
+     "2027-02-01",
+     "2027-02-15",
+     "2027-03-01",
+     "2027-03-15",
+     "2027-03-30",
+     "2027-04-12",
+     "2027-04-26",
+     "2027-05-10",
+     "2027-05-24",
+     "2027-06-07",
+     "2027-06-21",
+     "2027-07-05",
+     "2027-07-19",
+     "2027-08-02",
+     "2027-08-16",
+     "2027-08-30",
+     "2027-09-13",
+     "2027-09-27",
+     "2027-10-11",
+     "2027-10-25",
+     "2027-11-08",
+     "2027-11-22",
+     "2027-12-06",
+     "2027-12-20"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-30",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-18",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-02",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   }
+  ],
+  "docs": [
+   "https://www.sirtom-courville.fr/wp-content/uploads/2026/11/Pontgouin_2027.pdf"
+  ],
+  "tel": "02 37 37 40 19",
+  "email": "mairie.pontgouin@wanadoo.fr",
+  "site": "https://mairie-pontgouin.fr",
+  "horaires": [
+   "Lundi 9h à 12h, 14h à 17h",
+   "Mardi 9h à 12h, 14h à 17h",
+   "Jeudi 9h à 12h, 14h à 17h",
+   "Vendredi 9h à 12h, 14h à 18h30"
+  ],
+  "maire": "Sylvie Zwiebel",
+  "siteStatut": "<urlopen error timed out>",
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Colombes et Colibris",
+    "0638030346"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire",
+    "0237374450"
+   ],
+   [
+    "Ecole",
+    "école élémentaire privée hors contrat Colombes et Colibris",
+    "0638030346"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "Colombes et Colibris",
+    "06 38 03 03 46"
+   ]
+  ],
+  "liens": 0,
+  "casses": []
+ },
+ "28113": {
+  "nom": "Coulombs",
+  "source": {
+   "n": "Communauté de communes des Portes Euréliennes",
+   "u": "https://www.porteseureliennesidf.fr/pages/collecte-et-valorisation-des-dechets"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-12",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-29"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-05",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-22",
+     "2026-12-29"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "docs": [
+   "https://www.porteseureliennesidf.fr/Medias/service_collecte/2026/coulombs_lormaye.pdf"
+  ],
+  "tel": "02 37 51 40 27",
+  "email": "mairiecoulombs28@wanadoo.fr",
+  "site": "http://www.mairie-coulombs-28.fr",
+  "horaires": [
+   "Lundi 13h30 à 16h",
+   "Mercredi 13h30 à 16h",
+   "Vendredi 13h30 à 17h"
+  ],
+  "maire": "Jean-Noël Marie",
+  "siteStatut": "<urlopen error timed out>",
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole maternelle Maurice Glédel",
+    "0237513965"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire  Gérard Thireau",
+    "0237513907"
+   ]
+  ],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "28283": {
+  "nom": "Nottonville",
+  "source": {
+   "n": "SICTOM de Châteaudun",
+   "u": "https://sictom-chateaudun.com/calendrier-de-collecte"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-14",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-24"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "docs": [
+   "https://sictom-chateaudun.com/component/phocadownload/category/1-calendrier?download=38:calendrier-nottonville"
+  ],
+  "tel": "02 37 96 91 77",
+  "email": "mairie.nottonville@orange.fr",
+  "site": "",
+  "horaires": [
+   "Mercredi 17h à 19h",
+   "Vendredi 10h à 11h30"
+  ],
+  "maire": "Mathilde Weill",
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "28371": {
+  "nom": "Saussay",
+  "source": {
+   "n": "Agglo du Pays de Dreux",
+   "u": "https://www.dreux-agglomeration.fr/au-quotidien/gerer-les-dechets/collectes-des-dechets-et-consignes-de-tri/"
+  },
+  "lignes": [],
+  "tel": "02 37 41 91 82",
+  "email": "communedesaussay@orange.fr",
+  "site": "https://www.saussay.fr/",
+  "horaires": [
+   "Mardi 16h à 19h",
+   "Jeudi 16h à 19h",
+   "Vendredi 8h30 à 11h30",
+   "Samedi 8h30 à 11h30"
+  ],
+  "maire": "Martine le Bris",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole maternelle",
+    "0237419350"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École maternelle",
+    "02 37 41 93 50"
+   ],
+   [
+    "Ecole",
+    "École maternelle",
+    "02 37 41 93 50"
+   ]
+  ],
+  "liens": 22,
+  "casses": []
+ },
+ "78126": {
+  "nom": "La Celle-Saint-Cloud",
+  "source": {
+   "n": "Versailles Grand Parc",
+   "u": "https://www.versaillesgrandparc.fr/169/au-quotidien-services-et-vie-pratique/gestion-des-dechets-collecte-tri-et-valorisation.htm"
+  },
+  "lignes": [],
+  "tel": "01 30 78 10 00",
+  "email": "elus@ville-lacellesaintcloud.fr",
+  "site": "https://lacellesaintcloud.fr/",
+  "horaires": [
+   "Lundi 8h30 à 12h30, 14h à 17h",
+   "Mardi 8h30 à 12h30, 14h à 17h",
+   "Mercredi 8h30 à 12h30, 14h à 17h",
+   "Jeudi 8h30 à 12h30, 14h à 17h",
+   "Vendredi 8h30 à 12h30, 14h à 17h",
+   "Samedi 9h à 12h (accueil ouvert uniquement pour l'état-civil)"
+  ],
+  "maire": "Richard Lejeune",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Collège",
+    "Collège Pasteur",
+    "01 39 69 47 27"
+   ],
+   [
+    "Collège",
+    "Collège Victor Hugo",
+    "01 30 78 24 90"
+   ],
+   [
+    "Collège",
+    "Ecole secondaire privée Alef Beth Chaoul",
+    "0686564286"
+   ],
+   [
+    "Collège",
+    "Ecole secondaire privée La Jonchère",
+    "0181931092"
+   ],
+   [
+    "Collège",
+    "Ecole secondaire privée La Jonchère EIB Campus",
+    "0161303019"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Henri Dunant",
+    "0130783202"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Jules Ferry",
+    "0130821792"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Louis Pasteur",
+    "0130782394"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Morel de Vinde",
+    "0130781591"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Pierre et Marie Curie",
+    "0130821992"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire privée Alef Beth Chaoul",
+    ""
+   ],
+   [
+    "Ecole",
+    "Ecole primaire privée Sainte Marie",
+    "0139180331"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Henry Dunant",
+    "0130783201"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Jules Ferry",
+    "0130821791"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Louis Pasteur",
+    "0130782392"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Morel de Vinde",
+    "0130781592"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Pierre et Marie Curie",
+    "0130821991"
+   ],
+   [
+    "Lycée",
+    "Lycée général et technologique privé La Jonchère",
+    "0181931092"
+   ],
+   [
+    "Lycée",
+    "Lycée polyvalent Pierre Corneille",
+    "01 39 69 40 03"
+   ],
+   [
+    "Lycée",
+    "Lycée professionnel Lucien René Duchesne",
+    "01 30 08 10 60"
+   ],
+   [
+    "Lycée",
+    "Section d'enseignement professionnel du Lycée polyvalent Corneille, lycée des métiers de la vente et  des services aux entreprises",
+    "0130782080"
+   ],
+   [
+    "Médico-social",
+    "Institut médico éducatif Le pré d'Orient",
+    "0130822549"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Collège",
+    "Collège Pasteur",
+    "01 39 69 47 27"
+   ],
+   [
+    "Collège",
+    "Collège Victor Hugo",
+    "01 30 78 24 90"
+   ],
+   [
+    "Collège",
+    "Collège Victor Hugo",
+    "01 30 78 24 90"
+   ],
+   [
+    "Collège",
+    "École secondaire privée Alef Beth Chaoul",
+    "06 86 56 42 86"
+   ],
+   [
+    "Collège",
+    "École secondaire privée La Jonchère",
+    "01 81 93 10 92"
+   ],
+   [
+    "Collège",
+    "École secondaire privée La Jonchère EIB Campus",
+    "01 61 30 30 19"
+   ],
+   [
+    "Ecole",
+    "École maternelle Henri Dunant",
+    "01 30 78 32 02"
+   ],
+   [
+    "Ecole",
+    "École maternelle Henri Dunant",
+    "01 30 78 32 02"
+   ],
+   [
+    "Ecole",
+    "École maternelle Jules Ferry",
+    "01 30 82 17 92"
+   ],
+   [
+    "Ecole",
+    "École maternelle Louis Pasteur",
+    "01 30 78 23 94"
+   ],
+   [
+    "Ecole",
+    "École maternelle Morel de Vinde",
+    "01 30 78 15 91"
+   ],
+   [
+    "Ecole",
+    "École maternelle Pierre et Marie Curie",
+    "01 30 82 19 92"
+   ],
+   [
+    "Ecole",
+    "École primaire privée Alef Beth Chaoul",
+    ""
+   ],
+   [
+    "Ecole",
+    "École élémentaire Henry Dunant",
+    "01 30 78 32 01"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Louis Pasteur",
+    "01 30 78 23 92"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Morel de Vinde",
+    "01 30 78 15 92"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Pierre et Marie Curie",
+    "01 30 82 19 91"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Pierre et Marie Curie",
+    "01 30 82 19 91"
+   ],
+   [
+    "Lycée",
+    "Lycée général et technologique privé La Jonchère",
+    "01 81 93 10 92"
+   ],
+   [
+    "Lycée",
+    "Lycée polyvalent Pierre Corneille",
+    "01 39 69 40 03"
+   ],
+   [
+    "Lycée",
+    "Lycée polyvalent Pierre Corneille",
+    "01 39 69 40 03"
+   ],
+   [
+    "Lycée",
+    "Lycée professionnel Lucien René Duchesne",
+    "01 30 08 10 60"
+   ],
+   [
+    "Lycée",
+    "Lycée professionnel Lucien René Duchesne",
+    "01 30 08 10 60"
+   ],
+   [
+    "Lycée",
+    "Section d'enseignement professionnel du Lycée polyvalent Corneille,…",
+    "01 30 78 20 80"
+   ]
+  ],
+  "liens": 25,
+  "casses": []
+ },
+ "28274": {
+  "nom": "Moutiers-en-Beauce",
+  "source": null,
+  "lignes": [],
+  "tel": "02 37 22 12 36",
+  "email": "moutiersenbeauce@orange.fr",
+  "site": "",
+  "horaires": [
+   "Mercredi 10h à 12h15",
+   "Vendredi 16h à 18h"
+  ],
+  "maire": "Marie-Hélène Ricois",
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "78490": {
+  "nom": "Plaisir",
+  "source": {
+   "n": "Saint-Quentin-en-Yvelines",
+   "u": "https://saint-quentin-en-yvelines.fr/wp-content/uploads/2026/12/PLA-calendrier-collecte-2027.pdf"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "Pavillon",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "Pavillon",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux2",
+    "type": "vegetaux",
+    "secteur": "Pavillon",
+    "debut": "2027-01-07",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "vegetaux3",
+    "type": "vegetaux",
+    "secteur": "Pavillon",
+    "debut": "2027-11-25",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-04-01",
+     "2027-04-15",
+     "2027-04-29",
+     "2027-05-13",
+     "2027-05-27",
+     "2027-06-10",
+     "2027-06-24",
+     "2027-07-08",
+     "2027-07-22",
+     "2027-08-05",
+     "2027-08-19",
+     "2027-09-02",
+     "2027-09-16",
+     "2027-09-30",
+     "2027-10-14",
+     "2027-10-28",
+     "2027-11-11",
+     "2027-11-25"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "encombrants4",
+    "type": "encombrants",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2027-12-07",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-02-02",
+     "2027-03-02",
+     "2027-04-06",
+     "2027-05-04",
+     "2027-06-01",
+     "2027-07-06",
+     "2027-08-03",
+     "2027-09-07",
+     "2027-10-05",
+     "2027-11-02",
+     "2027-12-07"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune5",
+    "type": "jaune",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures6",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures7",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2028-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-08",
+     "2027-01-15",
+     "2027-01-22",
+     "2027-01-29",
+     "2027-02-05",
+     "2027-02-12",
+     "2027-02-19",
+     "2027-02-26",
+     "2027-03-05",
+     "2027-03-12",
+     "2027-03-19",
+     "2027-03-26",
+     "2027-04-02",
+     "2027-04-09",
+     "2027-04-16",
+     "2027-04-23",
+     "2027-04-30",
+     "2027-05-07",
+     "2027-05-14",
+     "2027-05-21",
+     "2027-05-28",
+     "2027-06-04",
+     "2027-06-11",
+     "2027-06-18",
+     "2027-06-25",
+     "2027-07-02",
+     "2027-07-09",
+     "2027-07-16",
+     "2027-07-23",
+     "2027-07-30",
+     "2027-08-06",
+     "2027-08-13",
+     "2027-08-20",
+     "2027-08-27",
+     "2027-09-03",
+     "2027-09-10",
+     "2027-09-17",
+     "2027-09-24",
+     "2027-10-01",
+     "2027-10-08",
+     "2027-10-15",
+     "2027-10-22",
+     "2027-10-29",
+     "2027-11-05",
+     "2027-11-12",
+     "2027-11-19",
+     "2027-11-26",
+     "2027-12-03",
+     "2027-12-10",
+     "2027-12-17",
+     "2027-12-24",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux8",
+    "type": "vegetaux",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2027-01-07",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "encombrants9",
+    "type": "encombrants",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2027-12-14",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-12",
+     "2027-02-09",
+     "2027-03-09",
+     "2027-04-13",
+     "2027-05-11",
+     "2027-06-08",
+     "2027-07-13",
+     "2027-08-10",
+     "2027-09-14",
+     "2027-10-12",
+     "2027-11-09",
+     "2027-12-14"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune10",
+    "type": "jaune",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures11",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures12",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2028-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-08",
+     "2027-01-15",
+     "2027-01-22",
+     "2027-01-29",
+     "2027-02-05",
+     "2027-02-12",
+     "2027-02-19",
+     "2027-02-26",
+     "2027-03-05",
+     "2027-03-12",
+     "2027-03-19",
+     "2027-03-26",
+     "2027-04-02",
+     "2027-04-09",
+     "2027-04-16",
+     "2027-04-23",
+     "2027-04-30",
+     "2027-05-07",
+     "2027-05-14",
+     "2027-05-21",
+     "2027-05-28",
+     "2027-06-04",
+     "2027-06-11",
+     "2027-06-18",
+     "2027-06-25",
+     "2027-07-02",
+     "2027-07-09",
+     "2027-07-16",
+     "2027-07-23",
+     "2027-07-30",
+     "2027-08-06",
+     "2027-08-13",
+     "2027-08-20",
+     "2027-08-27",
+     "2027-09-03",
+     "2027-09-10",
+     "2027-09-17",
+     "2027-09-24",
+     "2027-10-01",
+     "2027-10-08",
+     "2027-10-15",
+     "2027-10-22",
+     "2027-10-29",
+     "2027-11-05",
+     "2027-11-12",
+     "2027-11-19",
+     "2027-11-26",
+     "2027-12-03",
+     "2027-12-10",
+     "2027-12-17",
+     "2027-12-24",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux13",
+    "type": "vegetaux",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2027-01-07",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "jaune14",
+    "type": "jaune",
+    "secteur": "Quartier du Valibout",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures15",
+    "type": "ordures",
+    "secteur": "Quartier du Valibout",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures16",
+    "type": "ordures",
+    "secteur": "Quartier du Valibout",
+    "debut": "2028-01-05",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-04",
+     "2027-01-06",
+     "2027-01-13",
+     "2027-01-20",
+     "2027-01-27",
+     "2027-02-03",
+     "2027-02-10",
+     "2027-02-17",
+     "2027-02-24",
+     "2027-03-03",
+     "2027-03-10",
+     "2027-03-17",
+     "2027-03-24",
+     "2027-03-31",
+     "2027-04-07",
+     "2027-04-14",
+     "2027-04-21",
+     "2027-04-28",
+     "2027-05-05",
+     "2027-05-12",
+     "2027-05-19",
+     "2027-05-26",
+     "2027-06-02",
+     "2027-06-09",
+     "2027-06-16",
+     "2027-06-23",
+     "2027-06-30",
+     "2027-07-07",
+     "2027-07-14",
+     "2027-07-21",
+     "2027-07-28",
+     "2027-08-04",
+     "2027-08-11",
+     "2027-08-18",
+     "2027-08-25",
+     "2027-09-01",
+     "2027-09-08",
+     "2027-09-15",
+     "2027-09-22",
+     "2027-09-29",
+     "2027-10-06",
+     "2027-10-13",
+     "2027-10-20",
+     "2027-10-27",
+     "2027-11-03",
+     "2027-11-10",
+     "2027-11-17",
+     "2027-11-24",
+     "2027-12-01",
+     "2027-12-08",
+     "2027-12-15",
+     "2027-12-22",
+     "2027-12-29"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures17",
+    "type": "ordures",
+    "secteur": "Quartier du Valibout",
+    "debut": "2028-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-08",
+     "2027-01-15",
+     "2027-01-22",
+     "2027-01-29",
+     "2027-02-05",
+     "2027-02-12",
+     "2027-02-19",
+     "2027-02-26",
+     "2027-03-05",
+     "2027-03-12",
+     "2027-03-19",
+     "2027-03-26",
+     "2027-04-02",
+     "2027-04-09",
+     "2027-04-16",
+     "2027-04-23",
+     "2027-04-30",
+     "2027-05-07",
+     "2027-05-14",
+     "2027-05-21",
+     "2027-05-28",
+     "2027-06-04",
+     "2027-06-11",
+     "2027-06-18",
+     "2027-06-25",
+     "2027-07-02",
+     "2027-07-09",
+     "2027-07-16",
+     "2027-07-23",
+     "2027-07-30",
+     "2027-08-06",
+     "2027-08-13",
+     "2027-08-20",
+     "2027-08-27",
+     "2027-09-03",
+     "2027-09-10",
+     "2027-09-17",
+     "2027-09-24",
+     "2027-10-01",
+     "2027-10-08",
+     "2027-10-15",
+     "2027-10-22",
+     "2027-10-29",
+     "2027-11-05",
+     "2027-11-12",
+     "2027-11-19",
+     "2027-11-26",
+     "2027-12-03",
+     "2027-12-10",
+     "2027-12-17",
+     "2027-12-24",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux18",
+    "type": "vegetaux",
+    "secteur": "Quartier du Valibout",
+    "debut": "2027-01-07",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   }
+  ],
+  "tel": "01 30 79 62 00",
+  "email": "plaisiravotreecoute@ville-plaisir.fr",
+  "site": "http://www.ville-plaisir.fr",
+  "horaires": [
+   "Lundi 13h30 à 19h",
+   "Mardi 9h à 12h, 13h30 à 17h30",
+   "Mercredi 9h à 12h, 13h30 à 17h30",
+   "Jeudi 10h à 12h, 13h30 à 17h30",
+   "Vendredi 9h à 12h, 13h30 à 17h30",
+   "Samedi 9h à 11h45"
+  ],
+  "maire": "Sandrine Carneiro",
+  "siteStatut": "HTTP Error 418: ",
+  "ecolesOfficiel": [
+   [
+    "Collège",
+    "Collège Blaise Pascal",
+    "01 30 79 16 80"
+   ],
+   [
+    "Collège",
+    "Collège Guillaume Apollinaire",
+    "01 30 55 15 42"
+   ],
+   [
+    "Collège",
+    "Section d'enseignement général et professionnel adapté du Collège Blaise Pascal",
+    "0130791680"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Anna de Noailles",
+    "0611881883"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Charles Perrault",
+    "0618103364"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Danielle Casanova",
+    "0615055303"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Henri Wallon",
+    "0613309854"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Jacques Prévert",
+    "0646452180"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Jean de La Fontaine",
+    "0603651555"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Jules Verne",
+    "0625393447"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle La Boissière",
+    "0625395645"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Léon Frapie",
+    "0625395404"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Mozart",
+    "0609530105"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Saint Exupery",
+    "0130796366"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire Louis Pergaud",
+    "0613656374"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Alain Fournier",
+    "0611886537"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Albert Camus",
+    "0614705964"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Claude Debussy",
+    "0615055390"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire François Rabelais",
+    "0613606225"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Jacques Prévert",
+    "0615481354"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Jean Moulin",
+    "0777263227"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Jules Vallès",
+    "0777314002"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Marcel Jeantet",
+    "0777315310"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Mozart",
+    "0615561157"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Pierre Brossolette",
+    "0616719787"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Saint-Exupéry",
+    "0130796363"
+   ],
+   [
+    "Lycée",
+    "Lycée Jean Vilar",
+    "01 30 55 18 77"
+   ],
+   [
+    "Médico-social",
+    "Institut médico éducatif   l'Escabelle",
+    "0130791862"
+   ],
+   [
+    "Service Administratif",
+    "Circonscription d'inspection du 1er degré de Plaisir",
+    "0139236338"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Collège",
+    "Collège Blaise Pascal",
+    "01 30 79 16 80"
+   ],
+   [
+    "Collège",
+    "Collège Guillaume Apollinaire",
+    "01 30 55 15 42"
+   ],
+   [
+    "Collège",
+    "Collège Guillaume Apollinaire",
+    "01 30 55 15 42"
+   ],
+   [
+    "Collège",
+    "Section d'enseignement général et professionnel adapté du Collège…",
+    "01 30 79 16 80"
+   ],
+   [
+    "Ecole",
+    "École maternelle Charles Perrault",
+    "06 18 10 33 64"
+   ],
+   [
+    "Ecole",
+    "École maternelle Danielle Casanova",
+    "06 15 05 53 03"
+   ],
+   [
+    "Ecole",
+    "École maternelle Henri Wallon",
+    "06 13 30 98 54"
+   ],
+   [
+    "Ecole",
+    "École maternelle Henri Wallon",
+    "06 13 30 98 54"
+   ],
+   [
+    "Ecole",
+    "École maternelle Jean de La Fontaine",
+    "06 03 65 15 55"
+   ],
+   [
+    "Ecole",
+    "École maternelle La Boissière",
+    "06 25 39 56 45"
+   ],
+   [
+    "Ecole",
+    "École maternelle La Boissière",
+    "06 25 39 56 45"
+   ],
+   [
+    "Ecole",
+    "École maternelle Léon Frapie",
+    "06 25 39 54 04"
+   ],
+   [
+    "Ecole",
+    "École maternelle Mozart",
+    "06 09 53 01 05"
+   ],
+   [
+    "Ecole",
+    "École primaire Louis Pergaud",
+    "06 13 65 63 74"
+   ],
+   [
+    "Ecole",
+    "École primaire Louis Pergaud",
+    "06 13 65 63 74"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Alain Fournier",
+    "06 11 88 65 37"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Albert Camus",
+    "06 14 70 59 64"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Albert Camus",
+    "06 14 70 59 64"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Claude Debussy",
+    "06 15 05 53 90"
+   ],
+   [
+    "Ecole",
+    "École élémentaire François Rabelais",
+    "06 13 60 62 25"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Jules Vallès",
+    "07 77 31 40 02"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Marcel Jeantet",
+    "07 77 31 53 10"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Mozart",
+    "06 15 56 11 57"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Pierre Brossolette",
+    "06 16 71 97 87"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Pierre Brossolette",
+    "06 16 71 97 87"
+   ],
+   [
+    "Lycée",
+    "Lycée Jean Vilar",
+    "01 30 55 18 77"
+   ]
+  ],
+  "liens": 0,
+  "casses": []
+ },
+ "78089": {
+  "nom": "Bonnières-sur-Seine",
+  "source": {
+   "n": "Communauté de communes Les Portes de l'Île-de-France",
+   "u": "https://www.ccpif.fr/ccpif-calendrier-des-collectes/"
+  },
+  "lignes": [
+   {
+    "id": "encombrants0",
+    "type": "encombrants",
+    "secteur": "Secteur A",
+    "debut": "2027-03-29",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-03-29"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune1",
+    "type": "jaune",
+    "secteur": "Secteur A",
+    "debut": "2028-01-14",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-15",
+     "2027-01-29",
+     "2027-02-12",
+     "2027-02-26",
+     "2027-03-12",
+     "2027-03-26",
+     "2027-04-09",
+     "2027-04-23",
+     "2027-05-07",
+     "2027-05-21",
+     "2027-06-04",
+     "2027-06-18",
+     "2027-07-02",
+     "2027-07-16",
+     "2027-07-30",
+     "2027-08-13",
+     "2027-08-27",
+     "2027-09-10",
+     "2027-09-24",
+     "2027-10-08",
+     "2027-10-22",
+     "2027-11-05",
+     "2027-11-20",
+     "2027-12-03",
+     "2027-12-17",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures2",
+    "type": "ordures",
+    "secteur": "Secteur A",
+    "debut": "2028-01-06",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07",
+     "2027-01-14",
+     "2027-01-21",
+     "2027-01-28",
+     "2027-02-04",
+     "2027-02-11",
+     "2027-02-18",
+     "2027-02-25",
+     "2027-03-04",
+     "2027-03-11",
+     "2027-03-18",
+     "2027-03-25",
+     "2027-04-01",
+     "2027-04-08",
+     "2027-04-15",
+     "2027-04-22",
+     "2027-04-29",
+     "2027-05-06",
+     "2027-05-13",
+     "2027-05-20",
+     "2027-05-27",
+     "2027-06-03",
+     "2027-06-10",
+     "2027-06-17",
+     "2027-06-24",
+     "2027-07-01",
+     "2027-07-08",
+     "2027-07-15",
+     "2027-07-22",
+     "2027-07-29",
+     "2027-08-05",
+     "2027-08-12",
+     "2027-08-19",
+     "2027-08-26",
+     "2027-09-02",
+     "2027-09-09",
+     "2027-09-16",
+     "2027-09-23",
+     "2027-09-30",
+     "2027-10-07",
+     "2027-10-14",
+     "2027-10-21",
+     "2027-10-28",
+     "2027-11-04",
+     "2027-11-11",
+     "2027-11-18",
+     "2027-11-25",
+     "2027-12-02",
+     "2027-12-09",
+     "2027-12-16",
+     "2027-12-23",
+     "2027-12-30"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "encombrants3",
+    "type": "encombrants",
+    "secteur": "Secteur B",
+    "debut": "2027-03-30",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-03-30"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune4",
+    "type": "jaune",
+    "secteur": "Secteur B",
+    "debut": "2028-01-14",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-15",
+     "2027-01-29",
+     "2027-02-12",
+     "2027-02-26",
+     "2027-03-12",
+     "2027-03-26",
+     "2027-04-09",
+     "2027-04-23",
+     "2027-05-07",
+     "2027-05-21",
+     "2027-06-04",
+     "2027-06-18",
+     "2027-07-02",
+     "2027-07-16",
+     "2027-07-30",
+     "2027-08-13",
+     "2027-08-27",
+     "2027-09-10",
+     "2027-09-24",
+     "2027-10-08",
+     "2027-10-22",
+     "2027-11-05",
+     "2027-11-20",
+     "2027-12-03",
+     "2027-12-17",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures5",
+    "type": "ordures",
+    "secteur": "Secteur B",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   }
+  ],
+  "docs": [
+   "https://www.ccpif.fr/wp-content/uploads/2026/12/Calendrier-collectes-2027-bonniere-sur-seine.pdf"
+  ],
+  "tel": "01 30 98 98 50",
+  "email": "accueil@bonnieres-sur-seine.com",
+  "site": "https://www.bonnieres-sur-seine.fr/",
+  "horaires": [
+   "Lundi 8h30 à 12h, 13h à 17h",
+   "Mardi 8h30 à 12h, 13h à 17h",
+   "Mercredi 8h30 à 12h, 13h à 17h",
+   "Jeudi 8h30 à 12h, 13h à 17h",
+   "Vendredi 8h30 à 12h, 13h à 17h"
+  ],
+  "maire": "Cyril Samson",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Collège",
+    "Collège Marcel Pagnol",
+    "01 30 98 98 38"
+   ],
+   [
+    "Collège",
+    "Collège Saint-Louis",
+    "01 30 93 01 21"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle",
+    "0130930688"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire privée Saint Louis",
+    "0130930121"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Albert Anne",
+    "0130930111"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Collège",
+    "Collège Marcel Pagnol",
+    "01 30 98 98 38"
+   ],
+   [
+    "Collège",
+    "Collège Marcel Pagnol",
+    "01 30 98 98 38"
+   ],
+   [
+    "Collège",
+    "Collège Saint-Louis",
+    "01 30 93 01 21"
+   ],
+   [
+    "Ecole",
+    "École maternelle",
+    "01 30 93 06 88"
+   ],
+   [
+    "Ecole",
+    "École primaire privée Saint Louis",
+    "01 30 93 01 21"
+   ]
+  ],
+  "liens": 5,
+  "casses": []
+ },
+ "28136": {
+  "nom": "Écluzelles",
+  "source": {
+   "n": "Agglo du Pays de Dreux",
+   "u": "https://www.dreux-agglomeration.fr/au-quotidien/gerer-les-dechets/collectes-des-dechets-et-consignes-de-tri/"
+  },
+  "lignes": [],
+  "tel": "02 37 43 80 73",
+  "email": "mairie@ecluzelles.fr",
+  "site": "https://ecluzelles.fr/",
+  "horaires": [
+   "Jeudi 10h à 12h, 16h à 19h",
+   "Samedi 10h à 12h (Accueil ouvert uniquement un samedi sur deux)"
+  ],
+  "maire": "Eric Roussel",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 12,
+  "casses": []
+ },
+ "28313": {
+  "nom": "Réclainville",
+  "source": null,
+  "lignes": [],
+  "tel": "02 37 22 11 46",
+  "email": "mairiereclainville@hotmail.fr",
+  "site": "https://www.reclainville.fr/",
+  "horaires": [
+   "Vendredi 16h30 à 18h30"
+  ],
+  "maire": "Laëtitia Goimbault Varet",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": true,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 15,
+  "casses": []
+ },
+ "28236": {
+  "nom": "Arcisses",
+  "source": {
+   "n": "SICTOM de Nogent-le-Rotrou",
+   "u": "https://www.sictom-nogentlerotrou.fr/les-collectes-ordures-menageres/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "Brunelles",
+    "debut": "2028-02-09",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2027-01-13",
+     "2027-01-27",
+     "2027-02-10",
+     "2027-02-24",
+     "2027-03-10",
+     "2027-03-24",
+     "2027-04-07",
+     "2027-04-21",
+     "2027-05-05",
+     "2027-05-20",
+     "2027-06-02",
+     "2027-06-16",
+     "2027-06-30",
+     "2027-07-15",
+     "2027-07-28",
+     "2027-08-11",
+     "2027-08-25",
+     "2027-09-08",
+     "2027-09-22",
+     "2027-10-06",
+     "2027-10-20",
+     "2027-11-04",
+     "2027-11-17",
+     "2027-12-01",
+     "2027-12-15",
+     "2027-12-29",
+     "2028-01-12",
+     "2028-01-26"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "Brunelles",
+    "debut": "2028-02-02",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-30",
+     "2027-01-06",
+     "2027-01-20",
+     "2027-02-03",
+     "2027-02-17",
+     "2027-03-03",
+     "2027-03-17",
+     "2027-04-01",
+     "2027-04-14",
+     "2027-04-28",
+     "2027-05-12",
+     "2027-05-26",
+     "2027-06-09",
+     "2027-06-23",
+     "2027-07-07",
+     "2027-07-21",
+     "2027-08-04",
+     "2027-08-18",
+     "2027-09-01",
+     "2027-09-15",
+     "2027-09-29",
+     "2027-10-13",
+     "2027-10-27",
+     "2027-11-10",
+     "2027-11-24",
+     "2027-12-08",
+     "2027-12-22",
+     "2028-01-05",
+     "2028-01-19"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "jaune2",
+    "type": "jaune",
+    "secteur": "Coudreceau",
+    "debut": "2028-02-09",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2027-01-13",
+     "2027-01-27",
+     "2027-02-10",
+     "2027-02-24",
+     "2027-03-10",
+     "2027-03-24",
+     "2027-04-07",
+     "2027-04-21",
+     "2027-05-05",
+     "2027-05-20",
+     "2027-06-02",
+     "2027-06-16",
+     "2027-06-30",
+     "2027-07-15",
+     "2027-07-28",
+     "2027-08-11",
+     "2027-08-25",
+     "2027-09-08",
+     "2027-09-22",
+     "2027-10-06",
+     "2027-10-20",
+     "2027-11-04",
+     "2027-11-17",
+     "2027-12-01",
+     "2027-12-15",
+     "2027-12-29",
+     "2028-01-12",
+     "2028-01-26"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures3",
+    "type": "ordures",
+    "secteur": "Coudreceau",
+    "debut": "2028-02-02",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-30",
+     "2027-01-06",
+     "2027-01-20",
+     "2027-02-03",
+     "2027-02-17",
+     "2027-03-03",
+     "2027-03-17",
+     "2027-04-01",
+     "2027-04-14",
+     "2027-04-28",
+     "2027-05-12",
+     "2027-05-26",
+     "2027-06-09",
+     "2027-06-23",
+     "2027-07-07",
+     "2027-07-21",
+     "2027-08-04",
+     "2027-08-18",
+     "2027-09-01",
+     "2027-09-15",
+     "2027-09-29",
+     "2027-10-13",
+     "2027-10-27",
+     "2027-11-10",
+     "2027-11-24",
+     "2027-12-08",
+     "2027-12-22",
+     "2028-01-05",
+     "2028-01-19"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "jaune4",
+    "type": "jaune",
+    "secteur": "Margon zone urbaine",
+    "debut": "2028-02-02",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2026-12-30",
+     "2027-01-06",
+     "2027-01-13",
+     "2027-01-20",
+     "2027-01-27",
+     "2027-02-03",
+     "2027-02-10",
+     "2027-02-17",
+     "2027-02-24",
+     "2027-03-03",
+     "2027-03-10",
+     "2027-03-17",
+     "2027-03-24",
+     "2027-04-01",
+     "2027-04-07",
+     "2027-04-14",
+     "2027-04-21",
+     "2027-04-28",
+     "2027-05-05",
+     "2027-05-12",
+     "2027-05-20",
+     "2027-05-26",
+     "2027-06-02",
+     "2027-06-09",
+     "2027-06-16",
+     "2027-06-23",
+     "2027-06-30",
+     "2027-07-07",
+     "2027-07-15",
+     "2027-07-21",
+     "2027-07-28",
+     "2027-08-04",
+     "2027-08-11",
+     "2027-08-18",
+     "2027-08-25",
+     "2027-09-01",
+     "2027-09-08",
+     "2027-09-15",
+     "2027-09-22",
+     "2027-09-29",
+     "2027-10-06",
+     "2027-10-13",
+     "2027-10-20",
+     "2027-10-27",
+     "2027-11-04",
+     "2027-11-10",
+     "2027-11-17",
+     "2027-11-24",
+     "2027-12-01",
+     "2027-12-08",
+     "2027-12-15",
+     "2027-12-22",
+     "2027-12-29",
+     "2028-01-05",
+     "2028-01-12",
+     "2028-01-19",
+     "2028-01-26"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures5",
+    "type": "ordures",
+    "secteur": "Margon zone urbaine",
+    "debut": "2028-02-01",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-22",
+     "2026-12-29",
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-31",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-19",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-03",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28",
+     "2028-01-04",
+     "2028-01-11",
+     "2028-01-18",
+     "2028-01-25"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "jaune6",
+    "type": "jaune",
+    "secteur": "Margon campagne",
+    "debut": "2028-02-02",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-30",
+     "2027-01-06",
+     "2027-01-20",
+     "2027-02-03",
+     "2027-02-17",
+     "2027-03-03",
+     "2027-03-17",
+     "2027-04-01",
+     "2027-04-14",
+     "2027-04-28",
+     "2027-05-12",
+     "2027-05-26",
+     "2027-06-09",
+     "2027-06-23",
+     "2027-07-07",
+     "2027-07-21",
+     "2027-08-04",
+     "2027-08-18",
+     "2027-09-01",
+     "2027-09-15",
+     "2027-09-29",
+     "2027-10-13",
+     "2027-10-27",
+     "2027-11-10",
+     "2027-11-24",
+     "2027-12-08",
+     "2027-12-22",
+     "2028-01-05",
+     "2028-01-19"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures7",
+    "type": "ordures",
+    "secteur": "Margon campagne",
+    "debut": "2028-02-08",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-22",
+     "2027-01-12",
+     "2027-01-26",
+     "2027-02-09",
+     "2027-02-23",
+     "2027-03-09",
+     "2027-03-23",
+     "2027-04-06",
+     "2027-04-20",
+     "2027-05-04",
+     "2027-05-19",
+     "2027-06-01",
+     "2027-06-15",
+     "2027-06-29",
+     "2027-07-13",
+     "2027-07-27",
+     "2027-08-10",
+     "2027-08-24",
+     "2027-09-07",
+     "2027-09-21",
+     "2027-10-05",
+     "2027-10-19",
+     "2027-11-03",
+     "2027-11-16",
+     "2027-11-30",
+     "2027-12-14",
+     "2027-12-28",
+     "2028-01-11",
+     "2028-01-25"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "texte": {
+   "ordures": [
+    "Si vous bénéficiez d’1 collecte toutes les 2 semaines Si vous bénéficiez d'1 collecte par semaine (Nogent-le-Rotrou et Margon)",
+    "Brunelles (Arcisses) : mercredi semaine impaire",
+    "Coudreceau (Arcisses) : mercredi semaine impaire",
+    "Margon (Arcisses) zone urbaine : mardi",
+    "Margon (Arcisses) campagne : mardi semaine paire"
+   ],
+   "jaune": [
+    "Brunelles (Arcisses) : mercredi semaine paire",
+    "Coudreceau (Arcisses) : mercredi semaine paire",
+    "Margon (Arcisses) zone urbaine : mercredi",
+    "Margon (Arcisses) campagne : mercredi semaine impaire"
+   ]
+  },
+  "tel": "02 37 52 02 70",
+  "email": "mairie@arcisses.fr",
+  "site": "https://www.arcisses.fr/",
+  "horaires": [
+   "Lundi 9h30 à 12h30, 14h à 17h30",
+   "Mardi 9h30 à 12h30, 14h à 17h30",
+   "Mercredi 9h30 à 12h30, 14h à 17h30",
+   "Jeudi 9h30 à 12h30, 14h à 17h30",
+   "Vendredi 9h30 à 12h30, 14h à 17h30"
+  ],
+  "maire": "Stéphane Courpotin",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Coudreceau",
+    "0237292505"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire Robert Doisneau",
+    "0237524422"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire",
+    "0237812785"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "Coudreceau",
+    "02 37 29 25 05"
+   ],
+   [
+    "Ecole",
+    "École primaire Robert Doisneau",
+    "02 37 52 44 22"
+   ],
+   [
+    "Ecole",
+    "École élémentaire",
+    "02 37 81 27 85"
+   ],
+   [
+    "Ecole",
+    "École élémentaire",
+    "02 37 81 27 85"
+   ]
+  ],
+  "liens": 36,
+  "casses": []
+ },
+ "78164": {
+  "nom": "Clairefontaine-en-Yvelines",
+  "source": {
+   "n": "SICTOM Sud Yvelines",
+   "u": "https://www.sictomsudyvelines.fr/date-des-collectes/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-04",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-21"
+    ],
+    "confirmeJusque": "2026-12-31",
+    "note": "Couvercle bleu ou jaune"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-06",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2026-12-30"
+    ],
+    "confirmeJusque": "2026-12-31",
+    "note": "Couvercle vert ou gris"
+   },
+   {
+    "id": "verre2",
+    "type": "verre",
+    "secteur": "",
+    "debut": "2027-02-04",
+    "intervalle": 42,
+    "exceptions": {},
+    "dates": [
+     "2026-12-24"
+    ],
+    "confirmeJusque": "2026-12-31",
+    "note": "Couvercle vert, marqué recyclage"
+   }
+  ],
+  "docs": [
+   "https://www.sictomsudyvelines.fr/wp-content/uploads/2025/12/Clairefontaine-en-yvelines.pdf"
+  ],
+  "tel": "01 34 84 50 68",
+  "email": "mairie@clairefontaine-yvelines.fr",
+  "site": "https://clairefontaine-en-yvelines.fr/",
+  "horaires": [
+   "Lundi 9h à 12h",
+   "Mardi 9h à 12h",
+   "Jeudi 9h à 12h",
+   "Vendredi 9h à 12h",
+   "Samedi 10h à 12h (ouvert 2 samedis par mois)"
+  ],
+  "maire": "Fabien Daurat",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": false,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole primaire",
+    "0134845258"
+   ]
+  ],
+  "ecolesAppli": [],
+  "liens": 2,
+  "casses": []
+ },
+ "28400": {
+  "nom": "Varize",
+  "source": {
+   "n": "SICTOM de Châteaudun",
+   "u": "https://sictom-chateaudun.com/calendrier-de-collecte"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-24",
+     "2026-12-31"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-14",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-24"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "docs": [
+   "https://sictom-chateaudun.com/component/phocadownload/category/1-calendrier?download=34:calendrier-varize"
+  ],
+  "tel": "02 37 96 90 85",
+  "email": "communevarize@orange.fr",
+  "site": "",
+  "horaires": [
+   "Mardi 9h à 12h30, 13h15 à 16h30",
+   "Jeudi 9h à 12h30, 13h15 à 16h30",
+   "Vendredi 9h à 13h"
+  ],
+  "maire": "Philippe Gaucheron",
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 0,
+  "casses": []
+ },
+ "78278": {
+  "nom": "Goupillières",
+  "source": {
+   "n": "Communauté de communes Cœur d'Yvelines",
+   "u": "https://www.coeur-yvelines.fr/environnement/calendriers-de-collecte-des-dechets/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-06",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2026-12-30"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-06",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-23",
+     "2026-12-30"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "texte": " Déchets ménagers Toute l'année L M [M] J V S D Déchets ménagers : restes de repas, couches culottes, litières, vaisselles cassées, cassettes vhs, … Déchets végétaux Tous les mardis du 31 mars au 8 décembre L [M] M J V S D Gazon, feuilles, fleurs coupées, élagage en fagots (branches de moins d’ 1,5 m de long et diamètre inférieur à 5 cm) Passage des déchets végétaux en juillet et août : 14 et 28 juillet +11 et 25 août Emballages et papiers Toute l'année L M [M] J V S D TOUS les emballages ménagers : en métal, en carton ou en plastiques et les papiers Encombrants Prise de rendez-vous en ligne sur votre espace dédié [L] [M] [M] [J] [V] S D Objets volumineux des ménages : matelas, meubles, moquette, plâtre, laine de verre. Calendrier 2026 Communauté de co",
+  "tel": "01 34 87 41 07",
+  "email": "",
+  "site": "https://goupillieres78.fr/",
+  "horaires": [
+   "Lundi 9h à 12h",
+   "Jeudi 9h à 12h",
+   "Samedi 10h30 à 12h"
+  ],
+  "maire": "Régine François",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": null,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole élémentaire Les Goupils",
+    ""
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École élémentaire Les Goupils",
+    ""
+   ],
+   [
+    "Ecole",
+    "École élémentaire Les Goupils",
+    ""
+   ]
+  ],
+  "liens": 30,
+  "casses": []
+ },
+ "78291": {
+  "nom": "Guerville",
+  "source": {
+   "n": "Grand Paris Seine et Oise",
+   "u": "https://gpseo.fr/collecte-dechets"
+  },
+  "lignes": [],
+  "tel": "01 30 42 63 22",
+  "email": "mairie.guerville@wanadoo.fr",
+  "site": "https://www.guerville.fr/",
+  "horaires": [
+   "Lundi 9h à 12h, 13h30 à 19h",
+   "Mardi 9h à 12h, 13h30 à 17h45",
+   "Mercredi 13h30 à 17h45",
+   "Jeudi 9h à 12h, 13h30 à 17h45",
+   "Vendredi 9h à 12h, 13h30 à 17h45"
+  ],
+  "maire": "Yann Tatard",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": false,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole maternelle",
+    "0130423652"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Centre",
+    "0130426329"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École maternelle",
+    "01 30 42 36 52"
+   ],
+   [
+    "Ecole",
+    "École maternelle",
+    "01 30 42 36 52"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Centre",
+    "01 30 42 63 29"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Centre",
+    "01 30 42 63 29"
+   ]
+  ],
+  "liens": 41,
+  "casses": [
+   "https://data.geopf.fr/annexes/gpu/documents/DU_200059889/402fad0a160f7a131e63bb76d3b9f728/200059889_reglement_20231214.pdf HTTP Error 404: Not Found"
+  ]
+ },
+ "28202": {
+  "nom": "Lamblore",
+  "source": {
+   "n": "SIRTOM de Courville-sur-Eure",
+   "u": "https://www.sirtom-courville.fr/mes-dechets/jours-de-collecte/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2028-01-06",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07",
+     "2027-01-21",
+     "2027-02-04",
+     "2027-02-18",
+     "2027-03-04",
+     "2027-03-18",
+     "2027-04-02",
+     "2027-04-15",
+     "2027-04-29",
+     "2027-05-13",
+     "2027-05-27",
+     "2027-06-10",
+     "2027-06-24",
+     "2027-07-08",
+     "2027-07-22",
+     "2027-08-05",
+     "2027-08-19",
+     "2027-09-02",
+     "2027-09-16",
+     "2027-09-30",
+     "2027-10-14",
+     "2027-10-28",
+     "2027-11-12",
+     "2027-11-25",
+     "2027-12-09",
+     "2027-12-23"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2028-01-06",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07",
+     "2027-01-14",
+     "2027-01-21",
+     "2027-01-28",
+     "2027-02-04",
+     "2027-02-11",
+     "2027-02-18",
+     "2027-02-25",
+     "2027-03-04",
+     "2027-03-11",
+     "2027-03-18",
+     "2027-03-25",
+     "2027-04-02",
+     "2027-04-08",
+     "2027-04-15",
+     "2027-04-22",
+     "2027-04-29",
+     "2027-05-06",
+     "2027-05-13",
+     "2027-05-21",
+     "2027-05-27",
+     "2027-06-03",
+     "2027-06-10",
+     "2027-06-17",
+     "2027-06-24",
+     "2027-07-01",
+     "2027-07-08",
+     "2027-07-16",
+     "2027-07-22",
+     "2027-07-29",
+     "2027-08-05",
+     "2027-08-12",
+     "2027-08-19",
+     "2027-08-26",
+     "2027-09-02",
+     "2027-09-09",
+     "2027-09-16",
+     "2027-09-23",
+     "2027-09-30",
+     "2027-10-07",
+     "2027-10-14",
+     "2027-10-21",
+     "2027-10-28",
+     "2027-11-05",
+     "2027-11-12",
+     "2027-11-18",
+     "2027-11-25",
+     "2027-12-02",
+     "2027-12-09",
+     "2027-12-16",
+     "2027-12-23",
+     "2027-12-30"
+    ],
+    "confirmeJusque": "2027-12-31"
+   }
+  ],
+  "docs": [
+   "https://www.sirtom-courville.fr/wp-content/uploads/2026/11/Lamblore_2027.pdf"
+  ],
+  "tel": "02 37 37 62 54",
+  "email": "mairiedelamblore@wanadoo.fr",
+  "site": "https://www.lesforetsduperche.fr/",
+  "horaires": [
+   "Mardi 13h30 à 16h",
+   "Jeudi 13h30 à 16h",
+   "Vendredi 13h30 à 16h"
+  ],
+  "maire": "Gérard le Balc'H",
+  "siteStatut": 200,
+  "telSurSite": false,
+  "autresTels": [
+   "02 37 37 37 28",
+   "0237373728"
+  ],
+  "mailSurSite": false,
+  "maireSurSite": false,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 7,
+  "casses": []
+ },
+ "28079": {
+  "nom": "Chapelle-Royale",
+  "source": {
+   "n": "SICTOM de Nogent-le-Rotrou",
+   "u": "https://www.sictom-nogentlerotrou.fr/les-collectes-ordures-menageres/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2028-02-07",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-21",
+     "2027-01-11",
+     "2027-01-25",
+     "2027-02-08",
+     "2027-02-22",
+     "2027-03-08",
+     "2027-03-22",
+     "2027-04-05",
+     "2027-04-19",
+     "2027-05-03",
+     "2027-05-18",
+     "2027-05-31",
+     "2027-06-14",
+     "2027-06-28",
+     "2027-07-12",
+     "2027-07-26",
+     "2027-08-09",
+     "2027-08-23",
+     "2027-09-06",
+     "2027-09-20",
+     "2027-10-04",
+     "2027-10-18",
+     "2027-11-02",
+     "2027-11-15",
+     "2027-11-29",
+     "2027-12-13",
+     "2027-12-27",
+     "2028-01-10",
+     "2028-01-24"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2028-01-31",
+    "intervalle": 14,
+    "exceptions": {},
+    "dates": [
+     "2026-12-28",
+     "2027-01-04",
+     "2027-01-18",
+     "2027-02-01",
+     "2027-02-15",
+     "2027-03-01",
+     "2027-03-15",
+     "2027-03-30",
+     "2027-04-12",
+     "2027-04-26",
+     "2027-05-10",
+     "2027-05-24",
+     "2027-06-07",
+     "2027-06-21",
+     "2027-07-05",
+     "2027-07-19",
+     "2027-08-02",
+     "2027-08-16",
+     "2027-08-30",
+     "2027-09-13",
+     "2027-09-27",
+     "2027-10-11",
+     "2027-10-25",
+     "2027-11-08",
+     "2027-11-22",
+     "2027-12-06",
+     "2027-12-20",
+     "2028-01-03",
+     "2028-01-17"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "texte": {
+   "ordures": [
+    "Chapelle Royale : lundi semaine impaire"
+   ],
+   "jaune": [
+    "Chapelle Royale : lundi semaine paire"
+   ]
+  },
+  "tel": "02 37 49 20 13",
+  "email": "mairiechapelleroyale@wanadoo.fr",
+  "site": "https://chapelleroyale.com/",
+  "horaires": [
+   "Lundi 14h à 17h",
+   "Mardi 9h à 12h",
+   "Mercredi 10h à 12h (Fermé les lundis et mardis pendant les vacances scolaire de la zone B)"
+  ],
+  "maire": "Thomas Blonsky",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 10,
+  "casses": []
+ },
+ "78356": {
+  "nom": "Magny-les-Hameaux",
+  "source": {
+   "n": "Saint-Quentin-en-Yvelines",
+   "u": "https://saint-quentin-en-yvelines.fr/wp-content/uploads/2026/12/MAG-calendrier-collecte-2027.pdf"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "Pavillon, secteur 1",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "Pavillon, secteur 1",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux2",
+    "type": "vegetaux",
+    "secteur": "Pavillon, secteur 1",
+    "debut": "2027-01-08",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-08"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "vegetaux3",
+    "type": "vegetaux",
+    "secteur": "Pavillon, secteur 1",
+    "debut": "2027-11-22",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-03-29",
+     "2027-04-12",
+     "2027-04-26",
+     "2027-05-10",
+     "2027-05-24",
+     "2027-06-07",
+     "2027-06-21",
+     "2027-07-05",
+     "2027-07-19",
+     "2027-08-02",
+     "2027-08-16",
+     "2027-08-30",
+     "2027-09-13",
+     "2027-09-27",
+     "2027-10-11",
+     "2027-10-25",
+     "2027-11-08",
+     "2027-11-22"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "verre4",
+    "type": "verre",
+    "secteur": "Pavillon, secteur 1",
+    "debut": "2027-12-06",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-02-01",
+     "2027-03-01",
+     "2027-04-05",
+     "2027-05-03",
+     "2027-06-07",
+     "2027-07-05",
+     "2027-08-02",
+     "2027-09-06",
+     "2027-10-04",
+     "2027-11-01",
+     "2027-12-06"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune5",
+    "type": "jaune",
+    "secteur": "Pavillon, secteur 2",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures6",
+    "type": "ordures",
+    "secteur": "Pavillon, secteur 2",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux7",
+    "type": "vegetaux",
+    "secteur": "Pavillon, secteur 2",
+    "debut": "2027-01-08",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-08"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "vegetaux8",
+    "type": "vegetaux",
+    "secteur": "Pavillon, secteur 2",
+    "debut": "2027-11-22",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-03-29",
+     "2027-04-12",
+     "2027-04-26",
+     "2027-05-10",
+     "2027-05-24",
+     "2027-06-07",
+     "2027-06-21",
+     "2027-07-05",
+     "2027-07-19",
+     "2027-08-02",
+     "2027-08-16",
+     "2027-08-30",
+     "2027-09-13",
+     "2027-09-27",
+     "2027-10-11",
+     "2027-10-25",
+     "2027-11-08",
+     "2027-11-22"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "verre9",
+    "type": "verre",
+    "secteur": "Pavillon, secteur 2",
+    "debut": "2027-12-13",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-11",
+     "2027-02-08",
+     "2027-03-08",
+     "2027-04-12",
+     "2027-05-10",
+     "2027-06-14",
+     "2027-07-12",
+     "2027-08-09",
+     "2027-09-13",
+     "2027-10-11",
+     "2027-11-08",
+     "2027-12-13"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "encombrants10",
+    "type": "encombrants",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2027-12-02",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07",
+     "2027-02-04",
+     "2027-03-04",
+     "2027-04-01",
+     "2027-05-06",
+     "2027-06-03",
+     "2027-07-01",
+     "2027-08-05",
+     "2027-09-02",
+     "2027-10-07",
+     "2027-11-04",
+     "2027-12-02"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune11",
+    "type": "jaune",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures12",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures13",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2028-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-08",
+     "2027-01-15",
+     "2027-01-22",
+     "2027-01-29",
+     "2027-02-05",
+     "2027-02-12",
+     "2027-02-19",
+     "2027-02-26",
+     "2027-03-05",
+     "2027-03-12",
+     "2027-03-19",
+     "2027-03-26",
+     "2027-04-02",
+     "2027-04-09",
+     "2027-04-16",
+     "2027-04-23",
+     "2027-04-30",
+     "2027-05-07",
+     "2027-05-14",
+     "2027-05-21",
+     "2027-05-28",
+     "2027-06-04",
+     "2027-06-11",
+     "2027-06-18",
+     "2027-06-25",
+     "2027-07-02",
+     "2027-07-09",
+     "2027-07-16",
+     "2027-07-23",
+     "2027-07-30",
+     "2027-08-06",
+     "2027-08-13",
+     "2027-08-20",
+     "2027-08-27",
+     "2027-09-03",
+     "2027-09-10",
+     "2027-09-17",
+     "2027-09-24",
+     "2027-10-01",
+     "2027-10-08",
+     "2027-10-15",
+     "2027-10-22",
+     "2027-10-29",
+     "2027-11-05",
+     "2027-11-12",
+     "2027-11-19",
+     "2027-11-26",
+     "2027-12-03",
+     "2027-12-10",
+     "2027-12-17",
+     "2027-12-24",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux14",
+    "type": "vegetaux",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2027-01-08",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-08"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "verre15",
+    "type": "verre",
+    "secteur": "Immeuble, secteur 1",
+    "debut": "2027-12-06",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-02-01",
+     "2027-03-01",
+     "2027-04-05",
+     "2027-05-03",
+     "2027-06-07",
+     "2027-07-05",
+     "2027-08-02",
+     "2027-09-06",
+     "2027-10-04",
+     "2027-11-01",
+     "2027-12-06"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "encombrants16",
+    "type": "encombrants",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2027-12-02",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-07",
+     "2027-02-04",
+     "2027-03-04",
+     "2027-04-01",
+     "2027-05-06",
+     "2027-06-03",
+     "2027-07-01",
+     "2027-08-05",
+     "2027-09-02",
+     "2027-10-07",
+     "2027-11-04",
+     "2027-12-02"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "jaune17",
+    "type": "jaune",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2028-01-03",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-04",
+     "2027-01-11",
+     "2027-01-18",
+     "2027-01-25",
+     "2027-02-01",
+     "2027-02-08",
+     "2027-02-15",
+     "2027-02-22",
+     "2027-03-01",
+     "2027-03-08",
+     "2027-03-15",
+     "2027-03-22",
+     "2027-03-29",
+     "2027-04-05",
+     "2027-04-12",
+     "2027-04-19",
+     "2027-04-26",
+     "2027-05-03",
+     "2027-05-10",
+     "2027-05-17",
+     "2027-05-24",
+     "2027-05-31",
+     "2027-06-07",
+     "2027-06-14",
+     "2027-06-21",
+     "2027-06-28",
+     "2027-07-05",
+     "2027-07-12",
+     "2027-07-19",
+     "2027-07-26",
+     "2027-08-02",
+     "2027-08-09",
+     "2027-08-16",
+     "2027-08-23",
+     "2027-08-30",
+     "2027-09-06",
+     "2027-09-13",
+     "2027-09-20",
+     "2027-09-27",
+     "2027-10-04",
+     "2027-10-11",
+     "2027-10-18",
+     "2027-10-25",
+     "2027-11-01",
+     "2027-11-08",
+     "2027-11-15",
+     "2027-11-22",
+     "2027-11-29",
+     "2027-12-06",
+     "2027-12-13",
+     "2027-12-20",
+     "2027-12-27"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures18",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2028-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-05",
+     "2027-01-12",
+     "2027-01-19",
+     "2027-01-26",
+     "2027-02-02",
+     "2027-02-09",
+     "2027-02-16",
+     "2027-02-23",
+     "2027-03-02",
+     "2027-03-09",
+     "2027-03-16",
+     "2027-03-23",
+     "2027-03-30",
+     "2027-04-06",
+     "2027-04-13",
+     "2027-04-20",
+     "2027-04-27",
+     "2027-05-04",
+     "2027-05-11",
+     "2027-05-18",
+     "2027-05-25",
+     "2027-06-01",
+     "2027-06-08",
+     "2027-06-15",
+     "2027-06-22",
+     "2027-06-29",
+     "2027-07-06",
+     "2027-07-13",
+     "2027-07-20",
+     "2027-07-27",
+     "2027-08-03",
+     "2027-08-10",
+     "2027-08-17",
+     "2027-08-24",
+     "2027-08-31",
+     "2027-09-07",
+     "2027-09-14",
+     "2027-09-21",
+     "2027-09-28",
+     "2027-10-05",
+     "2027-10-12",
+     "2027-10-19",
+     "2027-10-26",
+     "2027-11-02",
+     "2027-11-09",
+     "2027-11-16",
+     "2027-11-23",
+     "2027-11-30",
+     "2027-12-07",
+     "2027-12-14",
+     "2027-12-21",
+     "2027-12-28"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "ordures19",
+    "type": "ordures",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2028-01-07",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2027-01-01",
+     "2027-01-08",
+     "2027-01-15",
+     "2027-01-22",
+     "2027-01-29",
+     "2027-02-05",
+     "2027-02-12",
+     "2027-02-19",
+     "2027-02-26",
+     "2027-03-05",
+     "2027-03-12",
+     "2027-03-19",
+     "2027-03-26",
+     "2027-04-02",
+     "2027-04-09",
+     "2027-04-16",
+     "2027-04-23",
+     "2027-04-30",
+     "2027-05-07",
+     "2027-05-14",
+     "2027-05-21",
+     "2027-05-28",
+     "2027-06-04",
+     "2027-06-11",
+     "2027-06-18",
+     "2027-06-25",
+     "2027-07-02",
+     "2027-07-09",
+     "2027-07-16",
+     "2027-07-23",
+     "2027-07-30",
+     "2027-08-06",
+     "2027-08-13",
+     "2027-08-20",
+     "2027-08-27",
+     "2027-09-03",
+     "2027-09-10",
+     "2027-09-17",
+     "2027-09-24",
+     "2027-10-01",
+     "2027-10-08",
+     "2027-10-15",
+     "2027-10-22",
+     "2027-10-29",
+     "2027-11-05",
+     "2027-11-12",
+     "2027-11-19",
+     "2027-11-26",
+     "2027-12-03",
+     "2027-12-10",
+     "2027-12-17",
+     "2027-12-24",
+     "2027-12-31"
+    ],
+    "confirmeJusque": "2027-12-31"
+   },
+   {
+    "id": "vegetaux20",
+    "type": "vegetaux",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2027-01-08",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-08"
+    ],
+    "confirmeJusque": "2027-12-31",
+    "note": "Sapins de Noël, sans sac et non floqués"
+   },
+   {
+    "id": "verre21",
+    "type": "verre",
+    "secteur": "Immeuble, secteur 2",
+    "debut": "2027-12-13",
+    "intervalle": 0,
+    "exceptions": {},
+    "dates": [
+     "2027-01-11",
+     "2027-02-08",
+     "2027-03-08",
+     "2027-04-12",
+     "2027-05-10",
+     "2027-06-14",
+     "2027-07-12",
+     "2027-08-09",
+     "2027-09-13",
+     "2027-10-11",
+     "2027-11-08",
+     "2027-12-13"
+    ],
+    "confirmeJusque": "2027-12-31"
+   }
+  ],
+  "tel": "01 39 44 71 71",
+  "email": "hoteldeville@magny-les-hameaux.fr",
+  "site": "https://magny-les-hameaux.fr/",
+  "horaires": [
+   "Lundi 8h45 à 12h30, 13h30 à 18h",
+   "Mardi 8h45 à 12h30, 13h30 à 18h",
+   "Mercredi 13h30 à 19h",
+   "Jeudi 8h45 à 12h30, 13h30 à 18h",
+   "Vendredi 8h45 à 12h30, 13h30 à 16h30",
+   "Samedi 9h à 12h (Accueil fermé durant les vacances scolaire)"
+  ],
+  "maire": "Pierre-Louis Brière",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Collège",
+    "Collège Albert Einstein",
+    "01 30 52 43 28"
+   ],
+   [
+    "Collège",
+    "Ecole secondaire privée Institut FFGOLF de Haut niveau",
+    "0679715140"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle André Gide",
+    "0130529588"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Francis Jammes",
+    "0130522075"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Jean-Baptiste Corot",
+    "0130526220"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Albert Samain",
+    "0130526215"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire André Gide",
+    "0130527460"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Louise Weiss",
+    "0130524435"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Rosa Bonheur",
+    "0130437125"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Saint-Exupéry - Petit prince",
+    "0130524323"
+   ],
+   [
+    "Lycée",
+    "Ecole 2D degré professionnel privée - Ferme Ecole Graines d'Avenir",
+    "0179927536"
+   ],
+   [
+    "Lycée",
+    "Ecole générale et technologique privée Institut FFGOLF Haut niveau",
+    "0679715140"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Collège",
+    "Collège Albert Einstein",
+    "01 30 52 43 28"
+   ],
+   [
+    "Collège",
+    "École secondaire privée Institut FFGOLF de Haut niveau",
+    "06 79 71 51 40"
+   ],
+   [
+    "Ecole",
+    "École maternelle André Gide",
+    "01 30 52 95 88"
+   ],
+   [
+    "Ecole",
+    "École maternelle Francis Jammes",
+    "01 30 52 20 75"
+   ],
+   [
+    "Ecole",
+    "École maternelle Francis Jammes",
+    "01 30 52 20 75"
+   ],
+   [
+    "Ecole",
+    "École maternelle Jean-Baptiste Corot",
+    "01 30 52 62 20"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Albert Samain",
+    "01 30 52 62 15"
+   ],
+   [
+    "Ecole",
+    "École élémentaire André Gide",
+    "01 30 52 74 60"
+   ],
+   [
+    "Ecole",
+    "École élémentaire André Gide",
+    "01 30 52 74 60"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Louise Weiss",
+    "01 30 52 44 35"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Louise Weiss",
+    "01 30 52 44 35"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Rosa Bonheur",
+    "01 30 43 71 25"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Saint-Exupéry - Petit prince",
+    "01 30 52 43 23"
+   ],
+   [
+    "Lycée",
+    "École 2D degré professionnel privée - Ferme Ecole Graines d'Avenir",
+    "01 79 92 75 36"
+   ],
+   [
+    "Lycée",
+    "École générale et technologique privée Institut FFGOLF Haut niveau",
+    "06 79 71 51 40"
+   ]
+  ],
+  "liens": 31,
+  "casses": []
+ },
+ "78406": {
+  "nom": "Milon-la-Chapelle",
+  "source": {
+   "n": "SICTOM Sud Yvelines",
+   "u": "https://www.sictomsudyvelines.fr/date-des-collectes/"
+  },
+  "lignes": [
+   {
+    "id": "jaune0",
+    "type": "jaune",
+    "secteur": "",
+    "debut": "2027-01-04",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-21",
+     "2026-12-28"
+    ],
+    "confirmeJusque": "2026-12-31"
+   },
+   {
+    "id": "ordures1",
+    "type": "ordures",
+    "secteur": "",
+    "debut": "2027-01-05",
+    "intervalle": 7,
+    "exceptions": {},
+    "dates": [
+     "2026-12-22",
+     "2026-12-29"
+    ],
+    "confirmeJusque": "2026-12-31"
+   }
+  ],
+  "docs": [
+   "https://www.sictomsudyvelines.fr/wp-content/uploads/2025/12/Milon-la-chapelle.pdf"
+  ],
+  "tel": "01 30 52 19 22",
+  "email": "mairie-de-milon@wanadoo.fr",
+  "site": "https://www.milon-la-chapelle.fr/",
+  "horaires": [
+   "Lundi 9h à 11h30",
+   "Mardi 9h à 11h30",
+   "Jeudi 9h à 11h30",
+   "Vendredi 9h à 11h30",
+   "Samedi 9h à 11h30"
+  ],
+  "maire": "Pascal Hamon",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": false,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 21,
+  "casses": []
+ },
+ "28117": {
+  "nom": "Crécy-Couvé",
+  "source": {
+   "n": "Agglo du Pays de Dreux",
+   "u": "https://www.dreux-agglomeration.fr/au-quotidien/gerer-les-dechets/collectes-des-dechets-et-consignes-de-tri/"
+  },
+  "lignes": [],
+  "tel": "02 37 43 68 65",
+  "email": "mairie-crecy-couve@orange.fr",
+  "site": "https://www.crecy-couve.fr/",
+  "horaires": [
+   "Lundi 16h à 18h30",
+   "Mardi 13h à 15h30",
+   "Jeudi 13h à 15h30"
+  ],
+  "maire": "Patrick Jouteau",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": false,
+  "ecolesOfficiel": [],
+  "ecolesAppli": [],
+  "liens": 6,
+  "casses": []
+ },
+ "78350": {
+  "nom": "Louveciennes",
+  "source": {
+   "n": "Saint-Germain Boucles de Seine",
+   "u": "https://www.casgbs.fr/"
+  },
+  "lignes": [],
+  "tel": "01 30 82 13 13",
+  "email": "info@mairie-louveciennes.fr",
+  "site": "https://www.louveciennes.fr/",
+  "horaires": [
+   "Lundi 8h30 à 12h, 13h30 à 17h30",
+   "Mardi 8h30 à 12h, 13h30 à 17h30",
+   "Mercredi 8h30 à 12h, 13h30 à 17h30",
+   "Jeudi 8h30 à 12h, 13h30 à 17h30",
+   "Vendredi 8h30 à 12h, 13h30 à 17h30",
+   "Samedi 9h30 à 12h (Accueil ouvert uniquement 2 samedis par mois, voir les dates sur le site internet de la mairie)"
+  ],
+  "maire": "Marie-Dominique Parisot",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": true,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Ecole",
+    "Ecole maternelle Emmanuel Fremiet",
+    "0139698073"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Gabriel Fauré",
+    "0139692806"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle privée montessori academy",
+    "0681677903"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire privée Sainte Jeanne d'Arc",
+    "0139691844"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire André Chenier",
+    "0139696631"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire Viollet- Le-duc",
+    "0139692779"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire privée montessori academy",
+    "0681677903"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École maternelle Emmanuel Fremiet",
+    "01 39 69 80 73"
+   ],
+   [
+    "Ecole",
+    "École primaire privée Sainte Jeanne d'Arc",
+    "01 39 69 18 44"
+   ],
+   [
+    "Ecole",
+    "École élémentaire André Chenier",
+    "01 39 69 66 31"
+   ]
+  ],
+  "liens": 40,
+  "casses": [
+   "https://www.iledefrance-mobilites.fr/medias/portail-idfm-operateurs/6205ea99-15bc-452f-9dd5-6e057aa6ea60_FH_18S_3VOL_MLR_HIV22-23_V6.pdf HTTP Error 403: Forbidden"
+  ]
+ },
+ "28422": {
+  "nom": "Les Villages Vovéens",
+  "source": null,
+  "lignes": [],
+  "tel": "02 37 99 14 95",
+  "email": "contact@villages-voveens.fr",
+  "site": "https://www.villages-voveens.fr/",
+  "horaires": [
+   "Lundi 8h15 à 12h, 13h15 à 17h30",
+   "Mardi 8h15 à 12h, 13h15 à 17h30",
+   "Mercredi 8h15 à 12h, 14h à 16h",
+   "Jeudi 8h15 à 12h, 13h15 à 17h30",
+   "Vendredi 8h15 à 12h, 13h15 à 16h30"
+  ],
+  "maire": "Clément Haquet",
+  "siteStatut": 200,
+  "telSurSite": true,
+  "autresTels": [],
+  "mailSurSite": false,
+  "maireSurSite": true,
+  "ecolesOfficiel": [
+   [
+    "Collège",
+    "Collège Gaston Couté",
+    "02 37 99 17 20"
+   ],
+   [
+    "Ecole",
+    "Ecole maternelle Charles Perrault",
+    "0237990312"
+   ],
+   [
+    "Ecole",
+    "Ecole primaire privée Sainte Jeanne d'Arc",
+    "0237991901"
+   ],
+   [
+    "Ecole",
+    "Ecole élémentaire  Jean Moulin",
+    "0237991902"
+   ]
+  ],
+  "ecolesAppli": [
+   [
+    "Ecole",
+    "École primaire privée Sainte Jeanne d'Arc",
+    "02 37 99 19 01"
+   ],
+   [
+    "Ecole",
+    "École primaire privée Sainte Jeanne d'Arc",
+    "02 37 99 19 01"
+   ],
+   [
+    "Ecole",
+    "École élémentaire Jean Moulin",
+    "02 37 99 19 02"
+   ]
+  ],
+  "liens": 38,
+  "casses": []
+ }
+}
