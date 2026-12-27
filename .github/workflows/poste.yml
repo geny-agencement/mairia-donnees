@@ -1,0 +1,24 @@
+name: Bureaux de poste
+on:
+  schedule:
+    - cron: '53 2 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: poste
+jobs:
+  poste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/poste.mjs
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v1/poste.json
+          git diff --cached --quiet || (git commit -m "Bureaux de poste du $(date +%F)" && git pull --rebase && git push)
