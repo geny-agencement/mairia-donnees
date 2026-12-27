@@ -125,7 +125,7 @@ for (const d of DEPARTEMENTS) for (const x of (await json(`https://geo.api.gouv.
 const q = encodeURIComponent(`code_departement in (${DEPARTEMENTS.map((d) => `"${d.padStart(3, '0')}"`).join(',')}) and etat="OUVERT"`)
 for (let o = 0; ; o += 100) {
   const x = await json(`https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records?where=${q}&limit=100&offset=${o}&select=nom_etablissement,type_etablissement,statut_public_prive,adresse_1,code_postal,telephone,mail,web,code_commune,restauration`)
-  for (const e of x?.results ?? []) if (/ecole|coll|lyc/i.test(norme(e.type_etablissement ?? '')) && infos[e.code_commune]) (infos[e.code_commune].ecoles ??= []).push({ nom: e.nom_etablissement, type: e.type_etablissement, statut: e.statut_public_prive, adresse: e.adresse_1 ?? '', tel: e.telephone ?? '' })
+  for (const e of x?.results ?? []) if (/ecole|coll|lyc/i.test(norme(e.type_etablissement ?? '')) && infos[e.code_commune]) (infos[e.code_commune].ecoles ??= []).push({ nom: e.nom_etablissement, type: e.type_etablissement, statut: e.statut_public_prive, adresse: e.adresse_1 ?? '', tel: e.telephone ?? '', mail: e.mail ?? '', site: /^https?:\/\//.test(e.web ?? '') ? e.web : '', cantine: Number(e.restauration) === 1 })
   if (!x || x.results.length < 100) break
 }
 const jeu = await json('https://www.data.gouv.fr/api/1/datasets/repertoire-national-des-elus-1/')

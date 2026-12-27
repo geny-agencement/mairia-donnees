@@ -9,6 +9,8 @@ Infos publiques des communes des Yvelines et d'Eure-et-Loir, pour l'appli Mairia
 | `v1/actus/<code>.json` | Titres d'actualités relevés sur le site de la commune | Chaque jour |
 | `v1/evenements/<zone>.json` | Événements, par carré de 0,5° × 0,3° | Chaque jour |
 | `v1/commerces/<zone>.json` | Commerces et artisans | Chaque semaine |
+| `sources/artisans.json` | Artisans de la base Sirene, versés dans les commerces | Le 5 du mois |
+| `sources/ajouts.json` | Ajouts à la main, à la demande des intéressés (`c` : code de la commune) | Le lendemain |
 | `v1/collectes/<code>.json` | Ramassages : dates officielles et source, ou seulement le lien du collecteur | Mercredi |
 | `v1/cadastre/<code>.json`, `v1/permis/<code>.json` | Parcelles par adresse, autorisations d'urbanisme | Le 5 du mois |
 
@@ -18,4 +20,4 @@ Pour ajouter un département : `zone.json`, puis lancer « Fiches des communes �
 Le robot respecte `robots.txt` et attend entre deux pages. Des sites, il ne garde que titres, dates, lieux et liens, sans avis d'état civil.
 Une commune ne veut plus être lue, ou une information est fausse ? Ouvrez une demande dans l'onglet **Issues**.
 
-Sources : sites des communes ; geo.api.gouv.fr, annuaire de Service-public, Répertoire national des élus, annuaire de l'éducation, Base Adresse Nationale, cadastre (DGFiP, Etalab), Géoportail de l'urbanisme, Sitadel (SDES), IGN, sous Licence Ouverte ; ramassages : calendriers publiés par les syndicats et intercommunalités, dont le nom et le lien figurent dans chaque fichier ; artisans RGE (ADEME), [Agence Bio](https://www.agencebio.org), [DATAtourisme](https://www.datatourisme.fr), sous Licence Ouverte ; [OpenAgenda](https://openagenda.com) ; © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) pour les commerces.
+Sources : sites des communes ; geo.api.gouv.fr, annuaire de Service-public, Répertoire national des élus, annuaire de l'éducation, Base Adresse Nationale, cadastre (DGFiP, Etalab), Géoportail de l'urbanisme, Sitadel (SDES), IGN, sous Licence Ouverte ; ramassages : calendriers publiés par les syndicats et intercommunalités, dont le nom et le lien figurent dans chaque fichier ; artisans : base Sirene (Insee) et RGE (ADEME), [Agence Bio](https://www.agencebio.org), [DATAtourisme](https://www.datatourisme.fr), sous Licence Ouverte ; [OpenAgenda](https://openagenda.com) ; © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) pour les commerces.

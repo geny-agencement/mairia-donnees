@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import * as cheerio from 'cheerio'
 import { analyserDate, categorieActu, categorieEvenement, cleTitre, estEvenement, propreTitre as nettoyer, titreVide } from './dates-fr.mjs'
-import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, zoneDe } from './outils.mjs'
+import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, lireJson, zoneDe } from './outils.mjs'
 
 const AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees ; annuaire de liens vers les sites de mairie)'
 const JOUR = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
@@ -304,6 +304,8 @@ async function annuaires(osm) {
   for (const c of communes) for (const p of c.codesPostaux) parCodeP.set(p + sansMots(c.nom), c)
   const connus = new Map(osm.map((x) => [x, sansMots(x.n)]))
   const deja = (n, p, km) => { const q = sansMots(n); return [...connus].some(([x, m]) => Math.abs(x.p[0] - p[0]) < km / 73 && Math.abs(x.p[1] - p[1]) < km / 111 && (m === q || (Math.min(m.length, q.length) > 5 && (m.includes(q) || q.includes(m))))) }
+  // Ajouts à la main d'abord : demandés par le commerçant ou l'artisan, ils passent devant les annuaires.
+  for (const { c, ...x } of lireJson('sources/ajouts.json').commerces) { const v = parCode.get(c), y = { a: '', t: '', u: '', h: '', p: [v?.lon, v?.lat], v: v?.nom, ...x }; if (v) { res.push(y); connus.set(y, sansMots(y.n)) } }
   const ajouter = (x, km) => { if (x.n && !deja(x.n, x.p, km)) { res.push(x); connus.set(x, sansMots(x.n)) } }
   try {
     const parSiret = new Map()
@@ -340,6 +342,12 @@ async function annuaires(osm) {
     }
     console.log('@ Bio', n)
   } catch (e) { console.log('@ Bio ECHEC', e.message); garder('b') }
+  // Sirene (scripts/artisans.py) : presque tous les artisans, mais sans téléphone. En dernier, pour ne combler que les trous.
+  if (existsSync('sources/artisans.json')) {
+    const { artisans, edition } = lireJson('sources/artisans.json'), rge = new Set(res.map((x) => x.i.slice(1, 10) + x.v)), avant = res.length
+    for (const [siret, n, k, code] of artisans) { const c = parCode.get(code); if (c && !rge.has(siret.slice(0, 9) + c.nom)) ajouter({ i: 's' + siret, n: joli(n), k, g: 'artisans', p: [c.lon, c.lat], v: c.nom, a: '', t: '', u: '', h: '' }, 3) }
+    console.log('@ Sirene', edition, res.length - avant, 'ajoutés sur', artisans.length)
+  }
   for (const m of MARCHES) if (![...connus].some(([x]) => x.k === 'Marché' && Math.abs(x.p[0] - m.p[0]) < 0.006 && Math.abs(x.p[1] - m.p[1]) < 0.004)) { res.push({ ...m, t: '', h: '' }); connus.set(m, '') }
   console.log('@ Annuaires ajoutés', res.length, JSON.stringify(res.reduce((a, x) => ((a[x.k] = (a[x.k] ?? 0) + 1), a), {})))
   if (process.argv.includes('--voir')) for (const x of res.filter((_, i) => i % 12 === 0)) console.log('@C', JSON.stringify(x))
@@ -349,11 +357,14 @@ async function annuaires(osm) {
 /* Commerces et artisans : une fois par semaine suffit */
 const TEMOIN = 'sources/commerces.json'
 const vieux = existsSync(TEMOIN) ? JSON.parse(readFileSync(TEMOIN, 'utf8')) : null
-if (!vieux || vieux.date <= plus(JOUR, -7) || process.argv.includes('--commerces')) {
+const enLigne = existsSync('v1/commerces') ? readdirSync('v1/commerces').map((f) => readFileSync('v1/commerces/' + f, 'utf8')).join('') : ''
+const ajoutNeuf = lireJson('sources/ajouts.json').commerces.some((x) => !enLigne.includes(JSON.stringify(x.i)))
+if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes('--commerces')) {
   const NOMS = { bakery: ['Boulangerie', 'manger'], pastry: ['Pâtisserie', 'manger'], butcher: ['Boucherie', 'manger'], supermarket: ['Supermarché', 'manger'], convenience: ['Épicerie', 'manger'], farm: ['Vente à la ferme', 'manger'], greengrocer: ['Primeur', 'manger'], cheese: ['Fromagerie', 'manger'], deli: ['Traiteur', 'manger'], chocolate: ['Chocolatier', 'manger'], wine: ['Caviste', 'manger'], alcohol: ['Caviste', 'manger'], seafood: ['Poissonnerie', 'manger'], frozen_food: ['Surgelés', 'manger'], beverages: ['Boissons', 'manger'], restaurant: ['Restaurant', 'restaurant'], cafe: ['Café', 'restaurant'], bar: ['Bar', 'restaurant'], pub: ['Bar', 'restaurant'], fast_food: ['Restauration rapide', 'restaurant'], pharmacy: ['Pharmacie', 'services'], hairdresser: ['Coiffeur', 'services'], beauty: ['Institut de beauté', 'services'], optician: ['Opticien', 'services'], florist: ['Fleuriste', 'boutiques'], garden_centre: ['Jardinerie', 'boutiques'], doityourself: ['Bricolage', 'boutiques'], hardware: ['Quincaillerie', 'boutiques'], books: ['Librairie', 'boutiques'], newsagent: ['Presse', 'boutiques'], tobacco: ['Tabac', 'boutiques'], clothes: ['Vêtements', 'boutiques'], shoes: ['Chaussures', 'boutiques'], jewelry: ['Bijouterie', 'boutiques'], furniture: ['Meubles', 'boutiques'], second_hand: ['Occasion', 'boutiques'], antiques: ['Antiquités', 'boutiques'], bicycle: ['Vélos', 'boutiques'], pet: ['Animalerie', 'boutiques'], toys: ['Jouets', 'boutiques'], gift: ['Cadeaux', 'boutiques'], sports: ['Sport', 'boutiques'], car_repair: ['Garage', 'services'], laundry: ['Laverie', 'services'], dry_cleaning: ['Pressing', 'services'], travel_agency: ['Agence de voyages', 'services'], pet_grooming: ['Toilettage', 'services'], marketplace: ['Marché', 'manger'], recycling: ['Déchèterie', 'services'] }
   const METIERS = { plumber: 'Plombier', electrician: 'Électricien', carpenter: 'Menuisier', joiner: 'Menuisier', roofer: 'Couvreur', painter: 'Peintre', gardener: 'Jardinier', caterer: 'Traiteur', brewery: 'Brasserie', photographer: 'Photographe', upholsterer: 'Tapissier', dressmaker: 'Couturier', shoemaker: 'Cordonnier', window_construction: 'Fenêtres', tiler: 'Carreleur', stonemason: 'Tailleur de pierre', metal_construction: 'Métallerie', hvac: 'Chauffagiste', locksmith: 'Serrurier', pottery: 'Potier', builder: 'Maçon', beekeeper: 'Apiculteur', winery: 'Vigneron', sawmill: 'Scierie', blacksmith: 'Ferronnier', jeweller: 'Bijoutier', glaziery: 'Vitrier', handicraft: 'Artisanat', interior_decorator: 'Décorateur', chimney_sweeper: 'Ramoneur', cleaning: 'Nettoyage' }
   try {
     const [x0, y0, x1, y1] = cadre(communes, 0.08), e = [], BANDES = 6, vus = new Set()
+    let panne = false
     for (let b = 0; b < BANDES; b++) {
       const zone = `(${y0 + ((y1 - y0) * b) / BANDES},${x0},${y0 + ((y1 - y0) * (b + 1)) / BANDES},${x1})`
       const q = `[out:json][timeout:170];(nwr["shop"]["name"]${zone};nwr["craft"]["name"]${zone};nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food|pharmacy|marketplace)$"]["name"]${zone};nwr["amenity"="recycling"]["recycling_type"="centre"]${zone};);out tags center;`
@@ -363,21 +374,23 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || process.argv.includes('--commerces
         try { const r = await fetch(s, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(200000), headers: { 'user-agent': AGENT, 'content-type': 'application/x-www-form-urlencoded' } }); if (r.ok) recu = JSON.parse(await r.text()).elements; else console.log(s, r.status) } catch (x) { console.log(s, x.message) }
         await attendre(recu ? 5000 : 20000)
       }
-      if (!recu) throw new Error(`bande ${b} sans réponse`)
+      if (!recu) { console.log('@ OpenStreetMap ECHEC bande', b); panne = true; break }
       for (const x of recu) { const k = x.type + x.id; if (!vus.has(k)) { vus.add(k); e.push(x) } }
     }
-    const l = e.flatMap(({ type, id, lat, lon, center, tags: t }) => {
+    const lus = e.flatMap(({ type, id, lat, lon, center, tags: t }) => {
       const metier = METIERS[t.craft], [nom, genre] = metier ? [metier, 'artisans'] : NOMS[(t.shop ?? t.amenity ?? '').split(';')[0]] ?? NOMS[t.amenity] ?? []
       if (!nom || t.amenity === 'fuel' || /private|no/.test(t.access ?? '') || t.disused || t['disused:shop']) return []
       const p = { lat: lat ?? center?.lat, lon: lon ?? center?.lon }
       const proche = plusProche(p)
       if (proche[0] > 8) return []
       const site = t.website ?? t['contact:website'] ?? ''
-      return [{ i: type[0] + id, n: t.name ?? nom, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:/.test(site) ? site : '', h: t.opening_hours ?? '' }]
+      return [{ i: type[0] + id, n: t.name?.trim() || nom, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:\/\/\S+$/.test(site) ? site : '', h: t.opening_hours ?? '' }]
     })
+    // OpenStreetMap en panne : on garde ses commerces de la dernière fois, et on réessaie demain.
+    const l = panne ? readdirSync('v1/commerces').flatMap((f) => lireJson('v1/commerces/' + f).commerces).filter((x) => /^[nwr]\d{1,12}$/.test(x.i)).map((x) => ({ ...x, n: x.n || x.k })) : lus
     l.push(...(await annuaires(l)))
     parZone('commerces', l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
-    ecrireJson(TEMOIN, { date: JOUR, nombre: l.length })
+    ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: l.length } : { date: JOUR, nombre: l.length })
     console.log('@ Commerces', l.length)
   } catch (e) { console.log('@ Commerces ECHEC', e.message) }
 }

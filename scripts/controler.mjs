@@ -26,6 +26,10 @@ if (voir('infos')) {
   for (const f of readdirSync('v1/evenements')) for (const x of lireJson('v1/evenements/' + f).evenements) { e++; verifier(/^\d{4}-\d\d-\d\d$/.test(x.d) && x.t && (x.u === '' || /^https?:\/\//.test(x.u ?? '')), `événement ${f} ${x.t}`) }
   for (const c of codes) if (existsSync(`v1/actus/${c}.json`)) for (const x of lireJson(`v1/actus/${c}.json`).actus) { a++; verifier(/^https?:\/\//.test(x.u) && x.t, `actu ${c} ${x.t}`) }
   console.log('@ Événements', e, 'actualités', a); verifier(e > 100 && a > 300, 'lecture trop pauvre')
+  const ids = new Set(); let n = 0
+  for (const f of readdirSync('v1/commerces')) for (const x of lireJson('v1/commerces/' + f).commerces) { n++; ids.add(x.i); verifier(x.n && x.k && x.g && x.p?.length === 2 && (!x.u || /^https?:\/\//.test(x.u)), `commerce ${f} ${x.i}`) }
+  console.log('@ Commerces', n); verifier(n > 12000 && ids.size === n, `commerces : ${n}, ${n - ids.size} en double`)
+  for (const x of lireJson('sources/ajouts.json').commerces) if (!ids.has(x.i)) console.log('@ Ajout absent', x.i)
 }
 if (voir('collectes')) {
   let avec = 0, liens = 0
