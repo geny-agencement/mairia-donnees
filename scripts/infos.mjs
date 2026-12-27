@@ -383,7 +383,7 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
       const proche = plusProche(p)
       if (proche[0] > 8) return []
       const site = t.website ?? t['contact:website'] ?? ''
-      return [{ i: type[0] + id, n: t.name ?? nom, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:/.test(site) ? site : '', h: t.opening_hours ?? '' }]
+      return [{ i: type[0] + id, n: t.name ?? nom, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:\/\/\S+$/.test(site) ? site : '', h: t.opening_hours ?? '' }]
     })
     l.push(...(await annuaires(l)))
     parZone('commerces', l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
