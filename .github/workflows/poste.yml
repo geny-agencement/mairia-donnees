@@ -1,8 +1,10 @@
-name: Bureaux de poste
+name: Bureaux de poste et relais colis
 on:
   schedule:
     - cron: '53 2 * * 1,4'
   workflow_dispatch:
+  push:
+    branches: [relais]
 permissions:
   contents: write
 concurrency: poste
@@ -16,9 +18,12 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/poste.mjs
+      - run: node scripts/relais.mjs
+        if: always()
       - name: Enregistrer
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v1/poste.json
-          git diff --cached --quiet || (git commit -m "Bureaux de poste du $(date +%F)" && git pull --rebase && git push)
+          git add v1/poste.json v1/relais.json
+          git diff --cached --quiet || (git commit -m "Bureaux de poste et relais du $(date +%F)" && git pull --rebase && git push)
