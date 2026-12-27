@@ -1,0 +1,22 @@
+name: Professionnels de santé
+on:
+  schedule:
+    # L'Assurance maladie publie dans la nuit du dimanche au lundi.
+    - cron: '17 3 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sante
+jobs:
+  sante:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/sante.py
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A v1/sante
+          git diff --cached --quiet || (git commit -m "Santé du $(date +%F)" && git pull --rebase && git push)

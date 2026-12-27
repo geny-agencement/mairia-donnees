@@ -9,6 +9,8 @@ Infos publiques des communes des Yvelines et d'Eure-et-Loir, pour l'appli Mairia
 | `v1/actus/<code>.json` | Titres d'actualités relevés sur le site de la commune | Chaque jour |
 | `v1/evenements/<zone>.json` | Événements, par carré de 0,5° × 0,3° | Chaque jour |
 | `v1/commerces/<zone>.json` | Commerces et artisans | Chaque semaine |
+| `v1/sante/<zone>.json` | Professionnels de santé (Assurance maladie) et hôpitaux (FINESS) | Mardi |
+| `sources/retraits.json` | Professionnels de santé ayant demandé leur retrait | À la main |
 | `sources/artisans.json` | Artisans de la base Sirene, versés dans les commerces | Le 5 du mois |
 | `sources/ajouts.json` | Ajouts à la main, à la demande des intéressés (`c` : code de la commune) | Le lendemain |
 | `v1/collectes/<code>.json` | Ramassages : dates officielles et source, ou seulement le lien du collecteur | Mercredi |
