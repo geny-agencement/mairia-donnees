@@ -33,6 +33,9 @@ for code, nom, cp, lon, lat in INDEX['communes']:
     c = {'code': code, 'nom': nom, 'cp': cp, 'lon': lon, 'lat': lat}
     PAR_NOM.setdefault(norme(nom), []).append(c)
     PAR_CP[cp[:5]].append(c)
+# Communes fusionnées, encore citées sous leur ancien nom.
+for ancien, code in (('CHESNAY', '78158'), ('ROCQUENCOURT', '78158'), ('FOURQUEUX', '78551')):
+    PAR_NOM.setdefault(ancien, [c for l in list(PAR_NOM.values()) for c in l if c['code'] == code])
 PAR_CODE = {c['code']: c for l in PAR_NOM.values() for c in l}
 
 
@@ -43,11 +46,13 @@ def commune(cp, ville):
 
 
 PETITS = {'de', 'du', 'des', 'la', 'le', 'les', 'et', 'sur', 'sous', 'en', 'au', 'aux', 'a', 'à', 'd', 'l'}
+ACCENTS = {'Allee': 'Allée', 'General': 'Général', 'Republique': 'République', 'Marechal': 'Maréchal', 'Eglise': 'Église', 'Hopital': 'Hôpital', 'Ecole': 'École', 'Liberation': 'Libération', 'Chateau': 'Château', 'Foret': 'Forêt', 'Medical': 'Médical', 'Medicale': 'Médicale', 'Medico': 'Médico', 'Sante': 'Santé', 'Pharm': 'Pharmacie', 'Msp': 'MSP', 'Cmp': 'CMP', 'Csapa': 'CSAPA', 'Pmi': 'PMI'}
 def joli(s):
     s = ' '.join((s or '').split()).strip(' .')
     if s != s.upper(): return s
     s = re.sub(r"[^\W\d_]+", lambda m: m.group().lower() if m.group().lower() in PETITS and m.start() else m.group().capitalize(), s)
     s = re.sub(r"\b([DL]) (?=[AEIOUYHÉÈ])", lambda m: m.group(1).lower() + "'", s, flags=re.I)
+    s = re.sub(r'[^\W\d_]+', lambda m: ACCENTS.get(m.group(), m.group()), s)
     return s[:1].upper() + s[1:]
 
 
@@ -119,7 +124,7 @@ VOIES = {'R': 'Rue', 'AV': 'Avenue', 'BD': 'Boulevard', 'PL': 'Place', 'RTE': 'R
 for l in csv.reader(open('/tmp/finess.csv', encoding='utf-8', errors='replace'), delimiter=';'):
     if l[0] != 'structureet' or l[13] not in DEPARTEMENTS or l[18] not in ETABLISSEMENTS: continue
     c = PAR_CODE.get(l[13] + l[12]) or commune(l[15][:5], l[15][6:])
-    ajouter(joli(l[4] or l[3]), ETABLISSEMENTS[l[18]], 'etablissement', joli(' '.join(x for x in (l[7] + l[9], VOIES.get(l[8], l[8]).upper(), l[10]) if x)), tel(l[16]), c)
+    ajouter(joli(l[4] or l[3]), ETABLISSEMENTS[l[18]], 'etablissement', joli(' '.join(x for x in (l[7], VOIES.get(l[8], l[8]).upper(), l[9]) if x)), tel(l[16]), c)
 
 zones = collections.defaultdict(list)
 for x in pros.values(): zones[f"{math.floor(x['p'][0] / 0.5)}_{math.floor(x['p'][1] / 0.3)}"].append(x)
