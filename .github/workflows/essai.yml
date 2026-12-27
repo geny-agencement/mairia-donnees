@@ -1,0 +1,18 @@
+name: Essai
+on: { push: { branches: [qualite] } }
+permissions: { contents: write, actions: read }
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci; pip install -q pdfplumber==0.11.10; sudo apt-get install -yq poppler-utils >/dev/null
+      - run: python3 scripts/echantillon.py
+      - run: python3 scripts/collectes.py && node scripts/controler.mjs collectes; node scripts/veille.mjs; cat veille.md || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - if: always()
+        run: |
+          git config user.name x; git config user.email x@x; cp -r v1/collectes controle/collectes; git checkout -q --orphan controle-resultat; git rm -rqf --cached .; git add -f controle; git commit -qm resultat; git push -qf origin controle-resultat

@@ -1,0 +1,44 @@
+name: Veille des robots
+on:
+  schedule:
+    - cron: '7 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency: veille
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/veille.mjs
+        id: veille
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Un seul fil : ouvert au premier souci, complété si la liste change, fermé quand tout est rentré dans l'ordre.
+      - if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PROPRIETAIRE: ${{ github.repository_owner }}
+          PASSAGE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULTAT: ${{ steps.veille.outcome }}
+        run: |
+          titre="Robots de KoiKan : à surveiller"
+          [ "$RESULTAT" = success ] || echo "- **Veille** : la surveillance elle-même a échoué. [Voir]($PASSAGE)" > veille.md
+          fil="$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title == \"$titre\"))[0].number // empty")"
+          if [ -f veille.md ]; then
+            empreinte="$(sed 's/([^)]*actions\/runs[^)]*)//g' veille.md | sha256sum | cut -c1-16)"
+            { printf '@%s\n\n' "$PROPRIETAIRE"; cat veille.md; printf '\n<!-- %s -->\n' "$empreinte"; } > avis.md
+            if [ -z "$fil" ]; then gh issue create --title "$titre" --body-file avis.md
+            elif ! gh issue view "$fil" --json body,comments --jq '([.body] + [.comments[].body]) | last' | grep -q "$empreinte"; then gh issue comment "$fil" --body-file avis.md
+            else echo "Déjà signalé"; fi
+          elif [ -n "$fil" ]; then
+            gh issue close "$fil" --comment "Tout est rentré dans l'ordre."
+          fi
