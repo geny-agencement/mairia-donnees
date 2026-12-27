@@ -6,6 +6,11 @@ on:
     - cron: '47 9 * * *'
     - cron: '47 15 * * *'
   workflow_dispatch:
+    inputs:
+      commerces:
+        description: Relire aussi les commerces et artisans
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: infos
@@ -20,7 +25,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/infos.mjs --voir
+      - run: node scripts/infos.mjs --voir ${{ inputs.commerces && '--commerces' || '' }}
       - run: node scripts/controler.mjs infos
       - name: Enregistrer
         run: |

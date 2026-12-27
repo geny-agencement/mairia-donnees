@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import * as cheerio from 'cheerio'
 import { analyserDate, categorieActu, categorieEvenement, cleTitre, estEvenement, propreTitre as nettoyer, titreVide } from './dates-fr.mjs'
-import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, zoneDe } from './outils.mjs'
+import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, lireJson, zoneDe } from './outils.mjs'
 
 const AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees ; annuaire de liens vers les sites de mairie)'
 const JOUR = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
@@ -304,6 +304,8 @@ async function annuaires(osm) {
   for (const c of communes) for (const p of c.codesPostaux) parCodeP.set(p + sansMots(c.nom), c)
   const connus = new Map(osm.map((x) => [x, sansMots(x.n)]))
   const deja = (n, p, km) => { const q = sansMots(n); return [...connus].some(([x, m]) => Math.abs(x.p[0] - p[0]) < km / 73 && Math.abs(x.p[1] - p[1]) < km / 111 && (m === q || (Math.min(m.length, q.length) > 5 && (m.includes(q) || q.includes(m))))) }
+  // Ajouts à la main d'abord : demandés par le commerçant ou l'artisan, ils passent devant les annuaires.
+  for (const { c, ...x } of lireJson('sources/ajouts.json').commerces) { const v = parCode.get(c), y = { a: '', t: '', u: '', h: '', p: [v?.lon, v?.lat], v: v?.nom, ...x }; if (v) { res.push(y); connus.set(y, sansMots(y.n)) } }
   const ajouter = (x, km) => { if (x.n && !deja(x.n, x.p, km)) { res.push(x); connus.set(x, sansMots(x.n)) } }
   try {
     const parSiret = new Map()
@@ -340,6 +342,12 @@ async function annuaires(osm) {
     }
     console.log('@ Bio', n)
   } catch (e) { console.log('@ Bio ECHEC', e.message); garder('b') }
+  // Sirene (scripts/artisans.py) : presque tous les artisans, mais sans téléphone. En dernier, pour ne combler que les trous.
+  if (existsSync('sources/artisans.json')) {
+    const { artisans, edition } = lireJson('sources/artisans.json'), rge = new Set(res.map((x) => x.i.slice(1, 10) + x.v)), avant = res.length
+    for (const [siret, n, k, code] of artisans) { const c = parCode.get(code); if (c && !rge.has(siret.slice(0, 9) + c.nom)) ajouter({ i: 's' + siret, n: joli(n), k, g: 'artisans', p: [c.lon, c.lat], v: c.nom, a: '', t: '', u: '', h: '' }, 3) }
+    console.log('@ Sirene', edition, res.length - avant, 'ajoutés sur', artisans.length)
+  }
   for (const m of MARCHES) if (![...connus].some(([x]) => x.k === 'Marché' && Math.abs(x.p[0] - m.p[0]) < 0.006 && Math.abs(x.p[1] - m.p[1]) < 0.004)) { res.push({ ...m, t: '', h: '' }); connus.set(m, '') }
   console.log('@ Annuaires ajoutés', res.length, JSON.stringify(res.reduce((a, x) => ((a[x.k] = (a[x.k] ?? 0) + 1), a), {})))
   if (process.argv.includes('--voir')) for (const x of res.filter((_, i) => i % 12 === 0)) console.log('@C', JSON.stringify(x))
