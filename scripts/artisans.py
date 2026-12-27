@@ -8,9 +8,9 @@ import duckdb
 
 METIERS = {
     '16.23Z': 'Charpentier, Menuisier', '25.12Z': 'Métallerie', '31.02Z': 'Cuisiniste', '31.09B': 'Ébéniste',
-    '41.20A': 'Constructeur de maisons', '43.12A': 'Terrassement', '43.21A': 'Électricien', '43.22A': 'Plombier', '43.22B': 'Chauffagiste',
+    '41.20A': 'Construction et rénovation', '43.12A': 'Terrassement', '43.21A': 'Électricien', '43.22A': 'Plombier', '43.22B': 'Chauffagiste',
     '43.29A': 'Isolation', '43.31Z': 'Plâtrier', '43.32A': 'Menuisier', '43.32B': 'Serrurier, Métallerie', '43.32C': 'Agencement',
-    '43.33Z': 'Carreleur, Parquet', '43.34Z': 'Peintre, Vitrier', '43.39Z': 'Finitions', '43.91A': 'Charpentier', '43.91B': 'Couvreur',
+    '43.33Z': 'Carreleur, Parquet', '43.34Z': 'Peintre, Vitrier', '43.39Z': 'Rénovation intérieure', '43.91A': 'Charpentier', '43.91B': 'Couvreur',
     '43.99A': 'Étanchéité', '43.99C': 'Maçon', '81.30Z': 'Paysagiste', '95.11Z': 'Dépannage informatique', '95.22Z': 'Réparation électroménager',
 }
 DEPARTEMENTS = json.load(open('zone.json'))['departements']
