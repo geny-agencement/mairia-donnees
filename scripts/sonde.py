@@ -2,9 +2,8 @@ import duckdb,json,urllib.request,time
 def j(u): return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'user-agent':'KoiKan'}),timeout=60))
 d=j('https://www.data.gouv.fr/api/1/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/')
 L=[(r['title'],r['url'],r.get('filesize'),r['last_modified'][:10]) for r in d['resources']]
-for r in L: print('@',r)
-pq=[u for t,u,*_ in L if u.endswith('.parquet') and 'StockEtablissement_' in u]
-ul=[u for t,u,*_ in L if u.endswith('.parquet') and 'StockUniteLegale_' in u]
+pq=[u for t,u,*_ in L if u.endswith('.parquet') and 'stock-stocketablissement-parquet' in u]
+ul=[u for t,u,*_ in L if u.endswith('.parquet') and 'stock-stockunitelegale-parquet' in u]
 print('@',pq,ul, d['license'])
 c=duckdb.connect(); c.execute('install httpfs; load httpfs'); t=time.time()
 c.execute(f"create table e as select * from read_parquet('{pq[0]}') where substr(codeCommuneEtablissement,1,2) in ('78','28') and etatAdministratifEtablissement='A'")
@@ -17,5 +16,6 @@ for r in c.execute(f"select activitePrincipaleEtablissement,count(*),count(*) fi
 c.execute(f"create table u as select * from read_parquet('{ul[0]}') where siren in (select siren from e)")
 print('@ temps',time.time()-t,[x[0] for x in c.execute('describe u').fetchall()])
 print('@ morale/physique',c.execute(f"select u.categorieJuridiqueUniteLegale='1000',count(*),count(*) filter(trancheEffectifsUniteLegale not in ('NN','00') and trancheEffectifsUniteLegale is not null) from e join u using(siren) where e.activitePrincipaleEtablissement in {naf} and statutDiffusionEtablissement='O' group by 1").fetchall())
-q="regexp_matches(upper(strip_accents(concat_ws(' ',enseigne1Etablissement,enseigne2Etablissement,denominationUsuelleEtablissement,u.denominationUniteLegale,u.denominationUsuelle1UniteLegale,u.sigleUniteLegale))),'\\bGENY')"
-print('@ geny',c.execute(f"select siren,denominationUniteLegale,enseigne1Etablissement,activitePrincipaleEtablissement,libelleCommuneEtablissement,dateCreationEtablissement from e join u using(siren) where {q}").fetchall())
+print('@ geny',c.execute("select e.siret,statutDiffusionEtablissement,statutDiffusionUniteLegale,categorieJuridiqueUniteLegale,denominationUniteLegale,enseigne1Etablissement,denominationUsuelleEtablissement,denominationUsuelle1UniteLegale,activitePrincipaleEtablissement,activitePrincipaleRegistreMetiersEtablissement,libelleCommuneEtablissement from e join u using(siren) where siren='820136695'").fetchall())
+print('@ noms',c.execute(f"select u.categorieJuridiqueUniteLegale='1000' ei, count(*), count(*) filter(coalesce(enseigne1Etablissement,denominationUsuelleEtablissement,denominationUsuelle1UniteLegale) is not null) from e join u using(siren) where e.activitePrincipaleEtablissement in {naf} and statutDiffusionEtablissement='O' group by 1").fetchall())
+for r in c.execute(f"select enseigne1Etablissement,denominationUsuelleEtablissement,denominationUniteLegale,denominationUsuelle1UniteLegale,activitePrincipaleEtablissement,activitePrincipaleRegistreMetiersEtablissement,libelleCommuneEtablissement,trancheEffectifsUniteLegale,etablissementSiege from e join u using(siren) where e.activitePrincipaleEtablissement in {naf} and statutDiffusionEtablissement='O' and categorieJuridiqueUniteLegale<>'1000' and codeCommuneEtablissement in ('78557','78517','28140','78497','78269','28129') limit 45").fetchall(): print('@S',r)
