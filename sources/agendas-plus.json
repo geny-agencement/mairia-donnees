@@ -1,6 +1,6 @@
 [
-  { "n": "La Lanterne", "c": "78517", "u": "https://lalanterne.rambouillet.fr/" },
+  { "n": "La Lanterne", "c": "78517", "u": "https://lalanterne.rambouillet.fr/", "pages": ["https://lalanterne.rambouillet.fr/les-spectacles/spectacles-saison-2024-2025/"] },
   { "n": "L'Usine à Chapeaux", "c": "78517", "u": "https://www.usineachapeaux.fr/" },
-  { "n": "Office de tourisme de Rambouillet", "c": "78517", "u": "https://www.rambouillet-tourisme.fr/", "t": 1 },
+  { "n": "Office de tourisme de Rambouillet", "c": "78517", "u": "https://www.rambouillet-tourisme.fr/", "t": 1, "pages": ["https://www.rambouillet-tourisme.fr/agenda/", "https://www.rambouillet-tourisme.fr/programme-de-la-lanterne/"] },
   { "n": "Destination Yvelines", "c": "78646", "u": "https://www.destination-yvelines.fr/", "t": 1 }
 ]

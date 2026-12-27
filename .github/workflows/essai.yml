@@ -4,14 +4,16 @@ permissions: { contents: write }
 jobs:
   essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - run: pip install -q duckdb pyproj && python3 scripts/artisans.py
       - run: node scripts/agendas.mjs
-      - run: node scripts/infos.mjs --voir --agendas && node scripts/controler.mjs infos
+      - run: sed -i 's/^{"date":"[0-9-]*"/{"date":"2026-12-01"/' infos.json && node scripts/infos.mjs --voir --agendas --commerces && node scripts/controler.mjs infos
       - if: always()
+        name: garder
         run: |
-          git config user.name x; git config user.email x@x; git checkout -q --orphan agendas-resultat; git rm -rqf --cached .; git add -f sources/agendas.json v1/evenements; git commit -qm resultat; git push -qf origin agendas-resultat
+          git config user.name x; git config user.email x@x; git checkout -q --orphan agendas-resultat; git rm -rqf --cached .; git add -f sources v1/evenements v1/commerces v1/actus infos.json; git commit -qm resultat; git push -qf origin agendas-resultat

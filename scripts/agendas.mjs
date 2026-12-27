@@ -9,14 +9,14 @@ const UA = { 'user-agent': 'mairia-donnees (+https://github.com/geny-agencement/
 const hote = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, '') } catch { return '' } }
 const mairies = new Set(communes.map((c) => hote(c.site)).filter(Boolean)), codes = new Map(communes.map((c) => [c.code, c]))
 // Réseaux sociaux, billetteries, agendas commerciaux et chaînes : jamais lus.
-const EXCLUS = /facebook|instagram|twitter|youtube|tripadvisor|google|wikipedia|wixsite\.com$|billetweb|helloasso|fnac|ticketmaster|booking|airbnb|petitfute|pagesperso|pathe|ugc|cgr|kinepolis|allocine|laserquest|bowling|escape|gouv\.fr$|education|ac-versailles|paroisse|catholique|service-public|openagenda/
+const EXCLUS = /facebook|instagram|twitter|youtube|tripadvisor|google|wikipedia|wixsite\.com$|billetweb|helloasso|fnac|ticketmaster|booking|airbnb|petitfute|pagesperso|pathe|ugc|cgr|kinepolis|allocine|laserquest|bowling|escape|gouv\.fr$|education|ac-versailles|paroisse|catholique|service-public|openagenda|a[eé]ro|poney|equestre|xpradio|explosyves|cgt\.fr|mariages\.net|chateauform|normandie-tourisme|bib\.uvsq|billard/
 const sites = new Map(), ajouter = (x, plus) => {
   const h = hote(x.u)
   if (!h || (!plus && (EXCLUS.test(h) || mairies.has(h)))) return
   const v = sites.get(h)
   if (v) { v.nb++; if (x.t) v.t = 1 } else sites.set(h, { ...x, nb: 1 })
 }
-for (const x of lireJson('sources/agendas-plus.json')) ajouter({ ...x, p: [codes.get(x.c).lon, codes.get(x.c).lat] }, true)
+for (const x of lireJson('sources/agendas-plus.json')) ajouter({ ...x, fixe: 1, p: [codes.get(x.c).lon, codes.get(x.c).lat] }, true)
 
 const q = `[out:json][timeout:170];(${['nwr["amenity"~"^(theatre|arts_centre|library|events_venue|community_centre|music_venue|concert_hall|conference_centre|exhibition_centre)$"]', 'nwr["tourism"~"^(museum|gallery)$"]', 'nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"]', 'nwr["historic"~"^(castle|manor|abbey)$"]'].flatMap((f) => ['website', 'contact:website'].map((k) => `${f}["${k}"]${zone};`)).join('')});out tags center;`
 let recu
@@ -32,10 +32,18 @@ for (const { lat, lon, center, tags: t } of recu) {
   ajouter({ n: t.name ?? '', c: c.code, u, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], ...(t.tourism === 'information' && { t: 1 }) })
 }
 for (const d of DEPARTEMENTS) {
-  const r = await fetch(`https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?${new URLSearchParams({ where: `pivot LIKE "epci" AND code_insee_commune LIKE "${d}%"`, select: 'nom,site_internet,code_insee_commune', limit: '100' })}`, { headers: UA })
-  const l = r.ok ? (await r.json()).results : []
-  console.log('@ Intercommunalités', d, r.status, l.length)
+  const l = []
+  for (const mot of ['communauté de communes', "communauté d'agglomération", 'communauté urbaine', 'office de tourisme']) {
+    const r = await fetch(`https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?${new URLSearchParams({ where: `search(nom, "${mot}") AND startswith(code_insee_commune, "${d}")`, select: 'nom,site_internet,code_insee_commune', limit: '100' })}`, { headers: UA })
+    if (r.ok) l.push(...(await r.json()).results); else console.log('annuaire', r.status, (await r.text()).slice(0, 200))
+  }
+  console.log('@ Intercommunalités', d, l.length, l.map((x) => x.nom).join(' ; ').slice(0, 700))
   for (const x of l) { const u = JSON.parse(x.site_internet || '[]')[0]?.valeur, c = codes.get(x.code_insee_commune); if (u && c) ajouter({ n: x.nom, c: c.code, u, p: [c.lon, c.lat], t: 1 }) }
+}
+// La vraie commune de chaque lieu : hors de nos départements, on garde son nom sans l'attribuer à une voisine.
+for (const x of sites.values()) if (!x.t && !x.fixe) {
+  try { const [g] = await (await fetch(`https://geo.api.gouv.fr/communes?lat=${x.p[1]}&lon=${x.p[0]}&fields=code,nom`, { headers: UA })).json(); if (g && !codes.has(g.code)) { x.c = ''; x.v = g.nom } else if (g) x.c = g.code } catch { /* commune la plus proche */ }
+  await attendre(60)
 }
 const l = [...sites.values()].map(({ nb, ...x }) => (nb > 2 && !x.t ? { ...x, t: 1 } : x)).sort((a, b) => hote(a.u).localeCompare(hote(b.u)))
 const avant = existsSync('sources/agendas.json') ? lireJson('sources/agendas.json').length : 0

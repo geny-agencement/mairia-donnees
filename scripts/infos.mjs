@@ -70,6 +70,7 @@ function blocs(html, base, agenda) {
       const d = analyserDate(t, JOUR, agenda) ?? (/^\d{4}-\d\d-\d\d/.test(iso ?? '') ? { debut: iso.slice(0, 10), fin: '', heure: '' } : null)
       const titres = [...b.find('h1,h2,h3,h4,h5,h6,[class*=title],[class*=titre]').map((_, x) => texte($(x).html())).get(), texte($(a).html()), $(a).attr('title') ?? '', b.find('img[alt]').attr('alt') ?? '']
       const titre = titres.map(propreTitre).find((x) => x.length > 4 && x.length < 140 && !VAGUE.test(norme(x)) && !titreVide(x))
+      if (d && agenda && !d.heure) { const h = t.match(/\b(1\d|2[0-3]|0?[7-9]) ?[hH:] ?([0-5]\d)?\b/); if (h) d.heure = h[1].padStart(2, '0') + ':' + (h[2] ?? '00') }
       if (titre && (d || !agenda)) { ok = { titre, d, t }; if (d) break }
     }
     if (ok) res.set(u.href, { titre: ok.titre, url: u.href, date: ok.d, texte: ok.t })
@@ -113,6 +114,8 @@ function suivante(html, base) {
   try { const u = new URL(a, base); u.hash = ''; return a && u.origin === new URL(base).origin && u.href !== base ? u.href : null } catch { return null }
 }
 
+// Nom de domaine abandonné par une mairie, repris par un site de jeux ou de vente.
+const PIEGE = /casino|slot|togel|poker|\bbet\b|betting|\d{3}manis|judi|gacor|viagra|porn|\bsex|crypto|domain (is )?for sale|domaine (est )?(a|à) vendre|paris sportifs/i
 const TYPES_ACTU = /^(actualites?|news|a-la-une|flash-info|actus?)$/, TYPES_EVT = /^(evenements?|events?|agendas?|representations)$/
 async function commune(c, ancien) {
   const actus = new Map(), evts = new Map(), notes = []
@@ -156,9 +159,12 @@ async function commune(c, ancien) {
     accueil = await lire(c.site)
     if (!accueil.ok) throw new Error(accueil.statut)
   } catch (e) { return { ok: false, note: `injoignable (${e.cause?.code ?? e.message})` } }
+  if (PIEGE.test(texte(accueil.corps.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]) + ' ' + accueil.url)) return { ok: false, note: 'SITE DÉTOURNÉ' }
+  if (!c.pages && !norme(accueil.corps + ' ' + accueil.url).replace(/[^a-z0-9]+/g, '').includes(norme(c.nom).replace(/[^a-z0-9]+/g, ''))) notes.push('NOM ABSENT')
   const org = new URL(accueil.url).origin
   const json = async (chemin) => { const u = org + chemin; if (!libre(u)) return null; await attendre(500); try { const r = await lire(u); return r.ok ? JSON.parse(r.corps) : null } catch { return null } }
 
+  const fiches = [] // annonces d'événements dont la date n'est écrite que dans leur page
   if (/wp-content|wp-json/.test(accueil.corps)) {
     const agenda = await json(`/wp-json/tribe/events/v1/events?per_page=50&start_date=${JOUR}`)
     for (const e of agenda?.events ?? []) evt(texte(e.title), e.url, { debut: e.start_date.slice(0, 10), fin: e.end_date?.slice(0, 10) ?? '', heure: e.all_day ? '' : e.start_date.slice(11, 16) }, texte(e.venue?.venue ?? ''), texte(e.venue?.city ?? ''))
@@ -167,10 +173,11 @@ async function commune(c, ancien) {
     for (const [nom, t] of [['post', { rest_base: 'posts' }], ...Object.entries(types)]) {
       const estActu = nom === 'post' || TYPES_ACTU.test(nom), estEvt = TYPES_EVT.test(nom)
       if (!t.rest_base || !(estActu || estEvt)) continue
-      const l = await json(`/wp-json/wp/v2/${t.rest_base}?per_page=25&_fields=date,title,link`)
+      const l = await json(`/wp-json/wp/v2/${t.rest_base}?per_page=${estEvt ? 60 : 25}&_fields=date,title,link`)
       if (!Array.isArray(l)) continue
       notes.push(`${nom} ${l.length}`)
       // La date d'un article WordPress est celle de sa publication ; celle de l'événement est dans le titre, sinon dans sa page.
+      if (estEvt && !agenda) fiches.push(...l.map((x) => ({ u: x.link, t: texte(x.title?.rendered) })))
       for (const x of l) if (estActu) actu(texte(x.title?.rendered), x.link, x.date?.slice(0, 10))
     }
   }
@@ -189,6 +196,7 @@ async function commune(c, ancien) {
   const parApi = actus.size >= 3
   // Un site ajouté pour sa page d'agenda (« …/agenda/ ») commence par elle.
   if (c.pages && new URL(c.site).pathname.length > 1 && !retenues.some(([u]) => u === accueil.url)) retenues.unshift([accueil.url, 'agenda'])
+  for (const u of c.plus ?? []) retenues.unshift([u, 'agenda'])
   const aLire = [[accueil.url, 'accueil'], ...retenues], lues = new Set()
   for (let i = 0; i < aLire.length; i++) {
     const [u, genre, rang = 1] = aLire[i]
@@ -212,13 +220,28 @@ async function commune(c, ancien) {
           const racine = new URL(page.url).pathname.replace(/\/$|\.html?$/, ''), chemin = new URL(x.url).pathname
           const date = x.date?.debut === JOUR ? null : x.date
           if (!date && x.titre.split(' ').length < 3) continue
-          if (!date && !(racine.length > 1 && chemin.startsWith(racine) && chemin.length > racine.length + 1) && !/actualit|\/actus?\/|\/news\/|\/nw\//.test(chemin)) continue
+          if (!date && !(racine.length > 1 && chemin.startsWith(racine) && chemin.length > racine.length + 1) && !/actualit|\/actus?\/|\/news\/|\/nw\/|\/articles?\/|\/post\//.test(chemin) && x.texte.length < x.titre.length + 60) continue
           actu(x.titre, x.url, date && date.debut <= JOUR && !date.fin ? date.debut : undefined); n++ }
         // Page d'accueil : on n'en retient que les annonces datées dans le futur qui sont clairement des événements.
         else if (x.date && x.date.debut >= JOUR && x.date.debut <= plus(JOUR, 200) && estEvenement(x.titre)) { evt(x.titre, x.url, x.date, '', x.texte); n++ }
+        else if (!c.pages && !parApi && x.date && !x.date.fin && x.date.debut <= JOUR && x.date.debut >= plus(JOUR, -120) && x.titre.split(' ').length > 1) { actu(x.titre, x.url, x.date.debut); n++ }
       }
       notes.push(`${genre} ${n}/${l.length}`)
     } catch (e) { notes.push(`${genre} ${e.name}`) }
+  }
+  if (fiches.length) {
+    const connues = new Set([...evts.values()].map((e) => e.u)); let n = 0
+    for (const x of fiches.filter((x) => !connues.has(x.u) && x.u?.startsWith(org) && libre(x.u)).slice(0, 60)) {
+      try {
+        await attendre(300); const p = await lire(x.u)
+        if (!p.ok) continue
+        const l = declares(p.corps), $ = cheerio.load(p.corps); $('script,style,nav,footer,header,form,aside,[class*=related],[class*=sidebar],[class*=similaire]').remove()
+        const t = texte($('main').html() ?? $('article').html() ?? $('body').html()).slice(0, 900), d = l.length ? l.map((e) => e.date).sort((a, b) => a.debut.localeCompare(b.debut)).find((e) => (e.fin || e.debut) >= JOUR) : analyserDate(t, JOUR, true)
+        if (d && !d.heure) { const h = t.match(/\b(1\d|2[0-3]|0?[7-9]) ?[hH:] ?([0-5]\d)?\b/); if (h) d.heure = h[1].padStart(2, '0') + ':' + (h[2] ?? '00') }
+        if (d && (d.fin || d.debut) >= JOUR) { evt(x.t, x.u, d, l[0]?.lieu ?? '', l[0]?.ville ?? t); n++ }
+      } catch { /* fiche injoignable */ }
+    }
+    notes.push(`fiches ${n}/${fiches.length}`)
   }
   // Site d'un territoire : la commune est cherchée dans la page de l'annonce. Introuvable, l'annonce est écartée.
   let perdus = 0
@@ -263,9 +286,9 @@ const agendas = {}, extras = [], AGENDAS = existsSync('sources/agendas.json') ? 
     for (let x; (x = l.shift()); ) {
       const h = hote(x.u), vu = ancien.agendas?.[h], garder = () => ancien.evenements.filter((e) => e.x === h && (e.f || e.d) >= JOUR)
       if (vu === JOUR && ancien.date === JOUR && !process.argv.includes('--agendas')) { agendas[h] = vu; extras.push(...garder()); continue }
-      const r = await commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t }).catch((e) => ({ ok: false, note: e.message }))
+      const r = await commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t, plus: x.pages }).catch((e) => ({ ok: false, note: e.message }))
       agendas[h] = r.ok ? JOUR : vu ?? ''
-      extras.push(...(r.ok ? r.evts.map((e) => ({ ...e, ...(e.c === x.c && !x.t && { p: x.p }), x: h })) : garder()))
+      extras.push(...(r.ok ? r.evts.map((e) => ({ ...e, ...(!x.t && { p: x.p }), ...(!x.t && !x.c && { v: x.v }), x: h })) : garder()))
       console.log(`@+ ${h} (${x.n}) : ${r.ok ? r.evts.length + ' événements' : 'ECHEC'} [${r.note}]`)
     }
   }))
@@ -437,6 +460,17 @@ async function annuaires(osm) {
     for (const [siret, n, k, code] of artisans) { const c = parCode.get(code); if (c && !rge.has(siret.slice(0, 9) + c.nom)) ajouter({ i: 's' + siret, n: joli(n), k, g: 'artisans', p: [c.lon, c.lat], v: c.nom, a: '', t: '', u: '', h: '' }, 3) }
     console.log('@ Sirene', edition, res.length - avant, 'ajoutés sur', artisans.length)
   }
+  // Commerces de Sirene : seulement ceux qu'OpenStreetMap ne connaît ni par le nom, ni au même endroit.
+  if (existsSync('sources/etablissements.json')) {
+    const { etablissements } = lireJson('sources/etablissements.json'), avant = res.length, tous = [...connus.keys()]
+    for (const [siret, n, k, g, code, a, lon, lat] of etablissements) {
+      const c = parCode.get(code); if (!c) continue
+      const p = lon ? [lon, lat] : [c.lon, c.lat]
+      if (lon && tous.some((x) => x.g === g && Math.abs(x.p[0] - lon) < 0.0007 && Math.abs(x.p[1] - lat) < 0.00045)) continue
+      ajouter({ i: 's' + siret, n: joli(n), k, g, p, v: c.nom, a: a ? joli(a) : '', t: '', u: '', h: '' }, 3)
+    }
+    console.log('@ Sirene commerces', res.length - avant, 'ajoutés sur', etablissements.length)
+  }
   for (const m of MARCHES) if (![...connus].some(([x]) => x.k === 'Marché' && Math.abs(x.p[0] - m.p[0]) < 0.006 && Math.abs(x.p[1] - m.p[1]) < 0.004)) { res.push({ ...m, t: '', h: '' }); connus.set(m, '') }
   console.log('@ Annuaires ajoutés', res.length, JSON.stringify(res.reduce((a, x) => ((a[x.k] = (a[x.k] ?? 0) + 1), a), {})))
   if (process.argv.includes('--voir')) for (const x of res.filter((_, i) => i % 12 === 0)) console.log('@C', JSON.stringify(x))
@@ -482,6 +516,13 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
     ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: l.length } : { date: JOUR, nombre: l.length })
     console.log('@ Commerces', l.length)
   } catch (e) { console.log('@ Commerces ECHEC', e.message) }
+}
+/* Couverture : lue chaque matin par la veille, qui alerte si une source s'effondre */
+{
+  const F = 'sources/couverture.json', v = existsSync(F) ? lireJson(F) : [], par = {}
+  for (const e of evenements) { const k = e.x ? 'autres agendas' : e.s === 'site' ? 'sites des communes' : e.s; par[k] = (par[k] ?? 0) + 1 }
+  const vues = communes.filter((c) => c.site), lues = vues.filter((c) => sortie[c.code].lu === JOUR)
+  ecrireJson(F, [...v.filter((x) => x.jour !== JOUR).slice(-20), { jour: JOUR, evenements: par, actualites: Object.values(sortie).reduce((n, x) => n + x.actus.length, 0), communesLues: lues.length, communesAvecSite: vues.length, agendasLus: Object.values(agendas).filter((x) => x === JOUR).length, detournes: [...new Set([...(faites.size ? v.find((x) => x.jour === JOUR)?.detournes ?? [] : []), ...communes.filter((c) => res[c.code]?.note === 'SITE DÉTOURNÉ').map((c) => c.nom)])] }])
 }
 console.log('@ TOTAL', evenements.length, 'événements,', Object.values(sortie).reduce((n, x) => n + x.actus.length, 0), 'actualités')
 if (process.argv.includes('--voir')) {
