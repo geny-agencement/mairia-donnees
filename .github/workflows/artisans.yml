@@ -4,7 +4,6 @@ on:
     # L'Insee publie la base au début de chaque mois.
     - cron: '41 1 5 * *'
   workflow_dispatch:
-  push: { branches: [artisans] } # essai
 permissions:
   contents: write
 concurrency: artisans
