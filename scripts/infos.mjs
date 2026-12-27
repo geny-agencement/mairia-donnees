@@ -364,6 +364,7 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
   const METIERS = { plumber: 'Plombier', electrician: 'Électricien', carpenter: 'Menuisier', joiner: 'Menuisier', roofer: 'Couvreur', painter: 'Peintre', gardener: 'Jardinier', caterer: 'Traiteur', brewery: 'Brasserie', photographer: 'Photographe', upholsterer: 'Tapissier', dressmaker: 'Couturier', shoemaker: 'Cordonnier', window_construction: 'Fenêtres', tiler: 'Carreleur', stonemason: 'Tailleur de pierre', metal_construction: 'Métallerie', hvac: 'Chauffagiste', locksmith: 'Serrurier', pottery: 'Potier', builder: 'Maçon', beekeeper: 'Apiculteur', winery: 'Vigneron', sawmill: 'Scierie', blacksmith: 'Ferronnier', jeweller: 'Bijoutier', glaziery: 'Vitrier', handicraft: 'Artisanat', interior_decorator: 'Décorateur', chimney_sweeper: 'Ramoneur', cleaning: 'Nettoyage' }
   try {
     const [x0, y0, x1, y1] = cadre(communes, 0.08), e = [], BANDES = 6, vus = new Set()
+    let panne = false
     for (let b = 0; b < BANDES; b++) {
       const zone = `(${y0 + ((y1 - y0) * b) / BANDES},${x0},${y0 + ((y1 - y0) * (b + 1)) / BANDES},${x1})`
       const q = `[out:json][timeout:170];(nwr["shop"]["name"]${zone};nwr["craft"]["name"]${zone};nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food|pharmacy|marketplace)$"]["name"]${zone};nwr["amenity"="recycling"]["recycling_type"="centre"]${zone};);out tags center;`
@@ -373,10 +374,10 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
         try { const r = await fetch(s, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(200000), headers: { 'user-agent': AGENT, 'content-type': 'application/x-www-form-urlencoded' } }); if (r.ok) recu = JSON.parse(await r.text()).elements; else console.log(s, r.status) } catch (x) { console.log(s, x.message) }
         await attendre(recu ? 5000 : 20000)
       }
-      if (!recu) throw new Error(`bande ${b} sans réponse`)
+      if (!recu) { console.log('@ OpenStreetMap ECHEC bande', b); panne = true; break }
       for (const x of recu) { const k = x.type + x.id; if (!vus.has(k)) { vus.add(k); e.push(x) } }
     }
-    const l = e.flatMap(({ type, id, lat, lon, center, tags: t }) => {
+    const lus = e.flatMap(({ type, id, lat, lon, center, tags: t }) => {
       const metier = METIERS[t.craft], [nom, genre] = metier ? [metier, 'artisans'] : NOMS[(t.shop ?? t.amenity ?? '').split(';')[0]] ?? NOMS[t.amenity] ?? []
       if (!nom || t.amenity === 'fuel' || /private|no/.test(t.access ?? '') || t.disused || t['disused:shop']) return []
       const p = { lat: lat ?? center?.lat, lon: lon ?? center?.lon }
@@ -385,9 +386,11 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
       const site = t.website ?? t['contact:website'] ?? ''
       return [{ i: type[0] + id, n: t.name?.trim() || nom, k: nom, g: genre, p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], v: t['addr:city'] ?? (proche[0] < 2.5 ? proche[1].nom : ''), a: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '), t: t.phone ?? t['contact:phone'] ?? '', u: /^https?:\/\/\S+$/.test(site) ? site : '', h: t.opening_hours ?? '' }]
     })
+    // OpenStreetMap en panne : on garde ses commerces de la dernière fois, et on réessaie demain.
+    const l = panne ? readdirSync('v1/commerces').flatMap((f) => lireJson('v1/commerces/' + f).commerces).filter((x) => /^[nwr]\d{1,12}$/.test(x.i)).map((x) => ({ ...x, n: x.n || x.k })) : lus
     l.push(...(await annuaires(l)))
     parZone('commerces', l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
-    ecrireJson(TEMOIN, { date: JOUR, nombre: l.length })
+    ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: l.length } : { date: JOUR, nombre: l.length })
     console.log('@ Commerces', l.length)
   } catch (e) { console.log('@ Commerces ECHEC', e.message) }
 }
