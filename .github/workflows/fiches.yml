@@ -1,0 +1,29 @@
+name: Fiches des communes
+on:
+  schedule:
+    - cron: '41 1 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: fiches
+jobs:
+  fiches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/communes.mjs
+      - run: node scripts/rubriques.mjs
+      - run: node scripts/assembler.mjs
+      - run: node scripts/controler.mjs fiches
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A infos.json v1 sources
+          git diff --cached --quiet || (git commit -m "Fiches du $(date +%F)" && git pull --rebase && git push)

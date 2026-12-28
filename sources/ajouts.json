@@ -1,0 +1,12 @@
+{
+  "commerces": [
+    { "i": "a-geny-agencement", "n": "Geny Agencement", "k": "Menuisier, Agencement, Cuisiniste, Parquet", "g": "artisans", "c": "78557", "t": "07 45 19 61 81", "u": "https://geny-agencement.fr/" }
+  ],
+  "associations": [
+    { "i": "a-apc", "c": "78557", "n": "APC, Agis Pour ta Commune", "k": "Loisirs", "o": "Moments festifs et accueil des nouveaux habitants.", "u": "https://www.facebook.com/APCSaintHilarion", "e": "apc.agispourtacommune@gmail.com", "m": 1 },
+    { "i": "a-acl", "c": "78557", "n": "ACL, Culture et Loisirs à Saint-Hilarion", "k": "Loisirs", "o": "Ateliers (peinture, photo, marche, danse, théâtre, généalogie, yoga, anglais…), expositions, spectacles et vide-grenier.", "u": "http://www.foyerruralsainthi.org/", "e": "fr.sainthi@gmail.com", "d": "1951", "m": 1 },
+    { "i": "a-festiphoto", "c": "78557", "n": "Festiphoto", "k": "Culture", "o": "Expositions et animations autour de la photographie animalière et de la faune régionale.", "e": "contact@festiphoto-foret-rambouillet.org", "m": 1 },
+    { "i": "a-mali", "c": "78557", "n": "Mali Médicaments", "k": "Santé et solidarité", "o": "Aide sanitaire au Mali : médicaments, puits, campagnes d'hygiène.", "u": "http://www.mali-medicaments.org", "d": "1975", "m": 1 },
+    { "i": "a-boule", "c": "78557", "n": "La Boule Hilarionnaise", "k": "Sport", "o": "Pétanque.", "e": "lbh78125@yahoo.com", "d": "2026", "m": 1 }
+  ]
+}

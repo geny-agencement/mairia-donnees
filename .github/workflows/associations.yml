@@ -1,0 +1,23 @@
+name: Associations
+on:
+  schedule:
+    # Après les fiches du lundi, qui relèvent les pages « associations » des mairies.
+    - cron: '43 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: associations
+jobs:
+  associations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q duckdb
+      - run: python3 scripts/associations.py
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A v1/associations
+          git diff --cached --quiet || (git commit -m "Associations du $(date +%F)" && git pull --rebase && git push)

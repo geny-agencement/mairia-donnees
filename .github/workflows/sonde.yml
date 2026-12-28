@@ -1,0 +1,13 @@
+name: Sonde loisirs
+on: {push: {branches: [loisirs]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: PYTHONHASHSEED=0 python3 scripts/loisirs.py
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan loisirs-resultat; git add v1/loisirs.json; git commit -qm r; git push -qf origin loisirs-resultat

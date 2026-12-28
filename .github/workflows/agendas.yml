@@ -1,0 +1,26 @@
+name: Sites d'agendas
+on:
+  schedule:
+    - cron: '11 1 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: agendas
+jobs:
+  agendas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/agendas.mjs
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/agendas.json
+          git diff --cached --quiet || (git commit -m "Sites d'agendas du $(date +%F)" && git pull --rebase && git push)
