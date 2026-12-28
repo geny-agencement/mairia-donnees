@@ -108,13 +108,25 @@ for r in jeu['resources']:
 print('@ Après DATAtourisme', collections.Counter(x['g'] for x in X))
 
 # --- 4. OpenStreetMap : grands parcs et parcs animaliers -------------------------------------------------------------------
-s, o, n, e = bb(92); q = f'[out:json][timeout:200][bbox:{s:.3f},{o:.3f},{n:.3f},{e:.3f}];(nwr[tourism~"^(theme_park|zoo|aquarium)$"][name];nwr[leisure=water_park][name][website];);out tags center;'; O = None
-A, B, C = 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'
-for u in (A, B, C, A, B, C, A, B):
-    b = lire(u, urllib.parse.urlencode({'data': q}).encode(), 260, 1)
-    if b and b[:1] == b'{' and not json.loads(b).get('remark'): O = json.loads(b)['elements']; break
-    time.sleep(40)
-if O is None: sys.exit('OpenStreetMap injoignable : rien n\'est écrit.')
+COPIE = 'sources/loisirs-osm.json' # dernière lecture réussie : les serveurs publics sont parfois saturés
+SERVEURS = ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter')
+def overpass(q, tours=3):
+    for k in range(tours):
+        for u in SERVEURS:
+            b = lire(u, urllib.parse.urlencode({'data': q}).encode(), 100, 1)
+            if b and b[:1] == b'{' and not json.loads(b).get('remark'): return json.loads(b)['elements']
+        time.sleep(30 * (k + 1))
+    return None
+s, o, n, e = bb(92); O = {}; N = 3
+for a in range(N):
+    for b in range(N): # neuf petites demandes passent mieux qu'une grande
+        z = f'{s + (n - s) * a / N:.3f},{o + (e - o) * b / N:.3f},{s + (n - s) * (a + 1) / N:.3f},{o + (e - o) * (b + 1) / N:.3f}'
+        r = overpass(f'[out:json][timeout:80][bbox:{z}];(nwr[tourism~"^(theme_park|zoo|aquarium)$"][name];nwr[leisure=water_park][name][website];);out tags center;') if O is not None else None
+        O = None if r is None else {**O, **{x['type'] + str(x['id']): x for x in r}}
+if O is not None:
+    O = sorted(O.values(), key=lambda x: (x['type'], x['id'])); json.dump(O, open(COPIE, 'w'), ensure_ascii=False, separators=(',', ':')); print('@ OpenStreetMap', len(O))
+elif os.path.exists(COPIE): O = json.load(open(COPIE)); print('@ OpenStreetMap injoignable : copie précédente,', len(O))
+else: sys.exit('OpenStreetMap injoignable et aucune copie : rien n\'est écrit.')
 for x in O:
     t = x['tags']; w = site(t.get('website') or t.get('contact:website')); k = t.get('tourism') or 'water_park'; p = x if 'lat' in x else x['center']
     if not w and 'wikidata' not in t or t.get('access') in ('customers', 'private', 'no') or t.get('zoo') in ('enclosure', 'zone', 'birds') and 'wikidata' not in t or any(a.startswith(('disused', 'abandoned')) for a in t): continue
