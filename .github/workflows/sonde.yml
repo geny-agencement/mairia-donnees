@@ -1,0 +1,9 @@
+name: Sonde randos
+on: {push: {branches: [randos]}}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 sonde/s.py
