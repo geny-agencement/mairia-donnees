@@ -88,7 +88,7 @@ def denivele(morceaux):
             if v > bas + 4: total += v - bas; bas = v
             elif v < bas: bas = v
     return round(total)
-rel = overpass(f'[out:json][timeout:280][bbox:{Z}];relation[type=route][route~"^(hiking|foot|walking)$"];out tags geom qt;')
+rel = overpass(f'[out:json][timeout:280][bbox:{Z}];relation[type=route][route~"^(hiking|foot|walking)$"];out geom qt;')
 print('@ OpenStreetMap', len(rel), 'itinéraires dans la zone')
 R, details, motifs = [], {}, collections.Counter()
 SAUTER = re.compile(r'\b(acces|liaison|variante)\b')
@@ -143,6 +143,9 @@ for r in rel:
     R.append(x)
 print('@ OSM gardés', len(R), 'dont grands itinéraires', sum('g' in x for x in R), 'écartés', dict(motifs))
 
+DIT = re.compile(r'(?:circuit|boucle|parcours|itineraire|itinéraire|balade|randonnée|sentier|promenade|longueur|distance)[^.!?]{0,40}?(\d{1,2}(?:[.,]\d)?) ?km|^(\d{1,2}(?:[.,]\d)?) ?km', re.I)
+def dites(o): return [float((a or b).replace(',', '.')) for a, b in DIT.findall(o)]
+
 # --- 2. DATAtourisme ----------------------------------------------------------------------------------------------
 DT = []
 jeu = next(d for d in json.loads(lire('https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10'))['data'] if (d.get('organization') or {}).get('name') == 'ADN Tourisme')
@@ -170,6 +173,10 @@ MARQUE = re.compile(r'\s*[-–]?\s*n° ?\d+$', re.I)
 dt = []
 for x in DT:
     q = props.get(x['URI_ID_du_POI'], {}); c = proche(x['p'])[1]; cp, _, ville = x['Code_postal_et_commune'].partition('#')
+    titre = ' ' + re.sub(r'\bst\b', 'saint', plat(x['Nom_du_POI'])) + ' '; pres = [k for k in COMMUNES if km(x['p'], (k[3], k[4])) < 7]
+    cite = next((k for k in sorted(pres, key=lambda k: -len(k[1])) if len(k[1]) > 3 and ' ' + plat(k[1]) + ' ' in titre), None); v = next((k for k in COMMUNES if plat(k[1]) == plat(ville)), None)
+    if cite: ville = cite[1]
+    elif v and km(x['p'], (v[3], v[4])) > 5: ville = c[1]
     gr = bool(re.match(r'GRP?\b|GR®|GR ', x['Nom_du_POI'].strip()))
     y = {'i': 'd' + x['URI_ID_du_POI'].rsplit('/', 1)[-1][:13], 'n': ' '.join(x['Nom_du_POI'].split())[:110], 'c': ville or c[1], 'p': [round(x['p'][0], 5), round(x['p'][1], 5)], 's': 'dt', 'q': x['Createur_de_la_donnee'][:60]}
     if gr: y['g'] = 1; y['v'] = [[round(a, 3) for a in x['p']]]
@@ -177,7 +184,7 @@ for x in DT:
     except ValueError: l = 0
     o = texte(x['Description'])
     if not l and not gr:
-        m = [float(a.replace(',', '.')) for a in re.findall(r'(\d{1,2}(?:[.,]\d)?) ?km', o)]
+        m = dites(o)
         if len(m) == 1: l = m[0]
     if .5 <= l and (l <= 45 or gr): y['l'] = round(l, 1)
     try: m = round(float(q.get('duration', 0)))
@@ -208,8 +215,8 @@ for f in fiches:
     o = texte(f.get('d_descriptionweb')); y['o'] = o
     if not o: del y['o']
     pas = [' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', s)).split()) for s in (f.get('d_depart') or '').split('\n')]; pas = [s for s in pas if len(s) > 3]
-    k = [float(a.replace(',', '.')) for a in re.findall(r'(\d{1,2}(?:[.,]\d+)?) ?km\s*:', '\n'.join(pas))]; mini = max(k, default=0)
-    dit = [float(a.replace(',', '.')) for a in re.findall(r'(\d{1,2}(?:[.,]\d)?) ?km', o)]
+    k = [float(a.replace(',', '.')) for a in re.findall(r'(\d{1,2}(?:[.,]\d+)?) ?km\s*:', '\n'.join(pas))]; mini = max((a for a in k if a <= y.get('m', 240) / 60 * 6), default=0)
+    dit = dites(o)
     if len(dit) == 1 and dit[0] >= mini: y['l'] = dit[0]
     elif 'm' in y: y['l'] = float(round(max(y['m'] / 60 * 4, mini))); y['le'] = 1 # à défaut, 4 km/h
     if pas: details[y['i']] = {'etapes': pas}
@@ -229,7 +236,8 @@ def meme(a, b):
     return not (a.get('l') and b.get('l') and not a.get('le') and not b.get('le')) or .6 < a['l'] / b['l'] < 1.6
 fusions = 0
 for y in dt + cd: # OSM apporte le tracé, DATAtourisme les faits à jour, le Département les étapes
-    x = next((x for x in R if meme(x, y) and not (x['s'].split('+')[-1] == y['s'])), None)
+    commun = lambda x: len(mots(x['n']) & mots(y['n'])) / max(1, len(mots(x['n']) | mots(y['n'])))
+    x = max((x for x in R if y['s'] not in x['s'].split('+') and meme(x, y)), key=commun, default=None)
     if not x: R.append(y); continue
     fusions += 1; x['s'] += '+' + y['s']
     for k in ('o', 'u', 'm', 'q', 'j', 'b'):
