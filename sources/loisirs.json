@@ -1,0 +1,123 @@
+{
+ "note": "Corrections à la main de scripts/loisirs.py, par nom exact.",
+ "retirer": [
+  {
+   "n": "Réserve africaine de Thoiry"
+  },
+  {
+   "n": "Réserve américaine de Thoiry"
+  },
+  {
+   "n": "La ferme ouverte"
+  },
+  {
+   "n": "Parc Disneyland"
+  },
+  {
+   "n": "Espace Rambouillet"
+  },
+  {
+   "n": "Ferme de Gally",
+   "c": "Sartrouville"
+  },
+  {
+   "n": "Chapit'O"
+  },
+  {
+   "n": "Arkadya Bar"
+  },
+  {
+   "n": "J-Park Aventures"
+  },
+  {
+   "n": "Paintball du Rabot"
+  },
+  {
+   "n": "Sport Indoor Concept"
+  },
+  {
+   "n": "Play Café"
+  },
+  {
+   "n": "Eva tours"
+  },
+  {
+   "n": "Parc zoologique de Paris - Muséum national d’histoire naturelle"
+  },
+  {
+   "n": "Réserve ornithologique - Bois de Boulogne"
+  },
+  {
+   "n": "Réserve ornithologique - Bois de Vincennes"
+  }
+ ],
+ "corriger": [
+  {
+   "n": "Espace Rambouillet Parc forestier et animalier",
+   "par": {
+    "g": "animaux",
+    "n": "Espace Rambouillet, parc forestier et animalier"
+   }
+  },
+  {
+   "n": "France miniature",
+   "par": {
+    "n": "France Miniature"
+   }
+  },
+  {
+   "n": "Aquaboulevard",
+   "par": {
+    "g": "piscine"
+   }
+  },
+  {
+   "n": "Planet kid's",
+   "par": {
+    "g": "salle"
+   }
+  },
+  {
+   "n": "La récré des pirates",
+   "par": {
+    "g": "salle"
+   }
+  },
+  {
+   "n": "Savane Kids",
+   "par": {
+    "g": "salle"
+   }
+  },
+  {
+   "n": "Ac Loisirs",
+   "par": {
+    "g": "salle"
+   }
+  },
+  {
+   "n": "IFly Paris",
+   "par": {
+    "g": "salle"
+   }
+  },
+  {
+   "n": "Lumigny Safari Réserve",
+   "par": {
+    "g": "animaux"
+   }
+  },
+  {
+   "n": "Piscine, Sdc Club Port Sud",
+   "par": {
+    "n": "Club Port Sud"
+   }
+  },
+  {
+   "n": "Piscine, L'Odyssee",
+   "par": {
+    "n": "L'Odyssée, complexe aquatique"
+   }
+  }
+ ]
+}

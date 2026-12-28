@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-28",
+ "groupes": [
+  {
+   "n": "Les plus demandées",
+   "l": [
+    {
+     "n": "Carte d'identité",
+     "a": "Première demande, renouvellement, perte",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/N358"
+    },
+    {
+     "n": "Passeport",
+     "a": "Demande et renouvellement",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/N360"
+    },
+    {
+     "n": "Rendez-vous carte d'identité ou passeport",
+     "a": "Trouver un créneau en mairie",
+     "u": "https://rendezvouspasseport.ants.gouv.fr/"
+    },
+    {
+     "n": "Permis de conduire",
+     "a": "Demande, renouvellement, perte",
+     "u": "https://permisdeconduire.ants.gouv.fr/"
+    },
+    {
+     "n": "Payer une amende",
+     "a": "Avec le numéro de télépaiement",
+     "u": "https://www.amendes.gouv.fr/"
+    },
+    {
+     "n": "Impôts",
+     "a": "Déclarer, payer, écrire au service",
+     "u": "https://www.impots.gouv.fr/accueil"
+    },
+    {
+     "n": "Acte de naissance",
+     "a": "Copie ou extrait, gratuit",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1427"
+    },
+    {
+     "n": "Carte grise",
+     "a": "Achat, vente, changement d'adresse",
+     "u": "https://immatriculation.ants.gouv.fr/"
+    },
+    {
+     "n": "Changement d'adresse",
+     "a": "Prévenir plusieurs organismes à la fois",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/R11193"
+    }
+   ]
+  },
+  {
+   "n": "Voiture et permis",
+   "l": [
+    {
+     "n": "Points du permis",
+     "a": "Consulter son solde",
+     "u": "https://mespoints.permisdeconduire.gouv.fr/"
+    },
+    {
+     "n": "Contester une amende",
+     "a": "Infractions, avis reçus",
+     "u": "https://www.antai.gouv.fr/"
+    },
+    {
+     "n": "Coût d'une carte grise",
+     "a": "Simulateur",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/R39696"
+    },
+    {
+     "n": "Certificat de non-gage",
+     "a": "Avant de vendre un véhicule",
+     "u": "https://siv.interieur.gouv.fr/map-usg-ui/do/accueil_certificat"
+    },
+    {
+     "n": "HistoVec",
+     "a": "Historique d'une voiture d'occasion",
+     "u": "https://histovec.interieur.gouv.fr/"
+    },
+    {
+     "n": "Vignette Crit'Air",
+     "a": "Le seul site officiel",
+     "u": "https://www.certificat-air.gouv.fr/"
+    }
+   ]
+  },
+  {
+   "n": "Argent et aides",
+   "l": [
+    {
+     "n": "Timbre fiscal",
+     "a": "Passeport, permis, justice",
+     "u": "https://timbres.impots.gouv.fr/"
+    },
+    {
+     "n": "Caf",
+     "a": "Allocations et logement",
+     "u": "https://www.caf.fr/"
+    },
+    {
+     "n": "Mes droits sociaux",
+     "a": "Simuler ses aides",
+     "u": "https://www.mesdroitssociaux.gouv.fr/"
+    },
+    {
+     "n": "Chèque énergie",
+     "a": "Vérifier et utiliser",
+     "u": "https://chequeenergie.gouv.fr/"
+    },
+    {
+     "n": "France Rénov'",
+     "a": "Aides pour les travaux",
+     "u": "https://france-renov.gouv.fr/"
+    }
+   ]
+  },
+  {
+   "n": "Santé et retraite",
+   "l": [
+    {
+     "n": "Ameli",
+     "a": "Remboursements, carte Vitale",
+     "u": "https://www.ameli.fr/"
+    },
+    {
+     "n": "Mon espace santé",
+     "a": "Carnet de santé en ligne",
+     "u": "https://www.monespacesante.fr/"
+    },
+    {
+     "n": "MSA",
+     "a": "Régime agricole",
+     "u": "https://www.msa.fr/"
+    },
+    {
+     "n": "Retraite",
+     "a": "Relevé de carrière et estimation",
+     "u": "https://www.info-retraite.fr/"
+    }
+   ]
+  },
+  {
+   "n": "Élections et citoyenneté",
+   "l": [
+    {
+     "n": "S'inscrire sur les listes électorales",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/R16396"
+    },
+    {
+     "n": "Vérifier son inscription",
+     "a": "Et son bureau de vote",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/R51788"
+    },
+    {
+     "n": "Procuration",
+     "a": "Faire voter quelqu'un à sa place",
+     "u": "https://www.maprocuration.gouv.fr/"
+    },
+    {
+     "n": "Recensement à 16 ans",
+     "a": "Obligatoire, pour la JDC et les examens",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F870"
+    }
+   ]
+  },
+  {
+   "n": "Justice et sécurité",
+   "l": [
+    {
+     "n": "Casier judiciaire",
+     "a": "Extrait n° 3, gratuit",
+     "u": "https://casier-judiciaire.justice.gouv.fr/"
+    },
+    {
+     "n": "Porter plainte, signaler",
+     "a": "Ma Sécurité, police et gendarmerie",
+     "u": "https://www.masecurite.interieur.gouv.fr/fr"
+    },
+    {
+     "n": "Fraude à la carte bancaire",
+     "a": "Signalement Perceval",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/R46526"
+    },
+    {
+     "n": "17Cyber",
+     "a": "Arnaque ou piratage en ligne",
+     "u": "https://17cyber.gouv.fr/"
+    }
+   ]
+  },
+  {
+   "n": "Famille, logement, emploi",
+   "l": [
+    {
+     "n": "Vacances scolaires",
+     "a": "Calendrier officiel",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F31952"
+    },
+    {
+     "n": "Garde d'enfant",
+     "a": "Crèches et assistantes maternelles",
+     "u": "https://monenfant.fr/"
+    },
+    {
+     "n": "Logement social",
+     "a": "Demande et renouvellement",
+     "u": "https://www.demande-logement-social.gouv.fr/"
+    },
+    {
+     "n": "Bruits de voisinage",
+     "a": "Que faire",
+     "u": "https://www.service-public.gouv.fr/particuliers/vosdroits/F612"
+    },
+    {
+     "n": "France Travail",
+     "a": "Inscription, actualisation",
+     "u": "https://www.francetravail.fr/accueil/"
+    },
+    {
+     "n": "Compte formation (CPF)",
+     "a": "Droits et formations",
+     "u": "https://www.moncompteformation.gouv.fr/"
+    }
+   ]
+  },
+  {
+   "n": "Se faire aider",
+   "l": [
+    {
+     "n": "France services",
+     "a": "Un conseiller près de chez vous",
+     "u": "https://www.france-services.gouv.fr/"
+    },
+    {
+     "n": "Service-Public",
+     "a": "Toutes les autres démarches",
+     "u": "https://www.service-public.gouv.fr/"
+    }
+   ]
+  }
+ ]
+}

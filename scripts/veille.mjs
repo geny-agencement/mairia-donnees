@@ -25,6 +25,7 @@ suivre('Artisans', 'Artisans (Sirene)', [lireJson('sources/artisans.json').editi
 suivre('Commerces Sirene', 'Artisans (Sirene)', existsSync('sources/etablissements.json') ? [lireJson('sources/etablissements.json').edition] : [], 70)
 suivre('Associations', 'Associations', tous('associations', (x) => x.date), 16)
 suivre('Randonnées', 'Randonnées', existsSync('v1/randos.json') ? [lireJson('v1/randos.json').date] : [], 16)
+suivre('Loisirs', 'Loisirs', existsSync('v1/loisirs.json') ? [lireJson('v1/loisirs.json').date] : [], 16)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
 // Calendriers finis depuis plus de deux semaines : le collecteur a sans doute changé son document de place.
@@ -45,6 +46,15 @@ if (existsSync('sources/couverture.json')) {
   if (x.detournes.length) soucis.push(`**Site de mairie détourné** : ${x.detournes.join(', ')}. Le nom de domaine mène à un site sans rapport.`)
   bilan.push(`Couverture du ${x.jour} : ${JSON.stringify(x.evenements)}, ${x.communesLues} sites sur ${x.communesAvecSite}`)
 }
+
+// Démarches officielles : une page disparue doit être remplacée. Un refus (401, 403, 503) ne prouve rien : ces sites bloquent les robots.
+const morts = []
+for (const { n, u } of lireJson('v1/demarches.json').groupes.flatMap((g) => g.l)) {
+  const essai = () => fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 (compatible; KoiKan/1.0; +https://github.com/geny-agencement/mairia-donnees)' } }).then((r) => (r.body?.cancel(), r.status === 404 || r.status === 410), (e) => /ENOTFOUND/.test(String(e.cause?.code)))
+  if ((await essai()) && (await essai())) morts.push(`[${n}](${u})`)
+}
+bilan.push(`Liens de démarches disparus : ${morts.length}`)
+if (morts.length) soucis.push(`**Démarches officielles** : page disparue pour ${morts.join(', ')}. À corriger dans v1/demarches.json.`)
 
 // Dernier passage de chaque robot.
 const { GH_TOKEN, GITHUB_REPOSITORY } = process.env
