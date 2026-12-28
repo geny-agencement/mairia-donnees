@@ -1,0 +1,165 @@
+@ refusé http://www.boinvilliers.fr/
+@ refusé http://www.cintray28.fr/
+@ refusé https://www.ville-ecquevilly.fr/
+@ refusé https://www.mairie-aigremont-78.fr/download/251106_CP_calendriers-collecte-3-solutions.pdf
+@ refusé https://www.mairie-aigremont-78.fr/download/Commune_d_Aigremont_Calendrier_de_collecte_des_dechets_2026.pdf
+@ échec https://gpseo.fr/article/dechets-vos-calendriers-collecte-2027-sont-disponibles?tca=9WsSRZWc8UnukqKXwj4UgFj1aavdjxVX72r6G2bNDDo HTTP Error 418: 
+@ échec http://www.sictombbi.fr/pagedecheterie.php HTTP Error 404: Not Found
+@ échec https://mairie107.wixsite.com/fontenay-sur-eure HTTP Error 404: Not Found
+@ échec https://www.mairie-chateaufort78.fr/accueil.php HTTP Error 404: Not Found
+@ refusé https://www.mairie-aigremont-78.fr/download/CP_261016_Collectes-Textile_SERD.pdf
+@ échec https://librairie.ademe.fr/cadic/1813/guide-pratique-que-faire-dechets.pdf?modal=false HTTP Error 404: Not Found
+@ refusé https://www.mairie-aigremont-78.fr/index.php/outils/rss?nompage=Chers%20Aigremontois, Chères%20Aigremointoises,%20Comme%20chaque%20année,%20la%20collecte%20des%20déchets%20végétaux%20sinterrompt%20pendant%20la%20période%20hivernale.%20Bien%20cordialement,%20La%20mairie%20d’AIGREMONT%20 &idpage=62&idmetacontenu=1698&mode=article
+@ refusé https://www.mairie-aigremont-78.fr/download/CP_261008_Interruption_Collecte_DV.pdf
+@ refusé https://x.com/intent/post?text=Propret%C3%A9%20et%20d%C3%A9chets&url=https%3A%2F%2Fville-epernon.fr%2Fau-quotidien%2Fproprete-et-dechets%2F
+@ refusé https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fville-epernon.fr%2Fau-quotidien%2Fproprete-et-dechets%2F
+@ échec https://cc-gallymauldre.fr/services-aux-habitants/cadre-de-vie-environnement/collecte-des-dechets%20 HTTP Error 404: Not Found
+@ refusé https://www.sitreva.fr/actualites/121-actualites-non-carousel/438-collecte-damiante
+@ refusé http://twitter.com/share?url=https://www.gambais.fr/transitions/gestion-des-dechets/&text=Gestion%20des%20déchets
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.gambais.fr%2Ftransitions%2Fgestion-des-dechets%2F&title=Gestion%20des%20déchets
+@ Aigremont 3
+@ Andelu 0
+@ Aunay-sous-Auneau 0
+@ Baudreville 0
+@ Beauche 0
+@ Berchères-les-Pierres 0
+@ Beynes 1
+@ Boinvilliers 0
+@ Boissy-sans-Avoir 0
+@ Bouville 0
+@ Brou 1
+@ Bullainville 0
+@ Challet 1
+@ refusé http://www.sitreva.fr/decheteries
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.dreux-agglomeration.fr%2Fau-quotidien%2Fgerer-les-dechets%2Fsensibilisation-et-animations%2F&text=Sensibilisation+et+animations
+@ refusé https://www.garnay.fr/img/AGGLO/2025/point_dechetterie.pdf
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-lemesnilleroi.fr%2Factualite%2Finterruption-hivernale-de-la-collecte-des-dechets-vegetaux-2026-2027%2F&text=Interruption+hivernale+de+la+collecte+des+d%C3%A9chets+v%C3%A9g%C3%A9taux+2026-2027
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé https://fontaine-les-ribouts.fr
+@ échec https://gpseo.fr/article/dechets-vos-calendriers-collecte-2027-sont-disponibles?tca=9WsSRZWc8UnukqKXwj4UgFj1aavdjxVX72r6G2bNDDo HTTP Error 418: 
+@ refusé http://www.mairie-goussainville28.fr
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.manteslaville.fr%2Factualites%2Fcollecte-des-sapins-de-noel%2F&text=Collecte des sapins de Noël
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.manteslaville.fr%2Factualites%2Fcollecte-des-sapins-de-noel%2F&title=Collecte des sapins de Noël
+@ refusé https://hermeray.fr/
+@ échec http://www.mousseaux-sur-seine.com <urlopen error no host given>
+@ refusé https://www.addtoany.com/add_to/twitter?linkurl=https%3A%2F%2Fwww.maulette.fr%2Fvie-pratique%2Fdechets%2F&linkname=D%C3%A9chets
+@ refusé https://www.addtoany.com/add_to/linkedin?linkurl=https%3A%2F%2Fwww.maulette.fr%2Fvie-pratique%2Fdechets%2F&linkname=D%C3%A9chets
+@ refusé https://www.addtoany.com/add_to/whatsapp?linkurl=https%3A%2F%2Fwww.maulette.fr%2Fvie-pratique%2Fdechets%2F&linkname=D%C3%A9chets
+@ refusé https://www.addtoany.com/add_to/email?linkurl=https%3A%2F%2Fwww.maulette.fr%2Fvie-pratique%2Fdechets%2F&linkname=D%C3%A9chets
+@ refusé https://www.addtoany.com/add_to/print?linkurl=https%3A%2F%2Fwww.maulette.fr%2Fvie-pratique%2Fdechets%2F&linkname=D%C3%A9chets
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé https://www.orgerus.fr/
+@ refusé https://lainville-en-vexin.fr/
+@ refusé https://lainville-en-vexin.fr/2026/12/19/collecte-des-sapins-de-noel-a-lainville-en-vexin-%f0%9f%8e%84/
+@ refusé https://www.prunay-le-gillon.fr/
+@ refusé https://www.rennemoulin.fr/app/download/7267292118/Calendrier+de+collecte+des+dechets+Versailles+Grand+Parc+-+Septembre+a+Fevrier+2027+-+3+Chemin+de+Fontenay+et+de+Bois+d%E2%80%99Arcy+78590+Rennemoulin.pdf?t=1797517146
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.morainvilliers-bures.fr%2Factualites%2Fbien-se-premunir-contre-les-fraudes-aux-etrennes-et-calendriers-de-collecte-des-dechets%2F&text=Bien+se+pr%C3%A9munir+contre+les+fraudes+aux+%C3%A9trennes+et+calendriers+de+collecte+des+d%C3%A9chets
+@ refusé https://www.mareil-marly.fr/index.php/outils/rss?nompage=La%20collecte%20des%20déchets%20ménagers%20est%20une%20compétence%20communautaire%20gérée%20par%20la%20Communauté%20dagglomération%20Saint-Germain%20Boucles%20de%20Seine%20(CASGBS).%20La%20Collecte%20des%20déchets%20ménagers%20est%20assurée%20toute%20lannée,%20y%20compris%20les%20jours%20feriés.%20Maintenance%20des%20bacs%200%20805%20294%20900 &idpage=3288&idmetacontenu=&mode=article
+@ refusé https://www.sictomregionrambouillet.com/
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.sictomregionrambouillet.com/guide-de-tri/
+@ refusé https://www.sictomregionrambouillet.com
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.saintremylhonore.fr%2Factualites%2Fcollecte-des-sapins-de-noel%2F&text=COLLECTE+DES+SAPINS+DE+NO%C3%8BL
+@ refusé https://www.mairie-tacoignieres.fr/
+@ échec https://gpseo.fr/equipement/decheterie-dorgeval HTTP Error 418: 
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mairie-vernouillet.fr%2Factualites%2Fcollecte-des-sapins-de-noel%2F&text=Collecte+des+sapins+de+No%C3%ABl+%E2%80%93+du+21+d%C3%A9c.+au+29+janv.
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.mairie-vernouillet.fr%2Factualites%2Fcollecte-des-sapins-de-noel%2F&title=Collecte+des+sapins+de+No%C3%ABl+%E2%80%93+du+21+d%C3%A9c.+au+29+janv.
+@ échec https://gpseo.fr/article/vos-dechets-en-periode-fetes-toutes-les-infos-utiles HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/acceder-aux-decheteries-et-ressourceries HTTP Error 418: 
+@ refusé https://www.mairie-neron.fr
+@ échec http://www.mousseaux-sur-seine.com <urlopen error no host given>
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/equipement/decheterie-dorgeval HTTP Error 418: 
+@ refusé http://www.triel-sur-seine.fr
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/article/vos-dechets-en-periode-fetes-toutes-les-infos-utiles HTTP Error 418: 
+@ refusé http://www.villiers-le-mahieu.fr
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/acceder-aux-decheteries-et-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/trier-et-reduire-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/acceder-aux-decheteries-et-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé https://villiers-le-mahieu.fr/collecte-des-dechets-le-calendrier-2027-est-disponible/
+@ refusé https://villiers-le-mahieu.fr/fin-de-la-collecte-des-dechets-vegetaux/
+@ Chanteloup-les-Vignes 0
+@ Charpont 0
+@ Châteaufort 0
+@ Cintray 0
+@ Coltainville 0
+@ Dancy 0
+@ Ecquevilly 0
+@ Épernon 2
+@ Faverolles 0
+@ Flacourt 0
+@ Fontaine-les-Ribouts 0
+@ Fontenay-sur-Eure 0
+@ Fresnay-le-Gilmert 0
+@ Gambais 1
+@ Garnay 1
+@ Gilles 2
+@ Goussainville 0
+@ Guernes 0
+@ Hanches 2
+@ Hermeray 0
+@ Intréville 0
+@ Jouars-Pontchartrain 1
+@ L'Étang-la-Ville 0
+@ La Chapelle-d'Aunainville 0
+@ La Falaise 0
+@ La Mancelière 0
+@ Lainville-en-Vexin 0
+@ Le Boullay-Thierry 0
+@ Le Mesnil-le-Roi 1
+@ Le Port-Marly 0
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mairie-vernouillet.fr%2Fmon-quotidien%2Fcadre-de-vie%2Fcollecte-des-dechets%2F&text=Collecte+des+d%C3%A9chets
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.mairie-vernouillet.fr%2Fmon-quotidien%2Fcadre-de-vie%2Fcollecte-des-dechets%2F&title=Collecte+des+d%C3%A9chets
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/trier-et-reduire-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/acceder-aux-decheteries-et-ressourceries HTTP Error 418: 
+@ Les Alluets-le-Roi 2
+@ Les Pinthières 0
+@ Levesville-la-Chenard 0
+@ Louvilliers-en-Drouais 0
+@ Luplanté 0
+@ Maintenon 2
+@ Mantes-la-Ville 0
+@ Mareil-Marly 1
+@ Maulette 1
+@ Méré 0
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.morainvilliers-bures.fr%2Fmes-demarches%2Fdechets-et-environnement%2Fdecheterie%2F&text=D%C3%A9ch%C3%A8terie+intercommunale
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.morainvilliers-bures.fr%2Fmes-demarches%2Fdechets-et-environnement%2Fcompostage%2F&text=Compostage
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ Meulan-en-Yvelines 1
+@ Mignières 0
+@ Montboissier 0
+@ Morainvilliers 1
+@ Mousseaux-sur-Seine 0
+@ Néron 0
+@ Oinville-Saint-Liphard 0
+@ Orgerus 0
+@ Orvilliers 0
+@ Paray-Douaville 0
+@ Poinville 0
+@ Prunay-le-Gillon 0
+@ Rennemoulin 1
+@ Rolleboise 0
+@ Saint-Ange-et-Torçay 0
+@ Saint-Christophe 0
+@ Saint-Forget 0
+@ Saint-Léger-des-Aubées 0
+@ Saint-Maur-sur-le-Loir 0
+@ Saint-Rémy-l'Honoré 2
+@ Sainte-Mesme 0
+@ Senantes 0
+@ Soindres 0
+@ Tacoignières 0
+@ Thivars 0
+@ Toury 1
+@ Triel-sur-Seine 0
+@ Varize 0
+@ Vernouillet 1
+@ Vicq 1
+@ Villiers-le-Mahieu 0
+@ Voise 0
+FIN 0
