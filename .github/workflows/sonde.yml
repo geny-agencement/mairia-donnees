@@ -1,0 +1,13 @@
+name: Sonde ramassages
+on: {push: {branches: [ramassages]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q pdfplumber==0.11.10; python3 scripts/sonde.py > /tmp/s.txt 2>&1; echo FIN $? >> /tmp/s.txt
+      - run: |
+          mkdir -p sortie; cp /tmp/s.txt sortie/; git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan ramassages-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin ramassages-r
