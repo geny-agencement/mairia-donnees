@@ -279,7 +279,7 @@ for x in R:
 # « pour des raisons de propriété intellectuelle » : l'appli mène à leur page.
 hotes = {}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from collectes import Regles
+from regles import Regles
 def permis(u):
     h = urllib.parse.urlsplit(u).netloc
     if h not in hotes:

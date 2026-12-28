@@ -6,6 +6,7 @@ import collections, datetime as dt, html, io, json, os, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urljoin, urlsplit, unquote
 import pdfplumber
+from regles import Regles
 
 AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees)'
 AUJ = dt.date.today()
@@ -31,23 +32,6 @@ def code(nom, cp=''):
     n = re.sub(r'\b(le|la|les|l)\b ?', '', n).strip()
     l = PAR_NOM.get(n) or []
     return l[0] if len(l) == 1 else FUSIONS.get(n) if FUSIONS.get(n) in NOM else None
-
-class Regles:
-    """robots.txt selon la RFC 9309 : le groupe qui nous nomme, sinon « * » ; la règle la plus longue l'emporte."""
-    def __init__(self, texte):
-        self.r, agents, entete = {}, [], False
-        for l in texte.splitlines():
-            m = re.match(r'\s*([\w-]+)\s*:\s*(.*?)\s*$', l.split('#')[0])
-            if not m: continue
-            k, v = m[1].lower(), m[2]
-            if k == 'user-agent': agents = agents + [v.lower()] if entete else [v.lower()]; entete = True; [self.r.setdefault(a, []) for a in agents]
-            elif k in ('allow', 'disallow'):
-                entete = False
-                if v: [self.r[a].append((k == 'allow', v)) for a in agents]
-    def permis(self, url):
-        x = urlsplit(url); c = (x.path or '/') + ('?' + x.query if x.query else ''); g = self.r.get('mairiabot', self.r.get('*', []))
-        ok = [(len(p), a) for a, p in g if re.match(re.sub(r'\\\$$', '$', re.escape(p).replace(r'\*', '.*')), c)]
-        return max(ok)[1] if ok else True
 
 VERROU = threading.Lock()
 ROBOTS, DERNIER, ATTENTE = {}, {}, {'www.ccpif.fr': 12}
