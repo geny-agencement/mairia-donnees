@@ -1,0 +1,29 @@
+@R rambouillet.fr Sitemap: https://rambouillet.fr/wp-sitemap.xml
+User-agent: *
+Allow: /index.html
+Disallow: /app/
+Allow: /app/uploads
+Disallow: /*?pdf=*
+Disallow: /?
+Disallow: *?s=
+Disallow: *&s=
+Disallow: /search
+Disallow: /author/
+Disallow: */embed
+Disallow: */page/
+Disallow: */xmlrpc.php
+Disallow: *utm*=
+Disallow: *openstat=
+Allow: /app/themes/stratis-fev4/
+Allow: /app/themes/stratis-site/
+User-agent: SemrushBot
+Disallow: /
+User-agent: SemrushBot-SA
+Disallow: /
+@R api.neopse.com User-agent: *
+Disallow: /rest/site/files/download/
+Disallow: /site/medias/download
+
+@R www.sictomregionrambouillet.com <HTTPError 403: 'Forbidden'>
+@R www.sitreva.fr ConnectionResetError(104, 'Connection reset by peer')
+FIN 0
