@@ -1,0 +1,149 @@
+@ refusé http://briconville.free.fr/
+@ refusé http://www.cintray28.fr/
+@ refusé https://www.emance.fr/
+@ échec https://mairie107.wixsite.com/fontenay-sur-eure HTTP Error 404: Not Found
+@ refusé https://francourville.fr/
+@M Ablis - 4 []
+@M Allainville - 5 [('Liste des lieux de collectes par departements', 'https://static.neopse.com/medias/p/1888/site/3e/9e/01/3e9e016a379edfb8e6be885b7806e6d107059b8e.pdf?v=v1', 73)]
+@M Auffargis - 2 [('Remplacement de la carte d’accès en déchèterie par le Pass’decheterie', 'https://www.mairie-auffargis.com/wp-content/uploads/2017/01/passdecheterie.pdf', 0), 'image']
+@M Bailleau-l'Évêque - 4 [('file_download plaquette-brulage-dechets-verts.pdf (application/pdf - 518.24 kB)', 'https://static.neopse.com/medias/p/675/site/57/52/5c/57525c1502ef4caf0f5bdfdd91d4f49456d7906e.pdf?v=v1', 908)]
+@M Barjouville - 1 []
+@M Berchères-les-Pierres - 0 []
+@M Berchères-Saint-Germain - 2 []
+@ refusé http://www.houvillelabranche.fr/
+@ refusé https://mairie-bouglainval.fr/
+@ refusé https://mairie-bouglainval.fr/fermeture-des-dechetteries/
+@ refusé https://chartainvilliers.fr/
+@M Boinville-le-Gaillard - 14 []
+@M Boisville-la-Saint-Père - 0 []
+@ refusé http://www.lemesnilsaintdenis.fr
+@ refusé https://www.corancez.fr
+@ refusé https://dangers28.fr/
+@ refusé https://www.luisant.fr/
+@ refusé http://www.denonville.fr
+@ refusé https://fresnay-le-comte.fr/
+@ refusé http://www.olle28.fr/
+@ refusé http://www.gasville-oiseme.fr
+@ refusé http://www.poisvilliers.fr/
+@ refusé https://hermeray.fr/
+@ refusé https://www.prunay-le-gillon.fr/
+@ refusé https://jouy28.com/
+@ refusé https://longvilliers-yvelines.fr/
+@ refusé https://api.neopse.com/rest/site/files/download/125529?projectId=1068
+@ refusé https://api.neopse.com/rest/site/files/download/125535?projectId=1068
+@ refusé https://api.neopse.com/rest/site/files/download/125526?projectId=1068
+@ refusé https://www.sandarville.fr/
+@ refusé http://sictomsudyvelines.fr
+@ refusé https://www.ville-saintprest.fr/download/chartres_metropole/dechets/saint-prest-calendrier-collecte-annee-paire.pdf
+@ refusé https://morancez.fr/
+@ échec https://app.panneaupocket.com/pdf/839633122664f5490a48f82.98448744-1716475024.pdf HTTP Error 404: Not Found
+@ échec https://saint-leger-en-yvelines.fr/images/associations/pdf/livret-des-assossiations.pdf HTTP Error 404: Not Found
+@ échec https://app.panneaupocket.com/pdf/839633122664f54930c79b7.90391434-1716475027.pdf HTTP Error 404: Not Found
+@ refusé https://saas.symetri.fr/CMTV/deposyt/registrations/register-persons
+@ refusé https://ponthevrard.fr/
+@ échec https://app.panneaupocket.com/pdf/839633122664f5493c0a671.22042354-1716475027.pdf HTTP Error 404: Not Found
+@ échec https://www.mittainvilliers-verigny.fr/mon-quotidien/odm-et-dechetterie/_wp_link_placeholder HTTP Error 404: Not Found
+@ échec https://www.mittainvilliers-verigny.fr/mon-quotidien/odm-et-dechetterie/itemDataObject.url HTTP Error 404: Not Found
+@ refusé https://www.sictomregionrambouillet.com/wp-content/uploads/2024/12/Saint-leger-en-yvelines.pdf
+@ échec http://www.mairie-verleschartres.com/medias/files/dechets.pdf HTTP Error 404: Not Found
+@ échec http://www.mairie-bonnelles.fr <urlopen error timed out>
+@ échec https://www.mittainvilliers-verigny.fr/mon-quotidien/odm-et-dechetterie/{{{data.link}}} HTTP Error 404: Not Found
+@ refusé https://saint-georges-sur-eure.fr/
+@ échec http://www.mairie-bonnelles.fr <urlopen error timed out>
+@M Bonnelles - 0 []
+@M Bouglainval - 1 []
+@M Briconville - 0 []
+@M Bullion - 1 []
+@M Cernay-la-Ville - 11 []
+@M Challet - 2 []
+@M Champhol - 0 []
+@M Chartainvilliers - 0 []
+@M Cintray - 0 []
+@M Clairefontaine-en-Yvelines - 0 []
+@M Clévilliers - 0 []
+@M Coltainville - 5 []
+@M Corancez - 0 []
+@M Dammarie - 1 []
+@M Dangers - 0 []
+@M Denonville - 0 []
+@M Émancé - 0 []
+@M Ermenonville-la-Grande - 1 []
+@M Fontenay-sur-Eure - 0 []
+@M Francourville - 0 []
+@M Fresnay-le-Comte - 0 []
+@M Gasville-Oisème - 0 []
+@M Gellainville - 1 []
+@M Hermeray - 0 []
+@M Houville-la-Branche - 0 []
+@M Houx - 3 [('fiche contacts déchets Chartres métropol[...]', 'https://www.ville-houx.com/app/download/11039611/fiche+contacts+d%C3%A9chets+Chartres+m%C3%A9tropole.pdf', 1740)]
+@M Jouy - 0 []
+@M La Boissière-École - 0 []
+@M La Bourdinière-Saint-Loup - 1 []
+@M La Celle-les-Bordes - 0 []
+@M Le Coudray - 1 []
+@M Le Mesnil-Saint-Denis - 0 []
+@M Le Perray-en-Yvelines - 2 [('Déchets ménagers', 'https://leperray.fr/wp-content/uploads/2026/01/Le-perray-en-yvelines-1.pdf', 879)]
+@M Les Bréviaires - 1 []
+@M Les Essarts-le-Roi - 0 []
+@M Lèves - 1 []
+@M Longvilliers - 0 []
+@M Luisant - 0 []
+@M Mainvilliers - 0 []
+@M Mignières - 0 []
+@M Mittainville - 1 []
+@M Mittainvilliers-Vérigny - 5 []
+@M Morancez - 0 []
+@M Nogent-sur-Eure - 0 []
+@M Oinville-sous-Auneau - 1 []
+@M Ollé - 0 []
+@M Orcemont - 1 []
+@M Orphin affiche True https://www.orphin.fr/media/orphin_2027__003045900_1434_09122026.pdf
+@M Paray-Douaville - 4 []
+@M Poigny-la-Forêt affiche True https://www.poigny-la-foret.fr/wp-content/uploads/2026/12/Poigny-la-foret.pdf
+@M Poisvilliers - 0 []
+@M Ponthévrard - 0 []
+@M Prunay-en-Yvelines - 1 []
+@M Prunay-le-Gillon - 0 []
+@M Raizeux affiche True https://mairie-raizeux.fr/wp-content/uploads/2026/12/Raizeux.pdf
+@M Rambouillet affiche False https://rambouillet.fr/app/uploads/1/2026/12/RAMBOUILLET.pdf
+@M Rochefort-en-Yvelines affiche True https://www.rey78.fr/wp-content/uploads/Rochefort-en-yvelines-4.pdf
+@M Roinville - 1 []
+@M Saint-Arnoult-en-Yvelines - 8 []
+@M Saint-Aubin-des-Bois - 1 []
+@M Saint-Georges-sur-Eure - 0 []
+@M Saint-Hilarion - 14 []
+@M Saint-Léger-en-Yvelines - 11 [('2027 Guide couleurs et matériaux', 'https://saint-leger-en-yvelines.fr/images/conseilmunicipal/PLU/4.1.1_ANNEXE_GUIDE_DES_COULEURS_ET_DES_MATERIAUX_DU_BATI_PNR.pdf', 180)]
+@M Saint-Martin-de-Bréthencourt affiche True https://mairie-saint-martin-brethencourt.fr/wp-content/uploads/2026/12/Calendrier-collecte-SICTOM-2027.pdf
+@M Saint-Prest - 9 []
+@M Sainte-Mesme - 4 [('SICTOM', 'https://www.saintemesme.fr/wp-content/uploads/2026/06/SICTOM.pdf', 0), 'image']
+@M Sandarville - 0 []
+@M Santeuil - 3 []
+@M Sonchamp - 2 []
+@M Sours - 1 []
+@M Ver-lès-Chartres - 2 []
+@M Vieille-Église-en-Yvelines - 14 []
+@M Voise - 2 []
+@ SICTOM Sud Yvelines : 40 calendriers, 8 écartés
+@     Rambouillet : cas particulier (lien seul)
+@     Epernon : cas particulier (lien seul)
+@     Gambaiseuil : cas particulier (lien seul)
+@     Le-mesnil-saint-denis : cas particulier (lien seul)
+@     Le-perray-en-yvelines : cas particulier (lien seul)
+@     Les-essarts-le-roi : cas particulier (lien seul)
+@     RAMBOUILLET : cas particulier (lien seul)
+@     saint-arnoult-en-yvelines : cas particulier (lien seul)
+@ Chartres Métropole : 9 calendriers, 0 écartés
+@ Communauté de communes Cœur d'Yvelines : 34 calendriers, 0 écartés
+@ SIRTOM de Courville-sur-Eure : 63 calendriers, 0 écartés
+@ Communauté de communes des Portes Euréliennes : 31 calendriers, 0 écartés
+@ SICTOM de Châteaudun : 38 calendriers, 0 écartés
+@ SICTOM de Nogent-le-Rotrou : 39 calendriers, 0 écartés
+@ SIRTOM de la région d'Artenay : 14 calendriers, 0 écartés
+@ Communauté de communes du Pays Houdanais : 36 calendriers, 0 écartés
+@ Saint-Quentin-en-Yvelines : 39 calendriers, 0 écartés
+@ Communauté de communes Les Portes de l'Île-de-France : 21 calendriers, 0 écartés
+@ Communes avec calendrier 285 ; fichiers 582
+FIN 0
+@ Ramassages 285 calendriers, 297 liens
+@ Contrôle bon
+CONTROLE 0
