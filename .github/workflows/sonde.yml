@@ -1,0 +1,10 @@
+name: Sonde loisirs
+on: {push: {branches: [loisirs]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 sonde/s.py
