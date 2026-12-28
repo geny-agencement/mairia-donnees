@@ -22,6 +22,7 @@ const MOTS = {
   ecole: [/^(l |les )?ecoles?\b|groupe scolaire|scolarite|cantine|restaura(nt|tion) scolaire|periscolaire|vie scolaire/, /scolaire|garderie|creche|petite enfance|assistantes? maternelles?|accueil de loisirs|centre de loisirs|enfance|jeunesse/],
   solidarite: [/\bccas\b|\bcias\b|\bcas\b.*social|action sociale|actions sociales|solidarites?|aide a domicile/, /social|seniors?|nos aines|personnes agees/],
   salles: [/salles? (des fetes|polyvalente|communale|municipale)|locations? (de |des )?salles?|salles? (a louer|et materiel)/, /\bsalles?\b/],
+  associations: [/^(les |nos )?associations?( (locales|communales|sportives|culturelles|du village|de la commune))?$|annuaire des associations|liste des associations|tissu associatif|vie associative/, /associations?\b|associati(f|ve)s?\b|clubs?\b|sports? (et|&) loisirs|culture (et )?loisirs/],
   transports: [/^(les )?transports?\b|\bbus\b|\bcars?\b (scolaires?|horaires)|transport a la demande|covoiturage/, /transports?|mobilites?|navette/],
   commerces: [/commerces?\b|commercants|artisans|entreprises/, /vie economique|activites? economiques?|producteurs|marche hebdo/],
   decouvrir: [/histoire|patrimoine|decouvrir|tourisme/, /presentation (de la commune|du village)?|randonnees?|la commune en|le village|blason/],
