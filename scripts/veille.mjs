@@ -23,6 +23,7 @@ suivre('Relais colis', 'Bureaux de poste et relais colis', existsSync('v1/relais
 suivre('Ramassages', 'Calendriers de ramassage', [lireJson('sources/collectes.json').date], 9)
 suivre('Artisans', 'Artisans (Sirene)', [lireJson('sources/artisans.json').edition], 70)
 suivre('Commerces Sirene', 'Artisans (Sirene)', existsSync('sources/etablissements.json') ? [lireJson('sources/etablissements.json').edition] : [], 70)
+suivre('Associations', 'Associations', tous('associations', (x) => x.date), 16)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
 // Calendriers finis depuis plus de deux semaines : le collecteur a sans doute changé son document de place.
