@@ -2,7 +2,8 @@
 Sortie : v1/collectes/<code>.json, {source, secteurs, collectes}. Une ligne donne les dates officielles (dates),
 puis le rythme (debut, intervalle) pour la suite, que l'appli signale « à confirmer » après confirmeJusque.
 Un calendrier douteux n'est pas publié : la commune n'a alors que le lien officiel."""
-import collections, datetime as dt, html, io, json, os, re, sys, time, traceback, unicodedata, urllib.error, urllib.request, urllib.robotparser
+import collections, datetime as dt, html, io, json, os, re, sys, threading, time, traceback, unicodedata, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urljoin, urlsplit, unquote
 import pdfplumber
 
@@ -24,13 +25,31 @@ for c in COMMUNES: PAR_NOM[re.sub(r'\b(le|la|les|l)\b ?', '', plat(c['nom'])).st
 NOM = {c['code']: c['nom'] for c in COMMUNES}
 FUSIONS = {**{x: '28103' for x in ['autheuil', 'charray', 'cloyes sur loir', 'douy', 'ferte villeneuil', 'mee', 'montigny gannelon', 'romilly sur aigre', 'saint hilaire sur yerre']}, **{x: '28012' for x in ['arrou', 'boisgasson', 'chatillon en dunois', 'courtalain', 'langey', 'saint pellerin']}, 'lanneray': '28334', 'saint denis ponts': '28334', 'bleury saint symphorien': '28015', 'allainville aux bois': '78009', 'bazoche en dunois': '28028', 'auteuil roi': '78034', 'queue lez yvelines': '78513'}
 # Parties d'une commune nouvelle ramassées par un syndicat différent : elles restent proposées, avec le seul lien.
-AUTRES_SECTEURS = {'28015': ['Auneau']}
+AUTRES_SECTEURS = {'28015': ['Auneau'], '28218': ['Secteurs collectés en sacs']}
 def code(nom, cp=''):
     n = re.sub(r'\bste?\b', lambda m: 'sainte' if m[0] == 'ste' else 'saint', plat(nom))
     n = re.sub(r'\b(le|la|les|l)\b ?', '', n).strip()
     l = PAR_NOM.get(n) or []
     return l[0] if len(l) == 1 else FUSIONS.get(n) if FUSIONS.get(n) in NOM else None
 
+class Regles:
+    """robots.txt selon la RFC 9309 : le groupe qui nous nomme, sinon « * » ; la règle la plus longue l'emporte."""
+    def __init__(self, texte):
+        self.r, agents, entete = {}, [], False
+        for l in texte.splitlines():
+            m = re.match(r'\s*([\w-]+)\s*:\s*(.*?)\s*$', l.split('#')[0])
+            if not m: continue
+            k, v = m[1].lower(), m[2]
+            if k == 'user-agent': agents = agents + [v.lower()] if entete else [v.lower()]; entete = True; [self.r.setdefault(a, []) for a in agents]
+            elif k in ('allow', 'disallow'):
+                entete = False
+                if v: [self.r[a].append((k == 'allow', v)) for a in agents]
+    def permis(self, url):
+        x = urlsplit(url); c = (x.path or '/') + ('?' + x.query if x.query else ''); g = self.r.get('mairiabot', self.r.get('*', []))
+        ok = [(len(p), a) for a, p in g if re.match(re.sub(r'\\\$$', '$', re.escape(p).replace(r'\*', '.*')), c)]
+        return max(ok)[1] if ok else True
+
+VERROU = threading.Lock()
 ROBOTS, DERNIER, ATTENTE = {}, {}, {'www.ccpif.fr': 12}
 def lire(url):
     """Contenu de la page, ou None. Respecte robots.txt et attend entre deux pages du même site."""
@@ -39,16 +58,15 @@ def lire(url):
         r = urllib.request.Request(quote(u, safe="%/:=&?~#+!$,;'@()*[]"), headers={'User-Agent': AGENT})
         with urllib.request.urlopen(r, timeout=delai) as x: return x.read()
     if hote not in ROBOTS:
-        p = urllib.robotparser.RobotFileParser()
         try:
-            t = va(f'https://{hote}/robots.txt', 20).decode('utf8', 'ignore'); p.parse([] if '<html' in t.lower() else t.splitlines())
-        except urllib.error.HTTPError as e: p.parse([] if e.code in (404, 410) else ['User-agent: *', 'Disallow: /'])
-        except Exception: p.parse(['User-agent: *', 'Disallow: /'])
+            t = va(f'https://{hote}/robots.txt', 20).decode('utf8', 'ignore'); p = Regles('' if '<html' in t.lower() else t)
+        except urllib.error.HTTPError as e: p = Regles('' if e.code in (404, 410) else 'User-agent: *\nDisallow: /')
+        except Exception: p = Regles('User-agent: *\nDisallow: /')
         ROBOTS[hote] = p
-    if not ROBOTS[hote].can_fetch('MairiaBot', url): print('@ refusé', url); return None
+    if not ROBOTS[hote].permis(url): print('@ refusé', url); return None
     for essai in range(2):
-        time.sleep(max(0, DERNIER.get(hote, 0) + ATTENTE.get(hote, 1.2) - time.time()))
-        DERNIER[hote] = time.time()
+        with VERROU: quand = max(time.time(), DERNIER.get(hote, 0) + ATTENTE.get(hote, 1.2)); DERNIER[hote] = quand
+        time.sleep(max(0, quand - time.time()))
         try: return va(url)
         except Exception as e:
             print('@ échec', url, e)
@@ -97,6 +115,8 @@ def poser(source, c, secteur, l, url, nom):
     if r['source'] and r['source']['n'] != source: doute(source, f"{nom} : déjà chez {r['source']['n']}"); return
     r['source'] = {'n': source, 'u': url}
     l = [{**x, 'secteur': secteur} for x in l if x['dates'] or x['intervalle']]
+    fin = lambda q: max((x['confirmeJusque'] for x in q), default='')
+    if fin(r['collectes']) > fin(l) and l: return  # l'année suivante est déjà connue
     deja = [x for x in r['collectes'] if x['secteur'] == secteur]
     if deja:  # le même calendrier publié deux fois, ou deux versions qui se contredisent
         if deja != l: doute(source, f'{nom} {secteur} : deux calendriers différents'); r['collectes'] = [x for x in r['collectes'] if x['secteur'] != secteur]
@@ -302,11 +322,8 @@ def houdan(S='Communauté de communes du Pays Houdanais', U='https://www.cc-pays
         if m[2]: lg = [{**x, 'note': 'Sauf hameaux et voies étroites : voir le calendrier officiel'} for x in lg]
         poser(S, code(nom), '', lg, U, nom)
 
-def sudyvelines(S='SICTOM Sud Yvelines', U='https://www.sictomsudyvelines.fr/date-des-collectes/'):
-    for _, u in liens(page(U), U):
-        if not re.search(r'/uploads/20\d\d/\d\d/[^/]+\.pdf$', u) or 'vegetaux' in u: continue
-        nom = re.sub(r'(-\d)?\.pdf$|-site-internet', '', unquote(u.split('/')[-1])).replace('-site-internet', ''); pdf = ouvrir(u)
-        if not pdf: doute(S, nom); continue
+def affiche_sudyvelines(pdf, nom, U, c=None, S='SICTOM Sud Yvelines'):
+    for _ in (0,):
         t = ''.join(q['text'] for q in pdf.pages[0].chars); p = sansaccent(t); a = re.search(r'01/01/(20\d\d)', t)
         om = re.findall(rf'(?<!cteurs )tous les ({NOM_DU_JOUR})s', p); jaune = re.search(rf'un ({NOM_DU_JOUR}) sur deux', p); verre = re.search(rf'un ({NOM_DU_JOUR}) sur six', p)
         tab = [x.extract() for x in pdf.pages[0].find_tables()]; tab = [x for x in tab if x and plat(x[0][0] or '').startswith('janv') and len(x[0]) == 12]
@@ -314,7 +331,7 @@ def sudyvelines(S='SICTOM Sud Yvelines', U='https://www.sictomsudyvelines.fr/dat
         if a and ex and len(om) == 2 and not tab and not re.search(r'zone \d|grands collectifs|secteur', p):
             annee = int(a[1]); fin = dt.date(annee, 12, 31)
             sauf = lambda j: [d for d in tous(JOURS.index(j), None, dt.date(annee, 1, 1), fin) if (d.month, d.day) != (5, 1)]
-            poser(S, code({'Saint-lambert-des-bois': 'Saint-Lambert'}.get(nom, nom)), '', [ligne('ordures', sauf(ex[1]), fin, rythme=7), ligne('jaune', sauf(ex[2]), fin, rythme=7)], U, nom); continue
+            poser(S, c or code({'Saint-lambert-des-bois': 'Saint-Lambert'}.get(nom, nom)), '', [ligne('ordures', sauf(ex[1]), fin, rythme=7), ligne('jaune', sauf(ex[2]), fin, rythme=7)], U, nom); continue
         if not a or len(om) != 1 or not jaune or not verre or len(tab) != 2 or re.search(r'zone \d|centre-ville|grands collectifs|secteur', p): doute(S, f'{nom} : cas particulier (lien seul)'); continue
         annee = int(a[1]); fin = dt.date(annee, 12, 31)
         def dates(x): return sorted(dt.date(annee, k + 1, int(n)) for r in x[1:] for k, y in enumerate(r) for n in re.findall(r'\d+', y or ''))
@@ -324,7 +341,14 @@ def sudyvelines(S='SICTOM Sud Yvelines', U='https://www.sictomsudyvelines.fr/dat
         o = [dec.get(d, d) for d in tous(jo, None, dt.date(annee, 1, 1), fin)]
         juste = lambda l, k: sum(d.weekday() == k for d in l) >= len(l) * 0.85
         if not (reguliere(j, 16) and reguliere(v, 44) and juste(j, jj) and juste(v, jv)): doute(S, f'{nom} : dates incohérentes {len(j)} {len(v)}'); continue
-        c = code(nom); poser(S, c, '', [ligne('ordures', o, fin, rythme=7, note='Couvercle vert ou gris'), ligne('jaune', j, fin, rythme=14, note='Couvercle bleu ou jaune'), ligne('verre', v, fin, rythme=42, note='Couvercle vert, marqué recyclage')], U, nom)
+        poser(S, c or code(nom), '', [ligne('ordures', o, fin, rythme=7, note='Couvercle vert ou gris'), ligne('jaune', j, fin, rythme=14, note='Couvercle bleu ou jaune'), ligne('verre', v, fin, rythme=42, note='Couvercle vert, marqué recyclage')], U, nom)
+
+def sudyvelines(S='SICTOM Sud Yvelines', U='https://www.sictomsudyvelines.fr/date-des-collectes/'):
+    for _, u in liens(page(U), U):
+        if not re.search(r'/uploads/20\d\d/\d\d/[^/]+\.pdf$', u) or 'vegetaux' in u: continue
+        nom = re.sub(r'(-\d)?\.pdf$|-site-internet', '', unquote(u.split('/')[-1])).replace('-site-internet', ''); pdf = ouvrir(u)
+        if pdf: affiche_sudyvelines(pdf, nom, U)
+        else: doute(S, nom)
 
 def coeuryvelines(S="Communauté de communes Cœur d'Yvelines", U='https://www.coeur-yvelines.fr/environnement/calendriers-de-collecte-des-dechets/'):
     h = page(U); a = re.search(r'Calendrier (20\d\d)', h)
@@ -382,6 +406,107 @@ def saintquentin(S='Saint-Quentin-en-Yvelines', U='https://saint-quentin-en-yvel
             poser(S, c, 'Immeuble' + (f', secteur {s}' if s else ''), sem('ordures', oi[s] if isinstance(oi, dict) else oi) + sem('jaune', tri) + mois('verre', verre, s) + mois('encombrants', enc, s) + verts[1:], u, nom)
         if nom in SQY_PLUS: q, o, t, v, e = SQY_PLUS[nom]; poser(S, c, q, sem('ordures', o) + sem('jaune', t) + mois('verre', v, '') + mois('encombrants', e, '') + verts[1:], u, nom)
 
+# ---------- Calendriers republiés par les mairies ----------
+def serie(jour, pas=7, du=None, annee=2027, sauf=()):
+    a = dt.date(annee, 1, 1); d = dt.date.fromisoformat(du) if du else a + ((jour - a.weekday()) % 7) * JOUR; l = []
+    assert d.weekday() == jour, (jour, du)
+    while d.year == annee: l.append(d); d += pas * JOUR
+    return [x for x in l if str(x) not in sauf]
+def jours(l, jour=None):
+    l = [dt.date.fromisoformat('2027-' + x) for x in l.split()]; assert jour is None or all(x.weekday() == jour for x in l), l; return l
+LU, MA, ME, JE, VE = range(5)
+def transcrits():
+    """Affiches 2027 relues à l'œil sur les sites des mairies. À refaire chaque année ; sans effet ensuite."""
+    if AUJ > dt.date(2027, 12, 31): return
+    fin = dt.date(2027, 12, 31); CM, SY = 'Chartres Métropole', 'SICTOM Sud Yvelines'
+    def p(s, nom, sect, u, **k):
+        l = []
+        for t, d in k.items():
+            t, _, n = t.partition('_'); d = d if isinstance(d, tuple) else (d, 0)
+            l.append(ligne(t, d[0], fin, rythme=d[1] or None, suite=bool(d[1])))
+        assert code(nom), nom; poser(s, code(nom), sect, l, u, nom)
+    h = lambda j, **k: (serie(j, **k), 7); q = lambda j, du, **k: (serie(j, 14, du), 14)
+    # SICTOM Sud Yvelines
+    p(SY, 'Gazeran', '', 'https://www.sictomsudyvelines.fr/date-des-collectes/', ordures=h(LU), jaune=q(ME, '2027-01-06'), verre=(serie(LU, 42, '2027-02-08'), 42))
+    e = 'https://ville-epernon.fr/au-quotidien/proprete-et-dechets/'; v = (serie(ME, 42, '2027-01-20'), 42)
+    p(SY, 'Épernon', 'Hors centre-ville', e, ordures=h(MA), jaune=q(JE, '2027-01-07'), verre=v)
+    p(SY, 'Épernon', 'Centre-ville et grands collectifs', e, ordures=h(MA), ordures_2=([dt.date(2027, 1, 2)] + serie(VE)[1:], 7), jaune=h(JE), verre=v)
+    # Chartres Métropole : nouvelle organisation au 4 janvier 2027, plus de report les jours fériés
+    c = 'https://www.chartres.fr/dechets'; vl = jours('04-05 04-19 05-03 05-17 05-31 06-14 06-28 09-06 09-20 10-04 10-18 11-01 11-15 11-29', LU); vv = jours('04-02 04-16 04-30 05-14 05-28 06-11 06-25 09-03 09-17 10-01 10-15 10-29 11-12 11-26', VE)
+    p(CM, 'Chartres', 'Quartiers équipés de bacs', c, ordures=h(JE), jaune=h(ME), vegetaux=vl, encombrants=jours('03-09 06-15 09-07 12-14', MA))
+    p(CM, 'Chartres', 'Quartiers collectés en sacs', c, ordures=h(LU), ordures_2=h(JE), jaune=h(ME), vegetaux=vl, encombrants=jours('03-09 06-15 09-07 12-14', MA))
+    p(CM, 'Chartres', 'Plateau de Rechèvres', c, ordures=h(LU), jaune=h(ME), vegetaux=vl, encombrants=jours('03-10 06-16 09-08 12-15', ME))
+    p(CM, 'Chartres', 'Hypercentre et Basse-ville', c, jaune=h(ME), vegetaux=vv, encombrants=jours('03-10 06-16 09-08 12-15', ME))
+    p(CM, 'Lucé', 'Secteurs équipés de bacs', 'https://www.xn--luc-dma.fr/actualites/dechets-ce-qui-change-a-luce-en-janvier-2027/', ordures=h(VE, du='2027-01-08'), jaune=h(MA), encombrants=jours('03-24 06-30 09-22 12-29', ME))
+    p(CM, 'Maintenon', '', 'https://www.maintenon.fr/changements-collecte-dechets-2027-_l_FR_r_81_a_2061.html', ordures=h(LU), ordures_2=h(JE), jaune=(jours('01-08') + serie(VE, 14, '2027-01-15'), 14))
+    p(CM, 'Nogent-le-Phaye', '', 'https://www.nogent-le-phaye.com/evolution-des-jours-de-collecte-a-partir-du-4-janvier-2027/', ordures=h(VE, du='2027-01-08'), jaune=q(MA, '2027-01-12'))
+    p(CM, 'Amilly', '', 'https://www.chartres-metropole.fr/dechets/collectes', ordures=h(ME), jaune=q(MA, '2027-01-05'))
+    p(CM, 'Thivars', '', 'https://app.panneaupocket.com/ville/845760970-thivars-28630', ordures=h(ME), jaune=q(VE, '2027-01-15'), encombrants=jours('05-10', LU))
+    # Cœur d'Yvelines : tous les jeudis, sauf le 1er mai (un samedi)
+    p("Communauté de communes Cœur d'Yvelines", 'Galluis', '', 'https://galluis.fr/wp-content/uploads/2026/12/GALLUIS-dechet.pdf', ordures=h(JE), jaune=h(JE), vegetaux=[d for d in serie(ME) if '2027-03-22' <= str(d) <= '2027-12-03' and not '2027-07-05' <= str(d) <= '2027-08-27'] + jours('07-14 07-28 08-11 08-25', ME))
+
+QUOI = re.compile(r'(?i)collecte|d[ée]chet|poubelle|ordure|sictom|ramassage|\btri\b'); PASQUOI = re.compile(r'(?i)sanguin|don du sang|v[êe]tement|taxe|t[ée]l[ée]thon|banque alimentaire|sapin')
+def regle_chartres(texte):
+    """« À PARTIR DU 4 janvier 2027 / Ordures ménagères : jeudi après-midi / Emballages : mardi │ semaine impaire / Encombrants : lundi 15 mars 2027 »."""
+    t = re.sub(r'\s+', ' ', sansaccent(texte)); m = re.search(r'a (?:partir|compter) du (?:lundi )?4 janvier 2027', t)
+    if not m: return None
+    t = t[m.end():]; k = re.search(r"jusqu.au (?:lundi )?4 janvier|avant le (?:lundi )?4 janvier", t); t = t[:k.start()] if k else t[:900]
+    J = NOM_DU_JOUR
+    o = re.search(rf'ordures menageres ?(?:residuelles)? ?:? ?((?:{J})(?: (?:matin|apres-midi))?(?: et (?:le )?(?:{J}))?)', t); e = re.search(rf'emballages[^:]{{0,40}}:? ?({J})(.{{0,45}})', t)
+    if e: suite = re.split(r'sortie|encombrants|vegetaux|verre', e[2])[0]; sem = re.search(r'semaines? (im)?paires?', suite)
+    if not o or not e or (not sem and re.search(r'deux|quinz|15|mois|semaine|pair', suite)) or re.search(NOM_DU_JOUR, suite) or re.search(r'secteur|quartier|hameau|zone', t[:max(o.end(), e.end())]): return None
+    l = [ligne('ordures', serie(JOURS.index(j)), dt.date(2027, 12, 31), rythme=7) for j in re.findall(J, o[1])]
+    j = JOURS.index(e[1]); pair = sem and not sem[1]; d = [x for x in serie(j) if x >= dt.date(2027, 1, 4) and (not sem or (x.isocalendar()[1] % 2 == 0) == pair)]
+    l.append(ligne('jaune', d, dt.date(2027, 12, 31), rythme=14 if sem else 7))
+    x = re.search(r'encombrants ?:? ?(.{0,160}?)(?:sortie|dechets|$)', t); enc = []
+    for q in re.finditer(rf'({J}) (\d{{1,2}}) ({"|".join(MOIS)})', x[1] if x else ''):
+        y = dt.date(2027, MOIS.index(q[3]) + 1, int(q[2]))
+        if JOURS[y.weekday()] != q[1]: return None
+        enc.append(y)
+    if enc: l.append(ligne('encombrants', enc, dt.date(2027, 12, 31), suite=False))
+    return l
+def mairies():
+    """Le site du collecteur est fermé aux robots ou en retard : les mairies republient souvent son calendrier."""
+    epci = {c: x.get('epci') for c, x in json.load(open('sources/rubriques.json'))['communes'].items()}
+    def genre(c): n = (LIENS_COMMUNES.get(c) or LIENS.get(epci.get(c)) or ('',))[0]; return n if n in ('Chartres Métropole', 'SICTOM Sud Yvelines') else ''
+    deja = lambda c: any(max(y['dates'] or ['']) >= '2027-06' for y in RES[c]['collectes']) if c in RES else False
+    def une(c):
+        S, vus, trouve = genre(c['code']), set(), []
+        try: f = json.load(open(f"v1/c/{c['code']}.json"))['contenus'].get('rubriques', {})
+        except Exception: f = {}
+        try: a = [(x['t'], x['u']) for x in json.load(open(f"v1/actus/{c['code']}.json"))['actus']]
+        except Exception: a = []
+        bon = lambda t, u: u.startswith('http') and QUOI.search(t + ' ' + u.split('/', 3)[-1]) and not PASQUOI.search(t + u) and not re.search(r'(?i)facebook|twitter|linkedin|whatsapp|tumblr|sictomregion|sitreva|chartres-metropole|\.(jpe?g|png|docx?|zip|webp)$', u) and not re.search(r'(?<!\d)20(1\d|2[0-6])(?!\d)', t + u.split('/')[-1])
+        note = lambda x: ('2027' in x[0] + x[1]) * 4 + bool(re.search('(?i)calendrier|jour', x[0] + x[1])) * 2 - x[2]
+        h = page(c['site']); file = [(t, u.split('#')[0], 0) for t, u in liens(h, c['site']) + a + [(x['nom'], x['url']) for r in f.values() for x in r.get('liens', []) + r.get('docs', [])] if bon(t, u)]
+        while file and len(vus) < 14:
+            file.sort(key=lambda x: -note(x)); t, u, n = file.pop(0)
+            if u in vus: continue
+            vus.add(u); b = lire(u)
+            if not b: continue
+            if b.startswith(b'%PDF'):
+                if len(b) > 12e6: continue
+                try: pdf = pdfplumber.open(io.BytesIO(b)); x = ''.join(q['text'] for q in pdf.pages[0].chars)
+                except Exception: continue
+                if S.startswith('SICTOM') and '01/01/2027' in x: return ('sy', pdf, u)
+                l = regle_chartres(pdf.pages[0].extract_text() or '') if S.startswith('Chartres') else None
+                trouve.append((t, u, len(x)))
+            else:
+                x = b.decode('utf8', 'ignore'); l = regle_chartres(' '.join(lignes_de(x))) if S.startswith('Chartres') else None
+                if n < 2: file += [(t2, u2.split('#')[0], n + 1) for t2, u2 in liens(x, u) if bon(t2, u2)][:25]
+            if l: return ('cm', l, u)
+        return ('', trouve, len(vus))
+    liste = [c for c in COMMUNES if genre(c['code']) and c.get('site') and not deja(c['code'])]
+    def sure(c):
+        try: return une(c)
+        except Exception as e: return ('', [repr(e)[:120]], 0)
+    with ThreadPoolExecutor(12) as t:
+        for c, (g, x, u) in zip(liste, t.map(sure, liste)):
+            if g == 'sy':
+                n = JOURNAL['SICTOM Sud Yvelines'][0]; affiche_sudyvelines(x, c['nom'], u, c['code']); print('@M', c['nom'], 'affiche', JOURNAL['SICTOM Sud Yvelines'][0] > n, u)
+            elif g == 'cm': poser('Chartres Métropole', c['code'], '', x, u, c['nom']); print('@M', c['nom'], [(y['type'], y['dates'][:2], y['intervalle']) for y in x], u)
+            else: print('@M', c['nom'], '-', u, x[:3])
+
 # À défaut de calendrier lisible, le lien vers celui du collecteur : souvent, il faut y donner son adresse.
 LIENS = {
     'CA Agglo du Pays de Dreux': ('Agglo du Pays de Dreux', 'https://www.dreux-agglomeration.fr/au-quotidien/gerer-les-dechets/collectes-des-dechets-et-consignes-de-tri/'),
@@ -400,7 +525,7 @@ LIENS = {
 LIENS_COMMUNES = {**{c: ('SIOM de la Vallée de Chevreuse', 'https://www.siom.fr/infos-pratiques/jours-et-points-de-collecte/') for c in ('78160', '78575')},
     '28140': LIENS['CA Rambouillet Territoires'], '78397': LIENS['CA Rambouillet Territoires'], **{c: LIENS['CC du Bonnevalais'] for c in ('28061', '28123', '28182', '28398', '28424')}}
 
-SOURCES = ['courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif']
+SOURCES = ['transcrits', 'mairies', 'courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif']
 AFFICHES = json.load(open('sources/calendriers.json'))
 def publier():
     os.makedirs('v1/collectes', exist_ok=True)
@@ -421,7 +546,7 @@ def publier():
             for y in x['collectes']:
                 debut = min(y['dates'] or [y['debut']])
                 for z in avant[c]['collectes']:
-                    if (z['type'], z['secteur']) == (y['type'], y['secteur']) and y['type'] in ('ordures', 'jaune', 'verre') and debut > str(AUJ + 7 * JOUR):
+                    if (z['type'], z['secteur']) == (y['type'], y['secteur']) and y['type'] in ('ordures', 'jaune', 'verre') and debut > str(AUJ):
                         y['dates'] = sorted({*y['dates'], *[d for d in z['dates'] if str(AUJ - 7 * JOUR) <= d < debut and d <= z['confirmeJusque']]})
         # Trop vieux pour être prolongé : mieux vaut le lien seul.
         if x and max(y['confirmeJusque'] for y in x['collectes']) < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}

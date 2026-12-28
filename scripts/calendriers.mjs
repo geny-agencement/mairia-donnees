@@ -172,6 +172,8 @@ const liensDe = (h, base) => { const $ = cheerio.load(h), l = new Map(); $('a[hr
 async function commune(c) {
   const res = [], notes = []; let libre, accueil
   try { libre = await robots(new URL(c.site).origin).catch(async () => { await attendre(15000); return robots(new URL(c.site).origin) }); if (!libre(c.site)) return { res, note: 'refusé' }; accueil = await lire(c.site).catch(() => ({ ok: false })); if (!accueil.ok) { await attendre(20000 + Math.random() * 30000); accueil = await lire(c.site) } if (!accueil.ok) throw new Error(accueil.statut) } catch (e) { return { res, note: 'injoignable ' + (e.cause?.code ?? e.message) } }
+  // Un document hébergé ailleurs suit les règles de son hébergeur.
+  const ailleurs = new Map(), permis = async (u) => { if (meme(u)) return libre(u); const o = new URL(u).origin; if (!ailleurs.has(o)) ailleurs.set(o, robots(o).catch(() => () => false)); return (await ailleurs.get(o))(u) }
   const hote = new URL(accueil.url).hostname.replace(/^www\./, ''), meme = (u) => new URL(u).hostname.replace(/^www\./, '') === hote
   if (/casino|slot|togel|poker|judi|\bbet\b/i.test(accueil.corps.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '')) return { res, note: 'détourné' }
   const fiche = existsSync(`v1/c/${c.code}.json`) ? lireJson(`v1/c/${c.code}.json`).contenus?.rubriques ?? {} : {}
@@ -186,13 +188,13 @@ async function commune(c) {
   const vues = new Set([accueil.url, c.site]); let n = 0
   while (n < 9) { const [u] = [...pages].filter(([x]) => !vues.has(x)).sort((a, b) => b[1] - a[1])[0] ?? []; if (!u) break; vues.add(u); if (!libre(u)) continue; n++; try { await attendre(500); const p = await lire(u); if (p.pdf) docs.set(u, [3, '']); else if (p.ok) { garder(extraire(texteHtml(p.corps)), p.url); noter(p.corps, p.url, CAL.test(plat(p.url)) ? 2 : 1); if (n < 7) trier(liensDe(p.corps, p.url)) } } catch { /* page injoignable */ } }
   let k = 0
-  for (const [u, [, nom]] of [...docs].sort((a, b) => b[1][0] - a[1][0]).slice(0, 7)) { try { if (meme(u) && !libre(u)) continue; await attendre(500); const p = await lire(u, true); if (!p.ok || p.octets.subarray(0, 4).toString() !== '%PDF') continue; k++; const lus = textesPdf(p.octets), rec = Date.now() - Date.parse(p.modifie) < 300 * 864e5; const af = lus[0].length < 2500 && accorder(lus, rec); if (af && !res.some((x) => x.d === af.d)) { res.push({ ...af, u, brut: 'PDF affiche' }); continue } for (const t of lus) garder(extraire(t, nom + ' ' + decodeURIComponent(u.split('/').pop().replace(/%(?![0-9a-f]{2})/gi, '')).replace(/[-_+.]/g, ' ')), u) } catch { /* document illisible */ } }
+  for (const [u, [, nom]] of [...docs].sort((a, b) => b[1][0] - a[1][0]).slice(0, 7)) { try { if (!(await permis(u))) continue; await attendre(500); const p = await lire(u, true); if (!p.ok || p.octets.subarray(0, 4).toString() !== '%PDF') continue; k++; const lus = textesPdf(p.octets), rec = Date.now() - Date.parse(p.modifie) < 300 * 864e5; const af = lus[0].length < 2500 && accorder(lus, rec); if (af && !res.some((x) => x.d === af.d)) { res.push({ ...af, u, brut: 'PDF affiche' }); continue } for (const t of lus) garder(extraire(t, nom + ' ' + decodeURIComponent(u.split('/').pop().replace(/%(?![0-9a-f]{2})/gi, '')).replace(/[-_+.]/g, ' ')), u) } catch { /* document illisible */ } }
   let ni = 0, na = 0
   for (const [i, [, page]] of [...images].sort((a, b) => b[1][0] - a[1][0]).slice(0, 10)) {
     const c5 = createHash('md5').update(i).digest('hex').slice(0, 12)
     try {
       if (!(c5 in deja)) {
-        if (meme(i) && !libre(i)) continue
+        if (!(await permis(i))) continue
         await attendre(400); const p = await lire(i, true); if (!p.ok || p.octets.length < 25000) { lues[c5] = 0; continue }
         ni++; const dansUrl = i.match(/\/(20\d\d)\/(\d\d)\//), mis = dansUrl ? Date.parse(`${dansUrl[1]}-${dansUrl[2]}-01`) : Date.parse(p.modifie), t = await lireImage(p.octets)
         lues[c5] = (t && accorder(t, Date.now() - mis < 300 * 864e5)) || 0; if (process.env.ESSAI && t) console.log('@I', c.nom, '|', lues[c5] ? `${lues[c5].d} ${lues[c5].h} ${lues[c5].t}` : '-', '|', NOMS.some(([x]) => x.test(plat(t.join(' ')))) ? plat(t[0]).slice(0, 260) : '', '|', i.slice(0, 150))
