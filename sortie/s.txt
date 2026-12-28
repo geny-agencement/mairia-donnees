@@ -1,0 +1,154 @@
+@ OpenStreetMap 516 itinéraires dans la zone
+! https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json <HTTPError 504: 'Gateway Time-out'>
+@ OSM gardés 335 dont grands itinéraires 93 écartés {'hors zone': 112, 'fermé': 1, 'tracé incomplet': 2, 'trop court': 23, 'accès ou variante': 24, 'sans nom': 16, 'sans tracé': 3}
+@ DATAtourisme 120 [('Eure-et-Loir Tourisme', 52), ("OT PORTES EURELIENNES D'ILE DE FRANCE", 11), ("Eurêka Attractivité - Agence d'Attractivité de l'Eure", 10), ('Pays Perche Sarthois', 9), ("Comité départemental du tourisme de l'Essonne", 6), ('Office de Tourisme et des Congrès de Versailles Grand Parc', 6), ("Office de Tourisme d'Enghien-les-Bains", 4), ('ADT41', 3), ('Destination Paris-Saclay', 3), ('Conseil Départemental des Yvelines', 3), ('Choose Paris Region', 2), ("Communauté d'agglomération Val Parisis", 2)]
+@ Tracés joints 66
+@ DATAtourisme complet 53287 lignes ; 89 itinéraires renseignés Counter({'tourDistance': 89, 'hasTourType': 83, 'duration': 65}) [{'tourDistance': '16000.0', 'duration': '300', 'hasTourType': 'https://www.datatourisme.fr/resource/core#Loop'}, {'tourDistance': '4000.0', 'duration': '60', 'hasTourType': 'https://www.datatourisme.fr/resource/core#Loop'}, {'tourDistance': '2500.0', 'duration': '90'}, {'tourDistance': '15000.0', 'duration': '225', 'hasTourType': 'https://www.datatourisme.fr/resource/core#Loop'}, {'tourDistance': '14000.0', 'duration': '210', 'hasTourType': 'https://www.datatourisme.fr/resource/core#Loop'}, {'tourDistance': '13000.0', 'duration': '210', 'hasTourType': 'https://www.datatourisme.fr/resource/core#Loop'}]
+@ Eure-et-Loir 110 fiches
+@ robots cdt61.media.tourinsoft.eu True
+@ robots centre.media.tourinsoft.eu True
+@ tracé écarté Parcours Découverte St Martin de Nigelles, le plateau et la vallée 6.5 7.0 5.3
+@ Tracés des offices 23 écartés 1 ; sans tracé ni lien 1
+@ Réunis 518 dont 47 fusions
+@ Lieux 723 Counter({'Parc': 546, 'Forêt': 135, 'Réserve naturelle': 37, 'Arboretum': 5})
+@ Bilan 424 circuits, 94 grands itinéraires ; tracé 358 étapes 108 sans longueur 29 niveaux Counter({2: 120, 1: 119, 3: 111, 4: 46, None: 28}) sources Counter({'osm': 332, 'dt': 73, 'cd28': 66, 'dt+cd28': 44, 'osm+dt': 3})
+@ Communes sans circuit à 10 km 43 médiane 7
+@F 2.9 {"i": "d78e42f5b-a678", "n": "Parcours Découverte Droue sur Drouette, de l'eau et des Pier", "c": "Droue-sur-Drouette", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 4.4, "b": 1, "o": "Droue-Sur-Drouette, de l’eau et des pierres, un patrimoine i", "d": 1, "e": 1, "m": 60, "me": 1, "t": 1, "x": 1, "h": 15}
+@F 3.7 {"i": "d1054426b-9ebe", "n": "Parcours Découverte St Martin de Nigelles, le plateau et la ", "c": "Saint-Martin-de-Nigelles", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 7.0, "b": 1, "o": "Des vues techniques, des plans, des vues du ciel donnent, pa", "d": 2, "e": 1, "m": 105, "me": 1}
+@F 3.9 {"i": "d83ba8039-a3df", "n": "Parcours Découverte Epernon, le bourg médiéval", "c": "Épernon", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 1.4, "b": 1, "o": "Ce parcours va vous mener vers le cœur historique d'Epernon,", "d": 1, "e": 1, "m": 30, "me": 1, "t": 1, "x": 1, "h": 23}
+@F 3.9 {"i": "db8083ab5-41d0", "n": "Parcours Découverte Epernon, une cité industrielle", "c": "Épernon", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 2.2, "b": 1, "o": "La qualité des carrières d'Epernon est connue depuis l'Antiq", "d": 1, "e": 1, "m": 30, "me": 1, "t": 1, "x": 1, "h": 29}
+@F 4.2 {"i": "ela-vallee-de-la-drouette", "n": "La vallée de la Drouette", "c": "Épernon", "a": 1, "s": "cd28", "b": 1, "d": 4, "m": 250, "o": "Aux portes de la région parisienne, laissez-vous surprendre ", "l": 17.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 4.2 {"i": "ela-place-forte-d-epernon", "n": "La place forte d'Epernon", "c": "Épernon", "a": 1, "s": "cd28", "b": 1, "d": 2, "m": 180, "o": "Cette randonnée allie la découverte du patrimoine bâti, de l", "l": 12.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 6.1 {"i": "o14965083", "n": "Circuit Poigny-la-Forêt", "c": "Poigny-la-Forêt", "s": "osm", "t": 1, "l": 6.3, "h": 68, "d": 2, "e": 1, "b": 1, "m": 105, "me": 1, "x": 1}
+@F 6.6 {"i": "d70300d32-fef3", "n": "Marche nordique circuit Hanches UFOLEP bleu foncé", "c": "Hanches", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 15.0, "m": 240, "b": 1, "o": "Cet itinéraire de 15 km situé entre Hanches et Épernon est a", "d": 4, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 6.6 {"i": "dbf7c1445-a16b", "n": "Marche nordique circuit Hanches UFOLEP rouge", "c": "Hanches", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 16.0, "m": 240, "b": 1, "o": "Cet itinéraire de 16 km situé entre Hanches et Épernon est a", "d": 4, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 6.6 {"i": "d15edf309-e5a2", "n": "Marche nordique circuit Hanches UFOLEP bleu clair", "c": "Hanches", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 12.0, "m": 180, "b": 1, "o": "Cet itinéraire de 12km situé entre Hanches et Épernon est ac", "d": 3, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 6.6 {"i": "dc4f12b8b-4b9a", "n": "Marche nordique circuit Hanches UFOLEP vert", "c": "Hanches", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 7.5, "m": 150, "b": 1, "o": "Cet itinéraire de 7,5 km situé entre Hanches et Épernon est ", "d": 2, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 6.7 {"i": "d4ca1696e-73dc", "n": "Parcours Découverte Hanches, scènes de vie des temps passés", "c": "Hanches", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 7.5, "b": 1, "o": "Des illustrations des habitants emblématiques du territoire ", "d": 2, "e": 1, "m": 120, "me": 1, "t": 1, "x": 1, "h": 26}
+@F 7.4 {"i": "d6e1b5e83-badb", "n": "Parcours Découverte Gas, une promenade dans les années 60", "c": "Gas", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 4.0, "b": 1, "o": "Nous suivons les pérégrinations d’un groupe d’enfants vivant", "d": 1, "e": 1, "m": 60, "me": 1, "t": 1, "x": 1, "h": 14}
+@F 8.1 {"i": "d9008cc8b-f144", "n": "Parcours Découverte Ecrosnes, souvenirs de village", "c": "Écrosnes", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 4.0, "b": 1, "o": "Ce circuit familial transporte les visiteurs au cœur des ann", "d": 1, "e": 1, "m": 60, "me": 1, "t": 1, "x": 1, "h": 34}
+@F 9.0 {"i": "o20272913", "n": "Circuit Les Bréviaires (PR 78)", "c": "Les Bréviaires", "s": "osm", "t": 1, "l": 5.3, "h": 15, "d": 2, "e": 1, "m": 75, "me": 1, "x": 1}
+@F 10.8 {"i": "ddd8430fc-4416", "n": "L'épaule de Gallardon", "c": "Gallardon", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 6.0, "m": 120, "b": 1, "o": "Remontez le temps… Rendez-vous dans le Gallardon du Moyen-Ag", "u": "https://randonnees.eurelien.fr/circuit/5e78ddecdb2a87.343733", "d": 1, "x": 1}
+@F 10.8 {"i": "da1ad35c8-caa8", "n": "La Voise et les mégalithes", "c": "Gallardon", "s": "dt", "q": "Eure-et-Loir Tourisme", "l": 8.8, "m": 180, "b": 1, "o": "Laissez vagabonder votre imagination sur ce circuit empreint", "d": 2, "e": 1, "u": "https://data.datatourisme.fr/15/a1ad35c8-caa8-3ee5-b905-562e"}
+@F 10.9 {"i": "d094a9173-fcc1", "n": "Autour de Bleury", "c": "Auneau-Bleury-Saint-Symphorien", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 8.0, "m": 160, "b": 1, "o": "L'église gothique Saint-Martin et ses peintures murales, un ", "u": "https://randonnees.eurelien.fr/circuit/5e78ddecdb2a87.343733", "d": 2, "x": 1}
+@F 11.0 {"i": "o15390234", "n": "Circuit Prunay-en-Yvelines (PR 47)", "c": "Prunay-en-Yvelines", "s": "osm", "t": 1, "l": 2.3, "h": 23, "d": 1, "e": 1, "m": 30, "me": 1, "x": 1}
+@F 11.8 {"i": "o2784884", "n": "Circuit de Sonchamp", "c": "Sonchamp", "s": "osm", "t": 1, "l": 16.3, "h": 84, "d": 3, "e": 1, "m": 255, "me": 1, "x": 1}
+@F 11.8 {"i": "o21433028", "n": "Circuit du Château de Pinceloup", "c": "Sonchamp", "s": "osm", "t": 1, "l": 5.5, "h": 51, "d": 2, "e": 1, "b": 1, "u": "https://rando.pnr-idf.fr/trek/45691-Circuit-du-Chateau-de-Pi", "m": 90, "me": 1, "x": 1}
+@F 11.8 {"i": "ebois-et-vallees", "n": "Bois et vallées", "c": "Maintenon", "a": 1, "s": "cd28", "b": 1, "d": 3, "m": 195, "o": "Au départ de Maintenon, imprégnée d’histoire, ce circuit raf", "l": 13.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 11.8 {"i": "ele-long-du-canal-louis-xiv", "n": "Le long du canal Louis XIV", "c": "Maintenon", "a": 1, "s": "cd28", "b": 1, "d": 4, "m": 270, "o": "Le sentier invite à la découverte d’un canal (14 km) réalisé", "l": 14.0, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 11.9 {"i": "o21433116", "n": "Circuit de Jarrieux", "c": "Sonchamp", "s": "osm", "t": 1, "l": 5.5, "h": 33, "d": 2, "e": 1, "b": 1, "u": "https://rando.pnr-idf.fr/trek/45813-Circuit-de-Jarrieux", "o": "Plus vaste commune du Parc naturel régional, Sonchamp marque", "m": 90, "me": 1, "x": 1}
+@F 11.9 {"i": "o21433138", "n": "Circuit de Louareux", "c": "Sonchamp", "s": "osm", "t": 1, "l": 5.3, "h": 20, "d": 2, "e": 1, "b": 1, "u": "https://rando.pnr-idf.fr/trek/45782-Circuit-de-Louareux", "o": "Plus vaste commune du Parc naturel régional, Sonchamp marque", "m": 75, "me": 1, "x": 1}
+@F 12.1 {"i": "o5011711", "n": "Grande faune et rigoles royales", "c": "Vieille-Église-en-Yvelines", "s": "osm", "t": 1, "l": 10.0, "h": 36, "d": 2, "e": 1, "b": 1, "m": 150, "me": 1, "x": 1}
+@F 13.3 {"i": "d99b60363-faf4", "n": "Parcours Découverte St Piat et Mévoisins, ils ont façonné le", "c": "Saint-Piat", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 7.0, "o": "Industriels, chanoines de la cathédrale de Chartres, député,", "d": 2, "e": 1, "m": 105, "me": 1, "t": 1, "x": 1, "h": 15, "b": 1}
+@F 13.3 {"i": "ele-bois-du-gland", "n": "Le bois du Gland", "c": "Saint-Piat", "a": 1, "s": "cd28", "b": 1, "d": 3, "m": 180, "o": "Ces boisements pentus recèlent une insoupçonnable richesse f", "l": 12.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 13.5 {"i": "d138e8e4a-9e9e", "n": "Parcours Découverte Faverolles, les personnalités de Faverol", "c": "Faverolles", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 4.1, "o": "Parcours Découverte Faverolles, les personnalités de Faverol", "d": 1, "e": 1, "m": 60, "me": 1, "t": 1, "x": 1, "h": 25, "b": 1}
+@F 13.9 {"i": "o15390217", "n": "Circuit Ablis (PR 82)", "c": "Ablis", "s": "osm", "t": 1, "l": 9.7, "h": 47, "d": 2, "e": 1, "m": 150, "me": 1, "x": 1}
+@F 14.2 {"i": "o15390226", "n": "Circuit Ablis (PR 80)", "c": "Ablis", "s": "osm", "t": 1, "l": 2.8, "h": 0, "d": 1, "e": 1, "m": 45, "me": 1, "x": 1}
+@F 14.9 {"i": "d06cef213-e38f", "n": "Parcours découverte Nogen-le-Roi, à l'ombre des murailles", "c": "Nogent-le-Roi", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 2.5, "o": "Parcours découverte Nogent-le-Roi, à l'ombre des murailles", "d": 1, "e": 1, "m": 45, "me": 1, "t": 1, "x": 1, "h": 37, "b": 1}
+@F 15.1 {"i": "eles-bois-de-nogent-le-roi", "n": "Les bois de Nogent le Roi", "c": "Nogent-le-Roi", "a": 1, "s": "cd28", "b": 1, "d": 4, "m": 180, "o": "Au départ de Nogent-le-Roi, parcourez la campagne environnan", "l": 12.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 15.6 {"i": "d51e6b9d1-fbae", "n": "Parcours Découverte Histoires cachées et mystères de Soulair", "c": "Soulaires", "s": "dt", "q": "OT PORTES EURELIENNES D'ILE DE FRANCE", "l": 4.5, "b": 1, "o": "SOULAIRES, découvrir d’autres époques. Un voyage dans le tem", "d": 1, "e": 1, "m": 75, "me": 1, "t": 1, "x": 1, "h": 33}
+@F 16.0 {"i": "evallee-et-bois-de-feucherolles", "n": "Vallée et bois de Feucherolles", "c": "Néron", "a": 1, "s": "cd28", "b": 1, "d": 4, "m": 270, "o": "Entre les magnifiques fermes médiévales de Néron et de Boisr", "l": 18.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 16.0 {"i": "d4787bc7e-7e8a", "n": "La vallée de Néron", "c": "Néron", "s": "dt", "q": "Eure-et-Loir Tourisme", "l": 8.5, "m": 165, "b": 1, "o": "Vous serez séduit par le patrimoine de Néron avec son église", "d": 2, "e": 1, "u": "https://data.datatourisme.fr/15/4787bc7e-7e8a-3d00-a6ed-2f65"}
+@F 16.4 {"i": "o22319971", "n": "Du Bois Domanial aux pâturages de la Noue", "c": "La Celle-les-Bordes", "s": "osm", "t": 1, "l": 7.8, "h": 86, "d": 2, "e": 1, "b": 1, "u": "https://rando.pnr-idf.fr/trek/42675-Du-Bois-Domanial-aux-pat", "o": "La balade plonge au cœur de la forêt de Rambouillet avec ses", "m": 120, "me": 1, "x": 1}
+@F 16.7 {"i": "o21243148", "n": "Forêt et Villages hors du temps", "c": "La Celle-les-Bordes", "s": "osm", "t": 1, "l": 13.5, "h": 139, "d": 3, "e": 1, "b": 1, "u": "https://rando.pnr-idf.fr/trek/28568-Foret-et-villages-hors-d", "o": "Partez à la rencontre des paysages typiques de la Haute Vall", "m": 210, "me": 1, "x": 1}
+@F 16.8 {"i": "d701aa40e-2690", "n": "Sentier des grands marais d'Auneau", "c": "Auneau-Bleury-Saint-Symphorien", "s": "dt+cd28", "q": "Eure-et-Loir Tourisme", "l": 2.5, "m": 90, "o": "Prenez une journée bien chaude et vous serez en pleine forêt", "u": "https://randonnees.eurelien.fr/circuit/5e78ddecdb2a87.343733", "d": 1, "x": 1}
+@F 17.4 {"i": "o2132087", "n": "Les 2 Mares", "c": "Saint-Arnoult-en-Yvelines", "s": "osm", "t": 1, "l": 1.5, "h": 0, "d": 1, "e": 1, "m": 30, "me": 1, "x": 1}
+@F 17.4 {"i": "d455d90b5-c071", "n": "Balade branchée des mares", "c": "Dourdan", "s": "dt", "q": "Comité départemental du tourisme de l'Essonne", "o": "Partez à la découverte des milieux humides abrités par la fo", "u": "https://www.onf.fr/vivre-la-foret/forets-de-france/+/1621::b", "j": 1}
+@F 17.5 {"i": "evallees-de-la-voise-et-de-l-aunay", "n": "Vallées de la Voise et de l'Aunay", "c": "Auneau-Bleury-Saint-Symphorien", "a": 1, "s": "cd28", "d": 4, "m": 245, "o": "Entre bois et marais, rendez-vous dans une zone écologique d", "l": 16.0, "le": 1, "x": 1, "u": "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_"}
+@F 18.2 {"i": "o21239653", "n": "Paysages pittoresques des Vaux de Cernay", "c": "Cernay-la-Ville", "s": "osm", "t": 1, "l": 8.3, "h": 113, "d": 2, "e": 1, "b": 1, "u": "https://rando.pnr-idf.fr/trek/48712-Paysages-pittoresques-de", "m": 135, "me": 1, "x": 1}
+@F 18.2 {"i": "o1659184", "n": "La carrière des Maréchaux", "c": "Cernay-la-Ville", "s": "osm", "t": 1, "l": 4.1, "h": 59, "d": 1, "e": 1, "b": 1, "m": 60, "me": 1, "x": 1}
+@F 18.7 {"i": "o1853826", "n": "Promenade de Nemours", "c": "Sainte-Mesme", "s": "osm", "t": 1, "l": 4.5, "h": 4, "d": 1, "e": 1, "m": 75, "me": 1, "x": 1}
+@G GR 26 : De Villennes-sur-Seine à Villers-sur-Mer osm
+@G Verneuil – Domfront osm
+@G De Verneuil à Bagnoles-de-l'Orne osm
+@G GR 2 : Paris – Tancarville osm
+@G Aillières-Beauvoir - Vallée de la Flotte osm
+@G Châteaudun – Vendôme osm
+@G Saint-Denis-les-Ponts – Vendôme osm
+@G Châteaudun – Cloyes-sur-le-Loir osm
+@G Cloyes – Frétéval osm
+@G Circuit Cloyes-les-Trois-Rivières (PR 7) osm
+@G Illiers-Combray – Bonneval osm
+@G Saint-Denis-les-Ponts – Moulin de Courgain osm
+@G Bonneval – Saint-Denis-les-Ponts osm
+@G Chartres – Bonneval osm
+@G Bonneval – Châteaudun osm
+@G Chartres – Châteaudun osm
+@G Aschères-le-Marché – Orléans osm
+@G Méréville – Aschères-le-Marché osm
+@G Blainville – Bellème osm
+@G GR 224 : De Verneuil-sur-Avre à Brionne osm
+@G Tour du Pays d'Ouche osm
+@G De Senonches à Champrond-en-Gâtine osm
+@G De Champrond-en-Gâtine à Blainville osm
+@G Illiers-Combray – Blainville osm
+@G GR 351 : Vallée de la Blaise osm
+@G Dreux – Chartres osm
+@G Chartres – Illiers-Combray osm
+@G Rambouillet – Chartres osm
+@G De Versailles à Verneuil osm
+@G De Fontenay à La Loupe osm
+@G Rambouillet – Chartres osm
+@G De Verneuil-sur-Avre à Senonches osm
+@G De Maintenon à Fontenay osm
+@G Épernon – Chartres osm
+@G De Montreuil à Maintenon osm
+@G De Epernon à Richebourg osm
+@G De Verneuil-sur-Avre à Evreux osm
+@G Evreux – Dreux osm
+@G De Louviers à Pacy-sur-Eure (rive droite) osm
+@G De Pacy-sur-Eure à Louviers (rive gauche) osm
+@G De Pacy-sur-Eure à Anet osm
+@G De Anet à Montreuil osm
+@G Le plan d'eau de Mézières-Ecluzelles osm
+@G Grand Tour de Paris, Villiers-Saint-Frédéric - Courgent osm
+@G Richebourg - Montchauvet osm
+@G De Montchauvet à St-Iliers osm
+@G Grand Tour de Paris, Courgent - Mantes-la-Jolie osm
+@G GR 125 : De Serans à Saint-Valéry-sur-Somme osm
+@G Du Val d'Yerres à l'Étampois osm
+@G Grand Tour de Paris, Franchard - Villiers-Saint-Frédéric osm
+@G Palaiseau – Rambouillet osm
+@G Feucherolles – Franchard osm
+@G Coye – Feucherolles osm
+@G Claye-Souilly – Igny osm
+@G Igny – Rambouillet osm
+@G L'Essonne - Aux Confins de la Beauce osm
+@G Étampes – Méréville osm
+@G GR 1C osm
+@G Dampierre – Épernon osm
+@G Grande boucle du Pays de Limours osm
+@G Sur les traces de la Renarde osm
+@G De la Bièvre à l'Orge osm
+@G Palaiseau – Etréchy osm
+@G Massy – Arpajon osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 3 : La forêt du rocher de Saulx osm
+@G Orsay – Dampierre osm
+@G Paris – Feucherolles osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 19 : Le parc de Marly et la forêt de Louvenciennes osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 18 : Paysages de vergers et forêt de Marly osm
+@G Grand Tour de Paris, Mantes-la-Jolie - Magny-en-Vexin osm
+@G La Seine impressionniste osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 14 : Les paysages de Van Gogh et la ville nouvelle de Cergy osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 17 : La forêt de Saint-Germain-en-Laye osm
+@G Conflans-Fin-d'Oise – Maisons-Laffitte osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 15 : Les boucles de l’Oise en frange du parc naturel régional du Vex osm
+@G GR P 3 : Traversée de Paris n°3 osm
+@G Sentier des forts osm
+@G Paris – Massy osm
+@G De Paris à Versailles osm
+@G GR 75 : Les Portes de Paris osm
+@G GR P 1 : Traversée de Paris n°1 osm
+@G GR P 4 : Traversée de Paris n°4 osm
+@G Massy – Orsay osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 2 : Le plateau de Saclay osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 1 : Les forêts de l'ouest parisien osm
+@G Orsay – Palaiseau osm
+@G Chemin Charles Péguy osm
+@G Bourg-la-Reine – Châtenay-Malabry osm
+@G Bois de Boulogne osm
+@G GR P 2 : Traversée de Paris n°2 osm
+@G GR P-CV : GRP de la Ceinture Verte, étape 13 : Les terres d'enfance de Jean Gabin osm
+@G Beauvais – Magny-en-Vexin osm
+@G Grand Tour de Paris, Magny-en-Vexin - Montagny-Prouvaire osm
+@G GR® 655 Ouest Saint Jacques de Compostelle - Sur la voie Paris / Tours dt
