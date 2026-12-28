@@ -1,0 +1,15 @@
+name: Sonde randos
+on: {push: {branches: [randos2]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/randos.py > /tmp/s.txt 2>&1 || echo RATE >> /tmp/s.txt
+      - run: |
+          for u in "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_recherche=vlaminck" "https://data.datatourisme.fr/13/00000000"; do curl -sL -m 30 -A "KoiKan/1.0" -o /tmp/o.html -w "@P $u %{http_code} %{size_download}\n" "$u" >> /tmp/s.txt; grep -io "vlaminck[^<]\{0,60\}" /tmp/o.html | sort -u | head -5 >> /tmp/s.txt; done || true
+          u=$(python3 -c "import json;print(next(x['u'] for x in json.load(open('v1/randos.json'))['randos'] if 'datatourisme' in x.get('u','')))"); curl -sL -m 30 -A "Mozilla/5.0 KoiKan" -o /tmp/o.html -w "@P $u %{http_code} %{content_type}\n" "$u" >> /tmp/s.txt || true; head -c 400 /tmp/o.html >> /tmp/s.txt || true
+          mkdir -p sortie; cp /tmp/s.txt sortie/; git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan randos2-r; git reset -q; git add -f sortie v1/randos v1/randos.json; git commit -qm r; git push -qf origin randos2-r
