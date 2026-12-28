@@ -25,13 +25,14 @@ def texte(s, n=600):
     if len(s) <= n: return s
     c = s[:n]; i = max(c.rfind('. '), c.rfind('! ')); return c[:i + 1] if i > n / 3 else c.rsplit(' ', 1)[0] + '…'
 def overpass(q):
-    for s in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter'):
+    A, B, C = 'https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'
+    for s in (A, B, C, A, B, C, A, B):
         b = lire(s, urllib.parse.urlencode({'data': q}).encode(), 300, 1)
         if b and b[:1] == b'{':
             x = json.loads(b)
             if not x.get('remark'): return x['elements']
             print('! Overpass', x['remark'][:150])
-        time.sleep(20)
+        time.sleep(45)
     sys.exit('OpenStreetMap injoignable : les fichiers précédents sont conservés.')
 
 # --- 1. OpenStreetMap ---------------------------------------------------------------------------------------------
