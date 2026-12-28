@@ -8,8 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 scripts/randos.py > /tmp/s.txt 2>&1 || echo RATE >> /tmp/s.txt
-      - run: |
-          for u in "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_recherche=vlaminck" "https://data.datatourisme.fr/13/00000000"; do curl -sL -m 30 -A "KoiKan/1.0" -o /tmp/o.html -w "@P $u %{http_code} %{size_download}\n" "$u" >> /tmp/s.txt; grep -io "vlaminck[^<]\{0,60\}" /tmp/o.html | sort -u | head -5 >> /tmp/s.txt; done || true
-          u=$(python3 -c "import json;print(next(x['u'] for x in json.load(open('v1/randos.json'))['randos'] if 'datatourisme' in x.get('u','')))"); curl -sL -m 30 -A "Mozilla/5.0 KoiKan" -o /tmp/o.html -w "@P $u %{http_code} %{content_type}\n" "$u" >> /tmp/s.txt || true; head -c 400 /tmp/o.html >> /tmp/s.txt || true
+      - if: always()
+        run: |
+          set +e
+          curl -sL -m 40 -A "KoiKan/1.0" -o /tmp/o.html -w "@P recherche %{http_code} %{size_download}\n" "https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_recherche=vlaminck" >> /tmp/s.txt
+          grep -io "vlaminck[^<]\{0,60\}" /tmp/o.html | sort -u | head -5 >> /tmp/s.txt
+          for u in $(python3 -c "import json;print(' '.join([x['u'] for x in json.load(open('v1/randos.json'))['randos'] if 'data.datatourisme' in x.get('u','')][:2]))"); do curl -sL -m 40 -A "Mozilla/5.0 KoiKan" -o /tmp/o2.html -w "@P $u %{http_code} %{content_type}\n" "$u" >> /tmp/s.txt; head -c 500 /tmp/o2.html >> /tmp/s.txt; done
           mkdir -p sortie; cp /tmp/s.txt sortie/; git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan randos2-r; git reset -q; git add -f sortie v1/randos v1/randos.json; git commit -qm r; git push -qf origin randos2-r
