@@ -1,7 +1,7 @@
 """Randonnées et promenades : OpenStreetMap (tracés), DATAtourisme, Département d'Eure-et-Loir. Altitudes : IGN.
 Écrit v1/randos.json (liste) et v1/randos/<id>.json (tracé, étapes). Les sites qui réservent leurs droits (parcs naturels, Visorando,
 FFRandonnée…) ne sont pas recopiés : l'appli y renvoie par un lien. Les tracés suspendus par le Département ne sont pas repris."""
-import collections, csv, datetime, html, io, json, math, os, re, shutil, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
+import collections, csv, datetime, html, io, json, math, os, re, shutil, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 csv.field_size_limit(10**9)
 UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
 COMMUNES = json.load(open('v1/index.json'))['communes'] # code, nom, cp, lon, lat
@@ -163,7 +163,21 @@ for x in csv.DictReader(io.StringIO(lire(fichier['datatourisme-tour.csv']['url']
     x['p'] = p; x['k'] = k; DT.append(x)
 print('@ DATAtourisme', len(DT), collections.Counter(x['Createur_de_la_donnee'] for x in DT).most_common(12))
 # Longueur et durée ne figurent que dans le fichier complet (2 Go compressés) : on ne garde que les lignes utiles.
-props = collections.defaultdict(dict)
+props = collections.defaultdict(dict); GPX = {}
+def fichiers_gpx():
+    """Tracés joints aux fiches : on remonte du fichier .gpx ou .kml jusqu'au parcours."""
+    def chercher(motif, fixe=False):
+        if fixe: open('/tmp/motifs', 'w').write('\n'.join(motif))
+        p = subprocess.Popen('unzip -p /tmp/dt.zip | LC_ALL=C ' + ('grep -F -f /tmp/motifs' if fixe else f"grep -iE '{motif}'"), shell=True, stdout=subprocess.PIPE, text=True, errors='ignore')
+        return [m.groups() for l in p.stdout if (m := re.match(r'<([^>]+)> <([^>]+)> (?:<([^>]+)>|"([^"]*)")', l))]
+    vers = {a: v for a, _, _, v in chercher(r'\.(gpx|kml)"') if v and v.startswith('http')}; ids = {x['URI_ID_du_POI'] for x in DT}
+    for _ in range(3):
+        neuf = {a: vers[o] for a, _, o, _ in chercher(['<' + k + '>' for k in vers], True) if o in vers}
+        for a, u in neuf.items():
+            if a in ids and (a not in GPX or u.lower().endswith('.gpx')): GPX[a] = u
+        vers = {a: u for a, u in neuf.items() if a not in ids}
+        if not vers: break
+    print('@ Tracés joints', len(GPX))
 try:
     subprocess.run(['curl', '-sSfL', '--retry', '3', '-o', '/tmp/dt.zip', fichier['datatourisme.nt.zip']['url']], check=True, timeout=1500)
     ids = {x['URI_ID_du_POI'] for x in DT}
@@ -171,6 +185,7 @@ try:
     for l in s.stdout:
         n += 1; m = re.match(r'<([^>]+)> <[^>]*#(\w+)> (?:"([^"]*)"|<([^>]+)>)', l)
         if m and m[1] in ids: props[m[1]][m[2]] = m[3] or m[4]
+    fichiers_gpx()
     os.remove('/tmp/dt.zip'); print('@ DATAtourisme complet', n, 'lignes ;', len(props), 'itinéraires renseignés', collections.Counter(k for p in props.values() for k in p), [props[k] for k in list(props)[:6]])
 except Exception as e: print('! fichier complet', repr(e)[:200])
 MARQUE = re.compile(r'\s*[-–]?\s*n° ?\d+$', re.I)
@@ -199,6 +214,7 @@ for x in DT:
     lien = [u for u in re.split(r'<>|#', x['Contacts_du_POI']) if u.startswith('http') and not re.search(r'facebook|instagram|twitter|youtube|tiktok|linkedin|pinterest', u)]
     lien = lien or re.findall(r'https?://(?!\S*(?:facebook|instagram|twitter|youtube))[^\s<>]+', x['Contacts_du_POI'])
     if lien: y['u'] = lien[0]
+    y['_uri'] = x['URI_ID_du_POI']
     if 'EducationalTrail' in x['k']: y['j'] = 1
     dt.append(y)
 
@@ -259,6 +275,44 @@ for x in R:
     vus.add(k); x['x'] = 1 if x['i'] in details else 0
     if not x['x']: del x['x']
     U.append(x)
+# --- 4 bis. Tracés des offices de tourisme (Licence Ouverte). Ceux d'Eure-et-Loir Tourisme et du Département sont suspendus
+# « pour des raisons de propriété intellectuelle » : l'appli mène à leur page.
+hotes = {}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regles import Regles
+def permis(u):
+    h = urllib.parse.urlsplit(u).netloc
+    if h not in hotes:
+        try: hotes[h] = Regles(urllib.request.urlopen(urllib.request.Request(f'https://{h}/robots.txt', headers=UA), timeout=20).read().decode('utf8', 'ignore'))
+        except urllib.error.HTTPError as e: hotes[h] = Regles('' if e.code in (404, 410) else 'User-agent: *\nDisallow: /')
+        except Exception: hotes[h] = Regles('User-agent: *\nDisallow: /')
+        print('@ robots', h, hotes[h].permis(u))
+    return hotes[h].permis(u)
+def lire_trace(b):
+    t = b.decode('utf8', 'ignore'); M = []
+    for seg in re.findall(r'<trkseg\b.*?</trkseg>|<rte\b.*?</rte>', t, re.S):
+        M.append([(float(m[1]), float(m[0])) for m in ((re.search(r'lat="([-\d.]+)"', a)[1], re.search(r'lon="([-\d.]+)"', a)[1]) for a in re.findall(r'<(?:trkpt|rtept)\b[^>]*>', seg))])
+    if not M: M = [[tuple(map(float, c.split(',')[:2])) for c in l.split()] for l in re.findall(r'<LineString>.*?<coordinates>(.*?)</coordinates>', t, re.S)]
+    return [l for l in M if len(l) > 5]
+pris = refus = 0
+for x in U:
+    uri = x.pop('_uri', '')
+    if x.get('t') or x.get('g'): continue
+    u = GPX.get(uri)
+    if u and x['s'] == 'dt' and 'Eure-et-Loir' not in x.get('q', '') and 'eurelien.fr' not in x.get('u', '') and permis(u):
+        b = lire(u, t=60, essais=2); M = lire_trace(b) if b else []; L = sum(map(longueur, M)); time.sleep(.5)
+        pres = min((km(p, x['p']) for l in M for p in l), default=99)
+        if not M or not .5 <= L <= 45 or pres > 4 or 'l' in x and not .55 < L / x['l'] < 1.8: refus += 1; x.setdefault('u', uri); print('@ tracé écarté', x['n'], round(L, 1), x.get('l'), round(pres, 1)); continue
+        P = [p for l in M for p in l]; details.setdefault(x['i'], {})['trace'] = [[[round(a, 5), round(c, 5)] for a, c in simplifier(l, 8)] for l in M]
+        x.update(t=1, x=1, p=[round(P[0][0], 5), round(P[0][1], 5)]); x.setdefault('l', round(L, 1)); h = denivele(M); pris += 1
+        if h is not None: x['h'] = h
+        if km(P[0], P[-1]) < .15: x['b'] = 1
+        x['d'] = x.get('d') if 'e' not in x and x.get('d') else niveau(x['l'], h or 0)
+        if x.get('me'): x['m'] = round((x['l'] / 4 + (h or 0) / 600) * 4) * 15
+    elif 'u' not in x and uri: x['u'] = uri
+from liens28 import relier
+relier(U)
+print('@ Tracés des offices', pris, 'écartés', refus, '; sans tracé ni lien', sum(not x.get('t') and not x.get('u') for x in U))
 R = U; print('@ Réunis', len(R), 'dont', fusions, 'fusions')
 
 # --- 5. Où se promener : parcs, réserves, forêts nommés ----------------------------------------------------------------
