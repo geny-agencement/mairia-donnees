@@ -52,9 +52,12 @@ for num, l in insts.items():
     B = [x for x in l if x['equip_type_famille'] == 'Bassin de natation' and vrai(x.get('equip_ouv_public_bool')) and 'plongee' not in plat(x['equip_type_name'])]
     usage = ' '.join(str(x.get('equip_utilisateur') or '') for x in B)
     if B and not PRIVE.search(plat(nom)) and ('Individuel' in usage or not usage.strip()):
-        if not re.search(r'piscine|aqua|nauti|bassin|bain|natation|baignade|nautique', plat(nom)): nom = f'Piscine, {nom}'
-        lon = max((x.get('equip_bassin_long') or 0 for x in B), default=0); nature = ' '.join(str(x.get('equip_nature') or '') for x in B); f = []
-        if lon >= 20: f.append(f'bassin de {lon:g} m'.replace('.', ','))
+        connu = re.search(r'piscine|aqua|nauti|bassin|bain|natation|baignade', plat(nom)); lon = max((x.get('equip_bassin_long') or 0 for x in B), default=0)
+        if not connu and lon < 15: continue # petits bassins de clubs privés
+        if plat(nom).startswith('bassin'): nom = 'Piscine'
+        elif not connu and 'loisirs' not in plat(nom): nom = f'Piscine, {nom}'
+        nature = ' '.join(str(x.get('equip_nature') or '') for x in B); f = []
+        if 20 <= lon <= 50: f.append(f'bassin de {lon:g} m'.replace('.', ','))
         if len(B) > 1: f.append(f'{len(B)} bassins')
         if any('ludique' in plat(x['equip_type_name']) for x in B): f.append('bassin ludique')
         ext = re.search(r'ext[ée]rieur|d[ée]couvert(?!able)', nature, re.I); cou = re.search(r'int[ée]rieur|d[ée]couvrable', nature, re.I)
@@ -75,14 +78,15 @@ for r in j['resources']:
     t = lire(r['url']).decode('utf8', 'ignore')
     for x in csv.DictReader(io.StringIO(t), delimiter=';' if t[:300].count(';') > 5 else ','):
         if x['type_eau_norm'] != 'INTERIEURE' or not x['latitude'] or re.search(r'\bCAMPING\b', x['nom_site']) or x['departement'] in ('75', '92', '93', '94') and False: continue
+        if x['qualite'] == 'Insuffisant': continue # on n'envoie personne s'y baigner
         q = x['qualite'] if x['qualite'] in ('Excellent', 'Bon', 'Suffisant', 'Insuffisant') else ''
         ajouter('baignade', titre(re.sub(r'\s*No\d+\s+ZONE \w+| +$', '', x['nom_site'])).replace('Etang', 'Étang').replace('  ', ' '), (float(x['longitude']), float(x['latitude'])), 'eb', c=titre(x['libelle_geographique']) if x['libelle_geographique'].isupper() else x['libelle_geographique'], q=q)
 
 # --- 3. DATAtourisme --------------------------------------------------------------------------------------------------------
-SALLE = re.compile(r'quiz|escape|laser|gulli|jeux pour enfants|toumini|royaume des enfants|parkids|crazy|koezio|nikito|youpi|super ?kid|kidy|bowling|karting|circuits?\b|mysterland|kawatee|trampoline|jump|ligaya|dundee|aventures? indoor|virtuel|realite|fort boyard|adventure inside|ninja|go park')
+SALLE = re.compile(r'quiz|escape|laser|gulli|jeux pour enfants|toumini|royaume des enfants|parkids|crazy|koezio|nikito|youpi|super ?kid|kidy|bowling|karting|circuits?\b|mysterland|kawatee|trampoline|jump|ligaya|dundee|aventures? indoor|virtuel|realite|fort boyard|adventure inside|ninja|go park|paradis des enfants|adventure land')
 ACCRO = re.compile(r'accro|acro ?branche|parc aventure|atout branches|floreval|xtrem|branches|arbre en arbre|tyrolienne')
 BASE = re.compile(r'(ile|base|parc|zone|plan d eau|domaine) .{0,20}(de|et|des) loisirs?|iles? de loisirs')
-SANS = re.compile(r'cirque|chateau|cinema|kinepolis|savoir faire|spa\b|foire|escalade|poney|equestre|cre actifs|loge|wow safari|restaurant|musee|labyrinthe|enclos|clairieres|zone\b|plages, car|espace de remise')
+SANS = re.compile(r'cirque|chateau|cinema|kinepolis|savoir faire|spa\b|foire|escalade|poney|equestre|cre actifs|loge|wow safari|restaurant|musee|labyrinthe|enclos|clairieres|urban ?soccer|le five|foot max|newtown|environnement|perray vaucluse|bergerie des malassis|autour du grain|wampark|petits jeux d eau|zone\b|plages, car|espace de remise')
 def genre(n, k=''):
     n = plat(n)
     if SANS.search(n): return ''
@@ -95,11 +99,12 @@ for r in jeu['resources']:
         if not k & {'ThemePark', 'ZooAnimalPark', 'AdventurePark', 'NauticalCentre', 'SwimmingPool'} or k & {'Hotel', 'Camping', 'Accommodation', 'RentalAccommodation', 'Cinema', 'Restaurant', 'Castle', 'Event'}: continue
         if x['Date_de_mise_a_jour'] < str(datetime.date.today().year - 2): continue
         nom = titre(x['Nom_du_POI']); g = genre(nom, 'animaux' if 'ZooAnimalPark' in k else 'accro' if 'AdventurePark' in k else 'piscine' if 'SwimmingPool' in k and 'ThemePark' not in k else 'parc' if 'ThemePark' in k else 'nautique')
+        if g == 'parc' and x['Code_postal_et_commune'][:2] in ('75', '77', '92', '93', '94', '95'): x['a_confirmer'] = 1 # la catégorie y mêle jeux en salle et visites : OpenStreetMap doit confirmer
         if not g or g == 'piscine' and re.search(r'\bspa|corniche', plat(nom)): continue
         try: p = (float(x['Longitude']), float(x['Latitude']))
         except ValueError: continue
-        l = [u for u in re.split(r'<>|#', x['Contacts_du_POI']) if u.startswith('http') and not re.search(r'facebook|instagram|twitter|youtube|tiktok|linkedin|pinterest', u)]
-        o = texte(x['Description']); ajouter(g, nom, p, 'dt', c=x['Code_postal_et_commune'].partition('#')[2], u=l[0] if l else '', o=o if len(o) > 40 else '')
+        l = [u for u in re.split(r'<>|#', x['Contacts_du_POI']) if u.startswith('http') and not re.search(r'facebook|instagram|twitter|youtube|tiktok|linkedin|pinterest|hotelmania', u)]
+        o = texte(x['Description']); ajouter(g, nom, p, 'dt', c=x['Code_postal_et_commune'].partition('#')[2], u=l[0] if l else '', o=o if len(o) > 40 else '', z=x.get('a_confirmer'))
 print('@ Après DATAtourisme', collections.Counter(x['g'] for x in X))
 
 # --- 4. OpenStreetMap : grands parcs et parcs animaliers -------------------------------------------------------------------
@@ -127,7 +132,7 @@ def meme(a, b):
     if plat(a['n']) == plat(b['n']): return d < 6
     if not m or not n: return d < .6 and a['g'] == b['g'] or (d < 3 and a['g'] == b['g'] and not m and not n and plat(a.get('c')) == plat(b.get('c')))
     return len(m & n) / min(len(m), len(n)) >= .6 and d < 3
-rang = {'es': 0, 'eb': 0, 'dt': 1, 'osm': 2}; U = []
+rang = {'es': 0, 'eb': 0, 'dt': 1, 'osm': 2}; U = []; X = [x for x in X if 'facebook' not in x.get('u', '')]
 for y in sorted(X, key=lambda x: (rang[x['s']], -len(x.get('o', '')))):
     x = next((x for x in U if meme(x, y)), None)
     if not x: U.append(y); continue
@@ -135,6 +140,7 @@ for y in sorted(X, key=lambda x: (rang[x['s']], -len(x.get('o', '')))):
     for k in ('u', 'o', 'c', 'w', 'f'):
         if k in y and k not in x: x[k] = y[k]
     if x['g'] != y['g'] and 'dt' in y['s'] and y['g'] in ('accro', 'base'): x['g'] = y['g']
+U = [x for x in U if not x.pop('z', 0) or 'osm' in x['s']]
 for r in main['retirer']: U = [x for x in U if not (plat(x['n']) == plat(r['n']) and (not r.get('c') or plat(x.get('c')) == plat(r['c'])))]
 for r in main['corriger']:
     for x in U:
@@ -144,6 +150,7 @@ def ville(p):
     try: return json.loads(b)['features'][0]['properties']['city']
     except Exception: return ''
 for x in U:
+    x['c'] = re.sub(r' \d+e Arrondissement$', '', x.get('c', ''))
     if not x.get('c') or 'osm' in x['s'].split('+')[0]:
         v = ville(x['p']) or x.get('c')
         if v: x['c'] = v
@@ -152,7 +159,7 @@ U = [x for x in U if x.get('c')]; U.sort(key=lambda x: (x['g'], plat(x['n'])))
 print('@ Bilan', len(U), collections.Counter(x['g'] for x in U), 'avec site', sum('u' in x for x in U))
 moi = (1.7306, 48.6178)
 for g in PORTEE:
-    for x in sorted((x for x in U if x['g'] == g), key=lambda x: km(x['p'], moi))[:40 if g in ('parc', 'animaux', 'base') else 22]: print('@V', g, f"{km(x['p'], moi):.0f} km |", x['n'], '|', x['c'], '|', x.get('f', ''), x.get('q', ''), '|', x.get('u', '')[:60], '|', x['s'])
+    for x in sorted((x for x in U if x['g'] == g), key=lambda x: km(x['p'], moi))[:60 if g in ('parc', 'animaux', 'base') else 14]: print('@V', g, f"{km(x['p'], moi):.0f} km |", x['n'], '|', x['c'], '|', x.get('f', ''), x.get('q', ''), '|', x.get('u', '')[:60], '|', x['s'])
 if os.path.exists('v1/loisirs.json'):
     avant = len(json.load(open('v1/loisirs.json'))['lieux'])
     if len(U) < .7 * avant: sys.exit(f'Chute anormale : {avant} puis {len(U)}. Rien n\'est écrit.')

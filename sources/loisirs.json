@@ -1,1 +1,45 @@
-{"retirer": [], "corriger": []}
+{
+ "note": "Corrections à la main de scripts/loisirs.py, par nom exact.",
+ "retirer": [
+  {
+   "n": "Réserve africaine de Thoiry"
+  },
+  {
+   "n": "Réserve américaine de Thoiry"
+  },
+  {
+   "n": "La ferme ouverte"
+  },
+  {
+   "n": "Parc Disneyland"
+  },
+  {
+   "n": "Espace Rambouillet"
+  },
+  {
+   "n": "Ferme de Gally",
+   "c": "Sartrouville"
+  }
+ ],
+ "corriger": [
+  {
+   "n": "Espace Rambouillet Parc forestier et animalier",
+   "par": {
+    "g": "animaux",
+    "n": "Espace Rambouillet, parc forestier et animalier"
+   }
+  },
+  {
+   "n": "France miniature",
+   "par": {
+    "n": "France Miniature"
+   }
+  },
+  {
+   "n": "Aquaboulevard",
+   "par": {
+    "g": "piscine"
+   }
+  }
+ ]
+}
