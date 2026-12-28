@@ -381,6 +381,10 @@ for (const e of extras.sort((a, b) => !!b.p - !!a.p)) if (inscrire(e)) ajoutes++
 console.log('@ Autres agendas ajoutés', ajoutes, 'en double', doublons); doublons = 0
 for (const e of dt) inscrire(e)
 console.log('@ DATAtourisme en double', doublons)
+// Calendriers des fêtes et bulletins des mairies (calendriers.mjs) : souvent la seule annonce d'un loto ou d'une brocante.
+let fetes = 0
+for (const { t, d, f, h, l, c, u } of existsSync('sources/calendriers-fetes.json') ? lireJson('sources/calendriers-fetes.json').evenements : []) if ((f || d) >= JOUR && inscrire({ t, d, f, h, l, c, g: categorieEvenement(t), u, s: 'site' })) fetes++
+console.log('@ Calendriers des fêtes ajoutés', fetes)
 evenements.sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t))
 writeFileSync(FICHIER, JSON.stringify({ date: JOUR, communes: sortie, agendas, evenements })) // état complet, lu aussi par les anciennes versions de l'appli
 

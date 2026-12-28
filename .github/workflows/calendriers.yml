@@ -1,0 +1,25 @@
+name: Calendriers des fêtes
+on:
+  schedule:
+    - cron: '11 1 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: calendriers
+jobs:
+  calendriers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - run: node scripts/calendriers.mjs
+      - name: Enregistrer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A sources/calendriers-fetes.json
+          git diff --cached --quiet || (git commit -m "Calendriers des fêtes du $(date +%F)" && git pull --rebase && git push)

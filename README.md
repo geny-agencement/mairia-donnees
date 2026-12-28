@@ -20,6 +20,8 @@ Infos publiques des communes des Yvelines et d'Eure-et-Loir, pour l'appli Mairia
 | `sources/couverture.json` | Nombre d'événements et de sites lus chaque jour | Chaque jour |
 | `v1/associations/<code>.json` | Associations déclarées (RNA) et citées par les mairies, sans adresse | Chaque semaine |
 | `v1/randos.json`, `v1/randos/<id>.json` | Randonnées et lieux de promenade ; tracés et étapes. OpenStreetMap (ces deux fichiers sont donc sous licence ODbL), DATAtourisme, Département d'Eure-et-Loir, altitudes IGN | Chaque semaine |
+| `v1/visiter.json` | Lieux à visiter, classés par lectures de leur page Wikipédia sur douze mois. Wikidata (CC0), statistiques Wikimédia (CC0), DATAtourisme (Licence Ouverte) | Chaque mois |
+| `sources/calendriers-fetes.json` | Lotos, brocantes et fêtes lus dans les calendriers et bulletins des mairies ; repris dans `v1/evenements` | Chaque semaine |
 | `v1/loisirs.json` | Piscines, baignades, nautisme, parcs. Data ES (ministère des Sports), eaux de baignade (ministère de la Santé), DATAtourisme, OpenStreetMap (ODbL) | Chaque semaine |
 | `v1/demarches.json` | Démarches officielles, à la main ; liens contrôlés chaque jour | À la main |
 | `v1/version.json` | Dernière version de l'appli, pour l'alerte de mise à jour | À chaque version |
