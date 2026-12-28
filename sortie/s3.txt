@@ -1,0 +1,124 @@
+@ refusé http://www.mairie-adainville.fr/
+@ Adainville 0
+@ refusé http://briconville.free.fr/
+@ refusé http://www.charonville.fr/
+@ refusé https://twitter.com/share?url=https://amilly28.fr/information-evolution-collecte-2027/&text=Information+%C3%A9volution+collecte+2027
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ Amilly 1
+@ Ardelu 0
+@ refusé http://www.sictomregionrambouillet.com
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets/les-decheteries-et-ressourceries HTTP Error 418: 
+@ refusé http://mairie.guainville.org/
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fgoupillieres78.fr%2Fcollecte-des-dechets-verts%2F&title=Collecte+des+d%C3%A9chets+verts.
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Flacellesaintcloud.fr%2Factualites%2Ftreve-hivernale-de-la-collecte-des-vegetaux-et-operation-parcs-a-sapins&text=Tr%C3%AAve+hivernale+de+la+collecte+des+v%C3%A9g%C3%A9taux+et+op%C3%A9ration+parcs+%C3%A0+sapins&via=celloisinfos
+@ refusé https://villeduvesinet.fr/
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.corancez.fr
+@ refusé https://dampierresuravre.fr/
+@ refusé http://www.denonville.fr
+@ refusé https://www.manteslajolie.fr/
+@ refusé https://fresnay-le-comte.fr/
+@ refusé http://www.maule.fr
+@ refusé http://www.sictomregionrambouillet.com/
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets/les-decheteries-et-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ échec https://www.sictom-region-auneau.com/public/Medias/document/2022/calendriers/reclainville.pdf HTTP Error 404: Not Found
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.poigny-la-foret.fr%2Factualites%2Frestauration-du-prieure-des-moulineaux-nouvelle-convention-de-collecte-avec-la-fondation-du-patrimoine%2F&text=Restauration+du+Prieur%C3%A9+des+Moulineaux+%3A+nouvelle+convention+de+collecte+avec+la+Fondation+du+Patrimoine
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.sainte-gemme-moronval.fr/
+@ refusé https://www.sitreva.fr/recyclage-de-vos-dechets-2/votre-action-comment-bien-trier-vos-emballages
+@ échec https://gpseo.fr/sites/gpseo/files/document/2020-08/Nouvelle%20formule%20depot%20decheterie%20Limay%2031.08.20.pdf HTTP Error 418: 
+@ échec https://www.saint-martin-la-garenne.fr/index.php/collecte-des-dechets HTTP Error 404: Not Found
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ refusé https://montaletlebois.fr/
+@ refusé https://oysonville.fr/
+@ Aulnay-sur-Mauldre 1
+@ Autouillet 1
+@ Barjouville 1
+@ Bazoches-sur-Guyonne 1
+@ Béville-le-Comte 0
+@ Boinville-le-Gaillard 0
+@ Bonneval 0
+@ Boutigny-Prouais 1
+@ Briconville 0
+@ échec https://gpseo.fr/equipement/decheterie-closeaux-mantes-la-jolie HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://twitter.com/share?url=https%3A%2F%2Fwww.verneuil78.fr%2Fgeneral%2Fdonner-pour-apprendre-collecte-de-fournitures-scolaires%2F
+@ refusé https://www.linkedin.com/shareArticle?url=https%3A%2F%2Fwww.verneuil78.fr%2Fgeneral%2Fdonner-pour-apprendre-collecte-de-fournitures-scolaires%2F
+@ échec https://gpseo.fr/sites/gpseo/files/document/2020-08/Nouvelle%20formule%20depot%20decheterie%20Limay%2031.08.20.pdf HTTP Error 418: 
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ refusé https://treon.fr/
+@ échec https://gpseo.fr/equipement/decheterie-closeaux-mantes-la-jolie HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ Buchelay 1
+@ Cernay-la-Ville 0
+@ Champseru 0
+@ Charonville 0
+@ Châteaudun 0
+@ Chauffours 0
+@ Corancez 0
+@ Crucey-Villages 0
+@ Dampierre-sur-Avre 0
+@ Denonville 0
+@ Écluzelles 0
+@ Épeautrolles 0
+@ Évecquemont 0
+@ Flacey 0
+@ Fresnay-le-Comte 0
+@ Galluis 1
+@ Gargenville 0
+@ Germainville 0
+@ Goupillières 1
+@ Guainville 0
+@ Herbeville 0
+@ Illiers-Combray 1
+@ Juziers 0
+@ La Celle-Saint-Cloud 0
+@ Le Boullay-Mivoye 0
+@ Le Gué-de-Longroi 0
+@ Le Perray-en-Yvelines 1
+@ Le Vésinet 0
+@ Les Mureaux 0
+@ Lèves 0
+@ Louville-la-Chenard 0
+@ Maillebois 0
+@ Mantes-la-Jolie 0
+@ Mareil-le-Guyon 0
+@ Maule 0
+@ Meslay-le-Vidame 0
+@ Moinville-la-Jeulin 0
+@ Montalet-le-Bois 0
+@ Morainville 0
+@ Nogent-le-Roi 0
+@ Nottonville 0
+@ Orsonville 0
+@ Oysonville 0
+@ Poigny-la-Forêt 1
+@ Porcheville 1
+@ Prunay-en-Yvelines 0
+@ Réclainville 1
+@ Roinville 0
+@ Sailly 0
+@ Saint-Éman 0
+@ Saint-Laurent-la-Gâtine 1
+@ Saint-Lucien 1
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ Saint-Martin-la-Garenne 1
+@ Saint-Prest 2
+@ Sainte-Gemme-Moronval 0
+@ Santeuil 0
+@ Saussay 2
+@ Serville 0
+@ Sours 1
+@ Tilly 0
+@ Tréon 0
+@ Vald'Yerre 0
+@ Verneuil-sur-Seine 0
+@ Villars 1
+@ Villette 0
+@ Vitray-en-Beauce 0
+@ Ymonville 1
+FIN 0
