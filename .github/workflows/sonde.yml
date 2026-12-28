@@ -1,0 +1,15 @@
+name: Sonde randos
+on: {push: {branches: [randos]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/randos.py
+      - run: |
+          du -sh v1/randos v1/randos.json
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan randos-resultat; git add -A v1/randos v1/randos.json; git commit -qm r; git push -qf origin randos-resultat
+        env: {A: 1}
