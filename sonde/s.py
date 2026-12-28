@@ -1,33 +1,27 @@
-import json,urllib.request,urllib.parse,collections
+import json,urllib.request,urllib.parse,collections,csv,io,sys
+csv.field_size_limit(10**9)
 UA={'User-Agent':'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
 def lire(u,data=None,t=180):
     try: return urllib.request.urlopen(urllib.request.Request(u,data=data,headers=UA),timeout=t).read()
     except Exception as e: return ('ERR '+repr(e)).encode()
-def dire(n,b,k=700): print('@@',n,len(b),b[:k].decode('utf8','ignore').replace('\n',' '),flush=True)
-q='[out:json][timeout:170];(area["ref:INSEE"="78"][admin_level=6]->.a;area["ref:INSEE"="28"][admin_level=6]->.b;);(relation[type=route][route~"^(hiking|foot|walking)$"](area.a);relation[type=route][route~"^(hiking|foot|walking)$"](area.b););out tags bb;'
-q=q.replace('(area["ref:INSEE"="78"]','area["ref:INSEE"="78"]',1).replace('->.b;);','->.b;')
-for s in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
-    b=lire(s,urllib.parse.urlencode({'data':q}).encode())
-    if b.startswith(b'{'): break
-    dire(s,b)
-try:
-    e=json.loads(b)['elements']; print('@@OSM relations',len(e))
-    for k in ('network','route','roundtrip','operator','distance','sac_scale','website','description'): print('@@OSM',k,collections.Counter(x['tags'].get(k,'-')[:40] for x in e).most_common(8))
-    print('@@OSM sans nom',sum('name' not in x['tags'] for x in e))
-    for x in e: print('@R',x['id'],json.dumps({k:v[:90] for k,v in x['tags'].items() if k in('name','ref','network','distance','roundtrip','operator','from','to','website')},ensure_ascii=False))
-except Exception as x: print('@@OSM KO',x)
-for n,u in {
- 'eurelien':'https://data.eurelien.fr/api/explore/v2.1/catalog/datasets?limit=100&select=dataset_id&where=search(%22randonn%C3%A9e%22)',
- 'altimetrie':'https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json?lon=1.72%7C1.73&lat=48.62%7C48.63&resource=ign_rge_alti_wld&zonly=true',
- 'datagouv yvelines':'https://www.data.gouv.fr/api/1/datasets/?q=randonn%C3%A9e%20yvelines&page_size=15',
- 'datagouv idf':'https://www.data.gouv.fr/api/1/datasets/?q=sentiers%20promenade%20%C3%AEle-de-france&page_size=15',
- 'datatourisme':'https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10',
- 'idf':'https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets?limit=30&select=dataset_id&where=search(%22randonn%C3%A9e%22)',
-}.items():
-    b=lire(u,t=60)
-    if 'data' in n and n!='idf' and b.startswith(b'{') and b'"data"' in b[:20000]:
-        try:
-            for d in json.loads(b)['data']: print('@@',n,d['title'],'|',(d.get('organization') or {}).get('name'),'|',d['license'],'|',d['last_modified'][:10],'|',[(r['format'],r['url'][:130]) for r in d['resources'][:3]])
-            continue
-        except Exception as x: print('KO',x)
-    dire(n,b,2000)
+B='https://data.eurelien.fr/api/explore/v2.1/catalog/datasets/'
+for d in ('eure-et-loir-randonnees','pdipr'):
+    m=json.loads(lire(B+d)); x=m['metas']['default']; print('@@META',d,x.get('license'),x.get('modified'),x.get('records_count'),(x.get('description')or'')[:700]); print('@@CHAMPS',d,[(f['name'],f['label'],f['type']) for f in m['fields']])
+r=json.loads(lire(B+'eure-et-loir-randonnees/records?limit=100')); print('@@N',r['total_count'])
+for x in r['results'][:4]: print('@@FICHE',json.dumps(x,ensure_ascii=False)[:1800])
+m=json.loads(lire('https://data.iledefrance.fr/api/explore/v2.1/catalog/datasets/plan-departemental-des-itineraires-de-promenade-et-de-randonnee')); x=m['metas']['default']; print('@@IDF',x.get('title'),x.get('publisher'),x.get('license'),x.get('records_count'),[(f['name'],f['type']) for f in m['fields']],(x.get('description')or'')[:300])
+for d in json.loads(lire('https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10'))['data']:
+    if (d.get('organization')or{}).get('name')!='ADN Tourisme': continue
+    print('@@DT',len(d['resources']),[(r['title'],r['filesize']) for r in d['resources']])
+    for r in d['resources']:
+        t=(r['title'] or '').lower()
+        if r['format']!='csv' or not any(k in t for k in('itin','tour','idf','ile-de-france','île-de-france','centre','val')): continue
+        b=lire(r['url'],t=300).decode('utf8','ignore'); L=list(csv.DictReader(io.StringIO(b)))
+        if not L: print('@@vide',r['title'],b[:200]); continue
+        print('@@DTF',r['title'],len(L),list(L[0]))
+        cp=next((k for k in L[0] if 'ode_postal' in k.lower()),None); cat=next((k for k in L[0] if 'ategor' in k),None)
+        S=[x for x in L if (x.get(cp)or'')[:2] in('78','28')]
+        W=[x for x in S if any(k in (x.get(cat)or'') for k in('WalkingTour','Tour','Trail','Itin'))]
+        print('@@DTS',r['title'],len(S),len(W),collections.Counter(x[cp][:2] for x in W))
+        if W: print('@@DTX',collections.Counter(c.rsplit('/',1)[-1].rsplit('#',1)[-1] for x in W for c in (x[cat]or'').split('|')).most_common(15))
+        for x in W[:4]: print('@@DTE',json.dumps(x,ensure_ascii=False)[:1100])
