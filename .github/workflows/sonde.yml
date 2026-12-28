@@ -4,10 +4,11 @@ permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5]}}
     steps:
       - uses: actions/checkout@v7
-      - run: pip install -q pdfplumber==0.11.10; python3 scripts/sonde.py > /tmp/s.txt 2>&1; echo FIN $? >> /tmp/s.txt
+      - run: pip install -q pdfplumber==0.11.10; mkdir -p sortie; timeout 3000 python3 scripts/sonde.py ${{ matrix.part }} > /tmp/s.txt 2>&1; echo FIN $? >> /tmp/s.txt; cp /tmp/s.txt sortie/s${{ matrix.part }}.txt
       - run: |
-          mkdir -p sortie; cp /tmp/s.txt sortie/; git config user.name bot; git config user.email bot@users.noreply.github.com
-          git checkout --orphan ramassages-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin ramassages-r
+          git config user.name bot; git config user.email bot@users.noreply.github.com; B=ramassages-r${{ matrix.part }}
+          git checkout --orphan $B; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin $B
