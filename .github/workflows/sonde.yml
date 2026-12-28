@@ -1,0 +1,18 @@
+name: Sonde affiches
+on: {push: {branches: [affiches]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5]}}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-fra imagemagick > /dev/null
+      - run: rm -f sources/calendriers-fetes.json; which convert identify; ESSAI=1 PART=${{ matrix.part }} node scripts/calendriers.mjs > c.txt 2>&1; echo "FIN $?" >> c.txt; tail -3 c.txt
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          B=affiches-r${{ matrix.part }}; git checkout --orphan $B; git reset -q; git add -f c.txt; for f in sources/affiches.json sources/calendriers-fetes.json; do [ -f $f ] && git add $f; done; git commit -qm r; git push -qf origin $B
