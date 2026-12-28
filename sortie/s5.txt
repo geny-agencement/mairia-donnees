@@ -1,0 +1,160 @@
+@ Allainville 0
+@ refusé http://www.mairie-bazainville.fr/
+@ refusé http://www.mairie-bailleau-armenonville.fr
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.sitreva.fr/decheteries/les-decheteries/les-dechets-acceptes
+@ refusé https://www.sitreva.fr/decheteries/acces-usager/demander-une-carte-d-acces
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé https://www.sitreva.fr/decheteries/les-decheteries
+@ refusé http://www.sictomregionrambouillet.com
+@ refusé https://francourville.fr/
+@ refusé https://twitter.com/share?url=https://ecrosnes.com/mes-services/collecte-des-dechets
+@ refusé https://urldefense.proofpoint.com/v2/url?u=https-3A__cc-2Dgallymauldre.fr_services-2Daux-2Dhabitants_cadre-2Dde-2Dvie-2Denvironnement_collecte-2Ddes-2Ddechets&d=DwMF-g&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=rsQgqQepM5eO3_3W4J6RfRpo2ACHjNDWwRbfakwR8vI&m=e9CA9isbYHqMiPQEbN847o7Mv2PiuIdHYzjXU-MSwPOXHJmtzulK-j-AT1kxsKxW&s=IW_MCdQmzmMf5WXBW9yt6yD7-RQXZEYkGdfzdl4rGqE&e=
+@ refusé https://aunay-sous-crecy.fr/
+@ refusé https://aunay-sous-crecy.fr/2024/06/25/important-nouveaux-quotas-en-dechetterie/
+@ échec https://gpseo.fr/article/tri-dechets-suivez-le-guide HTTP Error 418: 
+@ refusé https://chartainvilliers.fr/
+@ refusé https://www.sitreva.fr/actualites/438-collecte-damiante
+@ refusé http://www.lemesnilsaintdenis.fr
+@ refusé http://www.luray.fr/
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.lechesnay-rocquencourt.fr%2F208%2Fcadre-de-vie%2Fcollecte-selective.htm&text=Collecte%20s%C3%A9lective
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.lechesnay-rocquencourt.fr%2F208%2Fcadre-de-vie%2Fcollecte-selective.htm&title=Collecte%20s%C3%A9lective&summary=Poubelle%20jaune%20ou%20poubelle%20grise%20%3F%20Collecte%20%C3%A0%20domicile%20ou%20en%20apport%20volontaire%20%3F%20Toutes%20ces%20questions%20qu%27on%20se%20pose%20r%C3%A9guli%C3%A8rement%20trouvent%20une%20r%C3%A9ponse%20sur%20l%27Appi%20Tri%20%21
+@ refusé https://www.essarts-le-roi.org/
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https://www.ville-mainvilliers.fr/collecte-de-sapins-4/
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.levis-saint-nom.fr%2Fquotidien-solidarite%2Fcollecte-ordures-menageres%2Fcalendrier-des-collectes%2F&text=Calendrier+des+collectes
+@ refusé https://twitter.com/share?text=Collecte de sapins&url=https://www.ville-mainvilliers.fr/collecte-de-sapins-4/
+@ refusé https://api.whatsapp.com/send?text=https://www.ville-mainvilliers.fr/collecte-de-sapins-4/
+@ refusé http://www.flexanville.fr
+@ refusé http://www.issou.fr
+@ refusé https://jouy28.com/
+@ refusé http://www.sictomregionrambouillet.com
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.levis-saint-nom.fr%2Fquotidien-solidarite%2Fcollecte-ordures-menageres%2Fdecheteries%2F&text=D%C3%A9ch%C3%A8teries
+@ échec https://gpseo.fr/article/tri-dechets-suivez-le-guide HTTP Error 418: 
+@ refusé https://marboue.fr/
+@ Andrésy 0
+@ Arnouville-lès-Mantes 0
+@ Aunay-sous-Crécy 0
+@ Bailleau-Armenonville 0
+@ Bazainville 0
+@ Berchères-Saint-Germain 2
+@ Bois-d'Arcy 1
+@ Boisville-la-Saint-Père 0
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ refusé https://mevoisins.fr/
+@ échec https://gpseo.fr/equipement/decheterie-depone HTTP Error 418: 
+@ refusé http://www.saintmaixmehauterive.fr/
+@ refusé https://moleans.fr/
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé http://twitter.com/share?url=https://www.saintcyr78.fr/actualites/collecte-des-sapins-denoel/&text=Collecte%20des%20sapins%20de%20Noël
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.saintcyr78.fr%2Factualites%2Fcollecte-des-sapins-denoel%2F&title=Collecte%20des%20sapins%20de%20Noël
+@ refusé https://issou.fr/2026/12/22/%e2%99%bb%ef%b8%8f-vos-dechets-en-periode-de-fetes/
+@ refusé https://issou.fr/2026/12/11/des-poubelles-bi-flux-arrivent-dans-les-rues-dissou-%e2%99%bb%ef%b8%8f/
+@ refusé https://www.sitreva.fr/actualites/438-collecte-damiante?utm_source=chatgpt.com
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-st-remy-chevreuse.fr%2Factualite%2Ffermeture-de-la-dechetterie-de-magny-les-hameaux%2F&text=Fermeture+de+la+d%C3%A9chetterie+de+Magny-les-Hameaux
+@ refusé https://morancez.fr/
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.sartrouville.fr%2Factualite%2Fcollecte-de-sapins-de-noel-a-sartrouville%2F&text=Collecte+de+sapins+de+No%C3%ABl+%C3%A0+Sartrouville
+@ refusé https://www.sictomregionrambouillet.com
+@ refusé https://www.sitreva.fr/decheteries/les-decheteries
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.sartrouville.fr%2Factualite%2Finterruption-hivernale-de-la-collecte-des-dechets-vegetaux-3%2F&text=Interruption+hivernale+de+la+collecte+des+d%C3%A9chets+v%C3%A9g%C3%A9taux
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-st-remy-chevreuse.fr%2Fmon-quotidien%2Fcadre-de-vie%2Fproprete%2Fdejections-canines%2F&text=D%C3%A9jections+canines
+@ refusé https://x.com/intent/tweet?source=webclient&original_referer=https%3A%2F%2Fthiverval-grignon.com%2Fcommunication-de-la-cccy-ramassage-des-ordures%2F&text=Communication%20de%20la%20CCCY%20-%20Ramassage%20des%20ordures&url=https%3A%2F%2Fthiverval-grignon.com%2Fcommunication-de-la-cccy-ramassage-des-ordures%2F&related=thivgrignon&via=thivgrignon
+@ refusé https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fthiverval-grignon.com%2Fcommunication-de-la-cccy-ramassage-des-ordures%2F
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-st-remy-chevreuse.fr%2Fmon-quotidien%2Fcadre-de-vie%2Fproprete%2Fle-nettoyage-de-la-voirie%2F&text=Nettoyage+de+la+voirie
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.sartrouville.fr%2Fvivre-a-sartrouville%2Fproprete-et-dechets%2Ftotems-canins%2F&text=Totems+canins
+@ refusé https://bsky.app/intent/compose?text=Communication%20de%20la%20CCCY%20-%20Ramassage%20des%20ordures%20https%3A%2F%2Fthiverval-grignon.com%2Fcommunication-de-la-cccy-ramassage-des-ordures%2F
+@ refusé https://twitter.com/intent/tweet?status=Vernouillet - Collecte des encombrants+https://www.vernouillet28.fr/actualites/collecte-des-encombrants
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https://www.vernouillet28.fr/actualites/collecte-des-encombrants&title=Vernouillet - Collecte des encombrants
+@ refusé https://saint-georges-sur-eure.fr/
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/equipement/decheterie-depone HTTP Error 418: 
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé https://x.com/intent/post?url=https%3A%2F%2Fwww.mareil-sur-mauldre.fr%2Factualites%2Fpour-la-commande-de-vos-bacs-de-dechets-vegetaux%2F
+@ refusé https://villiers-le-morhier.com/
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/equipement/decheterie-daubergenville HTTP Error 418: 
+@ échec https://gpseo.fr/article/appli-mobile-infos-dechets-gpseo-les-nouvelles-modalites-collecte-dans-votre-poche HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/equipement/decheterie-daubergenville HTTP Error 418: 
+@ échec https://gpseo.fr/article/appli-mobile-infos-dechets-gpseo-les-nouvelles-modalites-collecte-dans-votre-poche HTTP Error 418: 
+@ échec https://gpseo.fr/equipement/decheterie-mureaux HTTP Error 418: 
+@ refusé http://twitter.com/share?url=https://www.ville-orgeval.fr/actualites/application-collecte-des-dechets/&text=Infos%20déchets%20GPSEO,%20votre%20application%20pour%20la%20collecte%20des%20déchets
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.ville-orgeval.fr%2Factualites%2Fapplication-collecte-des-dechets%2F&title=Infos%20déchets%20GPSEO,%20votre%20application%20pour%20la%20collecte%20des%20déchets
+@ échec https://gpseo.fr/equipement/decheterie-mureaux HTTP Error 418: 
+@ refusé https://www.instagram.com/p/DhZ-xonHKQ-/
+@ refusé https://www.instagram.com/p/DhSrzRDIa2m/
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ Bouafle 0
+@ Bréchamps 0
+@ Broué 0
+@ Bullion 1
+@ Chambourcy 1
+@ Chartainvilliers 0
+@ Châteauneuf-en-Thymerais 0
+@ Chavenay 1
+@ Civry-la-Forêt 0
+@ Crécy-Couvé 0
+@ Dammarie 1
+@ Dangeau 0
+@ Donnemain-Saint-Mamès 0
+@ Écrosnes 0
+@ Épône 0
+@ Favières 0
+@ Flexanville 0
+@ Francourville 0
+@ Gambaiseuil 0
+@ Gas 0
+@ Gohory 0
+@ Goussonville 0
+@ Guerville 0
+@ Houdan 0
+@ Issou 0
+@ Jouy 0
+@ La Chapelle-du-Noyer 0
+@ Le Chesnay-Rocquencourt 0
+@ Le Mesnil-Saint-Denis 0
+@ Le Tartre-Gaudran 0
+@ Les Essarts-le-Roi 0
+@ Lévis-Saint-Nom 0
+@ Longnes 1
+@ Luray 0
+@ Mainvilliers 0
+@ Marboué 0
+@ Mareil-sur-Mauldre 0
+@ Maurecourt 0
+@ Méréglise 0
+@ Mévoisins 0
+@ Millemont 0
+@ Moléans 0
+@ Montchauvet 1
+@ Montigny-sur-Avre 0
+@ Morancez 0
+@ Moutiers-en-Beauce 0
+@ Neuville Saint Denis 0
+@ Nogent-sur-Eure 1
+@ Oinville-sous-Auneau 1
+@ Orgeval 0
+@ Osmoy 1
+@ Perdreauville 0
+@ Poissy 0
+@ Prasville 0
+@ Prunay-le-Temple 0
+@ Revercourt 0
+@ Rosay 1
+@ Saint-Cyr-l'École 1
+@ Saint-Georges-sur-Eure 0
+@ Saint-Léger-en-Yvelines 1
+@ Saint-Maixme-Hauterive 0
+@ Saint-Rémy-lès-Chevreuse 1
+@ Sartrouville 1
+@ Senlisse 0
+@ Sonchamp 0
+@ Thiverval-Grignon 0
+@ Toussus-le-Noble 0
+@ Vernouillet 0
+@ Vieille-Église-en-Yvelines 0
+@ Villemaury 0
+@ Villiers-le-Morhier 0
+FIN 0
