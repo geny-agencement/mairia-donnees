@@ -490,10 +490,12 @@ def mairies():
                 except Exception: continue
                 if S.startswith('SICTOM') and '01/01/2027' in x: return ('sy', pdf, u)
                 l = regle_chartres(pdf.pages[0].extract_text() or '') if S.startswith('Chartres') else None
-                trouve.append((t, u, len(x)))
+                trouve.append((t, u, len(x))); l or not x.strip() and trouve.append('image')
             else:
                 x = b.decode('utf8', 'ignore'); l = regle_chartres(' '.join(lignes_de(x))) if S.startswith('Chartres') else None
                 if n < 2: file += [(t2, u2.split('#')[0], n + 1) for t2, u2 in liens(x, u) if bon(t2, u2)][:25]
+                # « Calendrier 2027 : Télécharger » : ni le texte ni l'adresse du PDF ne parlent de déchets.
+                if '2027' in x: file += [('2027 ' + t2, u2, n + 1) for t2, u2 in liens(x, u) if re.search(r'(?i)\.pdf|/download', u2) and not re.search(r'(?<!\d)20(1\d|2[0-6])(?!\d)', t2 + u2.split('/')[-1])][:8]
             if l: return ('cm', l, u)
         return ('', trouve, len(vus))
     liste = [c for c in COMMUNES if genre(c['code']) and c.get('site') and not deja(c['code'])]
