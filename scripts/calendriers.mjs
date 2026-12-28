@@ -28,7 +28,7 @@ export function datesDe(l, ctx) {
   const t = plat(l), r = []
   for (const m of t.matchAll(new RegExp(`(?:\\b${reJ}\\.?,? (?:le )?)?(?<![\\d/])(\\d{1,2})(?:er)?(?: ?(?:et|&|-|au|/) ?(?:${reJ}\\.? )?(\\d{1,2}))? ${reM}\\b\\.?(?: (20\\d\\d))?`, 'g'))) r.push({ i: m.index, n: m[0].length, js: m[1], j: +m[2], f: m[4] ? +m[4] : 0, m: mois(m[5]), a: +(m[6] ?? 0) })
   for (const m of t.matchAll(new RegExp(`(?:\\b${reJ}\\.?,? (?:le )?)?(?<![\\d/.])(\\d{1,2})[/.](\\d{1,2})(?:[/.](20\\d\\d|\\d\\d))?(?![\\d/h€%])`, 'g'))) if (+m[3] <= 12 && (m[1] || m[4])) r.push({ i: m.index, n: m[0].length, js: m[1], j: +m[2], f: 0, m: +m[3], a: m[4] ? (+m[4] < 100 ? 2000 : 0) + +m[4] : 0 })
-  if (!r.length && ctx.mois) { const m = t.match(new RegExp(`^(?:[-•*] ?)?(?:${reJ}\\.? )?(\\d{1,2})(?:er)?(?: ?(?:et|&|-) ?(\\d{1,2}))?\\b(?! ?(?:h|€|euros|ans|%|:\\d|/))`)); if (m && +m[2] <= 31) r.push({ i: 0, n: m[0].length, js: m[1], j: +m[2], f: +(m[3] ?? 0), m: ctx.mois, a: ctx.moisAn ?? 0 }) }
+  if (!r.length && ctx.mois) { const m = t.match(new RegExp(`^(?:[-•*] ?)?(?:${reJ}\\.? )?(\\d{1,2})(?:er)?(?: ?(?:et|&|-) ?(\\d{1,2}))?\\b(?! ?(?:h|€|euros|ans|%|:\\d|/))`)); if (m && +m[2] <= 31 && (m[1] || ctx.moisAn)) r.push({ i: 0, n: m[0].length, js: m[1], j: +m[2], f: +(m[3] ?? 0), m: ctx.mois, a: ctx.moisAn ?? 0 }) }
   return r.map((d) => ({ ...d, d: resoudre(d, ctx) }))
 }
 /** L'année n'est retenue que si elle est écrite, ou prouvée par le jour de la semaine et le document. */
@@ -46,7 +46,7 @@ export function anneesDe(nom, debut) {
   const l = [...new Set([...t.matchAll(/\b(20[2-3]\d)\b/g)].map((m) => +m[1]))].filter((a) => a <= AN + 1)
   if (!l.length) return []
   const max = Math.max(...l)
-  return max < AN ? null : max === AN ? [AN, AN + 1].filter((a) => a === AN || JOUR.slice(5) > '09-01') : [max]
+  return max < AN ? null : [max]
 }
 const LIEU = /\b((?:grande )?salle [\p{L}\d'’ -]{3,40}|foyer [\p{L}'’ -]{3,30}|gymnase[\p{L}'’ -]{0,30}|stade[\p{L}'’ -]{0,30}|place [\p{L}'’ -]{3,30}|terrain [\p{L}'’ -]{3,30}|[ée]glise[\p{L}'’ -]{0,25}|espace [\p{L}'’ -]{3,30}|parc [\p{L}'’ -]{3,30})/iu
 const FESTIF = /\b(lotos?|brocantes?|vide[ -]?(?:grenier|dressing|maison|jardin|jouet|atelier)s?|foires? (?:a tout|aux?)|bric a brac|braderies?|bourses? aux?|puces|kermesses?|carnaval|bals?|the dansant|repas|soiree|chasse aux oeufs|banquet|concours de|feu d'artifice|fete (?:du village|patronale|communale|foraine)|marche de noel)\b/
@@ -55,7 +55,7 @@ export function sure(e, voisine, seul = true) {
   const t = plat(e.t), m = +e.d.slice(5, 7), an = t.match(/\b20\d\d\b/g)
   if (an && !an.includes(e.d.slice(0, 4)) && !(an.includes('2026') && m === 12)) return false
   if (/noel/.test(t) && m < 11 && !(m === 1 && +e.d.slice(8) < 10) || /telethon/.test(t) && m < 11 || /oeufs/.test(t) && (m < 3 || m > 5) || /carnaval/.test(t) && (m < 2 || m > 6) || /fete nationale|14 juillet/.test(t) && m !== 7 || /feu d'artifice/.test(t) && voisine && (m < 6 || m > 9)) return false
-  if (/^[^a-z0-9«"]|\d{5}|\d\/\d\d?\/|>|^(theatre (?:de |des |du |municipal|simone)|salle|hall|contact|nocturne|en lien|a un|secret|le )|(prevu|propose par|duree|soirs de spectacle)$|\([^)]*$|«[^»]*$/.test(t)) return false
+  if (/^[^a-z0-9«"]|\d{5}|\d\/\d\d?\/|>|^(theatre (?:de |des |du |municipal|simone)|salle|hall|contact|nocturne|par |dans le cadre|samedis|en lien|a un|secret|le )|(prevu|propose par|duree|soirs de spectacle|les \d+|inter)$|\([^)]*$|«[^»]*$/.test(t)) return false
   const page = plat((e.u ?? '').split('?')[0].replace(/\/$/, '').split('/').pop() ?? '').replace(/[-_]/g, ' ')
   return !voisine || (seul && !/pdf/.test(page) && !!t.match(FESTIF) && page.includes(t.match(FESTIF)[0].replace('-', ' '))) // page consacrée à cette sortie
 }
@@ -75,7 +75,7 @@ function nommer(l, dates) {
     t = g.replace(/vide[ -]?greniers?/, 'vide-grenier').replace('foire a tout', 'foire à tout')
   }
   if (/^(theatre|spectacles?|expositions?|concerts?|randonnees?|festival|brocante de|fete de la|fete (?:de|du|des))$/.test(plat(t)) || /(?<!\p{L})(du|de|des|la|le|les|et|au|aux|à|l'|d')$/iu.test(t) || /\d{1,2} (?:janv|fev|mars|avril|mai|juin|juil|aout|sept|oct|nov|dec)/.test(plat(t)) || /: :/.test(t)) return null
-  t = t.replace(/\b(?:en savoir plus|lire la suite|info à venir)\b/gi, '').replace(/^(?:N )?(?:Du )?•\s*|^prochaine? /i, '').replace(/ ?[-–] ?P\.\d.*$|:? ?tarifs? ?:.*$/i, '').replace(/[\s:;,•–-]+$/, '').trim()
+  t = t.replace(/\b(?:en savoir plus|lire la suite|info à venir)\b/gi, '').replace(/[»\s]+$/, (x) => (t.includes('«') ? x : '')).replace(/^(?:N )?(?:Du )?•\s*|^prochaine? /i, '').replace(/ ?[-–] ?P\.\d.*$|:? ?tarifs? ?:.*$/i, '').replace(/[\s:;,•–-]+$/, '').trim()
   if (t.length < 4) return null
   t = propreTitre(t).slice(0, 90); if (t === t.toUpperCase()) t = t.toLowerCase()
   return { t: t[0].toUpperCase() + t.slice(1), h: h ? h[1].padStart(2, '0') + ':' + (h[2] ?? '00') : '', l: lieu.slice(0, 45) }
@@ -110,7 +110,7 @@ const NOMS = [[/super loto/, 'Super loto'], [/grand loto/, 'Grand loto'], [/\blo
 export function affiche(texte, recente) {
   const p = plat(texte.replace(/\n/g, ' ; ')), noms = NOMS.filter(([x]) => x.test(p)).map((x) => x[1])
   if (!noms.length || p.length > 2500 || /annul|report[ee]/.test(p)) return null
-  const ctx = { annees: [], sur: false }, brutes = datesDe(p, ctx).filter((x) => !/(?:avant|jusqu'au|limite|inscriptions?|reservations?)[^;]{0,25}$/.test(p.slice(Math.max(0, x.i - 40), x.i)))
+  const ctx = { annees: [], sur: false }, brutes = datesDe(p, ctx).filter((x) => !/(?:avant|jusqu'au|limite|inscriptions?|reservations?)[^;]{0,25}$|\bau (?:\w+ )?$/.test(p.slice(Math.max(0, x.i - 40), x.i)))
   const an = [...new Set([...p.matchAll(/\b(20[1-3]\d)\b/g)].map((m) => m[1]))]
   const l = brutes.map((x) => {
     if (!x.js && !x.a) return ''
