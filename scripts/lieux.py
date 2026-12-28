@@ -26,7 +26,7 @@ def texte(s, n=240):
 TYPES = [('Musée', ['Q33506'], 1), ('Parc animalier', ['Q43501', 'Q2281788'], 1), ("Parc d'attractions", ['Q2416723', 'Q194195'], 1), ('Cathédrale', ['Q2977'], 1), ('Abbaye', ['Q160742', 'Q44613'], 0), ('Château', ['Q751876', 'Q23413', 'Q16560'], 0),
          ('Église', ['Q16970', 'Q108325'], 1), ('Jardin', ['Q1107656', 'Q22698', 'Q167346'], 1), ('Site naturel', ['Q179049', 'Q4421', 'Q23397'], 1), ('Site historique', ['Q839954', 'Q474', 'Q57821', 'Q12518', 'Q12280', 'Q4989906', 'Q38723'], 0), ('Monument', ['Q570116', 'Q2319498'], 0)]
 la, lo = [c[4] for c in COMMUNES], [c[3] for c in COMMUNES]; S, N, O, E = min(la) - MARGE / 111, max(la) + MARGE / 111, min(lo) - MARGE / 73, max(lo) + MARGE / 73
-W = {}
+W = {}; HORS = set(json.load(open('sources/visiter.json'))['exclure'])
 for genre, qs, libre in TYPES:
     for a in range(2):
         for b in range(2):
@@ -78,13 +78,16 @@ def vues(x):
     x['w'] = sum(i['views'] for i in json.loads(r)['items']) if r else 0
 print('@ À mesurer', len(C), flush=True)
 with cf.ThreadPoolExecutor(6) as t: list(t.map(vues, C))
-C.sort(key=lambda x: -x['w']); C = [x for x in C if x['w'] >= 600]
+C.sort(key=lambda x: -x['w']); C = [x for x in C if x['w'] >= 120 and x['a'] not in HORS]
 def ville(p):
     b = lire(f'https://data.geopf.fr/geocodage/reverse?lon={p[0]}&lat={p[1]}&index=address&limit=1', 30, 2)
     try: return json.loads(b)['features'][0]['properties']['city']
     except Exception: return ''
 U = []
 for x in C:
+    for d, g in (('chateau', 'Château'), ('musee', 'Musée'), ('abbaye', 'Abbaye'), ('eglise', 'Église'), ('foret', 'Site naturel'), ('france miniature', "Parc d'attractions")):
+        if plat(x['n']).startswith(d): x['g'] = g
+    if any(km(x['p'], y['q']) < .4 and y['g'] == 'Cathédrale' and 'cathedrale' in plat(x['n']) for y in U): continue # une chapelle de la cathédrale
     if any(km(x['p'], y['q']) < .25 and (plat(x['n']) == plat(y['n']) or x['g'] == y['g'] and x['g'] != 'Musée') for y in U): continue # le château et son musée : une seule fois
     if proche(x['p'])[0] > 1.5 or not x.get('c'): x['c'] = ville(x['p']) or x.get('c', '')
     if x['c']: U.append({'i': 'v' + format(len(U), 'x'), 'q': x['p'], 'n': x['n'][:1].upper() + x['n'][1:], 'g': x['g'], 'c': x['c'], 'p': [round(x['p'][0], 5), round(x['p'][1], 5)], 'w': x['w'], 'a': x['a'], 'o': x.get('d') or x['o'][:1].upper() + x['o'][1:], 'u': x['u']})

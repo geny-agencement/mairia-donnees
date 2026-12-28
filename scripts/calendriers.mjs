@@ -31,14 +31,11 @@ export function datesDe(l, ctx) {
 }
 /** L'année n'est retenue que si elle est écrite, ou prouvée par le jour de la semaine et le document. */
 function resoudre({ js, j, m, a }, ctx) {
-  const js2 = js && JOURS.findIndex((x) => x.startsWith(js)), bon = (d) => d && (js2 === undefined || js2 === '' || js2 < 0 || semaine(d) === js2)
+  const n = js ? JOURS.findIndex((x) => x.startsWith(js)) : -1, bon = (d) => d && (n < 0 || semaine(d) === n)
   if (a) { const d = iso(a, m, j); return bon(d) ? d : '' }
-  const ans = ctx.annees.length ? ctx.annees : js ? [AN, AN + 1] : []
-  const l = ans.map((x) => iso(x, m, j)).filter((d) => d && bon(d))
-  const venir = l.filter((d) => d >= JOUR)
-  // Sans jour de semaine, une seule année possible, sinon on s'abstient. « 2026-2027 » : la saison va de septembre à août.
-  if (js2 === undefined || js2 === '' || !js) { if (ctx.annees.length === 2) { const d = iso(m >= 9 ? ctx.annees[0] : ctx.annees[1], m, j); return d >= JOUR ? d : '' } return l.length === 1 ? l[0] : '' }
-  return venir[0] ?? ''
+  if (n >= 0) return [AN, AN + 1].map((x) => iso(x, m, j)).filter((d) => bon(d) && (!ctx.annees.length || d.slice(0, 4) <= ctx.annees.at(-1) + 1))[0] ?? ''
+  if (!ctx.sur) return ''
+  return ctx.annees.length === 2 ? iso(m >= 9 ? ctx.annees[0] : ctx.annees[1], m, j) : ctx.annees.length === 1 ? iso(ctx.annees[0], m, j) : ''
 }
 /** Années du document : son nom, son adresse, son titre. Un vieux document ne donne rien. */
 export function anneesDe(nom, debut) {
@@ -54,21 +51,26 @@ function nommer(l, dates) {
   let t = l; for (const d of [...dates].sort((a, b) => b.i - a.i)) if (t.length === plat(l).length) t = t.slice(0, d.i) + ' ' + t.slice(d.i + d.n)
   const h = plat(l).match(/\b(1\d|2[0-3]|0?[6-9]) ?h ?([0-5]\d)?\b/), lieu = t.match(LIEU)?.[1]?.trim() ?? ''
   t = t.replace(/\b(?:de |à |a |à partir de |dès )?\d{1,2} ?[hH](?: ?\d\d)?(?: ?(?:à|-|–|a) ?\d{1,2} ?[hH](?: ?\d\d)?)?\b/g, ' ').replace(/\b(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|sam|dim)\b\.?/gi, ' ').replace(/\(\s*\)|\s+/g, ' ').replace(/^[\s:;,.•*–—|/-]+|[\s:;,.•*–—|/(-]+$/g, '').replace(/^(?:le|du|et|au|à|a|les)\b[\s:–-]*/i, '')
-  const p = plat(t), m = p.match(EVT)
-  if (!m) return null
-  // Phrase de bulletin : on n'en retient que le nom de la sortie.
-  if (t.length > 75 || /\b(nous|vous|notre|votre|il|elle|sera|aura|est|sont|cette|se deroulera|organis)/.test(p)) {
-    if (t.length !== p.length) return null
-    const q = t.slice(m.index).match(/^[\p{L}\d'’ -]{3,60}?(?=$|[.,;:(!?]| (?:qui|que|est|sera|aura|se |le \d|organis|avec|sur|a eu|à la salle|au stade)\b)/iu)?.[0]?.trim() ?? ''
-    if (q.length < 4 || q.length > 60) return null
-    t = q[0].toUpperCase() + q.slice(1)
+  if (lieu && t.length === plat(t).length) { const i = t.indexOf(lieu); if (i > 5 && EVT.test(plat(t.slice(0, i)))) t = t.slice(0, i).replace(/(?:[\s,;:–(-]|\b(?:à|a|au|le|la|les|de|dans|sur|en|du|des)\b)+$/i, '') }
+  t = t.replace(/[\s,;:–-]*\b(?:le|du|de|à|a|au|dès|et|,)\b(?=\s*(?:$|[,;:]))/gi, '').replace(/\s+([,;:])/g, '$1').trim()
+  t = t.replace(/^[^\p{L}\d«"]+/u, '')
+  const q = plat(t), k = q.match(EVT)
+  if (!k || k.index > 24 || t.length > 75 || /^(categorie|decouvrez|chaque|que|qui|pour|avec|des|un|une)\b/.test(q)) return null
+  if (/\b(nous|vous|notre|votre|il|elle|ils|on|sera|seront|aura|auront|est|sont|a ete|cette|ce|celebre|revient|organisent?|organisee?s?|accueillera|assurent|cloturer|voir|proposent?)\b/.test(q)) {
+    const g = !/^(?:l'|la|le|les|un|une)?\s*(?:grand |super )?(?:loto|brocante|vide|foire a tout|kermesse|carnaval)/.test(q) ? '' : q.match(/^.*?(loto|brocante|vide[ -]?greniers?|foire a tout|kermesse|carnaval)/)?.[1] ?? ''
+    if (!g) return null
+    t = g.replace(/vide[ -]?greniers?/, 'vide-grenier').replace('foire a tout', 'foire à tout')
   }
-  return { t: propreTitre(t).slice(0, 90), h: h ? h[1].padStart(2, '0') + ':' + (h[2] ?? '00') : '', l: lieu.length < 45 ? lieu : '' }
+  if (/^(theatre|spectacles?|expositions?|concerts?|randonnees?|festival|brocante de|fete de la|fete (?:de|du|des))$/.test(plat(t)) || /\b(du|de|des|la|le|les|et|au|aux|à|l'|d')$/i.test(t) || /\d{1,2} (?:janv|fev|mars|avril|mai|juin|juil|aout|sept|oct|nov|dec)/.test(plat(t)) || /: :/.test(t)) return null
+  t = propreTitre(t).slice(0, 90); if (t === t.toUpperCase()) t = t.toLowerCase()
+  return { t: t[0].toUpperCase() + t.slice(1), h: h ? h[1].padStart(2, '0') + ':' + (h[2] ?? '00') : '', l: lieu.replace(/(?:[\s,;:–-]|\b(?:à|a|de|dès)\b|\d{1,2} ?h ?\d*)+$/i, '').slice(0, 45) }
 }
 export function extraire(texte, nom = '') {
   const annees = anneesDe(nom, texte.slice(0, 600)); if (!annees) return []
   const L = texte.split(/\n/).flatMap((l) => { const c = l.split(/ {3,}|\t|\|/).map((x) => x.trim()).filter(Boolean); return c.length > 1 && c.length < 6 && datesDe(c[0], { annees }).length && c[0].length < 45 ? [c.join(' : ')] : c }).filter((l) => l.length < 400)
-  const ctx = { annees, mois: 0, moisAn: 0 }, r = [], seule = (l) => l !== undefined && l.length < 48 && !EVT.test(plat(l)) && datesDe(l, { annees }).length === 1
+  // « Calendrier des fêtes 2027 », « Saison 2026-2027 » : tout le document parle de cette période.
+  const sur = /(calendrier|agenda|programme|saison|manifestations|festivites|animations)[^\n]{0,40}20[23]\d/.test(plat(nom + ' ' + texte.slice(0, 600))) && !/bulletin|magazine|journal|gazette/.test(plat(nom)) && !(annees.length === 1 && annees[0] === AN && JOUR.slice(5) > '12-01')
+  const ctx = { annees, sur, mois: 0, moisAn: 0 }, r = [], seule = (l) => l !== undefined && l.length < 48 && !EVT.test(plat(l)) && datesDe(l, { annees }).length === 1 && /20\d\d|\b(lun|mar|mer|jeu|ven|sam|dim)/.test(plat(l))
   for (let i = 0; i < L.length; i++) {
     const l = L[i], p = plat(l), tete = p.match(new RegExp(`^[^a-z]*${reM}\\b[^a-z\\d]*(20\\d\\d)?[^a-z\\d]*$`))
     if (tete) { ctx.mois = mois(tete[1]); ctx.moisAn = +(tete[2] ?? 0); continue }
@@ -80,7 +82,7 @@ export function extraire(texte, nom = '') {
       src = []
     }
     if (dates.length > 3) continue
-    const n = nommer(l, src); if (!n || n.t.length < 4) continue
+    const n = nommer(l, src); if (!n || n.t.length < 4 || !src.length && !/^[^\p{L}]*[\p{Lu}\d]/u.test(l)) continue
     for (const d of dates.length > 1 && l.length > 110 ? [] : dates) if (d.d && d.d >= JOUR && Date.parse(d.d) < Date.parse(JOUR) + 400 * 864e5) { const f = d.f > d.j && d.f - d.j < 5 ? iso(+d.d.slice(0, 4), d.m, d.f) : ''; r.push({ ...n, d: d.d, f, brut: l.slice(0, 160) }) }
   }
   return r
@@ -108,7 +110,7 @@ const liensDe = (h, base) => { const $ = cheerio.load(h), l = new Map(); $('a[hr
 
 async function commune(c) {
   const res = [], notes = []; let libre, accueil
-  try { libre = await robots(new URL(c.site).origin); if (!libre(c.site)) return { res, note: 'refusé' }; accueil = await lire(c.site); if (!accueil.ok) throw new Error(accueil.statut) } catch (e) { return { res, note: 'injoignable ' + (e.cause?.code ?? e.message) } }
+  try { libre = await robots(new URL(c.site).origin).catch(async () => { await attendre(15000); return robots(new URL(c.site).origin) }); if (!libre(c.site)) return { res, note: 'refusé' }; accueil = await lire(c.site).catch(() => ({ ok: false })); if (!accueil.ok) { await attendre(20000 + Math.random() * 30000); accueil = await lire(c.site) } if (!accueil.ok) throw new Error(accueil.statut) } catch (e) { return { res, note: 'injoignable ' + (e.cause?.code ?? e.message) } }
   const hote = new URL(accueil.url).hostname.replace(/^www\./, ''), meme = (u) => new URL(u).hostname.replace(/^www\./, '') === hote
   if (/casino|slot|togel|poker|judi|\bbet\b/i.test(accueil.corps.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '')) return { res, note: 'détourné' }
   const fiche = existsSync(`v1/c/${c.code}.json`) ? lireJson(`v1/c/${c.code}.json`).contenus?.rubriques ?? {} : {}
@@ -126,8 +128,8 @@ async function commune(c) {
 }
 
 if (process.argv[1]?.endsWith('calendriers.mjs')) {
-  const communes = communesDe().filter((c) => c.site), file = [...communes], F = 'sources/calendriers-fetes.json', avant = existsSync(F) ? lireJson(F).evenements : [], tout = []
-  const finir = async () => { for (let c; (c = file.shift()); ) { const r = await Promise.race([commune(c), attendre(240000).then(() => ({ res: [], note: 'injoignable trop long' }))]).catch((e) => ({ res: [], note: 'injoignable ' + e.message })); if (/^injoignable/.test(r.note)) tout.push(...avant.filter((e) => e.c === c.code && e.d >= JOUR)); else tout.push(...r.res.map((e) => ({ ...e, c: c.code }))); console.log(`@ ${c.nom} : ${r.res.length} [${r.note}]`); for (const e of r.res) console.log('@E', c.nom, '|', e.d, e.f, e.h, '|', e.t, '|', e.l, '|', e.brut, '|', e.u.slice(0, 110)) } }
+  const communes = communesDe().filter((c) => c.site && (!process.env.LISTE || process.env.LISTE.split(',').includes(c.nom))), file = [...communes], F = 'sources/calendriers-fetes.json', avant = existsSync(F) ? lireJson(F).evenements : [], tout = []
+  const finir = async () => { for (let c; (c = file.shift()); ) { const r = await Promise.race([commune(c), attendre(300000).then(() => ({ res: [], note: 'injoignable trop long' }))]).catch((e) => ({ res: [], note: 'injoignable ' + e.message })); if (/^injoignable/.test(r.note)) tout.push(...avant.filter((e) => e.c === c.code && e.d >= JOUR)); else tout.push(...r.res.map((e) => ({ ...e, c: c.code }))); console.log(`@ ${c.nom} : ${r.res.length} [${r.note}]`); for (const e of r.res) console.log('@E', c.nom, '|', e.d, e.f, e.h, '|', e.t, '|', e.l, '|', e.brut, '|', e.u.slice(0, 110)) } }
   await Promise.all(Array.from({ length: 16 }, finir))
   tout.sort((a, b) => a.d.localeCompare(b.d) || a.c.localeCompare(b.c))
   console.log('@ TOTAL', tout.length, 'dans', new Set(tout.map((e) => e.c)).size, 'communes')
