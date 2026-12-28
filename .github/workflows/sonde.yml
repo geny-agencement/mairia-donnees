@@ -1,0 +1,17 @@
+name: Sonde fetes
+on: {push: {branches: [fetes]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: sudo apt-get install -y -q poppler-utils > /dev/null
+      - run: (python3 scripts/lieux.py > /tmp/l.txt 2>&1; echo "FIN $?" >> /tmp/l.txt) & node scripts/calendriers.mjs > /tmp/c.txt 2>&1; echo "FIN $?" >> /tmp/c.txt; wait
+      - run: |
+          cp /tmp/l.txt /tmp/c.txt .; git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan fetes-resultat; git reset -q; git add -f l.txt c.txt; for f in v1/visiter.json sources/calendriers-fetes.json; do [ -f $f ] && git add $f; done; git commit -qm r; git push -qf origin fetes-resultat
