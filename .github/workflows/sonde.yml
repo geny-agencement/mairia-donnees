@@ -4,13 +4,13 @@ permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with: {node-version: 22, cache: npm}
-      - run: npm ci
-      - run: pip install -q pdfplumber==0.11.10; python3 scripts/collectes.py > /tmp/s.txt 2>&1; echo FIN $? >> /tmp/s.txt; node scripts/controler.mjs collectes >> /tmp/s.txt 2>&1; echo CONTROLE $? >> /tmp/s.txt
       - run: |
-          mkdir -p sortie; cp /tmp/s.txt sortie/; git config user.name bot; git config user.email bot@users.noreply.github.com
-          git checkout --orphan ram2-r; git reset -q; git add -f sortie v1/collectes; git commit -qm r; git push -qf origin ram2-r
+          pip install -q pdfplumber==0.11.10; mkdir -p sortie; cd sortie
+          python3 -c "
+          import sys,os; os.chdir('..'); sys.path.insert(0,'scripts'); import collectes as C
+          b=C.lire('https://rambouillet.fr/app/uploads/1/2026/12/RAMBOUILLET.pdf'); open('sortie/r.pdf','wb').write(b or b'')"
+          git config --global user.name bot; git config --global user.email bot@users.noreply.github.com
+          cd ..; git checkout --orphan ram3-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin ram3-r
