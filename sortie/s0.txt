@@ -1,0 +1,167 @@
+@R www.chartres-metropole.fr <HTTPError 403: 'Forbidden'>
+@R www.casgbs.fr URLError(ConnectionResetError(104, 'Connection reset by peer'))
+@R gpseo.fr 200 b'#\n# robots.txt\n#\n# This file is to prevent the crawling and indexing of certain parts\n# of your site by web crawlers and spiders run by sites like Yahoo!\n# and Google. By telling these "robots" where not to go on your site,\n# you save bandwidth and server resources.\n#\n# This file will be ignored unless it is at the root of your host:\n# Used:    http://example.com/robots.txt\n# Ignored: http://example.com/site/robots.txt\n#\n# For more information about the robots.txt standard, see:\n# http://www.robotstxt.org/robotstxt.html\n\nUser-agent: *\n# CSS, JS, Images\nAllow: /core/*.css$\nAllow: /core/*.css?\nAllow: /core/*.js$\nAllow: /core/*.js?\nAllow: /core/*.gif\nAllow: /core/*.jpg\nAllow: /core/*.jpeg\nAllow: /core/*.png\nAllow: /core/*.svg\nAllow: /profiles/*.css$\nAllow: /profiles/*.css?\nAllow: /profiles/*.js$\nAllow: /profiles/*.js?\nAllow: /profiles/*.gif\nAllow: /profiles/*.jpg\nAllow: /profiles/*.jpeg\nAllow: /profiles/*.png\nAllow: /profiles/*.svg\n# Directories\nDisallow: /core/\nDisallow: /profiles/\n# Files\nDisallow: /README.md\nDisallow: /composer/Metapackage/README.txt\nDisallow: /composer/Plugin/ProjectMessage/README.md\nDisallow: /composer/Plugin/Scaffold/README.md\nDisallow: /composer/Plugin/VendorHa'
+@ refusé https://x.com/intent/tweet?text=&url=https%3A%2F%2Fwww.aubergenville.fr%2Fbien-se-premunir-contre-les-fraudes-aux-etrennes-et-calendriers-de-collecte-des-dechets
+@ refusé https://s3-eu-central-1.amazonaws.com/tlhinternet-bazemont/assets%2Fuploads%2F1794590947166-CALENDRIER+DE+COLLECTE+205%3A2026+BAZEMONT.pdf
+@ refusé https://www.brueil-en-vexin.fr/
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-bougival.fr%2Fmon-quotidien%2Fcadre-de-vie%2Fproprete%2F&text=Propret%C3%A9
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.ville-bougival.fr%2Fmon-quotidien%2Fcadre-de-vie%2Fproprete%2F&title=Propret%C3%A9
+@ refusé https://api.neopse.com/rest/site/files/download/2092327
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.sictomregionrambouillet.com/
+@ refusé http://www.sictomregionrambouillet.com
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets/les-decheteries-et-ressourceries HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mairie-cherisy.fr%2Factualites%2Finformation-sur-les-collectes%2F&text=Information+sur+les+collectes
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.mairie-cherisy.fr%2Factualites%2Finformation-sur-les-collectes%2F&text=Information+sur+les+collectes
+@ refusé http://www.fontenay-le-fleury.fr/
+@ Ablis 0
+@ Allainville 0
+@ Anet 3
+@ Aubergenville 0
+@ Auneau-Bleury-Saint-Symphorien 0
+@ Bailleau-l'Évêque 1
+@ Bazemont 1
+@ Beauvilliers 0
+@ Berchères-sur-Vesgre 0
+@ Blandainville 0
+@ Boissets 0
+@ Boncé 0
+@ Bougival 1
+@ refusé https://twitter.com/intent/tweet?url=https://hardricourt.fr/de-nouveaux-bacs-pour-la-collecte-de-verre
+@ refusé https://chatenay28700.fr
+@ refusé http://www.mairie-coulombs-28.fr
+@ refusé https://www.sictomregionrambouillet.com/
+@ refusé http://www.sictomregionrambouillet.com/index.php/les-dechets/guide-de-tri
+@ refusé http://www.sictomregionrambouillet.com/
+@ refusé http://www.sitreva.fr/decheteries/les-decheteries/horaires-et-coordonnees
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-houilles.fr%2Fnews%2F2026%2Fcollecte-des-dechets-comment-obtenir-son-calendrier-2027%2F&text=D%C3%A9couvrez+ceci+%21
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.ville-houilles.fr%2Fnews%2F2026%2Fcollecte-des-dechets-comment-obtenir-son-calendrier-2027%2F
+@ refusé https://dangers28.fr/
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.villages-voveens.fr/pdf/villages-voveens-ordures-menageres-et-tri-selectif-40.pdf
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets/les-decheteries-et-ressourceries HTTP Error 418: 
+@ refusé http://www.gasville-oiseme.fr
+@ échec https://www.mezieres-en-drouais.fr/collecte-dechets-menagers.php [Errno 104] Connection reset by peer
+@ échec https://www.magnanville.fr/collecte-de-sapins/</a> > <a class= HTTP Error 404: Not Found
+@ refusé https://www.linkedin.com/cws/share?url=https%3A%2F%2Fwww.magnanville.fr%2Fcollecte-de-sapins%2F
+@ refusé https://www.jallans.fr
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ échec https://www.saintgermainbouclesdeseine.fr/vivre-ici/gerer-mes-dechets/collecte-des-dechets/collectes-de-la-commune-de-marly-le-roi HTTP Error 503: Service Unavailable
+@ refusé https://www.montesson.fr/index.php/outils/rss?nompage=Tout%20savoir%20sur%20la%20collecte%20des%20déchets%20à%20Montesson%20!  C’est%20ici%20:%20 Casgbs.fr&idpage=497&idmetacontenu=&mode=article
+@ refusé https://longvilliers-yvelines.fr/
+@ refusé http://www.poisvilliers.fr/
+@ refusé https://maisons28.fr/?cn-reloaded=1
+@ refusé https://marcheville28.fr/
+@ refusé https://www.ville-rosny78.fr/download/CADRE_DE_VIE/Dechets/Calendrier_de_collecte_des_dechets_GPS_O_Rosny-sur-Seine_2027.pdf
+@ échec https://www.sgdlg.fr/ HTTP Error 403: Forbidden
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.noisyleroi.fr%2F10-53%2Factualites%2Ffiche%2Fou-et-quand-jeter-ses-dechets.htm&text=O%C3%B9%20et%20quand%20jeter%20ses%20d%C3%A9chets%20%3F%20
+@ échec https://www.sgdlg.fr/actualites/publication/1530/trions-mieux-avec-monreflexezerodechet.fr.html HTTP Error 403: Forbidden
+@ refusé https://www.ville-rosny78.fr/download/CADRE_DE_VIE/Dechets/Calendrier_de_collecte_des_dechets_RosnysurSeine_2026.pdf
+@ échec https://www.sgdlg.fr/actualites/cadre-de-vie/gestion-des-dechets.html HTTP Error 403: Forbidden
+@ échec https://www.mezieres-en-drouais.fr/collecte-dechets-menagers.php [Errno 104] Connection reset by peer
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.noisyleroi.fr%2F10-942%2Factualites%2Ffiche%2Fcollecte-des-dechets-pendant-les-fetes.htm&text=Collecte%20des%20d%C3%A9chets%20pendant%20les%20f%C3%AAtes
+@ refusé https://www.ville-rosny78.fr/index.php/outils/rss?nompage=Dans%20le%20cadre%20de%20la%20loi%20anti-gaspillage,%20la%20Communauté%20urbaine%20Grand%20Paris%20Seine%20&%20Oise%20poursuit%20sa%20mobilisation%20pour%20le%20tri%20des%20biodéchets.%20Tout%20au%20long%20de%20l’année,%20elle%20propose%20aux%20habitants%20de%20logements%20individuels%20un%20composteur%20en%20bois%20de%20400%20litres%20à%20tarif%20préférentiel%20(20%20€,%20contre&idpage=132&idmetacontenu=3342&mode=article
+@ refusé http://www.saulnieres28.fr/
+@ refusé https://www.sictomregionrambouillet.com
+@ refusé https://www.sitreva.fr/recyclage-de-vos-dechets/votre-action-comment-bien-trier-vos-emballages/trucs-et-astuces
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https://www.tessancourt.fr/collecte-des-sapins-de-noel-du-jeudi-05-janvier-au-jeudi-14-janvier-2027/&title=Collecte+des+sapins+de+No%C3%ABl+du+jeudi+05+janvier+au+jeudi+14+janvier+2027
+@ refusé https://peronville.fr/
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.versailles.fr%2F79%2Fnature-et-environnement%2Fjours-des-dechets.htm&text=Jours%20des%20d%C3%A9chets
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.versailles.fr%2F79%2Fnature-et-environnement%2Fjours-des-dechets.htm&title=Jours%20des%20d%C3%A9chets&summary=Retrouvez%20les%20jours%20de%20collecte%20des%20d%C3%A9chets%20et%20les%20guides%20du%20tri
+@ refusé https://agirpourlatransition.ademe.fr/particuliers/maison/dechets
+@ refusé https://www.marlyleroi.fr/download/Environnement/collectes_CASGBS/collectes-plan-des-secteurs.pdf
+@ refusé https://www.marlyleroi.fr/download/Environnement/Dechetterie_agglo/Plaquette-dechetterie-SITRU_2026_liseuse.pdf
+@ refusé https://richebourg78.fr/
+@ refusé https://www.sitreva.fr/decheteries/acces-usager/demander-une-carte-d-acces
+@ refusé https://www.sitreva.fr/decheteries/les-decheteries/carte-interactive-decheteries-centre-de-tri
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://www.mezieres-en-drouais.fr/decheteries.php [Errno 104] Connection reset by peer
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-de-la-vaucouleurs HTTP Error 418: 
+@ échec https://www.mezieres-en-drouais.fr/decheteries.php [Errno 104] Connection reset by peer
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-de-la-vaucouleurs HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-des-closeaux HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-des-closeaux HTTP Error 418: 
+@ échec http://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec http://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ Breuil-Bois-Robert 1
+@ Brueil-en-Vexin 0
+@ Carrières-sous-Poissy 3
+@ Champhol 0
+@ Chartres 0
+@ Châtenay 0
+@ Cherisy 2
+@ Clairefontaine-en-Yvelines 0
+@ Condé-sur-Vesgre 0
+@ Coulombs 0
+@ Crespières 1
+@ Dammartin-en-Serve 1
+@ Dangers 0
+@ Dreux 0
+@ Ermenonville-la-Grande 0
+@ Favrieux 0
+@ Flins-Neuve-Église 0
+@ Fontenay-le-Fleury 0
+@ Garancières 1
+@ Gasville-Oisème 0
+@ Grandchamp 1
+@ Guilleville 0
+@ Hardricourt 0
+@ Houilles 2
+@ Jallans 0
+@ Jouy-en-Josas 1
+@ La Boissière-École 0
+@ La Chapelle-Forainvilliers 0
+@ La Queue-les-Yvelines 1
+@ Le Coudray 1
+@ Le Mesnil-Simon 0
+@ Le Tertre-Saint-Denis 0
+@ Les Bréviaires 0
+@ Les Villages Vovéens 1
+@ Limay 1
+@ Longvilliers 0
+@ Lucé 0
+@ Magnanville 0
+@ Maisons 0
+@ Marchéville 0
+@ Marly-le-Roi 4
+@ Méricourt 0
+@ Mézières-en-Drouais 0
+@ Milon-la-Chapelle 1
+@ Mondonville-Saint-Jean 0
+@ Montesson 1
+@ Moriers 0
+@ Mulcent 0
+@ Neuvy-en-Dunois 0
+@ Noisy-le-Roi 1
+@ Oinville-sur-Montcient 0
+@ Ormoy 0
+@ Ouarville 1
+@ Péronville 0
+@ Poisvilliers 0
+@ Pré-Saint-Évroult 0
+@ Puiseux 0
+@ Richebourg 0
+@ Rosny-sur-Seine 0
+@ Saint-Arnoult-en-Yvelines 0
+@ Saint-Germain-de-la-Grange 0
+@ Saint-Jean-de-Rebervilliers 0
+@ Saint-Lubin-de-Cravant 0
+@ Saint-Martin-de-Bréthencourt 1
+@ Saint-Nom-la-Bretèche 1
+@ Saint-Rémy-sur-Avre 2
+@ Sainville 0
+@ Saulnières 0
+@ Sorel-Moussel 0
+@ Tessancourt-sur-Aubette 0
+@ Thiville 0
+@ Trancrainville 0
+@ Trizay-lès-Bonneval 0
+@ Vaux-sur-Seine 0
+@ Versailles 0
+@ Vierville 0
+@ Villemeux-sur-Eure 1
+@ Villiers-Saint-Frédéric 2
+@ Yermenonville 0
+FIN 0
