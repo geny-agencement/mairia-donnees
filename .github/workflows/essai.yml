@@ -9,7 +9,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
-      - run: npm ci && node scripts/rubriques.mjs > /tmp/r.txt; tail -3 /tmp/r.txt; node scripts/assembler.mjs | tail -2; node scripts/controler.mjs fiches | tail -3
       - run: pip install -q duckdb && python3 scripts/associations.py
       - run: |
           git config user.name x; git config user.email x@x; git checkout -q --orphan assos-resultat; git rm -rqf --cached .; git add -f v1/associations v1/c sources/rubriques.json; git commit -qm resultat; git push -qf origin assos-resultat

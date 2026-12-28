@@ -35,10 +35,14 @@ FAMILLES = {'006': 'Culture', '007': 'Loisirs', '009': 'Loisirs', '010': 'Patrim
 
 # Le répertoire a perdu ses apostrophes (« LECOLE », « DINITIATIVE »). On les remet quand la fin du mot est bien plus courante que le mot entier.
 mots = collections.Counter(m for x in lignes for m in re.findall(r"[^\W\d_]+", ((x[1] or '') + ' ' + (x[3] or '')).upper()))
+GARDES = {'LOUVRE', 'DAMES', 'LAMES', 'LUNES', 'LAIDE', 'LEVER', 'LAVER', 'DEPART', 'LORIENT', 'DACTYLO', 'LUTTE', 'DOUTE', 'LOUER', 'DIRES', 'LIVRES', 'DANSER', 'LANCER', 'DOTER', 'DOTES', 'LOTIS'}
+COURTS = {'LEAU', 'DEAU', 'LART', 'DART', 'LAGE', 'DAGE', 'LAMI', 'DUNE', 'DETE', 'LETE', 'LAIR', 'LAME', 'DOR', 'LOR'}
+LIEUX = {m for x in COMMUNES.values() for m in plat(x['nom']).upper().split() if len(m) > 3}
 def apostrophe(m):
-    w = m.group()
-    if len(w) > 4 and re.match(r"[DLN][AEIOUYHÉÈÊÀÂÎÔŒ]", w.upper()) and mots[w.upper()[1:]] >= 5 and mots[w.upper()[1:]] > 2 * mots[w.upper()]: return w[0] + "'" + w[1:]
-    if len(w) > 6 and w.upper().startswith('QU') and re.match(r"[AEIOUYH]", w.upper()[2:]) and mots[w.upper()[2:]] >= 20 and mots[w.upper()[2:]] > 5 * mots[w.upper()]: return w[:2] + "'" + w[2:]
+    w = m.group(); W = plat(w).upper(); r = W[1:]
+    if W not in GARDES and re.match(r"[DL][AEIOUYH]", W) and (W in COURTS or len(W) > 4 and ((mots[r] >= 25 and mots[r] > 0.4 * mots[W]) or (r in LIEUX and mots[r] > 2 and W not in LIEUX))): return w[0] + "'" + w[1:]
+    if len(W) > 6 and W.startswith('QU') and re.match(r"[AEIOUYH]", W[2:]) and mots[W[2:]] >= 25 and mots[W[2:]] > 5 * mots[W]: return w[:2] + "'" + w[2:]
+    if len(W) > 5 and W.endswith('SR') and mots[W[:-1]] >= 20: return w[:-1] # retour à la ligne devenu « r »
     return w
 PETITS = set('de du des la le les et sur sous en au aux à a d l pour par dans avec ou un une chez'.split())
 NOMS = {plat(x['nom']): x['nom'] for x in COMMUNES.values()}
@@ -48,16 +52,18 @@ def titre(s):
     if s == s.upper():
         def un(m):
             w = m.group()
-            if m.start() and w.lower() in PETITS: return w.lower()
+            if w.lower() in PETITS or w.lower() in ('on', 'ne', 'se', 'si', 'il'): return w.lower() if m.start() else w.capitalize()
             if len(w) < 3 or (len(w) < 6 and not re.search('[AEIOUY]', w)): return w
             return w.capitalize()
         s = re.sub(r"[^\W\d_]+", un, s)
         s = re.sub(r"\b([DL])'", lambda m: (m.group(1) if not m.start() else m.group(1).lower()) + "'", s)
         s = re.sub(r"\b(?:[A-Za-z]\.){2,}[A-Za-z]?\b", lambda m: m.group().upper(), s)
-    return s[:1].upper() + s[1:]
+    return accents(s[:1].upper() + s[1:])
 def objet(s):
-    s = re.sub(r"[^\W\d_]+", apostrophe, ' '.join((s or '').split()))
+    s = ' '.join(re.sub(r'(?<![\w\'])r(?![\w\'.])(?: ?-t?)?', ' ', s or '').split())
+    s = accents(re.sub(r"[^\W\d_]+", apostrophe, s))
     if s == s.upper(): s = s.lower()
+    s = re.sub(r'\b(a|A) (l\'|la |le |des |un |une |leur|partir|travers|but |caract)', lambda m: ('à ' if m.group(1) == 'a' else 'À ') + m.group(2), s)
     if len(s) > 220: s = s[:217].rsplit(' ', 1)[0].rstrip(' ,;') + '…'
     return s[:1].upper() + s[1:]
 
@@ -72,8 +78,25 @@ def pages(code):
                 if 'html' in p.headers.get('content-type', ''): t.append(re.sub(r'(?s)<(script|style|nav|footer).*?</\1>', ' ', p.read(3000000).decode('utf8', 'ignore')))
             time.sleep(0.7)
         except Exception: pass
-    return code, ' ' + plat(re.sub(r'<[^>]+>', ' ', ' '.join(t))) + ' '
-with cf.ThreadPoolExecutor(16) as x: TEXTES = dict(x.map(pages, COMMUNES))
+    return code, html.unescape(re.sub(r'<[^>]+>', ' ', ' '.join(t)))
+with cf.ThreadPoolExecutor(16) as x: BRUTS = dict(x.map(pages, COMMUNES))
+TEXTES = {k: ' ' + plat(t) + ' ' for k, t in BRUTS.items()}
+# Accents perdus eux aussi : on reprend l'écriture qui domine dans les textes accentués que nous avons.
+corpus = ' '.join(BRUTS.values()) + ' '.join(x['nom'] for x in COMMUNES.values()) * 3
+for f in glob.glob('v1/evenements/*.json'): corpus += ' '.join(e['t'] for e in json.load(open(f))['evenements'])
+for f in glob.glob('v1/actus/*.json'): corpus += ' '.join(a['t'] for a in json.load(open(f))['actus'])
+corpus += ' association activités pratique développer développement équitation pêche école élèves société fédération française vétérinaires théâtre créer création défense défendre intérêts réunir membres santé écoute résidents bénévoles économique matérielle humanitaire numérique échanges événements éducation étude à' * 5
+formes = collections.defaultdict(collections.Counter)
+for m in re.findall(r"[^\W\d_]{4,}", unicodedata.normalize('NFC', corpus)): formes[plat(m)][m.lower()] += 1
+ACCENTS = {k: v.most_common(1)[0][0] for k, v in formes.items() if v.most_common(1)[0][0] != k and v.most_common(1)[0][1] >= 0.7 * sum(v.values()) and len(v.most_common(1)[0][0]) == len(k)}
+print('@ Mots accentués connus', len(ACCENTS))
+def accents(s):
+    def un(m):
+        w = m.group(); a = ACCENTS.get(w.lower())
+        if not a: return w
+        return a.upper() if w.isupper() else a.capitalize() if w[0].isupper() else a
+    return re.sub(r"[^\W\d_]{4,}", un, s)
+
 print('@ Communes avec une page lue', sum(1 for t in TEXTES.values() if len(t) > 50))
 VIDES = set('association associations asso club comite amicale les des de du la le l d et pour en a au aux sur un une section'.split())
 def citee(code, nom, court):
