@@ -299,7 +299,7 @@ for x in U:
     uri = x.pop('_uri', '')
     if x.get('t') or x.get('g'): continue
     u = GPX.get(uri)
-    if u and x['s'] == 'dt' and 'Eure-et-Loir' not in x.get('q', '') and permis(u):
+    if u and x['s'] == 'dt' and 'Eure-et-Loir' not in x.get('q', '') and 'eurelien.fr' not in x.get('u', '') and permis(u):
         b = lire(u, t=60, essais=2); M = lire_trace(b) if b else []; L = sum(map(longueur, M)); time.sleep(.5)
         pres = min((km(p, x['p']) for l in M for p in l), default=99)
         if not M or not .5 <= L <= 45 or pres > 4 or 'l' in x and not .55 < L / x['l'] < 1.8: refus += 1; print('@ tracé écarté', x['n'], round(L, 1), x.get('l'), round(pres, 1)); continue
@@ -309,8 +309,9 @@ for x in U:
         if km(P[0], P[-1]) < .15: x['b'] = 1
         x['d'] = x.get('d') if 'e' not in x and x.get('d') else niveau(x['l'], h or 0)
         if x.get('me'): x['m'] = round((x['l'] / 4 + (h or 0) / 600) * 4) * 15
-    elif 'u' not in x and 'cd28' in x['s']: x['u'] = 'https://randonnees.eurelien.fr/les-boucles-a-pied/?mb_texte_recherche=' + urllib.parse.quote(MARQUE.sub('', x['n']))
     elif 'u' not in x and uri: x['u'] = uri
+from liens28 import relier
+relier(U)
 print('@ Tracés des offices', pris, 'écartés', refus, '; sans tracé ni lien', sum(not x.get('t') and not x.get('u') for x in U))
 R = U; print('@ Réunis', len(R), 'dont', fusions, 'fusions')
 
