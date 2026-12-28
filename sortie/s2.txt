@@ -1,0 +1,128 @@
+@ refusé http://alluyes.net/
+@ refusé http://www.auffreville-brasseuil.fr
+@ refusé https://chaudon.com/
+@ refusé http://www.ardelles.fr
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.villedebuc.fr%2F54%2Fa-votre-service%2Fproprete.htm&text=Propret%C3%A9
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.villedebuc.fr%2F54%2Fa-votre-service%2Fproprete.htm&title=Propret%C3%A9&summary=
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé http://sictomsudyvelines.fr.
+@ refusé https://s3-eu-west-1.amazonaws.com/tlhinternet-davron/1685008665299-d%C3%A9chets+accept%C3%A9s.pdf
+@ refusé https://s3-eu-west-1.amazonaws.com/tlhinternet-davron/1685008727048-d%C3%A9chets+refus%C3%A9s.pdf
+@ refusé https://www.luisant.fr/
+@ refusé http://www.montainville78.com/
+@ refusé http://www.sitreva.fr/decheteries/les-decheteries/decheterie-de-rambouillet.html
+@ refusé https://www.sitreva.fr/decheteries/les-decheteries/horaires-et-coordonnees
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https://www.nogent-le-phaye.com/evolution-des-jours-de-collecte-a-partir-du-4-janvier-2027/
+@ refusé https://sictomsudyvelines.fr
+@ refusé https://www.sictomregionrambouillet.com
+@ refusé https://www.sandarville.fr/
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ échec https://www.saint-quentin-en-yvelines.fr/fr/services-et-vie-pratique/gerer-ses-dechets/horaires-et-localisation-des-dechetteries HTTP Error 404: Not Found
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?status=Saint-Lubin-les-Joncherets - Déchèteries SITREVA seront fermées+https%3A%2F%2Fwww.ville-saint-lubin-des-joncherets.fr%2Fagenda%2Fencombrants
+@ refusé https://rambouillet.fr/app/uploads/1/2026/01/2026-calendrier-collectes-dechets.pdf
+@ refusé https://plus.google.com/share?url=https%3A%2F%2Fwww.ville-saint-lubin-des-joncherets.fr%2Fagenda%2Fencombrants
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.ville-saint-lubin-des-joncherets.fr%2Fagenda%2Fencombrants&title=Saint-Lubin-les-Joncherets - Déchèteries SITREVA seront fermées
+@ refusé https://www.sictomregionrambouillet.com/
+@ refusé https://goo.gl/maps/DFf2f48f3tz
+@ échec http://www.villampuy.com HTTP Error 403: Forbidden
+@ échec http://www.mairie-verleschartres.com/medias/files/dechets.pdf HTTP Error 404: Not Found
+@ refusé https://www.sitreva.fr/decheteries/les-decheteries/collecte-exceptionnelle-de-dechets-d-amiante
+@ refusé http://www.sitreva.fr/decheteries/les-decheteries/horaires-et-coordonnees
+@ refusé http://www.sitreva.fr/decheteries/les-decheteries/les-dechets-acceptes
+@ refusé http://twitter.com/share?url=https://www.ville-viroflay.fr/transitions/environnement-proprete/&text=Environnement%20–%20Propreté
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.ville-viroflay.fr%2Ftransitions%2Fenvironnement-proprete%2F&title=Environnement%20–%20Propreté
+@ refusé https://saas.symetri.fr/CMTV/deposyt/registrations/register-persons
+@ échec https://www.mairie-droue-sur-drouette.fr/articles/nettoyons-la-nature-dimanche-3-octobre-2021/ <urlopen error [Errno 104] Connection reset by peer>
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.ville-lepecq.fr%2Fevenement%2Fcollecte-des-sapins-en-porte-a-porte%2F&text=Collecte+des+sapins+en+porte+%C3%A0+porte
+@ Achères 0
+@ Alluyes 0
+@ Ardelles 0
+@ Auffreville-Brasseuil 0
+@ Bailly 1
+@ Boinville-en-Mantois 1
+@ échec https://gpseo.fr/collecte-dechets HTTP Error 418: 
+@ échec http://www.mairie-bonnelles.fr <urlopen error timed out>
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec http://www.mairie-bonnelles.fr <urlopen error timed out>
+@ Bonnelles 0
+@ Bourdonné 0
+@ Brezolles 0
+@ Buc 0
+@ Cernay 0
+@ Châtaincourt 0
+@ Chaudon 0
+@ Choisel 0
+@ Cloyes-les-Trois-Rivières 1
+@ Conie-Molitard 0
+@ Courgent 0
+@ Croissy-sur-Seine 1
+@ Dampierre-sous-Brou 0
+@ Davron 1
+@ Droue-sur-Drouette 2
+@ Éole-en-Beauce 0
+@ Escorpain 0
+@ Feucherolles 1
+@ Follainville-Dennemont 0
+@ Fontenay-Saint-Père 0
+@ Fresnay-l'Évêque 0
+@ Gallardon 0
+@ Garancières-en-Drouais 0
+@ Gellainville 0
+@ Gouillons 0
+@ Grosrouvre 0
+@ Guitrancourt 0
+@ Havelu 0
+@ Houx 1
+@ Janville-en-Beauce 1
+@ Jumeauville 0
+@ La Celle-les-Bordes 0
+@ La Chaussée-d'Ivry 0
+@ La Hauteville 0
+@ Le Boullay-les-Deux-Églises 0
+@ Le Gault-Saint-Denis 0
+@ Le Pecq 2
+@ Le Tremblay-sur-Mauldre 1
+@ Les Châtelliers-Notre-Dame 0
+@ Les Mesnuls 0
+@ Levainville 0
+@ Logron 0
+@ Louveciennes 0
+@ Luisant 0
+@ Marcq 1
+@ Marville-Moutiers-Brûlé 0
+@ Médan 1
+@ Meslay-le-Grenet 0
+@ Mézy-sur-Seine 0
+@ Mittainvilliers-Vérigny 1
+@ Montainville 0
+@ Montharville 0
+@ Montreuil 0
+@ Mottereau 0
+@ Neauphle-le-Vieux 0
+@ Nogent-le-Phaye 3
+@ Orcemont 1
+@ Oulins 1
+@ Ponthévrard 0
+@ Prudemanche 2
+@ Rambouillet 0
+@ Rueil-la-Gadelière 0
+@ Saint-Avit-les-Guespières 0
+@ Saint-Lambert 0
+@ Saint-Lubin-des-Joncherets 2
+@ Saint-Martin-des-Champs 0
+@ Saint-Piat 0
+@ Sandarville 0
+@ Saumeray 0
+@ Serazereux 0
+@ Soulaires 0
+@ Thimert-Gâtelles 0
+@ Tremblay-les-Villages 0
+@ Unverre 0
+@ Ver-lès-Chartres 1
+@ Vert-en-Drouais 0
+@ Villampuy 0
+@ Viroflay 0
+@ Ymeray 0
+FIN 0
