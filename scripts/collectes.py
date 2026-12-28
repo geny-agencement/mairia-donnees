@@ -449,7 +449,6 @@ def transcrits():
     p(CM, 'Lucé', 'Secteurs équipés de bacs', 'https://www.xn--luc-dma.fr/actualites/dechets-ce-qui-change-a-luce-en-janvier-2027/', ordures=h(VE, du='2027-01-08'), jaune=h(MA), encombrants=jours('03-24 06-30 09-22 12-29', ME))
     p(CM, 'Maintenon', '', 'https://www.maintenon.fr/changements-collecte-dechets-2027-_l_FR_r_81_a_2061.html', ordures=h(LU), ordures_2=h(JE), jaune=(jours('01-08') + serie(VE, 14, '2027-01-15'), 14))
     p(CM, 'Nogent-le-Phaye', '', 'https://www.nogent-le-phaye.com/evolution-des-jours-de-collecte-a-partir-du-4-janvier-2027/', ordures=h(VE, du='2027-01-08'), jaune=q(MA, '2027-01-12'))
-    p(CM, 'Barjouville', '', 'https://barjouville.fr/fr/nw/724934/3080235/collecte-des-dechets-48', ordures=h(JE), jaune=q(MA, '2027-01-05'), encombrants=jours('03-15', LU))
     p(CM, 'Amilly', '', 'https://www.chartres-metropole.fr/dechets/collectes', ordures=h(ME), jaune=q(MA, '2027-01-05'))
     p(CM, 'Thivars', '', 'https://app.panneaupocket.com/ville/845760970-thivars-28630', ordures=h(ME), jaune=q(VE, '2027-01-15'), encombrants=jours('05-10', LU))
     # Cœur d'Yvelines : tous les jeudis, sauf le 1er mai (un samedi)
