@@ -1,0 +1,155 @@
+@ refusé https://www.chapet.fr/
+@ refusé https://www.chevreuse.fr
+@ refusé https://cdn.website-editor.net/s/7750e7055e71463d91a4fbe29d6b1b3c/files/uploaded/secteur+A+2026.pdf?Expires=1801073795&Signature=pi~6Xw3haw-WgC2WJrohnqvOx~mKnUxPc7EfYoNnodNwtJogJXJnqtd8k5EcuFZS5jY2dN3uLhvAxu5eTDhXluC5yZSDaAj6u1afW3msZhwa5YhsOgtiNcOfvPK00XPEv~pj-UjLSMbbrNFFd04NFZnGQvLcRfYQbPTIX-7PHSiQL250GWAVsdwT9xjRqBnbHgbTZ15xI~4ikvukoimZW1LcFKoczsAsQPOii4pdyQrmqsp0H1XOd0BZpO08PJ30-RcPh-KL-UvMCsT~KhkScMCxNfWb6-mw044BC8ebF6iAM35AmvKQe0uncyjbcFpQp010i-bCDd6wLZ-sRLJ1vw__&Key-Pair-Id=K2NXBXLF010TJW
+@ refusé https://cdn.website-editor.net/s/7750e7055e71463d91a4fbe29d6b1b3c/files/uploaded/secteur+B+2026.pdf?Expires=1801073795&Signature=m0Sg4eQ7UEIRyAGyh9~LmuFCIBD9RvkE9lkZEO6-kggd1abrmYOHZ5Fanr8Vkud~lfpgqE03R-WAUwEcPunJLQKmJFfnwsQ4sq3IfvYVzLrJAF~KOpmrKgzzL01gimUJyMFG71657d4ObZ43Op71pmaYDruXSErGuVbcPIKaf3Sa0W6YDcSo~BWTFa4Pa~-VvDpxENXRa-aYSSXl2kgJBdr8NDf6QOOgqujYOf8A2ozKxSnRdauobpR1WmcwQ2PLsbkPs1MUMhLVdj8XZ2Fl4BPrKdzURncEUt5lUI~CTCGKrlAzg8rc1IIwNUzM6od-YS-uhUF9DM8oiYYT8REpZQ__&Key-Pair-Id=K2NXBXLF010TJW
+@ refusé https://www.emance.fr/
+@ Abondant 1
+@ Allonnes 0
+@ Auffargis 0
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.conflans-sainte-honorine.fr%2Factualites%2Fdu-nouveau-pour-les-collectes-dencombrants%2F
+@ échec https://gpseo.fr/article/dechets-vos-calendriers-collecte-2027-sont-disponibles?tca=9WsSRZWc8UnukqKXwj4UgFj1aavdjxVX72r6G2bNDDo HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.conflans-sainte-honorine.fr%2Factualites%2Fsemaine-europeenne-de-la-reduction-des-dechets-2026%2F
+@ refusé https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.auteuil-le-roi.fr%2Fcccy-calendrier-de-collecte-des-dechets-2027%2F
+@ échec https://www.coeur-yvelines.fr/?page_id=3088 HTTP Error 404: Not Found
+@ refusé https://mix.com/mixit?url=https%3A%2F%2Fwww.auteuil-le-roi.fr%2Fcccy-calendrier-de-collecte-des-dechets-2027%2F
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé https://www.sictomregionrambouillet.com/guide-de-tri/
+@ refusé https://www.sitreva.fr/creer-mon-compte
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé http://twitter.com/share?url=https://www.mairie-dampierre-yvelines.fr/tri-et-collecte-des-dechets/&text=Déchets%20:%20tri%20et%20collecte
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.mairie-dampierre-yvelines.fr%2Ftri-et-collecte-des-dechets%2F&title=Déchets%20:%20tri%20et%20collecte
+@ refusé http://www.houvillelabranche.fr/
+@ refusé https://www.iledefrance-mobilites.fr/
+@ échec http://www.laons.fr HTTP Error 403: Forbidden
+@ refusé http://www.marchezais.fr/
+@ refusé http://www.marchezais.fr/blog/actualites/inspection-des-bacs-de-collecte.html
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mairieleslogesenjosas.fr%2Fvie-pratique%2Fcollecte-des-dechets%2Fjours-de-collecte%2F&text=Jours+de+collecte
+@ refusé https://www.linkedin.com/shareArticle?mini=true&url=https://www.mairieleslogesenjosas.fr/vie-pratique/collecte-des-dechets/jours-de-collecte/&title=Jours%20de%20collecte
+@ refusé https://api.neopse.com/site/medias/download/2091692?projectId=3550
+@ refusé https://twitter.com/intent/tweet?text=Mon%20r%C3%A9flexe%20z%C3%A9ro%20d%C3%A9chet&url=https%3A%2F%2Fwww.auteuil-le-roi.fr%2Fmon-reflexe-zero-dechet%2F
+@ refusé https://reddit.com/submit?url=https%3A%2F%2Fwww.auteuil-le-roi.fr%2Fmon-reflexe-zero-dechet%2F&title=Mon%20r%C3%A9flexe%20z%C3%A9ro%20d%C3%A9chet
+@ refusé https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.auteuil-le-roi.fr%2Fmon-reflexe-zero-dechet%2F
+@ Auteuil 1
+@ Bailleau-le-Pin 0
+@ Bazoches-en-Dunois 0
+@ échec https://gpseo.fr/article/dechets-vos-calendriers-collecte-2027-sont-disponibles?tca=9WsSRZWc8UnukqKXwj4UgFj1aavdjxVX72r6G2bNDDo HTTP Error 418: 
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ refusé http://www.olle28.fr/
+@ Béhoust 0
+@ Bérou-la-Mulotière 1
+@ Boissy-en-Drouais 0
+@ Boncourt 0
+@ Bouglainval 0
+@ Bû 1
+@ Carrières-sur-Seine 0
+@ Chapet 0
+@ Chatou 0
+@ Chevreuse 0
+@ Clévilliers 0
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.mairieleslogesenjosas.fr%2Fvie-pratique%2Fcollecte-des-dechets%2Fdecheteries-intercommunales%2F&text=D%C3%A9ch%C3%A8teries+intercommunales
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ refusé https://www.sictomregionrambouillet.com/formulaire-bac-particuliers/
+@ refusé https://www.sictomregionrambouillet.com/formulaire-composteurs-particuliers/
+@ refusé https://www.sictomregionrambouillet.com/
+@ refusé https://www.sitreva.fr/decheteries-2
+@ refusé http://www.sitreva.fr/decheteries/les-decheteries/horaires-et-coordonnees
+@ refusé http://www.sitreva.fr/decheteries/les-decheteries/les-dechets-acceptes
+@ refusé https://www.sitreva.fr/
+@ échec https://www.calameo.com/read/00408770685c5473452b5 HTTP Error 404: Not Found
+@ refusé https://www.sitreva.fr/images/4-COMMUNICATION/Guide-du-tri/memo-tri-sitreva-web.pdf
+@ échec https://gpseo.fr/article/vos-dechets-en-periode-fetes-toutes-les-infos-utiles HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/trier-et-reduire-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.conflans-sainte-honorine.fr%2Factualites%2Ffermeture-de-la-decheterie%2F
+@ Conflans-Sainte-Honorine 0
+@ Croisilles 0
+@ Dampierre-en-Yvelines 1
+@ Dannemarie 0
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ refusé https://app-eu.readspeaker.com/cgi-bin/rsent?customerid=4533&lang=fr_fr&readid=content_rs&url=https://www.velizy-villacoublay.fr/actualite/treve-de-la-collecte-des-dechets-verts
+@ refusé https://twitter.com/share?text=Tr%C3%AAve%20de%20la%20collecte%20des%20d%C3%A9chets%20verts&url=https://www.velizy-villacoublay.fr/actualite/treve-de-la-collecte-des-dechets-verts&hashtags=Velizy
+@ échec https://gpseo.fr/article/vos-dechets-en-periode-fetes-toutes-les-infos-utiles HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/trier-et-reduire-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/article/mes-jours-et-points-de-collecte-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/decheteries-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/biodechets HTTP Error 418: 
+@ échec https://gpseo.fr/article/appli-mobile-infos-dechets-gpseo-les-nouvelles-modalites-collecte-dans-votre-poche HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/biodechets HTTP Error 418: 
+@ échec https://gpseo.fr/article/appli-mobile-infos-dechets-gpseo-les-nouvelles-modalites-collecte-dans-votre-poche HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/trier-et-reduire-mes-dechets HTTP Error 418: 
+@ Drocourt 1
+@ Émancé 0
+@ Ermenonville-la-Petite 0
+@ Fessanvilliers-Mattanvilliers 0
+@ Flins-sur-Seine 1
+@ Fontenay-Mauvoisin 0
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-de-vigny HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/trier-et-reduire-mes-dechets HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-de-vigny HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-intercommunale-daubergenville HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/acceder-aux-decheteries-et-ressourceries HTTP Error 418: 
+@ échec https://gpseo.fr/vivre-et-habiter/maitrise-des-dechets/decheterie-intercommunale-daubergenville HTTP Error 418: 
+@ échec https://gpseo.fr/votre-quotidien/gerer-mes-dechets/acceder-aux-decheteries-et-ressourceries HTTP Error 418: 
+@ Gaillon-sur-Montcient 1
+@ Garancières-en-Beauce 1
+@ Gazeran 1
+@ Gommerville 0
+@ Gressey 0
+@ Hargeville 0
+@ Houville-la-Branche 0
+@ Jambville 0
+@ Jouy-Mauvoisin 0
+@ La Bourdinière-Saint-Loup 0
+@ Laons 0
+@ Les Châtelets 0
+@ Les Loges-en-Josas 0
+@ Léthuin 0
+@ Lormaye 0
+@ Magny 1
+@ Maisons-Laffitte 0
+@ Marchezais 0
+@ Mérouville 0
+@ Mézières-sur-Seine 0
+@ Mittainville 0
+@ Mondreville 0
+@ Montfort-l'Amaury 1
+@ Neauphle-le-Château 5
+@ Nézel 1
+@ Ollé 0
+@ Orphin 1
+@ Ouerre 0
+@ Pierres 0
+@ Pré-Saint-Martin 0
+@ Raizeux 0
+@ Rochefort-en-Yvelines 1
+@ Rouvres 0
+@ Saint-Aubin-des-Bois 0
+@ Saint-Denis-Lanneray 0
+@ Saint-Germain-en-Laye 0
+@ Saint-Lubin-de-la-Haye 0
+@ Saint-Martin-de-Nigelles 0
+@ Saint-Ouen-Marchefroy 0
+@ Saint-Sauveur-Marville 0
+@ Sancheville 0
+@ Saulx-Marchais 1
+@ Septeuil 0
+@ Theuville 0
+@ Thoiry 1
+@ Umpeau 0
+@ Vélizy-Villacoublay 1
+@ Vert 0
+@ Vieuvicq 0
+@ Villennes-sur-Seine 0
+@ Villiers-Saint-Orien 0
+@ Yèvres 0
+FIN 0
