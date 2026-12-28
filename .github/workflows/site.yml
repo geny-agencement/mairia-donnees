@@ -1,0 +1,35 @@
+name: Site web
+# Refait les pages chaque jour. Sans effet tant que Settings > Pages > Source n'est pas « GitHub Actions ».
+on:
+  schedule:
+    - cron: '20 4,11 * * *'
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: site
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node site/generer.mjs
+      - uses: actions/configure-pages@v5
+        id: pages
+        continue-on-error: true
+      - if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v4
+      - if: steps.pages.outcome == 'success'
+        uses: actions/deploy-pages@v4

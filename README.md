@@ -38,3 +38,7 @@ Une commune ne veut plus être lue, ou une information est fausse ? Ouvrez une d
 Sources : sites des communes ; geo.api.gouv.fr, annuaire de Service-public, Répertoire national des élus, annuaire de l'éducation, Base Adresse Nationale, cadastre (DGFiP, Etalab), Géoportail de l'urbanisme, Sitadel (SDES), IGN, sous Licence Ouverte ; ramassages : calendriers publiés par les syndicats et intercommunalités, dont le nom et le lien figurent dans chaque fichier ; artisans : base Sirene (Insee) et RGE (ADEME), [Agence Bio](https://www.agencebio.org), [DATAtourisme](https://www.datatourisme.fr), sous Licence Ouverte ; [OpenAgenda](https://openagenda.com) ; © les contributeurs d'[OpenStreetMap](https://www.openstreetmap.org/copyright), sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) pour les commerces.
 
 « Veille des robots » passe chaque matin : données trop vieilles ou robot en échec, elle ouvre un ticket et le ferme quand tout est rentré dans l'ordre. `scripts/echantillon.py [graine]` compare 30 communes tirées au sort aux sources officielles.
+
+## Site web
+
+`site/` contient l'appli compilée et le générateur des pages, produits par le dépôt de l'appli. `site.yml` refait les pages deux fois par jour et les met en ligne si GitHub Pages est activé (source : GitHub Actions).
