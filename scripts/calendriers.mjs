@@ -49,10 +49,11 @@ export function anneesDe(nom, debut) {
 const LIEU = /\b((?:grande )?salle [\p{L}\d'’ -]{3,40}|foyer [\p{L}'’ -]{3,30}|gymnase[\p{L}'’ -]{0,30}|stade[\p{L}'’ -]{0,30}|place [\p{L}'’ -]{3,30}|terrain [\p{L}'’ -]{3,30}|[ée]glise[\p{L}'’ -]{0,25}|espace [\p{L}'’ -]{3,30}|parc [\p{L}'’ -]{3,30})/iu
 function nommer(l, dates) {
   let t = l; for (const d of [...dates].sort((a, b) => b.i - a.i)) if (t.length === plat(l).length) t = t.slice(0, d.i) + ' ' + t.slice(d.i + d.n)
-  const h = plat(l).match(/\b(1\d|2[0-3]|0?[6-9]) ?h ?([0-5]\d)?\b/), lieu = t.match(LIEU)?.[1]?.trim() ?? ''
+  t = t.replace(/(?<!\p{L})(?:(?:de|à|a|dès|à partir de) )?\d{1,2} ?[hH](?: ?\d\d)?(?: ?(?:à|-|–|a) ?\d{1,2} ?[hH](?: ?\d\d)?)?(?!\p{L})/gu, ' ')
+  const h = plat(l).match(/\b(1\d|2[0-3]|0?[6-9]) ?h ?([0-5]\d)?\b/), lieu = t.match(LIEU)?.[1]?.replace(/(?:[\s,;:–-]|(?<!\p{L})(?:à|a|de|dès|le|du)(?!\p{L}))+$/u, '').trim() ?? ''
   t = t.replace(/\b(?:de |à |a |à partir de |dès )?\d{1,2} ?[hH](?: ?\d\d)?(?: ?(?:à|-|–|a) ?\d{1,2} ?[hH](?: ?\d\d)?)?\b/g, ' ').replace(/\b(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|sam|dim)\b\.?/gi, ' ').replace(/\(\s*\)|\s+/g, ' ').replace(/^[\s:;,.•*–—|/-]+|[\s:;,.•*–—|/(-]+$/g, '').replace(/^(?:le|du|et|au|à|a|les)\b[\s:–-]*/i, '')
-  if (lieu && t.length === plat(t).length) { const i = t.indexOf(lieu); if (i > 5 && EVT.test(plat(t.slice(0, i)))) t = t.slice(0, i).replace(/(?:[\s,;:–(-]|\b(?:à|a|au|le|la|les|de|dans|sur|en|du|des)\b)+$/i, '') }
-  t = t.replace(/[\s,;:–-]*\b(?:le|du|de|à|a|au|dès|et|,)\b(?=\s*(?:$|[,;:]))/gi, '').replace(/\s+([,;:])/g, '$1').trim()
+  if (lieu && t.length === plat(t).length) { const i = t.indexOf(lieu); if (i > 5 && EVT.test(plat(t.slice(0, i)))) t = t.slice(0, i).replace(/(?:[\s,;:–(-]|(?<!\p{L})(?:à|a|au|le|la|les|de|dans|sur|en|du|des)(?!\p{L}))+$/iu, '') }
+  t = t.replace(/[\s,;:–-]*(?<!\p{L})(?:le|du|de|à|a|au|dès|et)(?!\p{L})(?=\s*(?:$|[,;:]))/giu, '').replace(/\s+([,;:])/g, '$1').trim()
   t = t.replace(/^[^\p{L}\d«"]+/u, '')
   const q = plat(t), k = q.match(EVT)
   if (!k || k.index > 24 || t.length > 75 || /^(categorie|decouvrez|chaque|que|qui|pour|avec|des|un|une)\b/.test(q)) return null
@@ -61,9 +62,9 @@ function nommer(l, dates) {
     if (!g) return null
     t = g.replace(/vide[ -]?greniers?/, 'vide-grenier').replace('foire a tout', 'foire à tout')
   }
-  if (/^(theatre|spectacles?|expositions?|concerts?|randonnees?|festival|brocante de|fete de la|fete (?:de|du|des))$/.test(plat(t)) || /\b(du|de|des|la|le|les|et|au|aux|à|l'|d')$/i.test(t) || /\d{1,2} (?:janv|fev|mars|avril|mai|juin|juil|aout|sept|oct|nov|dec)/.test(plat(t)) || /: :/.test(t)) return null
+  if (/^(theatre|spectacles?|expositions?|concerts?|randonnees?|festival|brocante de|fete de la|fete (?:de|du|des))$/.test(plat(t)) || /(?<!\p{L})(du|de|des|la|le|les|et|au|aux|à|l'|d')$/iu.test(t) || /\d{1,2} (?:janv|fev|mars|avril|mai|juin|juil|aout|sept|oct|nov|dec)/.test(plat(t)) || /: :/.test(t)) return null
   t = propreTitre(t).slice(0, 90); if (t === t.toUpperCase()) t = t.toLowerCase()
-  return { t: t[0].toUpperCase() + t.slice(1), h: h ? h[1].padStart(2, '0') + ':' + (h[2] ?? '00') : '', l: lieu.replace(/(?:[\s,;:–-]|\b(?:à|a|de|dès)\b|\d{1,2} ?h ?\d*)+$/i, '').slice(0, 45) }
+  return { t: t[0].toUpperCase() + t.slice(1), h: h ? h[1].padStart(2, '0') + ':' + (h[2] ?? '00') : '', l: lieu.slice(0, 45) }
 }
 export function extraire(texte, nom = '') {
   const annees = anneesDe(nom, texte.slice(0, 600)); if (!annees) return []
