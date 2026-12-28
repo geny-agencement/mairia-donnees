@@ -278,16 +278,16 @@ for x in R:
 # --- 4 bis. Tracés des offices de tourisme (Licence Ouverte). Ceux d'Eure-et-Loir Tourisme et du Département sont suspendus
 # « pour des raisons de propriété intellectuelle » : l'appli mène à leur page.
 hotes = {}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from collectes import Regles
 def permis(u):
     h = urllib.parse.urlsplit(u).netloc
     if h not in hotes:
-        import urllib.robotparser
-        p = urllib.robotparser.RobotFileParser()
-        try: p.parse(urllib.request.urlopen(urllib.request.Request(f'https://{h}/robots.txt', headers=UA), timeout=20).read().decode('utf8', 'ignore').splitlines())
-        except urllib.error.HTTPError as e: p.parse([] if e.code in (404, 410) else ['User-agent: *', 'Disallow: /'])
-        except Exception: p.parse(['User-agent: *', 'Disallow: /'])
-        hotes[h] = p
-    return hotes[h].can_fetch('KoiKan', u)
+        try: hotes[h] = Regles(urllib.request.urlopen(urllib.request.Request(f'https://{h}/robots.txt', headers=UA), timeout=20).read().decode('utf8', 'ignore'))
+        except urllib.error.HTTPError as e: hotes[h] = Regles('' if e.code in (404, 410) else 'User-agent: *\nDisallow: /')
+        except Exception: hotes[h] = Regles('User-agent: *\nDisallow: /')
+        print('@ robots', h, hotes[h].permis(u))
+    return hotes[h].permis(u)
 def lire_trace(b):
     t = b.decode('utf8', 'ignore'); M = []
     for seg in re.findall(r'<trkseg\b.*?</trkseg>|<rte\b.*?</rte>', t, re.S):
