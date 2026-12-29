@@ -5356,6 +5356,18 @@ var r = (zone, cle) => {
 		nom: "Contacter la mairie",
 		aide: "Horaires, téléphone, adresse"
 	},
+	{
+		zone: "ville",
+		cle: "signaler",
+		nom: "Signaler un problème",
+		aide: "Voirie, éclairage, dépôt sauvage"
+	},
+	{
+		zone: "ville",
+		cle: "suivies",
+		nom: "Mes autres communes",
+		aide: "Leurs infos et leurs sorties"
+	},
 	r("ville", "commerces"),
 	{
 		zone: "ville",
@@ -5425,7 +5437,12 @@ var r = (zone, cle) => {
 		nom: "Numéros d'urgence",
 		aide: "Samu, pompiers, police"
 	}
-].map((d) => d.cle).filter((k) => k !== "visiter" && k !== "alertes");
+].map((d) => d.cle).filter((k) => ![
+	"visiter",
+	"alertes",
+	"signaler",
+	"suivies"
+].includes(k));
 Capacitor.isNativePlatform();
 Promise.resolve();
 // node_modules/react/cjs/react-jsx-runtime.production.js
