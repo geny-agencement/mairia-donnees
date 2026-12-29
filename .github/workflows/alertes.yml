@@ -1,8 +1,9 @@
 name: Alertes
-# Toutes les demi-heures. GitHub peut retarder un passage : l'appli affiche l'heure de la dernière vérification.
+# GitHub lance souvent les passages planifiés avec une ou deux heures de retard. Chaque passage veille donc près de trois heures,
+# avec un relevé toutes les vingt minutes ; le suivant attend son tour et prend le relais.
 on:
   schedule:
-    - cron: '11,41 * * * *'
+    - cron: '11 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,14 +11,19 @@ concurrency: alertes
 jobs:
   alertes:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 185
     steps:
       - uses: actions/checkout@v7
-      - run: python3 scripts/alertes.py
-      - name: Enregistrer
-        if: always()
+      - name: Veiller
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -f v1/alertes.json ] && git add -A v1/alertes.json etat/alertes.json
-          git diff --cached --quiet || (git commit -m "Alertes du $(date -u +'%F %H:%M')" && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done)
+          code=0
+          for tour in 1 2 3 4 5 6 7 8 9; do
+            [ "$tour" = 1 ] || { sleep 1200; git pull -q --rebase || true; }
+            timeout 900 python3 scripts/alertes.py; code=$?
+            [ -f v1/alertes.json ] && git add -A v1/alertes.json etat/alertes.json
+            git diff --cached --quiet || { git commit -q -m "Alertes du $(date -u +'%F %H:%M')"; for i in 1 2 3; do git pull -q --rebase && git push -q && break || sleep 5; done; }
+          done
+          exit $code
+        shell: bash {0}
