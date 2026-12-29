@@ -1,0 +1,23 @@
+name: Alertes
+# Toutes les demi-heures. GitHub peut retarder un passage : l'appli affiche l'heure de la dernière vérification.
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: alertes
+jobs:
+  alertes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/alertes.py
+      - name: Enregistrer
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f v1/alertes.json ] && git add -A v1/alertes.json etat/alertes.json
+          git diff --cached --quiet || (git commit -m "Alertes du $(date -u +'%F %H:%M')" && for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done)

@@ -27,6 +27,7 @@ suivre('Associations', 'Associations', tous('associations', (x) => x.date), 16)
 suivre('Randonnées', 'Randonnées', existsSync('v1/randos.json') ? [lireJson('v1/randos.json').date] : [], 16)
 suivre('Lieux à visiter', 'Lieux à visiter', existsSync('v1/visiter.json') ? [lireJson('v1/visiter.json').date] : [], 40)
 suivre('Calendriers des fêtes', 'Calendriers des fêtes', existsSync('sources/calendriers-fetes.json') ? [lireJson('sources/calendriers-fetes.json').date] : [], 16)
+suivre('Alertes', 'Alertes', existsSync('v1/alertes.json') ? [lireJson('v1/alertes.json').le.slice(0, 10)] : [], 1)
 suivre('Loisirs', 'Loisirs', existsSync('v1/loisirs.json') ? [lireJson('v1/loisirs.json').date] : [], 16)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
