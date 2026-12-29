@@ -1,4 +1,4 @@
-{"date":"2026-12-21","pros":[
+{"date":"2026-12-28","pros":[
 {"i":"915861f4ea","n":"Ambulance Eurelienne","k":"Ambulance","g":"autre","a":"8 Rue Saint Gilles","v":"Bonneval","cp":"28800","t":"","p":[1.3854,48.1815]},
 {"i":"c1b79e7d02","n":"Audition Philippe Bobet","k":"Audioprothésiste","g":"autre","a":"7 Rue Herisson","v":"Bonneval","cp":"28800","t":"02 37 45 40 40","p":[1.3854,48.1815]},
 {"i":"7c591c61d3","n":"Centre Médico Psychologiques Adultes Bonneval","k":"Centre médico-psychologique","g":"etablissement","a":"12 Cite des Vallees","v":"Bonneval","cp":"28800","t":"","p":[1.3854,48.1815]},
@@ -148,7 +148,6 @@
 {"i":"a2fae7394d","n":"Dr Joseph Wansa","k":"Pneumologue","g":"specialiste","a":"Route de Jallans","v":"Châteaudun","cp":"28200","t":"","p":[1.328,48.0704],"s":"Secteur 1"},
 {"i":"51f4539d3f","n":"Consultations de Protection Infantile","k":"Protection maternelle et infantile","g":"etablissement","a":"16 Rue Fede","v":"Châteaudun","cp":"28200","t":"02 37 66 01 60","p":[1.328,48.0704]},
 {"i":"a0890c9112","n":"Dr Adelina Valkova","k":"Pédiatre","g":"specialiste","a":"43B Boulevard Grindelle","v":"Châteaudun","cp":"28200","t":"","p":[1.328,48.0704],"s":"Secteur 1"},
-{"i":"fd6c5ab4a2","n":"Dr Tarik Benzaghou","k":"Pédiatre","g":"specialiste","a":"12 Rue de Chateaudun","v":"Châteaudun","cp":"28200","t":"","p":[1.328,48.0704],"s":"Secteur 2"},
 {"i":"863d42907f","n":"Benoit Menard","k":"Pédicure-podologue","g":"autre","a":"57 Rue de Varize","v":"Châteaudun","cp":"28200","t":"02 37 66 33 58","p":[1.328,48.0704]},
 {"i":"51195fe4f4","n":"Capucine Peters","k":"Pédicure-podologue","g":"autre","a":"35 Rue de Belfort","v":"Châteaudun","cp":"28200","t":"","p":[1.328,48.0704]},
 {"i":"f25a3fe4ee","n":"Sabine Bouchard","k":"Pédicure-podologue","g":"autre","a":"43B Boulevard Grindelle","v":"Châteaudun","cp":"28200","t":"02 37 44 13 36","p":[1.328,48.0704]},

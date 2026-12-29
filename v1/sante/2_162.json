@@ -1,4 +1,4 @@
-{"date":"2026-12-21","pros":[
+{"date":"2026-12-28","pros":[
 {"i":"03480a5e64","n":"Amelie Viel","k":"Infirmier","g":"infirmier","a":"3 Rue du Potager","v":"Abondant","cp":"28410","t":"06 26 32 21 54","p":[1.4396,48.785]},
 {"i":"6a61cd8300","n":"Clara Ferreira","k":"Infirmier","g":"infirmier","a":"3 Rue du Potager","v":"Abondant","cp":"28410","t":"","p":[1.4396,48.785]},
 {"i":"9523b3ce84","n":"Marie Godet","k":"Infirmier en pratique avancée","g":"infirmier","a":"3 Rue du Potager","v":"Abondant","cp":"28410","t":"","p":[1.4396,48.785]},
@@ -291,6 +291,7 @@
 {"i":"bb292c39bc","n":"Dr Shabeena Mohamed Anver","k":"Dentiste","g":"dentiste","a":"3 Route Nationale 12","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"","p":[1.2396,48.7617]},
 {"i":"52946834dc","n":"Elisabeth Wattiau","k":"Infirmier","g":"infirmier","a":"4 Rue des Eureliales","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"06 24 74 25 33","p":[1.2396,48.7617]},
 {"i":"81241df27b","n":"Fanny Bertin","k":"Infirmier","g":"infirmier","a":"4 Rue des Eureliales","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"06 24 74 25 33","p":[1.2396,48.7617]},
+{"i":"03b2a35a0a","n":"Selas Bioalliance","k":"Laboratoire","g":"laboratoire","a":"12B Rue de la Gare","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"","p":[1.2396,48.7617]},
 {"i":"23e7159c37","n":"Dr Florence Georget","k":"Médecin généraliste","g":"generaliste","a":"9 Rue du Vieux Pont","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"","p":[1.2396,48.7617],"s":"Secteur 1"},
 {"i":"ef46a68e3b","n":"Pharmacie de Saint Remy","k":"Pharmacie","g":"pharmacie","a":"9 Rue du Marche Couvert","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"","p":[1.2396,48.7617]},
 {"i":"51d831b673","n":"Consultation de Protection Infantile","k":"Protection maternelle et infantile","g":"etablissement","a":"","v":"Saint-Rémy-sur-Avre","cp":"28380","t":"02 37 48 90 03","p":[1.2396,48.7617]},
@@ -348,6 +349,7 @@
 {"i":"76f0385d68","n":"Vanessa Jonot Callot","k":"Infirmier","g":"infirmier","a":"4 Rue Andre Marie Ampere","v":"Vernouillet","cp":"28500","t":"06 60 49 39 15","p":[1.3555,48.7204]},
 {"i":"3049982260","n":"Alexandre Saint-Denis","k":"Kinésithérapeute","g":"kine","a":"3 Rue de l'Arche de la Borne","v":"Vernouillet","cp":"28500","t":"02 37 46 60 65","p":[1.3555,48.7204]},
 {"i":"1e4f4d55c8","n":"Ayah Stitou","k":"Kinésithérapeute","g":"kine","a":"16 Boulevard de l'Europe","v":"Vernouillet","cp":"28500","t":"02 37 46 24 16","p":[1.3555,48.7204]},
+{"i":"fff3bed16d","n":"Elena Atanasoaie","k":"Kinésithérapeute","g":"kine","a":"1 Avenue Marc Chappey","v":"Vernouillet","cp":"28500","t":"07 59 97 24 91","p":[1.3555,48.7204]},
 {"i":"a8b6d9d713","n":"Estelle Gasser","k":"Kinésithérapeute","g":"kine","a":"16 Boulevard de l'Europe","v":"Vernouillet","cp":"28500","t":"","p":[1.3555,48.7204]},
 {"i":"248487fc9b","n":"Hamza Dhaimi","k":"Kinésithérapeute","g":"kine","a":"16 Boulevard de l'Europe","v":"Vernouillet","cp":"28500","t":"","p":[1.3555,48.7204]},
 {"i":"142cef811a","n":"Ionut Neamtu-Cucu","k":"Kinésithérapeute","g":"kine","a":"1 Avenue Marc Chappey","v":"Vernouillet","cp":"28500","t":"06 29 76 87 45","p":[1.3555,48.7204]},
