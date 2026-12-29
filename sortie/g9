@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Feeds | MeteoAlarm Feeds</title>
+    <link rel="stylesheet" href="/assets/app.css"/>
+    <script defer phx-track-static type="text/javascript" src="/assets/app.js"></script>
+<meta content="KiEsBkQIfD4mNhYpRjYsKSg_Fz14MCEnatdSrQIxeyzfvbhCynXz6SSu" name="csrf-token">
+    <script defer data-domain="feeds.meteoalarm.org" src="https://analytics.meteoalarm.org/js/plausible.js"></script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 bg-white shadow-lg z-50">
+      <div class="flex items-center justify-between gap-3 border-b border-grey-l3 py-3 sm:py-6 text-sm px-4 sm:px-6">
+        <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+          <a href="/" class="shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244.2 43.9" fill="currentColor" class="h-7 sm:h-9 w-auto"><path fill="#e0e0e0" d="M60.1 17.5c-1.4-.3-2.8-.4-4.1-.3-.3-1.2-.6-2.4-1.1-3.6C51.6 5.5 43.9.2 35.2 0h-.1c-8.7.2-16.5 5.5-19.7 13.6-.5 1.2-.8 2.4-1.1 3.6-1.4-.1-2.8 0-4.1.3C4.2 18.9 0 24.2 0 30.3c0 7.3 5.9 13.2 13.2 13.2h13.2c-.6-1.3-.9-2.6-1-4H13.2c-5 0-9.1-4.1-9.1-9.1 0-4.2 2.9-7.9 7-8.9.7-.2 1.4-.2 2.1-.2.8 0 1.5.1 2.3.3l2.2.6.3-2.3c.2-1.6.6-3.1 1.2-4.6 2.6-6.6 8.9-10.9 16-11.1 7.1.2 13.4 4.5 16 11.1.6 1.5 1 3 1.2 4.6l.3 2.3 2.2-.6c1.4-.4 2.9-.4 4.4 0 4.1 1 7.1 4.6 7 8.9 0 5-4.1 9.1-9.1 9.1H45c0 1.4-.3 2.8-1 4h13.2c7.3 0 13.2-5.9 13.2-13.2-.1-6.2-4.3-11.5-10.3-12.9"></path><path d="M50.8 31.7c-2.4 0-4.3-1.9-4.3-4.3v-3c0-6.3-5.1-11.4-11.4-11.4-6.3 0-11.4 5.1-11.4 11.3v3c0 2.4-1.9 4.3-4.3 4.3h-.3v4.1h.3c4.6 0 8.3-3.7 8.3-8.3v-3c0-4 3.3-7.3 7.3-7.3s7.3 3.3 7.3 7.3v3c0 4.6 3.7 8.3 8.3 8.4h.3v-4.1h-.1zM35.2 43.9c2.6 0 4.7-2.1 4.7-4.7h-9.3c-.1 2.6 2 4.7 4.6 4.7" fill="#5682a0"></path><g><g fill="#9d9d9c"><path d="M83.6 19.2c-.4 0-.6-.3-.6-.6V5.3c0-.4.3-.6.6-.6h2.9c.2 0 .4.1.5.3l3.5 10L94 5c.1-.2.2-.3.5-.4h2.9c.4 0 .6.3.6.6v13.3c0 .4-.3.6-.6.6h-1.6c-.4 0-.6-.3-.6-.6V9.3l-3.3 9.4c-.1.3-.3.4-.6.4h-1.6c-.2 0-.5-.2-.5-.4l-3.4-9.5v9.2c0 .4-.3.6-.6.6l-1.6.2zM112.8 6.8c0 .4-.3.6-.6.6h-5.5v2.9h4.3c.4 0 .6.3.6.6v1.5c0 .4-.3.6-.6.6h-4.3v3.1h5.5c.3 0 .6.3.6.6v1.6c0 .4-.3.6-.6.6h-7.9c-.4 0-.6-.3-.6-.6V5c0-.4.3-.6.6-.6h7.9c.4 0 .6.3.6.6v1.8zM118.3 5.3c0-.4.3-.6.6-.6h9.9c.4 0 .6.3.6.6v1.5c0 .4-.3.6-.6.6h-3.4v11.1c0 .4-.3.6-.6.6H123c-.4 0-.6-.3-.6-.6V7.4h-3.5c-.4 0-.6-.3-.6-.6V5.3zM144.3 6.8c0 .4-.3.6-.6.6h-5.5v2.9h4.3c.4 0 .6.3.6.6v1.5c0 .4-.3.6-.6.6h-4.3v3.1h5.5c.3 0 .6.3.6.6v1.6c0 .4-.3.6-.6.6h-7.9c-.4 0-.6-.3-.6-.6V5c0-.4.3-.6.6-.6h7.9c.4 0 .6.3.6.6v1.8zM149.8 10.5c0-3.6 2.4-6.1 5.8-6.1 3.2-.1 5.8 2.4 5.8 5.6v3.3c0 3.6-2.5 6.1-5.8 6.1s-5.8-2.5-5.8-6.1v-2.8zm3 2.8c0 2.1 1.2 3.3 2.8 3.3s2.8-1.1 2.8-3.3v-2.8c0-2.1-1.3-3.3-2.8-3.3s-2.8 1.1-2.8 3.3v2.8zM167.7 18.8c-.1.2-.3.4-.5.4h-2c-.3 0-.5-.2-.5-.4 0-.1 0-.3.1-.4l4.7-13.3c.1-.3.3-.5.6-.5h2.3c.3 0 .5.2.6.5l4.6 13.1c.1.2.1.4.2.6 0 .3-.2.5-.5.5h-2.1c-.2 0-.5-.1-.5-.4l-.7-2.6h-5.4l-.9 2.5zm3.6-10.7l-1.9 5.5h3.6l-1.7-5.5zM191.7 18.6c0 .4-.3.6-.6.6h-7.9c-.4 0-.6-.3-.6-.6V5.3c0-.4.3-.6.6-.6h1.7c.4 0 .6.3.6.6v11.1h5.5c.4 0 .6.3.6.6l.1 1.6zM198.5 18.8c-.1.2-.3.4-.5.4h-2c-.3 0-.5-.2-.5-.4 0-.1 0-.3.1-.4l4.7-13.3c.1-.3.3-.5.6-.5h2.3c.3 0 .5.2.6.5l4.6 13.1c.1.2.1.4.2.6 0 .3-.2.5-.5.5H206c-.2 0-.5-.1-.5-.4l-.8-2.5h-5.4l-.8 2.4zm3.6-10.7l-1.9 5.5h3.6l-1.7-5.5zM216.3 18.6c0 .4-.3.6-.6.6H214c-.4 0-.6-.3-.6-.6V5.3c0-.4.3-.6.6-.6h5.6c2.6 0 4.5 1.5 4.5 4.4v.6c.2 1.8-.9 3.4-2.6 4l2.4 4.5c.1.2.2.4.2.6 0 .2-.2.4-.4.5h-2.1c-.3 0-.6-.2-.7-.5l-2.3-4.5h-2.2l-.1 4.3zm0-7.3h3c.9.1 1.6-.5 1.7-1.4v-.7c.1-.9-.5-1.7-1.4-1.8h-3.4v3.9zM229.8 19.2c-.4 0-.6-.3-.6-.6V5.3c0-.4.3-.6.6-.6h2.9c.2 0 .4.1.5.3l3.5 10 3.5-10c.1-.2.2-.3.5-.4h2.9c.4 0 .6.3.6.6v13.3c0 .4-.3.6-.6.6H242c-.4 0-.6-.3-.6-.6V9.3l-3.4 9.5c-.1.3-.3.4-.6.4h-1.6c-.2 0-.5-.2-.5-.4l-3.4-9.5v9.2c0 .4-.3.6-.6.6l-1.5.1z"></path></g><path d="M102.3 26.9h6.3v1.6h-4.4v2.7h3.8v1.6h-3.8v3.1h4.6v1.6h-6.5V26.9zm9.2 0h1.9v6c0 .6.1 1 .2 1.4.1.4.2.7.4.9.2.2.4.4.7.5.3.1.5.2.9.2s.6-.1.9-.2.5-.3.7-.5.3-.5.4-.9c.1-.4.2-.9.2-1.4v-6h1.8v5.9c0 .9-.1 1.6-.3 2.2-.2.6-.4 1.1-.8 1.5-.3.4-.8.7-1.2.8-.5.2-1 .3-1.6.3s-1.2-.1-1.6-.3-.9-.5-1.2-.8-.6-.9-.8-1.5c-.2-.6-.3-1.3-.3-2.2v-5.9zm11.2 0h2l1.9 5.2.7 2h.1l.7-2 1.9-5.2h2v10.5h-1.7v-5.6c0-.3 0-.6.1-.9 0-.3 0-.6.1-.9 0-.3.1-.5.1-.8h-.1l-.8 2.4-1.8 4.8h-.9l-1.8-4.8-.8-2.4h-.1c0 .2 0 .5.1.8 0 .3.1.6.1.9 0 .3.1.6.1.9s0 .6 0 .8v4.8h-1.7V26.9zm12.6 0h6.3v1.6h-4.4v2.7h3.8v1.6h-3.8v3.1h4.6v1.6h-6.5V26.9zm11.3 1.6h-3v-1.6h7.9v1.6h-3v8.9h-1.9v-8.9zm7.3-1.6h1.9l3.3 5.9 1.1 2.2h.1c0-.5-.1-1.1-.2-1.8-.1-.6-.1-1.2-.1-1.8v-4.5h1.8v10.5h-1.9l-3.3-5.9-1.1-2.2h-.1c0 .6.1 1.1.2 1.7.1.6.1 1.2.1 1.8v4.6h-1.8V26.9zm11.1 0h6.3v1.6h-4.4v2.7h3.8v1.6h-3.8v3.1h4.6v1.6H165V26.9zm11.4 1.6h-3v-1.6h7.9v1.6h-3v8.9h-1.9v-8.9z" fill="#9b9b9b"></path></g><g fill="#a0a0a0"><path d="M95.9 37.326c2.9-2.9 2.9-7.7 0-10.7s-7.7-2.9-10.7 0-2.9 7.7 0 10.7c3 2.9 7.7 2.9 10.7 0zm-10.5-8.3c2.2-2.2 5.8-2.2 8.1 0 2.2 2.2 2.2 5.8 0 8.1-2.2 2.2-5.8 2.2-8.1 0-2.2-2.3-2.2-5.9 0-8.1z"></path><path d="M91 37.226c1.6-1.6 1.6-4.2 0-5.8s-4.2-1.6-5.8 0-1.6 4.2 0 5.8 4.2 1.6 5.8 0zm-5.6-3.7c1-1 2.5-1 3.5 0s1 2.5 0 3.5-2.5 1-3.5 0c-1-.9-1-2.5 0-3.5z"></path></g></svg>
+          </a>
+          <div class="pt-1 px-2 sm:px-3 font-bold border-l-2 border-grey-l3 flex items-center gap-2">
+            <div>
+              <span class="text-lg sm:text-xl text-blue">FEEDS</span>
+
+            </div>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center shrink-0">
+          <a href="https://api.meteoalarm.org" target="_blank" class="bg-blue text-white px-4 py-2 rounded-md hover:bg-blue-d transition-colors text-sm font-semibold">
+            API Portal
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 bg-grey-l3 min-h-[90vh]">
+
+
+<div class="container mx-auto px-4 sm:px-6 py-8">
+  <div class="prose max-w-none mb-6">
+
+  </div>
+
+  <div class="bg-white rounded-lg shadow overflow-hidden" data-feed-list>
+    <div class="bg-blue text-white text-xs uppercase tracking-wide font-semibold px-4 py-2">
+      <div class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_14rem] gap-2 md:gap-x-4 md:items-center">
+        <div class="hidden md:block">Country</div>
+        <div class="hidden md:block">Atom Feed</div>
+        <div class="normal-case font-normal tracking-normal">
+          <label for="feed-country-search" class="sr-only">Search country</label>
+          <input
+            id="feed-country-search"
+            type="text"
+            autocomplete="off"
+            autofocus
+            placeholder="Search country…"
+            data-feed-search
+            class="w-full rounded border-0 px-2.5 py-1.5 text-sm text-grey-d placeholder:text-grey-l focus:outline-none focus:ring-2 focus:ring-white"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="divide-y divide-grey-l3" data-feed-rows>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Andorra"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Andorra</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-andorra" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-andorra</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-andorra"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-andorra/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Austria"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Austria</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-austria"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-austria/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Belgium"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Belgium</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-belgium"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-belgium/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Bosnia and Herzegovina"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Bosnia and Herzegovina</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bosnia-herzegovina" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bosnia-herzegovina</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bosnia-herzegovina"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-bosnia-herzegovina/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Bulgaria"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Bulgaria</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-bulgaria"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-bulgaria/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Croatia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Croatia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-croatia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-croatia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Cyprus"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Cyprus</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-cyprus" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-cyprus</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-cyprus"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-cyprus/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Czech Republic"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Czech Republic</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-czechia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-czechia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Denmark"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Denmark</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-denmark"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-denmark/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Estonia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Estonia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-estonia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-estonia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Finland"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Finland</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-finland"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-finland/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="France"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>France</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-france"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-france/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Germany"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Germany</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-germany" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-germany</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-germany"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-germany/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Greece"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Greece</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-greece"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-greece/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Hungary"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Hungary</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-hungary"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-hungary/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Iceland"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Iceland</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-iceland"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-iceland/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Ireland"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Ireland</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ireland"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-ireland/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Israel"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Israel</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-israel"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-israel/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Italy"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Italy</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-italy" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-italy</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-italy"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-italy/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Latvia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Latvia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-latvia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-latvia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Lithuania"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Lithuania</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-lithuania"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-lithuania/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Luxembourg"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Luxembourg</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-luxembourg"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-luxembourg/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Malta"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Malta</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-malta"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-malta/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Moldova"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Moldova</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-moldova" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-moldova</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-moldova"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-moldova/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Montenegro"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Montenegro</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-montenegro"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-montenegro/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Netherlands"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Netherlands</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-netherlands/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="North Macedonia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>North Macedonia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-republic-of-north-macedonia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-republic-of-north-macedonia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-republic-of-north-macedonia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-republic-of-north-macedonia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Norway"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Norway</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-norway"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-norway/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Poland"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Poland</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-poland"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-poland/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Portugal"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Portugal</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-portugal" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-portugal</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-portugal"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-portugal/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Romania"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Romania</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-romania" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-romania</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-romania"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-romania/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Serbia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Serbia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-serbia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-serbia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-serbia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-serbia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Slovakia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Slovakia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovakia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovakia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovakia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-slovakia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Slovenia"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Slovenia</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovenia" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovenia</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-slovenia"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-slovenia/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Spain"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Spain</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-spain" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-spain</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-spain"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-spain/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Sweden"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Sweden</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-sweden" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-sweden</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-sweden"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-sweden/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Switzerland"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Switzerland</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-switzerland" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-switzerland</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-switzerland"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-switzerland/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="Ukraine"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>Ukraine</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ukraine" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ukraine</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-ukraine"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-ukraine/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[10rem_minmax(0,1fr)_auto] gap-2 md:gap-x-4 md:items-center px-4 py-3 md:py-2 hover:bg-blue-l"
+          data-feed-row
+          data-country="United Kingdom of Great Britain and Northern Ireland"
+        >
+          <div class="font-medium text-grey-d text-sm" data-country-label>United Kingdom of Great Britain and Northern Ireland</div>
+          <div class="min-w-0">
+            <a href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-united-kingdom" class="text-blue hover:text-blue-d break-all text-sm">https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-united-kingdom</a>
+          </div>
+          <div class="flex items-center gap-1.5 md:justify-end pt-1 md:pt-0">
+            <button
+              type="button"
+              data-copy-url="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-united-kingdom"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue text-white hover:bg-blue-d transition-colors text-xs"
+              title="Copy URL"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M7 3.5A1.5 1.5 0 018.5 2h3.879a1.5 1.5 0 011.06.44l3.122 3.12A1.5 1.5 0 0117 6.622V12.5a1.5 1.5 0 01-1.5 1.5h-1v-3.379a3 3 0 00-.879-2.121L10.5 5.379A3 3 0 008.379 4.5H7v-1z"/>
+                <path d="M4.5 6A1.5 1.5 0 003 7.5v9A1.5 1.5 0 004.5 18h7a1.5 1.5 0 001.5-1.5v-5.879a1.5 1.5 0 00-.44-1.06L9.44 6.439A1.5 1.5 0 008.378 6H4.5z"/>
+              </svg>
+              <span data-copy-label>Copy URL</span>
+            </button>
+<a class="inline-flex items-center gap-1 px-2 py-1 rounded border border-grey-l3 bg-white text-grey-d hover:bg-grey-l3 transition-colors text-xs" href="/feeds/meteoalarm-legacy-atom-united-kingdom/subscribe" title="WebSub">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true">
+                <path d="M3.25 4a.75.75 0 01.75-.75 9.25 9.25 0 019.25 9.25.75.75 0 01-1.5 0A7.75 7.75 0 004 4.75.75.75 0 013.25 4zM3.25 9.5a.75.75 0 01.75-.75 3.75 3.75 0 013.75 3.75.75.75 0 01-1.5 0A2.25 2.25 0 004 10.25.75.75 0 013.25 9.5zM6 15.25a1.25 1.25 0 11-2.5 0 1.25 1.25 0 012.5 0z"/>
+              </svg>
+              WebSub
+</a>
+          </div>
+        </div>
+
+    </div>
+
+    <div data-feed-empty class="hidden px-4 py-6 text-sm text-grey text-center">
+      No countries match your search.
+    </div>
+  </div>
+</div>
+
+    </main>
+    <footer class="bg-blue text-white py-16">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+          <div>
+            <h3 class="font-bold text-lg mb-4">MeteoAlarm Feeds</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="/" class="hover:text-blue-l2 transition-colors">Feed List</a>
+              </li>
+              <li>
+                <a href="https://api.meteoalarm.org" target="_blank" class="hover:text-blue-l2 transition-colors">API Portal</a>
+              </li>
+              <li>
+                <a href="https://meteoalarm.org" target="_blank" class="hover:text-blue-l2 transition-colors">MeteoAlarm</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-4">Resources</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="https://meteoalarm.org" target="_blank" class="hover:text-blue-l2 transition-colors">MeteoAlarm</a>
+              </li>
+              <li>
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" class="hover:text-blue-l2 transition-colors">License (CC BY 4.0)</a>
+              </li>
+              <li>
+                <a href="https://status.meteoalarm.org" target="_blank" class="hover:text-blue-l2 transition-colors">System Status</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-4">Contact</h3>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a href="mailto:meteoalarm@geosphere.at" class="hover:text-blue-l2 transition-colors">meteoalarm@geosphere.at</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-sm text-blue-l2">
+            <p>&copy; 2026 MeteoAlarm. Data provided by EUMETNET members.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
