@@ -46,7 +46,7 @@ async function robots(origine) {
 
 // Une espace entre les balises, sinon « Loto » et « 18h » se collent.
 const texte = (x) => cheerio.load(`<i>${String(x ?? '').replace(/</g, ' <')}</i>`)('i').text().replace(/\s+/g, ' ').trim()
-const VAGUE = /^(lire|voir|en savoir|savoir|plus|details?|suite|cliquez|telecharg|toutes?|tous|retour|agenda|actualites?|evenements?|accueil|suivante?|precedente?|partager|imprimer|contact|decouvr|read more|ajouter|inscri|reserv|nos |mentions|politique|plan du|accessib|bienvenue|page |non classe|horaires$|rappel$|edito$|iliwap|illiwap|restons|image par|navigation|recherche|acces rapide|aller a|meteo|page suivante|haut de page)/
+const VAGUE = /cookies|donnees personnelles|^(lire|voir|en savoir|savoir|plus|details?|suite|cliquez|telecharg|toutes?|tous|retour|agenda|actualites?|evenements?|accueil|suivante?|precedente?|partager|imprimer|contact|decouvr|read more|ajouter|inscri|reserv|nos |mentions|politique|plan du|accessib|bienvenue|page |non classe|horaires$|rappel$|edito$|iliwap|illiwap|restons|image par|navigation|recherche|acces rapide|aller a|meteo|page suivante|haut de page)/
 /** Pages d'une liste : chaque bloc qui contient un lien, un titre et une date. */
 function blocs(html, base, agenda) {
   const $ = cheerio.load(html)
