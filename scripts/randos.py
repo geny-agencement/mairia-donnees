@@ -294,9 +294,10 @@ def lire_trace(b):
         M.append([(float(m[1]), float(m[0])) for m in ((re.search(r'lat="([-\d.]+)"', a)[1], re.search(r'lon="([-\d.]+)"', a)[1]) for a in re.findall(r'<(?:trkpt|rtept)\b[^>]*>', seg))])
     if not M: M = [[tuple(map(float, c.split(',')[:2])) for c in l.split()] for l in re.findall(r'<LineString>.*?<coordinates>(.*?)</coordinates>', t, re.S)]
     return [l for l in M if len(l) > 5]
-pris = refus = 0
+pris = refus = 0; secours = {}
 for x in U:
     uri = x.pop('_uri', '')
+    if uri: secours[x['i']] = uri
     if x.get('t') or x.get('g'): continue
     u = GPX.get(uri)
     if u and x['s'] == 'dt' and 'Eure-et-Loir' not in x.get('q', '') and 'eurelien.fr' not in x.get('u', '') and permis(u):
@@ -312,6 +313,8 @@ for x in U:
     elif 'u' not in x and uri: x['u'] = uri
 from liens28 import relier
 relier(U)
+from liens import completer
+completer(U, secours)
 print('@ Tracés des offices', pris, 'écartés', refus, '; sans tracé ni lien', sum(not x.get('t') and not x.get('u') for x in U))
 R = U; print('@ Réunis', len(R), 'dont', fusions, 'fusions')
 
