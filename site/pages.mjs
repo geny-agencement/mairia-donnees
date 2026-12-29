@@ -90,7 +90,7 @@ function passages(collectes, secteur, depuis, jours) {
 	return res.sort((a, b) => a.date.localeCompare(b.date) || a.type.localeCompare(b.type));
 }
 // src/donnees.ts
-var BOITE = "koikan-v2";
+var BOITE = "koikan-v3";
 try {
 	caches.keys().then((l) => l.filter((k) => k !== BOITE).forEach((k) => void caches.delete(k)), () => {});
 } catch {}
@@ -5339,6 +5339,12 @@ var r = (zone, cle) => {
 	},
 	{
 		zone: "ville",
+		cle: "alertes",
+		nom: "Alertes",
+		aide: "Météo, crues, restrictions d'eau"
+	},
+	{
+		zone: "ville",
 		cle: "actus",
 		nom: "Actualités et travaux",
 		aide: "Infos, coupures, circulation"
@@ -5419,7 +5425,7 @@ var r = (zone, cle) => {
 		nom: "Numéros d'urgence",
 		aide: "Samu, pompiers, police"
 	}
-].map((d) => d.cle).filter((k) => k !== "visiter");
+].map((d) => d.cle).filter((k) => k !== "visiter" && k !== "alertes");
 Capacitor.isNativePlatform();
 Promise.resolve();
 // node_modules/react/cjs/react-jsx-runtime.production.js
