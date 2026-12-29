@@ -1,5 +1,5 @@
 name: Alertes
-# GitHub lance souvent les passages planifiés avec une ou deux heures de retard. Chaque passage veille donc près de trois heures,
+# GitHub lance souvent les passages planifiés avec une ou deux heures de retard. Chaque passage veille donc plus de cinq heures,
 # avec un relevé toutes les vingt minutes ; le suivant attend son tour et prend le relais.
 on:
   schedule:
@@ -11,7 +11,7 @@ concurrency: alertes
 jobs:
   alertes:
     runs-on: ubuntu-latest
-    timeout-minutes: 185
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
       - name: Veiller
@@ -19,7 +19,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           code=0
-          for tour in 1 2 3 4 5 6 7 8 9; do
+          for tour in $(seq 1 16); do
             [ "$tour" = 1 ] || { sleep 1200; git pull -q --rebase || true; }
             timeout 900 python3 scripts/alertes.py; code=$?
             [ -f v1/alertes.json ] && git add -A v1/alertes.json etat/alertes.json
