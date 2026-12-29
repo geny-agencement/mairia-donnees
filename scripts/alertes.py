@@ -133,8 +133,8 @@ def main():
     res += eau({c: x for c, x in etat.get('eau', {}).items() if not x[1] or x[1] >= str(now.date())})
     res.sort(key=lambda a: (-a['v'], a['i']))
     print('@ Alertes', [(a['n'], a.get('dep') or len(a['com']), a.get('d'), a.get('f')) for a in res]); print('@ Pannes', pannes)
-    # On n'enregistre que s'il y a du nouveau, ou toutes les deux heures pour prouver que la surveillance tourne.
-    if res != avant['alertes'] or sources.get('eau') != avant['sources'].get('eau') or avant['le'] < iso(now - dt.timedelta(minutes=110)):
+    # On n'enregistre que s'il y a du nouveau, ou chaque heure pour prouver que la surveillance tourne.
+    if res != avant['alertes'] or sources.get('eau') != avant['sources'].get('eau') or avant['le'] < iso(now - dt.timedelta(minutes=50)):
         os.makedirs('etat', exist_ok=True)
         json.dump({'le': iso(now), 'sources': sources, 'alertes': res}, open(SORTIE, 'w'), ensure_ascii=False, separators=(',', ':'))
         json.dump(etat, open(ETAT, 'w'), ensure_ascii=False, separators=(',', ':'))
