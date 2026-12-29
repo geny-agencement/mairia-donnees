@@ -1,0 +1,125 @@
+vig.json 200 5026 application/json; charset=utf-8
+vigmeta.json 200 2533 application/json; charset=utf-8
+dgmf.json 200 23058 application/json
+crues.json 200 1088849 application/json; charset=utf-8
+crues1.json 404 34436 text/html; charset=UTF-8
+eau78.json 200 16689 application/json; charset=utf-8
+eaudep.json 200 30577 application/json; charset=utf-8
+eaudoc.json 200 17481 application/json; charset=utf-8
+dgeau.json 200 93 application/json
+== public.opendatasoft.com
+User-agent: Twitterbot
+Disallow:
+
+User-agent: *
+Disallow: /logout
+Disallow: /login
+Disallow: /publish
+Disallow: /backoffice
+Disallow: /explore/download
+Disallow: /explore/dataset/*/download
+Disallow: /explore/dataset/*/rss/
+Disallow: /explore/dataset/*/atom/
+Disallow: /p-preview/
+Disallow: /explore/form-preview/
+Disallow: /api/
+Disallow: /static/
+
+User-agent: Googlebot
+Disallow: /logout
+Disallow: /login
+Disallow: /publish
+Disallow: /backoffice
+Disallow: /explore/download
+Disallow: /explore/dataset/*/download
+Disallow: /explore/dataset/*/rss/
+Disallow: /explore/dataset/*/atom/
+Disallow: /p-preview/
+Disallow: /explore/form-preview/
+Disallow: /api/v2/*/exports/
+Disallow: /api/explore/v2*/exports/
+
+Sitemap: https://hub.huwise.com/sitemap.xml
+== www.vigicrues.gouv.fr
+<!-- VIGICRUES 1.12.7 -->
+<!doctype html>
+<html lang="fr">
+
+	<head>
+		<meta charset="utf-8">
+		<title>
+			Erreur, page non trouvée.			:
+			Vigicrues.gouv.fr
+		</title>
+
+		<meta content="IE=edge" http-equiv="X-UA-Compatible">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="format-detection" content="telephone=no">
+		<meta
+		name="theme-color" content="#000091">
+		<!-- Défini la couleur de thème du navigateur (Safari/Android) -->
+
+
+		<link
+		href="/assets/css/bootstrap.css" rel="stylesheet" type="text/css">
+
+		<!-- Custom SB Admin CSS (ACAI 3.0.8) 
+				<link href="/assets/css/sb-admin-2.css" rel="stylesheet" type="text/css">-->
+		<link href="/assets/css/dataTables.bootstrap.min.css" rel="stylesheet" type="text/css">
+
+		<meta content="Carte de vigilance crues (prévision des inondations) : v1.9.0" name="description">
+		<meta content="inondation,crue,prévision,vigilance" name="keywords">
+
+		<link data-n-head="ssr" rel="icon" type="image/x-icon" href="/assets/images/favicons/favicon.svg">
+		<link data-n-head="ssr" rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicons/android-chrome-192x192.png">
+		<link data-n-head="ssr" rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicons/android-chrome-512x512.png">
+
+		<link
+		href="/assets/css/jquery-ui.min.css" rel="stylesheet" type="text/css">
+		<!--TODO à supprimer car pose des problèmes : nécessaire pour bon affichage des onglets mais génère des parasites ailleurs -->
+
+		<link href="/assets/css/styles.css" rel="stylesheet" type="text/css">
+		<link href="/assets/css/app.css" rel="stylesheet" type="text/css">
+		<link
+== api.vigieau.gouv.fr
+{"message":"Cannot GET /robots.txt","error":"Not Found","statusCode":404}== www.data.gouv.fr
+User-agent: *
+Disallow: /admin
+Disallow: /en/admin
+Disallow: /fr/admin
+Disallow: /es/admin
+Disallow: /datasets/search?*
+Disallow: /en/datasets/search?*
+Disallow: /fr/datasets/search?*
+Disallow: /es/datasets/search?*
+Disallow: /reuses/search?*
+Disallow: /en/reuses/search?*
+Disallow: /fr/reuses/search?*
+Disallow: /es/reuses/search?*
+Disallow: /dataservices/search?*
+Disallow: /en/dataservices/search?*
+Disallow: /fr/dataservices/search?*
+Disallow: /es/dataservices/search?*
+Disallow: /organizations?*
+Disallow: /en/organizations?*
+Disallow: /fr/organizations?*
+Disallow: /es/organizations?*
+Disallow: /datasets.csv
+Disallow: /en/datasets.csv
+Disallow: /fr/datasets.csv
+Disallow: /es/datasets.csv
+Disallow: /resources.csv
+Disallow: /en/resources.csv
+Disallow: /fr/resources.csv
+Disallow: /es/resources.csv
+Disallow: /reuses.csv
+Disallow: /en/reuses.csv
+Disallow: /fr/reuses.csv
+Disallow: /es/reuses.csv
+Disallow: /dataservices.csv
+Disallow: /en/dataservices.csv
+Disallow: /fr/dataservices.csv
+Disallow: /es/dataservices.csv
+Disallow: /organizations.csv
+Disallow: /en/organizations.csv
+Disallow: /fr/organizations.csv
