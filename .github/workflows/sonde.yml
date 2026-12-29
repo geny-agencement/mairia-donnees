@@ -10,16 +10,13 @@ jobs:
       - run: |
           set +e; mkdir -p sortie; cd sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
           p() { curl -sL -m 60 -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{content_type}\n" "$2" >> s.txt; }
-          B=https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets
-          p vig.json "$B/weatherref-france-vigilance-meteo-departement/records?where=domain_id%3D%2278%22%20or%20domain_id%3D%2228%22&limit=100"
-          p vigmeta.json "$B/weatherref-france-vigilance-meteo-departement"
-          p dgmf.json "https://www.data.gouv.fr/api/1/datasets/?q=vigilance%20meteorologique&page_size=8"
-          p crues.json "https://www.vigicrues.gouv.fr/services/InfoVigiCru.geojson"
-          p crues1.json "https://www.vigicrues.gouv.fr/services/1/InfoVigiCru.jsonld"
-          p eau78.json "https://api.vigieau.gouv.fr/api/zones?commune=78557"
-          p eaudep.json "https://api.vigieau.gouv.fr/api/departements"
-          p eaudoc.json "https://api.vigieau.gouv.fr/swagger-json"
-          p dgeau.json "https://www.data.gouv.fr/api/1/datasets/?q=vigieau%20restriction&page_size=6"
-          for h in public.opendatasoft.com www.vigicrues.gouv.fr api.vigieau.gouv.fr www.data.gouv.fr; do echo "== $h" >> s.txt; curl -sL -m 30 https://$h/robots.txt | head -40 >> s.txt; done
+          J=$(date -u +%Y/%m/%d)
+          F=https://files.data.gouv.fr/meteofrance/data/vigilance/metropole
+          p f1 "$F/"; p f2 "$F/$J/"; p f3 "$F/2026/"; p f4 "https://files.data.gouv.fr/meteofrance/data/vigilance/metropole%2F"
+          p f5 "https://object.files.data.gouv.fr/meteofrance/?list-type=2&prefix=data/vigilance/metropole/$J/&max-keys=60"
+          p f6 "https://files.data.gouv.fr/robots.txt"; p f7 "https://www.data.gouv.fr/api/1/datasets/vigilance-meteorologique/"
+          p f8 "https://www.vigicrues.gouv.fr/services/v1.1/InfoVigiCru.json"; p f9 "https://www.vigicrues.gouv.fr/services/v1.1/TerEntVigiCru.json?TypEntVigiCru=5"
+          p f10 "https://www.vigicrues.gouv.fr/robots.txt"; p f11 "https://api.vigieau.gouv.fr/api/departements/28"; p f12 "https://api.vigieau.gouv.fr/api/zones/departement/78"
+          p f13 "https://www.data.gouv.fr/api/1/datasets/?q=restrictions%20eau%20vigieau&page_size=6"; p f14 "https://www.data.gouv.fr/api/1/datasets/?q=vigicrues&page_size=6"; date -u >> s.txt
           cd ..; git config user.name bot; git config user.email bot@users.noreply.github.com
-          git checkout --orphan alertes-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin alertes-r
+          git checkout --orphan alertes2-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin alertes2-r
