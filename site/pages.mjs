@@ -5339,6 +5339,12 @@ var r = (zone, cle) => {
 	},
 	{
 		zone: "ville",
+		cle: "decheteries",
+		nom: "Déchetteries",
+		aide: "Horaires, accès, itinéraire"
+	},
+	{
+		zone: "ville",
 		cle: "alertes",
 		nom: "Alertes",
 		aide: "Météo, crues, restrictions d'eau"
@@ -5448,7 +5454,8 @@ var r = (zone, cle) => {
 	"alertes",
 	"signaler",
 	"suivies",
-	"laveries"
+	"laveries",
+	"decheteries"
 ].includes(k));
 Capacitor.isNativePlatform();
 Promise.resolve();
