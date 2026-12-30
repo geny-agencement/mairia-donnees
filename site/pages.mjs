@@ -5410,6 +5410,12 @@ var r = (zone, cle) => {
 		nom: "Parcs et attractions",
 		aide: "Attractions, animaux, accrobranche"
 	},
+	{
+		zone: "tourisme",
+		cle: "laveries",
+		nom: "Laveries",
+		aide: "Pour laver son linge en vacances"
+	},
 	r("tourisme", "decouvrir"),
 	{
 		zone: "services",
@@ -5441,7 +5447,8 @@ var r = (zone, cle) => {
 	"visiter",
 	"alertes",
 	"signaler",
-	"suivies"
+	"suivies",
+	"laveries"
 ].includes(k));
 Capacitor.isNativePlatform();
 Promise.resolve();
