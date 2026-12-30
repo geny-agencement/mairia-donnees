@@ -19,6 +19,9 @@ def km(a, b): return 111.2 * math.hypot((a[0] - b[0]) * math.cos(math.radians((a
 oui = lambda v: (v or '') in ('yes', 'only')
 LAVERIE = re.compile(r'laverie|lavomat|lavoir|\bwash|wash\b|laundr|speed queen|\blav (rive|express|o)|lavoland|lavecity|lav city|lav matic|libre service')
 def titre(s): return re.sub(r"[^\W\d_]+", lambda m: m[0].lower() if m.start() and m[0].lower() in ('de', 'du', 'des', 'la', 'le', 'les', 'and', 'n', 'libre', 'service') else m[0].capitalize(), s) if s.upper() == s else s
+def voie(s): # « Rue D'ANGIVILLER » -> « Rue d'Angiviller »
+    s = re.sub(r"[^\W\d_]{2,}|[A-Z](?=')", lambda m: m[0] if not m[0].isupper() else m[0].lower() if m[0] in ('DE', 'DU', 'DES', 'LA', 'LE', 'LES', 'ET', 'EN', 'SUR', 'AUX', 'D', 'L') else 'ZA' if m[0] == 'ZA' else m[0].capitalize(), s)
+    return re.sub(r"\b[DL]'", lambda m: m[0].lower(), s)
 def site(u):
     u = (u or '').split(';')[0].strip(); return '' if not re.search(r'\w\.\w{2,}', u) or 'facebook' in u else u if u.startswith('http') else 'https://' + u
 
@@ -53,7 +56,7 @@ S = json.load(open('sources/etablissements.json')); aj = []
 for siret, nom, metier, _, com, adr, lon, lat in S['etablissements']:
     if metier != 'Pressing' or not lon or not adr or not LAVERIE.search(plat(nom)): continue
     if any(km((lon, lat), y['p']) < .25 for y in V): continue
-    aj.append({'i': 's' + siret, 'n': titre(nom).replace(' Sasu', ''), 'p': [lon, lat], 'v': NOMS.get(com, ''), 'a': adr, 's': 1, 'q': 1})
+    aj.append({'i': 's' + siret, 'n': titre(nom).replace(' Sasu', ''), 'p': [lon, lat], 'v': NOMS.get(com, ''), 'a': voie(adr), 's': 1, 'q': 1})
 print('@ Ajouts Sirene', len(aj), [(x['n'], x['v']) for x in aj])
 V = sorted(V + aj, key=lambda x: x['i'])
 for x in V: pass
