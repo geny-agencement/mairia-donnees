@@ -18,10 +18,11 @@ def plat(s): return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', s or
 def km(a, b): return 111.2 * math.hypot((a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)), a[1] - b[1])
 oui = lambda v: (v or '') in ('yes', 'only')
 LAVERIE = re.compile(r'laverie|lavomat|lavoir|\bwash|wash\b|laundr|speed queen|\blav (rive|express|o)|lavoland|lavecity|lav city|lav matic|libre service')
+def titre(s): return re.sub(r"[^\W\d_]+", lambda m: m[0].lower() if m.start() and m[0].lower() in ('de', 'du', 'des', 'la', 'le', 'les', 'and', 'n', 'libre', 'service') else m[0].capitalize(), s) if s.upper() == s else s
 def site(u):
     u = (u or '').split(';')[0].strip(); return '' if not re.search(r'\w\.\w{2,}', u) or 'facebook' in u else u if u.startswith('http') else 'https://' + u
 
-M = 20 # km au-delà des communes couvertes
+M = 8 # km au-delà des communes couvertes
 bb = f'{min(c[4] for c in COMMUNES) - M / 111:.3f},{min(c[3] for c in COMMUNES) - M / 73:.3f},{max(c[4] for c in COMMUNES) + M / 111:.3f},{max(c[3] for c in COMMUNES) + M / 73:.3f}'
 O = overpass(f'[out:json][timeout:80][bbox:{bb}];(nwr[shop=laundry];nwr[shop=dry_cleaning][self_service~"^(yes|only)$"];nwr[amenity=vending_machine][vending~"laundry|washing"];nwr[amenity=washing_machine];);out tags center;')
 if O: json.dump(sorted(O, key=lambda x: (x['type'], x['id'])), open(COPIE, 'w'), ensure_ascii=False, separators=(',', ':'))
@@ -35,14 +36,14 @@ def ville(p):
 U = []
 for x in O:
     t = x['tags']; q = x if 'lat' in x else x.get('center'); n = ' '.join(html.unescape(t.get('name') or t.get('brand') or t.get('operator') or '').split())
-    if not q or t.get('access') in ('private', 'no', 'customers') or any(k.startswith(('disused', 'abandoned')) for k in t): continue
+    if not q or t.get('access') in ('private', 'no', 'customers') or any(k.startswith(('disused', 'abandoned')) for k in t) or t.get('opening_hours') in ('closed', 'off'): continue
     p = [round(q['lon'], 5), round(q['lat'], 5)]
     if min(km(p, (c[3], c[4])) for c in COMMUNES) > M: continue
     # Un pressing classé « laundry » sans libre-service n'aide pas un vacancier.
     libre = oui(t.get('self_service')) or t.get('shop') != 'laundry' or bool(LAVERIE.search(plat(n)))
-    if not libre and (t.get('self_service') == 'no' or re.search(r'pressing|nettoyage|repassage|teinturerie|5 ?a ?sec|blanchisserie', plat(n))): continue
+    if not libre and (t.get('self_service') == 'no' or re.search(r'pressing|nettoyage|repassage|teinturerie|(5|cinq) ?a ?sec|blanchisserie', plat(n))): continue
     v, rue, d = ville(p); a = ' '.join(y for y in (t.get('addr:housenumber'), t.get('addr:street')) if y) or (rue if d <= 25 else '')
-    U.append({'i': x['type'][0] + str(x['id']), 'n': n or 'Laverie', 'p': p, 'v': v or t.get('addr:city', ''), **{k: y for k, y in {'a': a, 't': (t.get('phone') or t.get('contact:phone') or '').split(';')[0].strip(), 'u': site(t.get('website') or t.get('contact:website')), 'h': t.get('opening_hours', ''), 's': int(libre), 'c': int(any(oui(t.get('payment:' + m)) for m in ('cards', 'credit_cards', 'debit_cards', 'visa', 'mastercard', 'contactless'))), 'b': int(oui(t.get('dry_cleaning')))}.items() if y}})
+    U.append({'i': x['type'][0] + str(x['id']), 'n': f'Laverie, {n}' if re.match(r'(intermarche|super u|hyper u|u express|carrefour|leclerc|e leclerc|auchan|casino|netto|lidl|total|esso|avia)', plat(n)) else n or 'Laverie', 'p': p, 'v': v or t.get('addr:city', ''), **{k: y for k, y in {'a': a, 't': (t.get('phone') or t.get('contact:phone') or '').split(';')[0].strip(), 'u': site(t.get('website') or t.get('contact:website')), 'h': t.get('opening_hours', ''), 's': int(libre), 'c': int(any(oui(t.get('payment:' + m)) for m in ('cards', 'credit_cards', 'debit_cards', 'visa', 'mastercard', 'contactless'))), 'b': int(oui(t.get('dry_cleaning')))}.items() if y}})
 # Deux fiches du même lieu.
 V = []
 for x in sorted(U, key=lambda x: -len(x)):
@@ -52,10 +53,10 @@ S = json.load(open('sources/etablissements.json')); aj = []
 for siret, nom, metier, _, com, adr, lon, lat in S['etablissements']:
     if metier != 'Pressing' or not lon or not adr or not LAVERIE.search(plat(nom)): continue
     if any(km((lon, lat), y['p']) < .25 for y in V): continue
-    aj.append({'i': 's' + siret, 'n': nom, 'p': [lon, lat], 'v': NOMS.get(com, ''), 'a': adr, 's': 1, 'q': 1})
+    aj.append({'i': 's' + siret, 'n': titre(nom).replace(' Sasu', ''), 'p': [lon, lat], 'v': NOMS.get(com, ''), 'a': adr, 's': 1, 'q': 1})
 print('@ Ajouts Sirene', len(aj), [(x['n'], x['v']) for x in aj])
 V = sorted(V + aj, key=lambda x: x['i'])
-for x in V: print('@L', x)
+for x in V: pass
 avant = len(json.load(open('v1/laveries.json'))['lieux']) if os.path.exists('v1/laveries.json') else 0
 if len(V) < max(40, .7 * avant): sys.exit(f'Trop peu : {len(V)} (avant : {avant})')
 json.dump({'date': str(datetime.date.today()), 'lieux': V}, open('v1/laveries.json', 'w'), ensure_ascii=False, separators=(',', ':'))
