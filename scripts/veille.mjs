@@ -29,6 +29,7 @@ suivre('Lieux à visiter', 'Lieux à visiter', existsSync('v1/visiter.json') ? [
 suivre('Calendriers des fêtes', 'Calendriers des fêtes', existsSync('sources/calendriers-fetes.json') ? [lireJson('sources/calendriers-fetes.json').date] : [], 16)
 suivre('Alertes', 'Alertes', existsSync('v1/alertes.json') ? [lireJson('v1/alertes.json').le.slice(0, 10)] : [], 1)
 suivre('Loisirs', 'Loisirs', existsSync('v1/loisirs.json') ? [lireJson('v1/loisirs.json').date] : [], 16)
+suivre('Laveries', 'Laveries', existsSync('v1/laveries.json') ? [lireJson('v1/laveries.json').date] : [], 16)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
 // Calendriers finis depuis plus de deux semaines : le collecteur a sans doute changé son document de place.
