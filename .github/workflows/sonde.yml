@@ -16,5 +16,6 @@ jobs:
           curl -s -m 100 -A "$UA" --data-urlencode 'data=[out:json][timeout:80][bbox:47.85,0.65,49.2,2.35];nwr[amenity=recycling][recycling_type=centre];out tags center;' -o osm.json -w "osm %{http_code}\n" https://overpass-api.de/api/interpreter >> s.txt
           [ "$(head -c1 osm.json)" = "{" ] || curl -s -m 100 -A "$UA" --data-urlencode 'data=[out:json][timeout:80][bbox:47.85,0.65,49.2,2.35];nwr[amenity=recycling][recycling_type=centre];out tags center;' -o osm.json https://overpass.private.coffee/api/interpreter
           for h in www.sitreva.fr sitreva.fr www.agglo-ouest28.fr www.dreux-agglomeration.fr www.sictomrambouillet.fr www.sieed.fr www.gpseo.fr www.versaillesgrandparc.fr www.saint-quentin-en-yvelines.fr www.sirom.fr www.sirmatcom.fr www.sictom-bbi.fr www.sictom-nogentlerotrou.fr www.sictomcourville.fr; do p r_$h "https://$h/robots.txt"; p h_$h "https://$h/"; done
+          for h in h_*; do echo "== $h" >> liens.txt; grep -o -i 'href=["'"'"'][^"'"'"' ]*ch[eèé%c3a8]*t\{1,2\}erie[^"'"'"' ]*' $h | sort -u | head -12 >> liens.txt; done; rm -f h_*
           cd ..; git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan dech-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin dech-r
