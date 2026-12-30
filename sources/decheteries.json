@@ -1417,7 +1417,7 @@
     {
      "du": "2026-11-16",
      "au": "2027-01-05",
-     "t": "Fermée pour travaux jusqu'au 5 janvier 2027 inclus. Allez à Élancourt, ou à Magny depuis Le Mesnil-Saint-Denis."
+     "t": "Fermée pour travaux jusqu'au 5 janvier 2027 inclus. Allez à Élancourt, ou à Magny depuis Le Mesnil-Saint-Denis"
     }
    ]
   },
@@ -1782,7 +1782,8 @@
     {
      "du": "2026-10-01",
      "au": "2027-09-30",
-     "t": "Fermée pour travaux, réouverture estimée en septembre 2027. Allez à Achères ou à Triel."
+     "e": 1,
+     "t": "Fermée pour travaux, réouverture estimée en septembre 2027. Allez à Achères ou à Triel"
     }
    ]
   },
