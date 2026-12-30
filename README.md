@@ -39,6 +39,10 @@ Sources : sites des communes ; geo.api.gouv.fr, annuaire de Service-public, Rép
 
 « Veille des robots » passe chaque matin : données trop vieilles ou robot en échec, elle ouvre un ticket et le ferme quand tout est rentré dans l'ordre. `scripts/echantillon.py [graine]` compare 30 communes tirées au sort aux sources officielles.
 
+## Déchetteries
+
+`sources/decheteries.json` : horaires relevés à la main sur les pages des gestionnaires (« vu » : date du relevé), position d'OpenStreetMap, et réseau de chaque commune déduit de son collecteur. « Déchetteries » relit deux fois par semaine les pages qui acceptent les robots ; si une page change, l'appli dit de vérifier et la veille ouvre un ticket. SITREVA, Chartres Métropole, Grand Paris Seine et Oise, Versailles Grand Parc et le SICTOM BBI ne se lisent qu'à la main : rappel tous les 120 jours.
+
 ## Site web
 
 `site/` contient l'appli compilée et le générateur des pages, produits par le dépôt de l'appli. `site.yml` refait les pages deux fois par jour et les met en ligne si GitHub Pages est activé (source : GitHub Actions).

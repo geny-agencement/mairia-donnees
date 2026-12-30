@@ -30,6 +30,7 @@ suivre('Calendriers des fêtes', 'Calendriers des fêtes', existsSync('sources/c
 suivre('Alertes', 'Alertes', existsSync('v1/alertes.json') ? [lireJson('v1/alertes.json').le.slice(0, 10)] : [], 1)
 suivre('Loisirs', 'Loisirs', existsSync('v1/loisirs.json') ? [lireJson('v1/loisirs.json').date] : [], 16)
 suivre('Laveries', 'Laveries', existsSync('v1/laveries.json') ? [lireJson('v1/laveries.json').date] : [], 16)
+suivre('Déchetteries', 'Déchetteries', existsSync('v1/decheteries.json') ? [lireJson('v1/decheteries.json').date] : [], 8)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
 // Calendriers finis depuis plus de deux semaines : le collecteur a sans doute changé son document de place.
@@ -39,6 +40,15 @@ for (const [n, f] of fins) { const p = (parSource[n] ??= [0, 0]); p[1]++; if (f 
 const bientot = Object.entries(parSource).filter(([, [n]]) => n)
 bilan.push(`Calendriers finis depuis plus de 14 jours : ${bientot.reduce((s, [, [n]]) => s + n, 0)} sur ${fins.length}`)
 if (bientot.length) soucis.push(`**Calendriers de ramassage périmés** : ${bientot.map(([n, [a, b]]) => `${n} (${a} sur ${b})`).join(', ')}. Le nouveau document est à chercher ; en attendant, l'appli affiche ces dates « à confirmer ».`)
+
+// Déchetteries : relevées à la main. Page officielle modifiée, relevé trop vieux, ou saison à venir sans horaires.
+if (existsSync('v1/decheteries.json')) {
+  const { reseaux, sites } = lireJson('v1/decheteries.json'), dans = new Date(Date.parse(jour) + 14 * 864e5).toISOString().slice(0, 10), md = dans.slice(5)
+  const vus = Object.values(reseaux).filter((r) => r.c2 || age(r.vu) > 120)
+  const trous = sites.filter((s) => !s.h.some((p) => !p.du || (p.du <= p.au ? md >= p.du && md <= p.au : md >= p.du || md <= p.au)) && !s.x?.some((x) => !x.j && !x.s && x.du <= dans && x.au >= dans))
+  if (vus.length) soucis.push(`**Horaires de déchetteries à revérifier** : ${vus.map((r) => `[${r.n}](${r.u})${r.c2 ? ' (page modifiée)' : ''}`).join(', ')}. Relevé à corriger dans sources/decheteries.json, avec sa date « vu ».`)
+  if (trous.length) soucis.push(`**Déchetteries sans horaires au ${dans}** : ${trous.map((s) => s.v).join(', ')}.`)
+}
 
 // Couverture : une source qui s'effondre d'un coup, même si le robot dit que tout va bien.
 if (existsSync('sources/couverture.json')) {
