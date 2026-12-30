@@ -4,18 +4,36 @@ permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v7
       - run: |
-          set +e; mkdir -p sortie; cd sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
-          p() { curl -sL -m 60 -A "$UA" -o "$1" -w "$1 %{http_code} %{size_download} %{content_type}\n" "$2" >> s.txt; }
-          p a1 "https://www.data.gouv.fr/api/1/datasets/?q=annuaire%20d%C3%A9ch%C3%A8teries&page_size=10"
-          p a2 "https://data.ademe.fr/data-fair/api/v1/datasets?q=d%C3%A9ch%C3%A8teries&size=10&select=id,title,updatedAt,count"
-          for d in 78 28; do p b$d "https://data.ademe.fr/data-fair/api/v1/datasets/sinoe-(r)-annuaire-des-decheteries-dma/lines?size=300&N_DEPT_eq=$d"; done
-          curl -s -m 100 -A "$UA" --data-urlencode 'data=[out:json][timeout:80][bbox:47.85,0.65,49.2,2.35];nwr[amenity=recycling][recycling_type=centre];out tags center;' -o osm.json -w "osm %{http_code}\n" https://overpass-api.de/api/interpreter >> s.txt
-          [ "$(head -c1 osm.json)" = "{" ] || curl -s -m 100 -A "$UA" --data-urlencode 'data=[out:json][timeout:80][bbox:47.85,0.65,49.2,2.35];nwr[amenity=recycling][recycling_type=centre];out tags center;' -o osm.json https://overpass.private.coffee/api/interpreter
-          for h in www.sitreva.fr sitreva.fr www.agglo-ouest28.fr www.dreux-agglomeration.fr www.sictomrambouillet.fr www.sieed.fr www.gpseo.fr www.versaillesgrandparc.fr www.saint-quentin-en-yvelines.fr www.sirom.fr www.sirmatcom.fr www.sictom-bbi.fr www.sictom-nogentlerotrou.fr www.sictomcourville.fr; do p r_$h "https://$h/robots.txt"; p h_$h "https://$h/"; done
-          for h in h_*; do echo "== $h" >> liens.txt; grep -o -i 'href=["'"'"'][^"'"'"' ]*ch[eèé%c3a8]*t\{1,2\}erie[^"'"'"' ]*' $h | sort -u | head -12 >> liens.txt; done; rm -f h_*
-          cd ..; git config user.name bot; git config user.email bot@users.noreply.github.com
+          set +e; rm -rf sortie; mkdir -p sortie; cd sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
+          g() { echo "== $1" >> geo.txt; curl -s -m 30 -A "$UA" --get --data-urlencode "q=$1" --data-urlencode "limit=2" "https://data.geopf.fr/geocodage/search" | python3 -c "import sys,json; [print(f['geometry']['coordinates'],f['properties'].get('label'),f['properties'].get('type'),round(f['properties'].get('score',0),2)) for f in json.load(sys.stdin)['features']]" >> geo.txt; }
+          g "La Grande Vallée 28500 Saulnières"; g "27 route de Jouy 91570 Bièvres"; g "1025 Le Petit Guigny 28290 Vald'Yerre"; g "Chemin des Moines 78510 Triel-sur-Seine"; g "4 route de Mantes 78240 Chambourcy"; g "20 rue des Moissons 91670 Angerville"; g "Rue du Pont Cailloux 78370 Plaisir"; g "Rue Abel Gance 78390 Bois-d'Arcy"; g "83 rue Clément Ader 78530 Buc"; g "7 rue de la République 78840 Freneuse"; g "Les Barbaras 28400 Nogent-le-Rotrou"; g "Chemin rural 11 route de la Bardelle 78490 Méré"
+          cd ..; python3 - <<'P'
+          import sys,re,urllib.request,html
+          sys.path.insert(0,'scripts')
+          try:
+              from regles import Regles
+              R=Regles('KoiKan') if False else None
+          except Exception as e: print(e)
+          UA={'User-Agent':'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
+          import urllib.robotparser
+          o=open('sortie/pages.txt','w')
+          for u in ['https://www.sitreva.fr/decheteries-2/les-decheteries','https://saint-quentin-en-yvelines.fr/vivre-ici/dechets/dechetteries/','https://www.sictom-nogentlerotrou.fr/decheteries/','https://www.sirtom-courville.fr/les-decheteries/informations-sur-les-decheteries/','https://www.coeur-yvelines.fr/environnement/decheterie-mere-garancieres/','https://www.coeur-yvelines.fr/environnement/decheterie-villiers-saint-frederic/','https://www.cc-payshoudanais.fr/gerer-le-quotidien/dechets/','https://www.ccpif.fr/contacts/ccpif-reglement-decheterie/','https://sirtomra.fr/dechetteries/dechetterie-orgeres-en-beauce/','https://www.siom.fr/infos-pratiques/decheterie-ressourcerie-de-villejust/','https://www.saintgermainbouclesdeseine.fr/vivre-ici/gerer-mes-dechets/les-dechetteries/la-dechetterie-intercommunale/','https://www.saintgermainbouclesdeseine.fr/vivre-ici/gerer-mes-dechets/les-dechetteries/la-dechetterie-du-sitru/','https://sictombbi.fr/decheteries','https://www.versaillesgrandparc.fr/']:
+              r='?'
+              try:
+                  b='/'.join(u.split('/')[:3])
+                  try: t=urllib.request.urlopen(urllib.request.Request(b+'/robots.txt',headers=UA),timeout=25).read().decode('utf8','ignore')
+                  except Exception as e: t=''; r=repr(e)[:50]
+                  p=urllib.robotparser.RobotFileParser(); p.parse(t.splitlines()); ok=p.can_fetch('KoiKan',u)
+                  if not ok: print(u,'INTERDIT',r,file=o); continue
+                  h=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode('utf8','ignore')
+                  x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>',' ',h))))
+                  z=re.findall(r'(?i)(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)[^.]{0,60}|\d{1,2} ?[h:] ?\d{0,2}',x)
+                  print(u,'OK',r,len(h),len(x),len(z),' | '.join(z)[:900],file=o)
+              except Exception as e: print(u,repr(e)[:90],r,file=o)
+          P
+          git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan dech-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin dech-r
