@@ -1,6 +1,6 @@
 name: Sonde cinemas
 on: {push: {branches: [cinemas]}}
-permissions: {contents: read}
+permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
@@ -32,5 +32,24 @@ jobs:
               b={'cratere':'https://www.lecratere.net','senonches':'https://www.cinema-senonches.com','vernon':'https://www.cinemas-vernon.fr','mantes':'https://www.cgrcinemas.fr'}[n]
               prendre(n+'-pd',b+('/page-data/cinema/b0121-cgr-mantes-la-jolie/page-data.json' if n=='mantes' else '/page-data/index/page-data.json'))
           P
-      - uses: actions/upload-artifact@v7
-        with: {name: s, path: sortie, retention-days: 1}
+      - run: |
+          mkdir -p extrait; cp sortie/bilan.txt sortie/robots-* extrait/; python3 - <<'P'
+          import glob,re,html
+          net=lambda t:re.sub(r'[A-Za-z0-9_\-]{26,}','#',t)
+          for f in glob.glob('sortie/*.html'):
+              h=open(f).read(); n=f.split('/')[1][:-5]; o=open(f'extrait/{n}.txt','w')
+              if n.endswith('-pd') or n=='cnc':
+                  o.write(net(h[:200])); 
+                  for m in list(re.finditer(r'T\d\d:\d\d|schedule|showtime|theaterId',h))[:12]: o.write('\n'+net(h[max(0,m.start()-200):m.start()+300]))
+                  continue
+              o.write('SRC '+' '.join(re.findall(r'<script[^>]*src="([^"?]+)',h))[:1500]+'\n')
+              for x in re.findall(r'(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>',h)[:3]: o.write('LD '+net(x[:900])+'\n')
+              js=' '.join(re.findall(r'(?s)<script[^>]*>(.*?)</script>',h))
+              for m in list(re.finditer(r'\d\d:\d\d|\d{1,2}h\d\d|"/api|fetch\(|ajax\(',js))[:8]: o.write('JS '+net(js[max(0,m.start()-250):m.start()+300]).replace('\n',' ')+'\n')
+              b=re.sub(r'(?s)<(script|style|svg|head|noscript).*?</\1>|<!--.*?-->','',h); b=re.sub(r' (?!class=|href=|data-|datetime=|id=)[\w:-]+="[^"]*"','',b); b=re.sub(r'\s+',' ',b)
+              m=list(re.finditer(r'\b\d{1,2} ?[h:] ?\d\d\b',b)); o.write(f'HEURES {len(m)} TAILLE {len(b)}\n')
+              q=m[len(m)//3].start() if m else 0; o.write(net(b[max(0,q-3500):q+3500]))
+              if n.startswith('ramb'): o.write('\nTEXTE '+html.unescape(re.sub(r'<[^>]+>',' ',b))[:5000])
+          P
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan cine-r; git reset -q; git add -f extrait; git commit -qm r; git push -qf origin cine-r
