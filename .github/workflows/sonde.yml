@@ -1,0 +1,39 @@
+name: Sonde cinemas
+on: {push: {branches: [cinemas]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e; mkdir -p sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
+          for d in 78 28; do curl -s -m 60 -A "$UA" "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/etablissements-cinematographiques/records?limit=100&where=dep%3D%22$d%22" > sortie/cnc$d.json; done
+          curl -s -m 60 -A "$UA" "https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/etablissements-cinematographiques/records?limit=2" > sortie/cnc.json
+          for s in overpass-api.de overpass.kumi.systems; do curl -s -m 90 -A "$UA" --data-urlencode 'data=[out:json][timeout:80];nwr[amenity=cinema](47.85,0.65,49.2,2.35);out tags center;' https://$s/api/interpreter > sortie/osm.json; grep -q elements sortie/osm.json && break; done
+          python3 - <<'P'
+          import json,re,sys,urllib.request,math
+          sys.path.insert(0,'scripts'); from regles import Regles
+          UA={'User-Agent':'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
+          def lire(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=25); return r.read().decode('utf8','ignore'),r.geturl()
+              except Exception as e: return None,(getattr(e,'code',None) or repr(e)[:60])
+          C=json.load(open('v1/index.json'))['communes']
+          o=open('sortie/sites.txt','w')
+          for e in json.load(open('sortie/osm.json'))['elements']:
+              t=e['tags']; p=e.get('center',e)
+              k=min(111.2*math.hypot((c[3]-p['lon'])*.66,c[4]-p['lat']) for c in C)
+              if k>12: continue
+              u=t.get('website') or t.get('contact:website') or ''
+              l=[t.get('name'),round(p['lat'],4),round(p['lon'],4),round(k,1),t.get('addr:city'),u]
+              if u:
+                  b='/'.join(u.split('/')[:3]); R,x=lire(b+'/robots.txt'); ok=x==404 or (R is not None and Regles(R).permis(u)); l+=['robots',ok,x if R is None else '']
+                  if ok:
+                      h,x=lire(u); l+=[x,len(h or '')]
+                      if h: l+=['ScreeningEvent',h.count('ScreeningEvent'),'ld',h.count('ld+json'),'heures',len(re.findall(r'\b\d{1,2}[h:]\d\d\b',h)),'outil',sorted(set(re.findall(r'(?i)cotecine|cine\.boutique|ticketingcine|erakys|webedia|vad\.|boxoffice|allocine|cineoffice|monnaie-services|cinego|ems-|gatsby',h)))[:8]]
+              print(*l,sep=' | ',file=o,flush=True)
+          P
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan cine-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin cine-r
