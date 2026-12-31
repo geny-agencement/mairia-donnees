@@ -520,12 +520,30 @@ LIENS = {
 LIENS_COMMUNES = {**{c: ('SIOM de la Vallée de Chevreuse', 'https://www.siom.fr/infos-pratiques/jours-et-points-de-collecte/') for c in ('78160', '78575')},
     '28140': LIENS['CA Rambouillet Territoires'], '78397': LIENS['CA Rambouillet Territoires'], **{c: LIENS['CC du Bonnevalais'] for c in ('28061', '28123', '28182', '28398', '28424')}}
 
+def intercommunalites():
+    """À défaut de lien vers le calendrier : l'intercommunalité, compétente pour les déchets, et son site (annuaire de service-public.fr)."""
+    F = 'sources/epci.json'; D = json.load(open(F)) if os.path.exists(F) else {'date': '', 'communes': {}, 'epci': {}}
+    if D['date'] >= str(AUJ - 30 * JOUR) and all(c in D['communes'] for c in NOM): return D
+    lire = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}), timeout=60).read())
+    try:
+        C, E = {}, {}
+        for d in json.load(open('zone.json'))['departements']:
+            for x in lire(f'https://geo.api.gouv.fr/departements/{d}/communes?fields=code,codeEpci'): C[x['code']] = x.get('codeEpci') or ''
+        for i in sorted(set(C.values()) - {''}):
+            q = urllib.parse.urlencode({'where': f'siren="{i}"', 'select': 'nom,site_internet,pivot', 'limit': '20'})
+            l = [(x['nom'], json.loads(x['site_internet'] or '[]')) for x in lire('https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?' + q)['results']]
+            l = [(n, s[0]['valeur']) for n, s in l if s and s[0].get('valeur', '').startswith('http') and re.search(r'communaut|agglom|m[ée]tropole|interco', n, re.I)]
+            if l: n, u = min(l, key=lambda x: len(x[0])); E[i] = {'n': re.sub(r'\s+-\s+', ' ', n), 'u': u}
+        print('@ Intercommunalités', len(E), 'avec site sur', len(set(C.values()) - {''}), [x['n'] for x in E.values()][:60]); D = {'date': str(AUJ), 'communes': C, 'epci': E}
+        json.dump(D, open(F, 'w'), ensure_ascii=False, separators=(',', ':'))
+    except Exception as e: print('@ ECHEC intercommunalités', repr(e)[:150])
+    return D
 SOURCES = ['transcrits', 'mairies', 'courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif']
 AFFICHES = json.load(open('sources/calendriers.json'))
 def publier():
     os.makedirs('v1/collectes', exist_ok=True)
     epci = {c: x.get('epci') for c, x in json.load(open('sources/rubriques.json'))['communes'].items()}
-    avant = {}
+    avant = {}; INTER = intercommunalites()
     for c in NOM:
         try: avant[c] = json.load(open(f'v1/collectes/{c}.json'))
         except FileNotFoundError: pass
@@ -546,11 +564,12 @@ def publier():
         # Trop vieux pour être prolongé : mieux vaut le lien seul.
         if x and max(y['confirmeJusque'] for y in x['collectes']) < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}
         if not x:
-            n = LIENS_COMMUNES.get(c) or LIENS.get(epci.get(c))
+            n = LIENS_COMMUNES.get(c) or LIENS.get(epci.get(c)); e = INTER['epci'].get(INTER['communes'].get(c)) if not n else None
+            if e: n = (e['n'], e['u'])
             if not n:
                 if c in avant: os.remove(f)
                 continue
-            x = {'source': {'n': n[0], 'u': n[1]}, 'secteurs': [], 'collectes': []}
+            x = {'source': {'n': n[0], 'u': n[1], **({'e': 1} if e else {})}, 'secteurs': [], 'collectes': []}
         if x['collectes']: x['secteurs'] = [*[s for s in x['secteurs'] if s not in AUTRES_SECTEURS.get(c, [])], *AUTRES_SECTEURS.get(c, [])]
         # Affiche recopiée à la main : elle fait foi tant que le collecteur n'a pas publié une période au moins aussi longue.
         main = AFFICHES.get(c)
