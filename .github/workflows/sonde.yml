@@ -25,7 +25,14 @@ jobs:
               h,x=lire(u); print(n,u,x,len(h or ''),file=o)
               if h: open(f'sortie/{n}.html','w').write(h)
               return h
-          for n,u in {'cine':'https://www.ticketingcine.com/cine/MU0GD05C.html','home':'https://www.ticketingcine.com/','smtc':'https://www.ticketingcine.com/sitemap.xml','cgu':'https://www.ticketingcine.com/cgu.html','ml':'https://www.ticketingcine.com/mentions-legales.html','cgv':'https://www.ticketingcine.com/cgv.html'}.items(): prendre(n,u)
+          for n,u in {'psea':'https://www.cinema-pandora.com/les-seances','p301':'https://www.cinema-pandora.com/cette-semaine-301','p300':'https://www.cinema-pandora.com/cette-semaine-300','ptous':'https://www.cinema-pandora.com/tous-les-films-1','cratere':'https://www.lecratere.net/','senonches':'https://www.cinema-senonches.com/','mantes':'https://www.cgrcinemas.fr/cinema/b0121-cgr-mantes-la-jolie/','utopia':'https://saintouen.cinemas-utopia.org/','ves':'https://theatreduvesinet.fr/cinema/','ves2':'https://theatreduvesinet.fr/','stcyr':'https://www.saintcyr78.fr/loisirs/cinema-les-yeux-delsa/','celle':'https://www.culture-lacellesaintcloud.fr/cinema/','maule':'https://www.cinema-les2scenes.com/','chartres':'https://chartres.cineparadis.fr/'}.items(): prendre(n,u)
+          import urllib.parse
+          q='[out:json][timeout:90];nwr[amenity=cinema](47.85,0.65,49.2,2.35);out center tags;'
+          for b in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
+              try:
+                  d=json.load(urllib.request.urlopen(urllib.request.Request(b,urllib.parse.urlencode({'data':q}).encode(),UA),timeout=100)); break
+              except Exception as e: d=None; print(b,e,file=o)
+          if d: open('sortie/osm.json','w').write(json.dumps([[e['tags'].get(k) for k in ('name','website','contact:website','phone','contact:phone','addr:housenumber','addr:street','addr:postcode','addr:city','operator','disused','screen')]+[round(e.get('lat') or e['center']['lat'],5),round(e.get('lon') or e['center']['lon'],5),e['type'][0]+str(e['id'])] for e in d['elements']],ensure_ascii=False))
           P
       - run: |
           mkdir -p extrait; cp sortie/bilan.txt extrait/; cp sortie/robots-ws* extrait/ || true; python3 - <<'P'
@@ -34,12 +41,19 @@ jobs:
           L=lambda n:open(f'sortie/{n}.html').read() if os.path.exists(f'sortie/{n}.html') else ''
           def E(n,t): open(f'extrait/{n}.txt','a').write(net(t)+'\n')
           tx=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' | ',re.sub(r'(?s)<(script|style|svg|head).*?</\1>|<!--.*?-->','',h))))
-          h=L('cine'); E('cine',tx(h)[:2500])
-          for m in re.finditer(r'(?s)<script[^>]*>(.*?)</script>',h):
-              if len(m[1])>300 and 'gl_lang' not in m[1][:200]: E('cine',f'{len(m[1])} '+m[1][:3500]+' ... '+m[1][len(m[1])//2:len(m[1])//2+2500])
-          H=L('home'); E('home',' '.join(sorted(set(x for x in re.findall(r'href="([^"]+)"',H) if '/film/' not in x)))[:3000]); E('home',str(re.findall(r'[^"\'` ]*(?:cgu|cgv|legal|condition)[^"\'` ]*',H,re.I)[:30]))
-          S=L('smtc'); u=re.findall(r'<loc>([^<]+)',S); E('sm',str(len(u))+' '+' '.join(x for x in u if '/film/' not in x)[:3000]); E('sm',str(sum('/cine/' in x for x in u)))
-          for n in ('cgu','cgv','ml'): E(n,tx(L(n))[:14000])
+          cl=lambda h:re.sub(r'\s+',' ',re.sub(r' (?:style|src|srcset|sizes|data-[\w-]+|alt)="[^"]{60,}"','',re.sub(r'(?s)<(script|style|svg|head).*?</\1>|<!--.*?-->','',h)))
+          for n in ('psea','p301','p300','ptous'): E('pandora',n+' '+tx(L(n))[600:4500]); 
+          h=L('psea'); 
+          for m in list(re.finditer(r'janv\. ',h))[:2]: E('pandora','A '+h[max(0,m.start()-900):m.start()+300])
+          for n in ('cratere','senonches','mantes'):
+              E('gatsby',n+' '+tx(L(n))[:2500]); E('gatsby',' '.join(sorted(set(re.findall(r'href="([^"]+)"',L(n)))))[:2500])
+          h=cl(L('utopia')); m=[x.start() for x in re.finditer(r'\d\d[h:]\d\d',h)]; E('utopia',' '.join(sorted(set(re.findall(r'href="([^"]+)"',h)))[:60])[:3000]); E('utopia',h[m[5]-2500:m[5]+2500] if len(m)>5 else 'rien')
+          h=cl(L('ves')); E('ves',tx(L('ves'))[:3000]); m=[x.start() for x in re.finditer('evenements/',h)]; E('ves',h[m[3]-500:m[3]+3000] if len(m)>3 else h[:1500]); h=cl(L('ves2')); m=[x.start() for x in re.finditer('evenements/',h)]; E('ves','ACCUEIL '+str(len(m))+' '+' '.join(re.findall(r'href="([^"]*(?:cine|evenement)[^"]*)"',h))[:1500])
+          h=cl(L('stcyr')); E('stcyr',' ## '.join(re.sub(r'<[^>]+>','',x) for x in re.findall(r'(?s)<h[1-5][^>]*>.*?</h[1-5]>|<p class="vignettes__title.*?</p>',h))[:3500]); i=h.find('Du mercredi'); E('stcyr',h[i-600:i+1500]); E('stcyr',str(re.findall(r'(?:grille|horaire|programme)[^<>"]{0,80}',h,re.I)[:30]))
+          h=cl(L('celle')); i=h.find('cinemaFicheCaract'); E('celle',h[i-300:i+1200]); E('celle',str(re.findall(r'(?s)<p class="version">(.*?)</p>',h)))
+          h=cl(L('maule')); E('maule',str([(a[:80],b[:260]) for a,b in re.findall(r"href='([^']+)' title='([^']+)'",h)])); E('maule',str(re.findall(r'(?:Cette semaine|semaine prochaine|du \d+)[^<]{0,60}',tx(h))[:8]))
+          E('chartres',str(re.findall(r'<h2>([^<]+)|<h3>([^<]+)',L('chartres')))[:2500])
+          import shutil; shutil.copy('sortie/osm.json','extrait/osm.json')
           P
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan cine-r; git reset -q; git add -f extrait; git commit -qm r; git push -qf origin cine-r
