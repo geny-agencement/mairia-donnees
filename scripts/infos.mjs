@@ -339,6 +339,7 @@ try {
       if (proche[0] > 8) continue
       const chezNous = communes.find((c) => c.code === x.location_insee) ?? (norme(x.location_city ?? '') === norme(proche[1].nom) ? proche[1] : null)
       let t = propreTitre(x.title_fr), g = categorieEvenement(t)
+      if (!t) continue // titre fait d'une date ou d'émojis
       if (/^don du sang/i.test(t)) { t = 'Don du sang'; g = 'autre' }
       if (g === 'autre' && /th[ée][aâ]tre|sc[eè]ne|colis[ée]e|merise|barbacane|bel ebat|cultur|cin[ée]ma|mus[ée]e|galerie|chouette spec|l'atelier à spec/i.test(x.location_name ?? '') && t !== 'Don du sang') g = 'spectacle'
       const ville = (x.location_city ?? '').toLowerCase().replace(/(^|[ '-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/([ -])(Le|La|Les|Sur|Sous|En|De|Du|L)(?=[ '-])/g, (_, a, b) => a + b.toLowerCase())
