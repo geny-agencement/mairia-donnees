@@ -25,31 +25,32 @@ jobs:
               h,x=lire(u); print(n,u,x,len(h or ''),file=o)
               if h: open(f'sortie/{n}.html','w').write(h)
               return h
-          for n,u in {'rambouillet':'https://rambouillet.cineparadis.fr/','rambouillet-film':'https://rambouillet.cineparadis.fr/?hash=showmovie&id=I7FBI','rambouillet-tc':'https://www.ticketingcine.com/film/I7FBI.html','chartres':'https://chartres.cineparadis.fr/','chatou':'https://www.cinechatou.fr/','atalante':'https://cineatalante.com/','maule':'https://www.cinema-les2scenes.com/','pandora':'https://www.cinema-pandora.com/','cratere':'https://www.lecratere.net/','senonches':'https://www.cinema-senonches.com/','vernon':'https://www.cinemas-vernon.fr/','mantes':'https://www.cgrcinemas.fr/cinema/b0121-cgr-mantes-la-jolie/','stcyr':'https://www.saintcyr78.fr/loisirs/cinema-les-yeux-delsa/','celle':'https://www.culture-lacellesaintcloud.fr/cinema/','rex':'https://www.ville-nogentlerotrou.fr/culture/cinema-le-rex/','ugc':'https://www.ugc.fr/cinema.html?id=48','ugc6':'https://www.ugc.fr/cinema.html?id=6','fontenelle':'https://www.cineode.fr/marly-fontenelle/','cineode':'https://www.cineode.fr/','vesinet':'https://vesinet.org/','utopia':'https://saintouen.cinemas-utopia.org/','dreux':'https://www.cine-centre.com/','dreux2':'https://www.cinecentre-dreux.fr/','cnc':'https://www.data.gouv.fr/api/1/datasets/?q=cinematographiques&page_size=20'}.items(): prendre(n,u)
-          for n in ('cratere','senonches','vernon','mantes'):
-              try: h=open(f'sortie/{n}.html').read()
-              except OSError: continue
-              b={'cratere':'https://www.lecratere.net','senonches':'https://www.cinema-senonches.com','vernon':'https://www.cinemas-vernon.fr','mantes':'https://www.cgrcinemas.fr'}[n]
-              prendre(n+'-pd',b+('/page-data/cinema/b0121-cgr-mantes-la-jolie/page-data.json' if n=='mantes' else '/page-data/index/page-data.json'))
+          for n,u in {'tc':'https://www.ticketingcine.com/film/I7FBI.html','ws':'https://ws.ticketingcine.com/config.js?site_id=EMS1375','bundle':'https://rambouillet.cineparadis.fr/40695/bundle.js','smr':'https://rambouillet.cineparadis.fr/sitemap.xml','ek':'https://www.cinechatou.fr/','ekf':'https://cinechatou.fr/FR/fiche-film-cinema/MMKHCA/les-coeurs-affames.html','ata':'https://cineatalante.com/','ant':'https://cine-antares.fr/','ekp':'https://cineatalante.com/FR/programmation-cine','pandora':'https://www.cinema-pandora.com/','maulef':'https://www.cinema-les2scenes.com/la-bola-negra.html','stcyr':'https://www.saintcyr78.fr/loisirs/cinema-les-yeux-delsa/','ugc':'https://www.ugc.fr/cinema.html?id=48','smtc':'https://www.ticketingcine.com/sitemap.xml'}.items(): prendre(n,u)
           P
       - run: |
-          mkdir -p extrait; cp sortie/bilan.txt sortie/robots-* extrait/; python3 - <<'P'
-          import glob,re,html
-          net=lambda t:re.sub(r'[A-Za-z0-9_\-]{26,}','#',t)
-          for f in glob.glob('sortie/*.html'):
-              h=open(f).read(); n=f.split('/')[1][:-5]; o=open(f'extrait/{n}.txt','w')
-              if n.endswith('-pd') or n=='cnc':
-                  o.write(net(h[:200])); 
-                  for m in list(re.finditer(r'T\d\d:\d\d|schedule|showtime|theaterId',h))[:12]: o.write('\n'+net(h[max(0,m.start()-200):m.start()+300]))
-                  continue
-              o.write('SRC '+' '.join(re.findall(r'<script[^>]*src="([^"?]+)',h))[:1500]+'\n')
-              for x in re.findall(r'(?s)<script[^>]*ld\+json[^>]*>(.*?)</script>',h)[:3]: o.write('LD '+net(x[:900])+'\n')
-              js=' '.join(re.findall(r'(?s)<script[^>]*>(.*?)</script>',h))
-              for m in list(re.finditer(r'\d\d:\d\d|\d{1,2}h\d\d|"/api|fetch\(|ajax\(',js))[:8]: o.write('JS '+net(js[max(0,m.start()-250):m.start()+300]).replace('\n',' ')+'\n')
-              b=re.sub(r'(?s)<(script|style|svg|head|noscript).*?</\1>|<!--.*?-->','',h); b=re.sub(r' (?!class=|href=|data-|datetime=|id=)[\w:-]+="[^"]*"','',b); b=re.sub(r'\s+',' ',b)
-              m=list(re.finditer(r'\b\d{1,2} ?[h:] ?\d\d\b',b)); o.write(f'HEURES {len(m)} TAILLE {len(b)}\n')
-              q=m[len(m)//3].start() if m else 0; o.write(net(b[max(0,q-3500):q+3500]))
-              if n.startswith('ramb'): o.write('\nTEXTE '+html.unescape(re.sub(r'<[^>]+>',' ',b))[:5000])
+          mkdir -p extrait; cp sortie/bilan.txt extrait/; cp sortie/robots-ws* extrait/ || true; python3 - <<'P'
+          import glob,re,html,os
+          net=lambda t:re.sub(r'[A-Za-z0-9_\-]{30,}','#',t)
+          L=lambda n:open(f'sortie/{n}.html').read() if os.path.exists(f'sortie/{n}.html') else ''
+          def E(n,t): open(f'extrait/{n}.txt','a').write(net(t)+'\n')
+          tx=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' | ',re.sub(r'(?s)<(script|style|svg|head).*?</\1>|<!--.*?-->','',h))))
+          h=L('tc'); 
+          for m in re.finditer(r'(?s)<script[^>]*>(.*?)</script>',h):
+              if len(m[1])>3000: E('tc',f'{len(m[1])} '+m[1][:1500]+' ... '+m[1][len(m[1])//2:len(m[1])//2+1500])
+          for m in list(re.finditer('Rambouillet',h))[:6]: E('tc','RAMB '+h[max(0,m.start()-500):m.start()+900])
+          E('tc',tx(h)[:1500])
+          E('ws',L('ws')[:3000]); b=L('bundle'); E('ws',str(len(b))+' '+' '.join(sorted(set(re.findall(r'["\'`](https?://[^"\'`]{5,90}|/(?:api|ws|v\d)[^"\'`]{2,80})["\'`]',b)))[:80]))
+          for m in list(re.finditer(r'shows|getShow|schedule',b))[:12]: E('ws','B '+b[max(0,m.start()-150):m.start()+250])
+          E('ws','SITEMAP '+L('smr')[:1500]); E('ws','SITEMAPTC '+L('smtc')[:1500])
+          for n in ('ek','ata','ant'):
+              E(n,' '.join(sorted(set(re.findall(r'href="([^"]+)"',L(n)))))[:5000])
+          h=re.sub(r'(?s)<(script|style|svg|head).*?</\1>|<!--.*?-->','',L('ekf')); i=h.find('id="seance"'); E('ekf',str(i)); E('ekf',re.sub(r'\s+',' ',h[max(0,i-300):i+6000])); E('ekf',tx(h)[:2500]); E('ekp',tx(L('ekp'))[:4000])
+          h=L('pandora')
+          for m in list(re.finditer(r'janv\. ',h))[:3]+list(re.finditer(r'<img[^>]*alt="[^"]{4,}"',h))[:25]: E('pandora','A '+h[max(0,m.start()-200):m.start()+400])
+          for m in list(re.finditer(r'"(title|alt|fileName|name)":"([^"]{4,80})"',h))[:150]: E('pandora',m[0])
+          E('pandora',tx(h)[:9000])
+          h=L('maulef'); E('maule',h[:900]); E('maule',tx(h)[:2500])
+          E('stcyr',tx(L('stcyr'))[2500:12000]); E('ugc',tx(L('ugc'))[2000:8000])
           P
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan cine-r; git reset -q; git add -f extrait; git commit -qm r; git push -qf origin cine-r
