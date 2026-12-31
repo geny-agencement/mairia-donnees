@@ -143,7 +143,7 @@ print('@ Lieux', len(L))
 # 2. Les films. Un site en panne garde sa lecture précédente, dix jours au plus.
 bilan = []
 for x in L:
-    c = PLUS.get(x['i'], {})
+    c = {**({'l': 'cineparadis'} if re.fullmatch(r'https?://[\w-]+\.cineparadis\.fr/?', x.get('u', '')) else {}), **PLUS.get(x['i'], {})}
     if 'l' not in c: continue
     try: F = globals()[c['l']](x['u'], c); assert F, 'aucun film'
     except Exception as e:

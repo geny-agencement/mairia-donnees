@@ -1,6 +1,9 @@
 {
  "note": "Corrections et compléments à OpenStreetMap, par identifiant. n nom, v commune, u page du programme, l lecteur (scripts/cinemas.py), s filtre de salle, t téléphone, a adresse, x 1 à ignorer.",
  "cinemas": {
+  "n12810826196": {
+   "x": 1
+  },
   "w182675261": {
    "x": 1
   },
