@@ -5400,6 +5400,12 @@ var r = (zone, cle) => {
 	},
 	{
 		zone: "tourisme",
+		cle: "cinema",
+		nom: "Cinéma",
+		aide: "Films et séances des salles du coin"
+	},
+	{
+		zone: "tourisme",
 		cle: "randos",
 		nom: "Randos et balades",
 		aide: "Par difficulté et par longueur"
@@ -5455,7 +5461,8 @@ var r = (zone, cle) => {
 	"signaler",
 	"suivies",
 	"laveries",
-	"decheteries"
+	"decheteries",
+	"cinema"
 ].includes(k));
 Capacitor.isNativePlatform();
 Promise.resolve();
