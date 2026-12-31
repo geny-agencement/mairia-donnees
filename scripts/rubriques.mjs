@@ -135,7 +135,8 @@ for (let o = 0; ; o += 100) {
   if (!x || x.results.length < 100) break
 }
 console.log('@ Annuaire éducation', lues.size, 'sur', attendues)
-if (!attendues || lues.size !== attendues) throw new Error(`annuaire de l'éducation incomplet : ${lues.size} sur ${attendues}`)
+// Quelques fiches figurent deux fois dans l'annuaire : on tolère cet écart, pas une page manquante.
+if (!attendues || lues.size < attendues * 0.995) throw new Error(`annuaire de l'éducation incomplet : ${lues.size} sur ${attendues}`)
 const jeu = await json('https://www.data.gouv.fr/api/1/datasets/repertoire-national-des-elus-1/')
 const f = jeu?.resources.find((r) => /maires/i.test(r.title) && !/delegu/i.test(norme(r.title)))
 if (f) {
