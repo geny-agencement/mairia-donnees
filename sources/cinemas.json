@@ -1,0 +1,131 @@
+{
+ "note": "Corrections et compléments à OpenStreetMap, par identifiant. n nom, v commune, u page du programme, l lecteur (scripts/cinemas.py), s filtre de salle, t téléphone, a adresse, x 1 à ignorer.",
+ "cinemas": {
+  "w182675261": {
+   "x": 1
+  },
+  "w872337465": {
+   "n": "Cinéparadis Rambouillet",
+   "u": "https://rambouillet.cineparadis.fr/",
+   "l": "cineparadis",
+   "t": "01 84 78 28 16"
+  },
+  "w102799327": {
+   "n": "Les Enfants du Paradis",
+   "u": "https://chartres.cineparadis.fr/",
+   "l": "cineparadis"
+  },
+  "n501568810": {
+   "n": "Cinéma Louis Jouvet",
+   "u": "https://www.cinechatou.fr/",
+   "l": "erakys",
+   "a": "3 place Maurice Berteaux"
+  },
+  "w1412979992": {
+   "n": "L'Atalante",
+   "u": "https://cineatalante.com/",
+   "l": "erakys"
+  },
+  "n11129497840": {
+   "u": "https://www.cinema-les2scenes.com/",
+   "l": "maule"
+  },
+  "n3478275607": {
+   "n": "Cinéma du Théâtre",
+   "u": "https://www.culture-lacellesaintcloud.fr/cinema/",
+   "l": "celle"
+  },
+  "n155398977": {
+   "n": "Les Yeux d'Elsa",
+   "u": "https://www.saintcyr78.fr/cinema-les-yeux-delsa/",
+   "l": "stcyr"
+  },
+  "w802565530": {
+   "n": "Cinéma Pandora",
+   "u": "https://www.cinema-pandora.com/les-seances",
+   "l": "pandora",
+   "t": "01 39 22 01 23"
+  },
+  "n1351126044": {
+   "n": "Le Cratère",
+   "u": "https://www.lecratere.net/horaires/"
+  },
+  "w398975692": {
+   "n": "L'Ambiance",
+   "u": "https://www.cinema-senonches.com/horaires/"
+  },
+  "n1605098025": {
+   "n": "Cinéma Jean-Marais",
+   "u": "https://theatreduvesinet.fr/le-cinema/programmation/"
+  },
+  "n1190736295": {
+   "n": "Ciné 7",
+   "u": "https://cine-7.fr/",
+   "a": "Centre commercial des 7 Mares"
+  },
+  "n1152866652": {
+   "n": "Espace Philippe Noiret",
+   "u": "https://www.cine-clayes.fr/",
+   "a": "Place Charles de Gaulle",
+   "t": "01 30 79 38 96"
+  },
+  "w197560589": {
+   "n": "CinéCentre",
+   "u": "https://www.allocine.fr/seance/salle_gen_csalle=P0612.html",
+   "a": "5 esplanade du Champ de Foire"
+  },
+  "n1241657516": {
+   "n": "Le Dunois",
+   "u": "https://www.allocine.fr/seance/salle_gen_csalle=P0356.html",
+   "a": "24 rue Lambert-Licors"
+  },
+  "n6083368791": {
+   "u": "https://www.allocine.fr/seance/salle_gen_csalle=B0244.html",
+   "a": "3 boulevard André Malraux",
+   "t": "01 39 71 59 33"
+  },
+  "n614732858": {
+   "n": "CGR Mantes-la-Jolie",
+   "u": "https://www.cgrcinemas.fr/horaire-film/b0121-cgr-mantes-la-jolie/"
+  },
+  "n304767285": {
+   "n": "L'Antarès",
+   "u": "https://cine-antares.fr/",
+   "l": "erakys"
+  },
+  "w102465183": {
+   "n": "Utopia Stella",
+   "u": "https://saintouen.cinemas-utopia.org/",
+   "l": "utopia",
+   "s": "saint ouen"
+  },
+  "n798530049": {
+   "n": "Le Chaplin",
+   "u": "https://lechaplin.fr/",
+   "a": "Place Pierre Mendès France",
+   "t": "01 30 63 78 00"
+  },
+  "n838704472": {
+   "n": "Cinéma Frédéric Dard",
+   "u": "https://www.allocine.fr/seance/salle_gen_csalle=B0032.html",
+   "t": "01 30 91 24 30"
+  },
+  "n315979779": {
+   "n": "Théâtre et cinéma de Fontenay",
+   "u": "https://www.allocine.fr/seance/salle_gen_csalle=B0026.html"
+  },
+  "n8571808089": {
+   "n": "CGR Nanterre"
+  },
+  "n14003653721": {
+   "n": "Pathé Île Seguin"
+  },
+  "n9341742409": {
+   "n": "Espace Robert Doisneau"
+  },
+  "n947026143": {
+   "n": "Cinéma Omar Sy",
+   "a": ""
+  }
+ }
+}

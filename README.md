@@ -43,6 +43,10 @@ Sources : sites des communes ; geo.api.gouv.fr, annuaire de Service-public, Rép
 
 `sources/decheteries.json` : horaires relevés à la main sur les pages des gestionnaires (« vu » : date du relevé), position d'OpenStreetMap, et réseau de chaque commune déduit de son collecteur. « Déchetteries » relit deux fois par semaine les pages qui acceptent les robots ; si une page change, l'appli dit de vérifier et la veille ouvre un ticket. SITREVA, Chartres Métropole, Grand Paris Seine et Oise, Versailles Grand Parc et le SICTOM BBI ne se lisent qu'à la main : rappel tous les 120 jours.
 
+## Cinémas
+
+`v1/cinemas.json` : lieux d'OpenStreetMap corrigés par `sources/cinemas.json`, films et séances lus deux fois par jour sur les sites des cinémas eux-mêmes (`scripts/cinemas.py`, un lecteur par site). Rien n'est repris d'AlloCiné ni de TicketingCiné, dont les conditions l'interdisent : pour les autres salles, seulement un lien vers leur programme.
+
 ## Site web
 
 `site/` contient l'appli compilée et le générateur des pages, produits par le dépôt de l'appli. `site.yml` refait les pages deux fois par jour et les met en ligne si GitHub Pages est activé (source : GitHub Actions).

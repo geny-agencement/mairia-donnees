@@ -31,6 +31,7 @@ suivre('Alertes', 'Alertes', existsSync('v1/alertes.json') ? [lireJson('v1/alert
 suivre('Loisirs', 'Loisirs', existsSync('v1/loisirs.json') ? [lireJson('v1/loisirs.json').date] : [], 16)
 suivre('Laveries', 'Laveries', existsSync('v1/laveries.json') ? [lireJson('v1/laveries.json').date] : [], 16)
 suivre('Déchetteries', 'Déchetteries', existsSync('v1/decheteries.json') ? [lireJson('v1/decheteries.json').date] : [], 8)
+suivre('Cinémas', 'Cinémas', existsSync('v1/cinemas.json') ? [lireJson('v1/cinemas.json').date] : [], 3)
 suivre('Permis', 'Cadastre et permis', tous('permis', (x) => x.edition), 100)
 
 // Calendriers finis depuis plus de deux semaines : le collecteur a sans doute changé son document de place.
@@ -42,6 +43,10 @@ bilan.push(`Calendriers finis depuis plus de 14 jours : ${bientot.reduce((s, [, 
 if (bientot.length) soucis.push(`**Calendriers de ramassage périmés** : ${bientot.map(([n, [a, b]]) => `${n} (${a} sur ${b})`).join(', ')}. Le nouveau document est à chercher ; en attendant, l'appli affiche ces dates « à confirmer ».`)
 
 // Déchetteries : relevées à la main. Page officielle modifiée, relevé trop vieux, ou saison à venir sans horaires.
+if (existsSync('v1/cinemas.json')) {
+  const lecteurs = lireJson('sources/cinemas.json').cinemas, muets = lireJson('v1/cinemas.json').lieux.filter((x) => lecteurs[x.i]?.l && (!x.f || x.l < new Date(Date.parse(jour) - 4 * 864e5).toISOString().slice(0, 10)))
+  if (muets.length) soucis.push(`**Programmes de cinéma illisibles** : ${muets.map((x) => `[${x.n}](${x.u})`).join(', ')}. Lecteur à revoir dans scripts/cinemas.py.`)
+}
 if (existsSync('v1/decheteries.json')) {
   const { reseaux, sites } = lireJson('v1/decheteries.json'), dans = new Date(Date.parse(jour) + 14 * 864e5).toISOString().slice(0, 10), md = dans.slice(5)
   const vus = Object.values(reseaux).filter((r) => r.c2 || age(r.vu) > 120)
