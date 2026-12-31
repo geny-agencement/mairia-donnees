@@ -1,0 +1,10 @@
+@ Lieux 63
+@ ! Cinéma Jean-Marais (Le Vésinet) : AssertionError('aucun film')
+@ Les Yeux d'Elsa (Saint-Cyr-l'École) : 21 films, 0 séances
+@ Cinéma Louis Jouvet (Chatou) : 6 films, 28 séances
+@ Cinéma du Théâtre (La Celle-Saint-Cloud) : 17 films, 20 séances
+@ Cinéma Les 2 Scènes (Maule) : 5 films, 20 séances
+@ Les Enfants du Paradis (Chartres) : 30 films, 0 séances
+@ Cinéma Pandora (Achères) : 34 films, 0 séances
+@ Cinéparadis Rambouillet (Rambouillet) : 26 films, 0 séances
+@ L'Atalante (Maisons-Laffitte) : 3 films, 11 séances
