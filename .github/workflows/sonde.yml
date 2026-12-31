@@ -9,11 +9,12 @@ jobs:
       - uses: actions/checkout@v7
       - run: |
           set +e; mkdir -p sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
-          B=https://data-cines-indes.koumoul.com/data-fair/api/v1
-          curl -s -m 40 -A "$UA" https://data-cines-indes.koumoul.com/robots.txt | head -30 > sortie/robots.txt
-          curl -s -m 60 -A "$UA" "$B/datasets?size=60&select=id,title,license,dataUpdatedAt,count,description" > sortie/liste.json
-          for id in $(python3 -c "import json;[print(d['id']) for d in json.load(open('sortie/liste.json'))['results']]"); do curl -s -m 60 -A "$UA" "$B/datasets/$id/lines?size=2" > "sortie/ex-$id.json"; curl -s -m 60 -A "$UA" "$B/datasets/$id/schema" > "sortie/sc-$id.json"; done
-          for u in https://datacinesindes.fr https://rambouillet.cineparadis.fr https://www.ugc.fr https://www.cgrcinemas.fr; do echo "== $u"; curl -sL -m 30 -A "$UA" $u/robots.txt | head -40; done > sortie/robots2.txt
-          curl -sL -m 40 -A "$UA" https://rambouillet.cineparadis.fr/ | sed 's/<script[^>]*>[^<]*<\/script>//g' | grep -o 'href="[^"]*"' | sort -u | head -80 > sortie/rambouillet.txt
+          for u in https://data-cines-indes.koumoul.com/robots.txt "https://data-cines-indes.koumoul.com/data-fair/api/v1/datasets?size=60&select=id,title,license,count" https://data-cines-indes.koumoul.com/ "https://www.data.gouv.fr/api/1/datasets/?q=cinema+programmation+seances&page_size=30" "https://www.data.gouv.fr/api/1/datasets/?q=SCARE+cinemas+independants&page_size=20" "https://www.data.gouv.fr/api/1/organizations/?q=cinemas&page_size=20"; do echo "=== $u"; curl -s -m 40 -D - -A "$UA" "$u" -o /tmp/c; head -c 400 /tmp/c; case $u in *api/1*) python3 -c "import json;[print('\n-',d.get('title')or d.get('name'),d.get('license'),d.get('last_update','')[:10],d.get('page'),[r['url'] for r in d.get('resources',[])][:4]) for d in json.load(open('/tmp/c'))['data']]";; esac; done > sortie/x.txt 2>&1
+          curl -sL -m 40 -A "$UA" https://rambouillet.cineparadis.fr/ > /tmp/r.html; python3 - > sortie/r.txt <<'P'
+          import re
+          h=open('/tmp/r.html').read()
+          for m in list(re.finditer(r'showmovie|\d{1,2}[h:]\d\d|getSched|schedule|seance|ws\.ticketing|/api/',h,re.I))[:45]: print(m.start(),h[max(0,m.start()-90):m.start()+160].replace('\n',' '))
+          print(re.findall(r'<script[^>]*src="([^"]+)',h))
+          P
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan cine-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin cine-r
