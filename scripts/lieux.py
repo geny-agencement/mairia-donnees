@@ -38,7 +38,8 @@ for genre, qs, libre in TYPES:
             for y in json.loads(r)['results']['bindings']:
                 i = y['x']['value'].rsplit('/', 1)[-1]
                 if i in W or 'fin' in y: continue
-                m = re.match(r'Point\(([-\d.]+) ([-\d.]+)\)', y['c']['value'])
+                m = re.match(r'Point\(([-+\d.eE]+) ([-+\d.eE]+)\)', y['c']['value'])
+                if not m: continue
                 W[i] = {'n': y['xLabel']['value'], 'g': genre, 'v': libre, 'p': (float(m[1]), float(m[2])), 'a': urllib.parse.unquote(y['art']['value'].rsplit('/', 1)[-1]), 'o': y.get('xDescription', {}).get('value', ''), 'u': y.get('site', {}).get('value', '')}
     print('@ Wikidata', genre, len(W), flush=True)
 W = {k: x for k, x in W.items() if proche(x['p'])[0] <= MARGE}
