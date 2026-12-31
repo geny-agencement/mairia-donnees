@@ -1,6 +1,6 @@
 name: Sonde cinemas
 on: {push: {branches: [cinemas]}}
-permissions: {contents: write}
+permissions: {contents: read}
 jobs:
   s:
     runs-on: ubuntu-latest
@@ -8,13 +8,29 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          set +e; mkdir -p sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
-          for u in https://data-cines-indes.koumoul.com/robots.txt "https://data-cines-indes.koumoul.com/data-fair/api/v1/datasets?size=60&select=id,title,license,count" https://data-cines-indes.koumoul.com/ "https://www.data.gouv.fr/api/1/datasets/?q=cinema+programmation+seances&page_size=30" "https://www.data.gouv.fr/api/1/datasets/?q=SCARE+cinemas+independants&page_size=20" "https://www.data.gouv.fr/api/1/organizations/?q=cinemas&page_size=20"; do echo "=== $u"; curl -s -m 40 -D - -A "$UA" "$u" -o /tmp/c; head -c 400 /tmp/c; case $u in *api/1*) python3 -c "import json;[print('\n-',d.get('title')or d.get('name'),d.get('license'),d.get('last_update','')[:10],d.get('page'),[r['url'] for r in d.get('resources',[])][:4]) for d in json.load(open('/tmp/c'))['data']]";; esac; done > sortie/x.txt 2>&1
-          curl -sL -m 40 -A "$UA" https://rambouillet.cineparadis.fr/ > /tmp/r.html; python3 - > sortie/r.txt <<'P'
-          import re
-          h=open('/tmp/r.html').read()
-          for m in list(re.finditer(r'showmovie|\d{1,2}[h:]\d\d|getSched|schedule|seance|ws\.ticketing|/api/',h,re.I))[:45]: print(m.start(),h[max(0,m.start()-90):m.start()+160].replace('\n',' '))
-          print(re.findall(r'<script[^>]*src="([^"]+)',h))
+          mkdir -p sortie; python3 - <<'P'
+          import json,re,sys,urllib.request
+          sys.path.insert(0,'scripts'); from regles import Regles
+          UA={'User-Agent':'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
+          def lire(u):
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30); return r.read().decode('utf8','ignore'),r.geturl()
+              except Exception as e: return None,(getattr(e,'code',None) or repr(e)[:60])
+          o=open('sortie/bilan.txt','w'); vus={}
+          def prendre(n,u):
+              b='/'.join(u.split('/')[:3])
+              if b not in vus: vus[b]=lire(b+'/robots.txt'); open(f'sortie/robots-{b.split("/")[2]}.txt','w').write(vus[b][0] or str(vus[b][1]))
+              R,x=vus[b]
+              if not(x==404 or (R is not None and Regles(R).permis(u))): print(n,u,'INTERDIT',x,file=o); return
+              h,x=lire(u); print(n,u,x,len(h or ''),file=o)
+              if h: open(f'sortie/{n}.html','w').write(h)
+              return h
+          for n,u in {'rambouillet':'https://rambouillet.cineparadis.fr/','rambouillet-film':'https://rambouillet.cineparadis.fr/?hash=showmovie&id=I7FBI','rambouillet-tc':'https://www.ticketingcine.com/film/I7FBI.html','chartres':'https://chartres.cineparadis.fr/','chatou':'https://www.cinechatou.fr/','atalante':'https://cineatalante.com/','maule':'https://www.cinema-les2scenes.com/','pandora':'https://www.cinema-pandora.com/','cratere':'https://www.lecratere.net/','senonches':'https://www.cinema-senonches.com/','vernon':'https://www.cinemas-vernon.fr/','mantes':'https://www.cgrcinemas.fr/cinema/b0121-cgr-mantes-la-jolie/','stcyr':'https://www.saintcyr78.fr/loisirs/cinema-les-yeux-delsa/','celle':'https://www.culture-lacellesaintcloud.fr/cinema/','rex':'https://www.ville-nogentlerotrou.fr/culture/cinema-le-rex/','ugc':'https://www.ugc.fr/cinema.html?id=48','ugc6':'https://www.ugc.fr/cinema.html?id=6','fontenelle':'https://www.cineode.fr/marly-fontenelle/','cineode':'https://www.cineode.fr/','vesinet':'https://vesinet.org/','utopia':'https://saintouen.cinemas-utopia.org/','dreux':'https://www.cine-centre.com/','dreux2':'https://www.cinecentre-dreux.fr/','cnc':'https://www.data.gouv.fr/api/1/datasets/?q=cinematographiques&page_size=20'}.items(): prendre(n,u)
+          for n in ('cratere','senonches','vernon','mantes'):
+              try: h=open(f'sortie/{n}.html').read()
+              except OSError: continue
+              b={'cratere':'https://www.lecratere.net','senonches':'https://www.cinema-senonches.com','vernon':'https://www.cinemas-vernon.fr','mantes':'https://www.cgrcinemas.fr'}[n]
+              prendre(n+'-pd',b+('/page-data/cinema/b0121-cgr-mantes-la-jolie/page-data.json' if n=='mantes' else '/page-data/index/page-data.json'))
           P
-          git config user.name bot; git config user.email bot@users.noreply.github.com
-          git checkout --orphan cine-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin cine-r
+      - uses: actions/upload-artifact@v7
+        with: {name: s, path: sortie, retention-days: 1}
