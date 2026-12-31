@@ -15,9 +15,24 @@ permissions:
   contents: write
 concurrency: infos
 jobs:
-  infos:
+  zone:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    outputs:
+      departements: ${{ steps.z.outputs.d }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: z
+        run: echo "d=$(jq -c .departements zone.json)" >> "$GITHUB_OUTPUT"
+  # Un robot par département, tous avec le même programme : la panne de l'un n'arrête pas les autres.
+  lecture:
+    name: Sites du ${{ matrix.dep }}
+    needs: zone
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        dep: ${{ fromJSON(needs.zone.outputs.departements) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -25,7 +40,32 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node scripts/infos.mjs --voir ${{ inputs.commerces && '--commerces' || '' }}
+      - run: node scripts/infos.mjs
+        env:
+          DEP: ${{ matrix.dep }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: partiel-${{ matrix.dep }}
+          path: partiel
+          retention-days: 1
+  infos:
+    needs: lecture
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: partiel-*
+          path: partiel
+          merge-multiple: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/infos.mjs --partiels --voir ${{ inputs.commerces && '--commerces' || '' }}
       - run: node scripts/controler.mjs infos
       - name: Enregistrer
         run: |

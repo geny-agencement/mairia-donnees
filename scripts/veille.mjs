@@ -1,5 +1,6 @@
 // Surveille les données en ligne : trop vieilles, trop maigres, ou robot en échec. Écrit veille.md s'il y a un souci.
 import { existsSync, readdirSync, writeFileSync } from 'node:fs'
+import { surveiller } from './departements.mjs'
 import { lireJson } from './outils.mjs'
 const jour = process.env.JOUR || new Date().toISOString().slice(0, 10)
 const age = (d) => Math.round((Date.parse(jour) - Date.parse(d.length === 7 ? d + '-01' : d)) / 864e5)
@@ -74,6 +75,9 @@ for (const { n, u } of lireJson('v1/demarches.json').groupes.flatMap((g) => g.l)
 }
 bilan.push(`Liens de démarches disparus : ${morts.length}`)
 if (morts.length) soucis.push(`**Démarches officielles** : page disparue pour ${morts.join(', ')}. À corriger dans v1/demarches.json.`)
+
+// Chaque département pour lui-même : une panne locale disparaît dans le total.
+soucis.push(...surveiller(jour))
 
 // Dernier passage de chaque robot.
 const { GH_TOKEN, GITHUB_REPOSITORY } = process.env

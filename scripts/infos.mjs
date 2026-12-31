@@ -268,12 +268,26 @@ const FICHIER = 'infos.json'
 const ancien = existsSync(FICHIER) ? JSON.parse(readFileSync(FICHIER, 'utf8')) : { communes: {}, evenements: [] }
 // Deuxième passage du jour : seulement les communes qui n'ont pas répondu au premier.
 const faites = new Set(ancien.date === JOUR ? Object.entries(ancien.communes).filter(([, x]) => x.lu === JOUR).map(([c]) => c) : [])
-const res = {}, file = communes.filter((c) => !faites.has(c.code))
+// DEP=29 : ne lit que les sites de ce département et dépose le résultat dans partiel/29.json. --partiels : réunit ces lectures sans rien relire.
+// Un département en panne garde ainsi ses données précédentes, et les autres sont à jour.
+const DEP = process.env.DEP ?? '', LUS = process.argv.includes('--partiels') ? { sites: {}, agendas: {} } : null
+if (LUS) for (const f of existsSync('partiel') ? readdirSync('partiel') : []) { const x = lireJson('partiel/' + f); Object.assign(LUS.sites, x.sites); Object.assign(LUS.agendas, x.agendas); console.log('@ Partie', f, Object.keys(x.sites).length, 'communes,', Object.keys(x.agendas).length, 'agendas') }
+const res = LUS ? LUS.sites : {}, file = LUS ? [] : communes.filter((c) => !faites.has(c.code) && c.code.startsWith(DEP))
 await Promise.all(Array.from({ length: 40 }, async () => { for (let c; (c = file.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }))
 
 // Seconde chance pour les sites lents.
-await Promise.all(Array.from({ length: 12 }, ((l) => async () => { for (let c; (c = l.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) })(communes.filter((c) => res[c.code] && !res[c.code].ok && /injoignable/.test(res[c.code].note)))))
+await Promise.all(Array.from({ length: 12 }, ((l) => async () => { for (let c; (c = l.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) })(communes.filter((c) => !LUS && res[c.code] && !res[c.code].ok && /injoignable/.test(res[c.code].note)))))
 
+const hote = (u) => new URL(u).hostname.replace(/^www\./, '')
+const AGENDAS = existsSync('sources/agendas.json') ? lireJson('sources/agendas.json') : []
+const agendaLu = (h) => ancien.agendas?.[h] === JOUR && ancien.date === JOUR && !process.argv.includes('--agendas')
+const lireAgenda = (x) => commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t, plus: x.pages, p: x.p }).catch((e) => ({ ok: false, note: e.message }))
+if (DEP) {
+  const lus = {}, l = AGENDAS.filter((x) => (x.c || plusProche({ lon: x.p[0], lat: x.p[1] })[1]?.code || DEPARTEMENTS[0]).startsWith(DEP) && !agendaLu(hote(x.u)))
+  await Promise.all(Array.from({ length: 24 }, async () => { for (let x; (x = l.shift()); ) lus[hote(x.u)] = await lireAgenda(x) }))
+  mkdirSync('partiel', { recursive: true }); ecrireJson(`partiel/${DEP}.json`, { sites: res, agendas: lus })
+  console.log('@ Département', DEP, Object.values(res).filter((x) => x.ok).length, 'sites lus sur', Object.keys(res).length, ';', Object.values(lus).filter((x) => x.ok).length, 'agendas'); process.exit(0)
+}
 const evenements = [], sortie = {}
 for (const c of communes) {
   const r = res[c.code] ?? { ok: false, note: 'déjà lue aujourd’hui' }, v = ancien.communes[c.code]
@@ -284,15 +298,14 @@ for (const c of communes) {
 }
 
 /* Salles, musées, médiathèques, offices de tourisme, intercommunalités */
-const hote = (u) => new URL(u).hostname.replace(/^www\./, '')
-const agendas = {}, extras = [], AGENDAS = existsSync('sources/agendas.json') ? lireJson('sources/agendas.json') : []
+const agendas = {}, extras = []
 {
   const l = [...AGENDAS]
   await Promise.all(Array.from({ length: 40 }, async () => {
     for (let x; (x = l.shift()); ) {
       const h = hote(x.u), vu = ancien.agendas?.[h], garder = () => ancien.evenements.filter((e) => e.x === h && (e.f || e.d) >= JOUR)
-      if (vu === JOUR && ancien.date === JOUR && !process.argv.includes('--agendas')) { agendas[h] = vu; extras.push(...garder()); continue }
-      const r = await commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t, plus: x.pages }).catch((e) => ({ ok: false, note: e.message }))
+      if (agendaLu(h)) { agendas[h] = vu; extras.push(...garder()); continue }
+      const r = LUS ? LUS.agendas[h] ?? { ok: false, note: 'partie manquante' } : await lireAgenda(x)
       agendas[h] = r.ok ? JOUR : vu ?? ''
       extras.push(...(r.ok ? r.evts.map((e) => ({ ...e, ...(!x.t && { p: x.p }), ...(!x.t && !x.c && { v: x.v }), x: h })) : garder()))
       console.log(`@+ ${h} (${x.n}) : ${r.ok ? r.evts.length + ' événements' : 'ECHEC'} [${r.note}]`)
