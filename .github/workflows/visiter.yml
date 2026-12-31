@@ -9,7 +9,7 @@ concurrency: visiter
 jobs:
   visiter:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
       - run: python3 scripts/lieux.py

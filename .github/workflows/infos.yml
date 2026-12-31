@@ -17,7 +17,7 @@ concurrency: infos
 jobs:
   infos:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

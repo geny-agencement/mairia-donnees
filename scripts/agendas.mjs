@@ -2,9 +2,9 @@
 // Salles, musées, médiathèques et offices de tourisme : OpenStreetMap (ODbL). Intercommunalités : annuaire de service-public.fr.
 // `t` : site d'un territoire, dont chaque annonce doit nommer sa commune. Ajouts à la main : sources/agendas-plus.json.
 import { existsSync } from 'node:fs'
-import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, lireJson } from './outils.mjs'
+import { DEPARTEMENTS, cadres, chercheur, communesDe, ecrireJson, lireJson } from './outils.mjs'
 
-const communes = communesDe(), proche = chercheur(communes), [o, s, e, n] = cadre(communes, 0.02), zone = `(${s.toFixed(3)},${o.toFixed(3)},${n.toFixed(3)},${e.toFixed(3)})`
+const communes = communesDe(), proche = chercheur(communes), ZONES = cadres(communes, 0.02).map(([o, s, e, n]) => `(${s.toFixed(3)},${o.toFixed(3)},${n.toFixed(3)},${e.toFixed(3)})`)
 const UA = { 'user-agent': 'mairia-donnees (+https://github.com/geny-agencement/mairia-donnees)' }, attendre = (ms) => new Promise((r) => setTimeout(r, ms))
 const hote = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, '') } catch { return '' } }
 const mairies = new Set(communes.map((c) => hote(c.site)).filter(Boolean)), codes = new Map(communes.map((c) => [c.code, c]))
@@ -18,12 +18,18 @@ const sites = new Map(), ajouter = (x, plus) => {
 }
 for (const x of lireJson('sources/agendas-plus.json')) ajouter({ ...x, fixe: 1, p: [codes.get(x.c).lon, codes.get(x.c).lat] }, true)
 
-const q = `[out:json][timeout:170];(${['nwr["amenity"~"^(theatre|arts_centre|library|events_venue|community_centre|music_venue|concert_hall|conference_centre|exhibition_centre)$"]', 'nwr["tourism"~"^(museum|gallery)$"]', 'nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"]', 'nwr["historic"~"^(castle|manor|abbey)$"]'].flatMap((f) => ['website', 'contact:website'].map((k) => `${f}["${k}"]${zone};`)).join('')});out tags center;`
-let recu
-for (let i = 0; i < 6 && !recu; i++) {
-  try { const r = await fetch(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'][i % 2], { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(200000), headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' } }); if (r.ok) recu = (await r.json()).elements; else console.log('overpass', r.status) } catch (x) { console.log('overpass', x.message) }
-  if (!recu) await attendre(30000)
+const requete = (zone) => `[out:json][timeout:170];(${['nwr["amenity"~"^(theatre|arts_centre|library|events_venue|community_centre|music_venue|concert_hall|conference_centre|exhibition_centre)$"]', 'nwr["tourism"~"^(museum|gallery)$"]', 'nwr["tourism"="information"]["information"~"^(office|visitor_centre)$"]', 'nwr["historic"~"^(castle|manor|abbey)$"]'].flatMap((f) => ['website', 'contact:website'].map((k) => `${f}["${k}"]${zone};`)).join('')});out tags center;`
+let recu = new Map()
+for (const zone of ZONES) {
+  let lu
+  for (let i = 0; i < 6 && !lu; i++) {
+    try { const r = await fetch(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'][i % 2], { method: 'POST', body: 'data=' + encodeURIComponent(requete(zone)), signal: AbortSignal.timeout(200000), headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' } }); if (r.ok) lu = (await r.json()).elements; else console.log('overpass', r.status) } catch (x) { console.log('overpass', x.message) }
+    if (!lu) await attendre(30000)
+  }
+  if (!lu) { recu = null; break }
+  for (const x of lu) recu.set(x.type + x.id, x)
 }
+recu &&= [...recu.values()]
 if (!recu) { console.log('@ ECHEC OpenStreetMap ne répond pas : liste précédente gardée'); process.exit(1) }
 for (const { lat, lon, center, tags: t } of recu) {
   const p = { lat: lat ?? center?.lat, lon: lon ?? center?.lon }, [km, c] = proche(p)

@@ -10,7 +10,7 @@ concurrency: associations
 jobs:
   associations:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - run: pip install -q duckdb

@@ -2,6 +2,7 @@
 s : 1 libre-service ; b : pressing aussi ; c : carte bancaire ; h : horaires au format OpenStreetMap ; q : 1 à confirmer (Sirene seule)."""
 import collections, datetime, html, json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import zones
 COMMUNES = json.load(open('v1/index.json'))['communes']; NOMS = {c[0]: c[1] for c in COMMUNES}
 COPIE = 'sources/laveries-osm.json'
 SERVEURS = ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter')
@@ -26,8 +27,8 @@ def site(u):
     u = (u or '').split(';')[0].strip(); return '' if not re.search(r'\w\.\w{2,}', u) or 'facebook' in u else u if u.startswith('http') else 'https://' + u
 
 M = 8 # km au-delà des communes couvertes
-bb = f'{min(c[4] for c in COMMUNES) - M / 111:.3f},{min(c[3] for c in COMMUNES) - M / 73:.3f},{max(c[4] for c in COMMUNES) + M / 111:.3f},{max(c[3] for c in COMMUNES) + M / 73:.3f}'
-O = overpass(f'[out:json][timeout:80][bbox:{bb}];(nwr[shop=laundry];nwr[shop=dry_cleaning][self_service~"^(yes|only)$"];nwr[amenity=vending_machine][vending~"laundry|washing"];nwr[amenity=washing_machine];);out tags center;')
+
+O = zones.par_boite(overpass, '[out:json][timeout:80][bbox:{Z}];(nwr[shop=laundry];nwr[shop=dry_cleaning][self_service~"^(yes|only)$"];nwr[amenity=vending_machine][vending~"laundry|washing"];nwr[amenity=washing_machine];);out tags center;', M)
 if O: json.dump(sorted(O, key=lambda x: (x['type'], x['id'])), open(COPIE, 'w'), ensure_ascii=False, separators=(',', ':'))
 elif os.path.exists(COPIE): O = json.load(open(COPIE)); print('@ OpenStreetMap injoignable : copie précédente')
 else: sys.exit('OpenStreetMap injoignable et aucune copie.')
@@ -41,7 +42,7 @@ for x in O:
     t = x['tags']; q = x if 'lat' in x else x.get('center'); n = ' '.join(html.unescape(t.get('name') or t.get('brand') or t.get('operator') or '').split())
     if not q or t.get('access') in ('private', 'no', 'customers') or any(k.startswith(('disused', 'abandoned')) for k in t) or t.get('opening_hours') in ('closed', 'off'): continue
     p = [round(q['lon'], 5), round(q['lat'], 5)]
-    if min(km(p, (c[3], c[4])) for c in COMMUNES) > M: continue
+    if zones.proche(p)[0] > M: continue
     # Un pressing classé « laundry » sans libre-service n'aide pas un vacancier.
     libre = oui(t.get('self_service')) or t.get('shop') != 'laundry' or bool(LAVERIE.search(plat(n)))
     if not libre and (t.get('self_service') == 'no' or re.search(r'pressing|nettoyage|repassage|teinturerie|(5|cinq) ?a ?sec|blanchisserie', plat(n))): continue

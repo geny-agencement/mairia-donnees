@@ -3,7 +3,8 @@ Wikidata (CC0) dit ce qu'est le lieu ; DATAtourisme (Licence Ouverte) prouve qu'
 import collections, concurrent.futures as cf, csv, datetime, html, io, json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 csv.field_size_limit(10**9)
 UA = {'User-Agent': 'KoiKan/1.0 (https://github.com/geny-agencement/mairia-donnees)'}
-COMMUNES = json.load(open('v1/index.json'))['communes']; MARGE = 40
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import zones
+MARGE = 40
 def lire(u, t=120, essais=4, entetes={}):
     for i in range(essais):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers={**UA, **entetes}), timeout=t).read()
@@ -17,7 +18,7 @@ def lire(u, t=120, essais=4, entetes={}):
     return None
 def plat(s): return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', (s or '').replace('œ', 'oe')).encode('ascii', 'ignore').decode().lower()).strip()
 def km(a, b): return 111.2 * math.hypot((a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)), a[1] - b[1])
-def proche(p): return min(((km(p, (c[3], c[4])), c) for c in COMMUNES), key=lambda x: x[0])
+proche = zones.proche
 def texte(s, n=240):
     s = ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', s or '')).split())
     if len(s) <= n: return s
@@ -25,15 +26,15 @@ def texte(s, n=240):
 # Genre affiché, types Wikidata, visitable sans autre preuve.
 TYPES = [('Musée', ['Q33506'], 1), ('Parc animalier', ['Q43501', 'Q2281788'], 1), ("Parc d'attractions", ['Q2416723', 'Q194195'], 1), ('Cathédrale', ['Q2977'], 1), ('Abbaye', ['Q160742', 'Q44613'], 0), ('Château', ['Q751876', 'Q23413', 'Q16560'], 0),
          ('Église', ['Q16970', 'Q108325'], 1), ('Jardin', ['Q1107656', 'Q22698', 'Q167346'], 1), ('Site naturel', ['Q179049', 'Q4421', 'Q23397'], 1), ('Site historique', ['Q839954', 'Q474', 'Q57821', 'Q12518', 'Q12280', 'Q4989906', 'Q38723'], 0), ('Monument', ['Q570116', 'Q2319498'], 0)]
-la, lo = [c[4] for c in COMMUNES], [c[3] for c in COMMUNES]; S, N, O, E = min(la) - MARGE / 111, max(la) + MARGE / 111, min(lo) - MARGE / 73, max(lo) + MARGE / 73
+BOITES = [(s, o, n, (o + e) / 2) for s, o, n, e in zones.boites(MARGE)] + [(s, (o + e) / 2, n, e) for s, o, n, e in zones.boites(MARGE)]
 W = {}; HORS = set(json.load(open('sources/visiter.json'))['exclure'])
 for genre, qs, libre in TYPES:
-    for a in range(2):
+    for B in BOITES:
         for b in range(2):
-            s, n, o, e = S + (N - S) * a / 2, S + (N - S) * (a + 1) / 2, O + (E - O) * b / 2, O + (E - O) * (b + 1) / 2
+            s, o, n, e = B; s, n = (s, (s + n) / 2) if b else ((s + n) / 2, n)
             q = f'''SELECT ?x ?xLabel ?xDescription ?c ?art ?site ?fin (GROUP_CONCAT(DISTINCT ?t;separator=",") AS ?ts) WHERE {{ SERVICE wikibase:box {{ ?x wdt:P625 ?c . bd:serviceParam wikibase:cornerSouthWest "Point({o:.4f} {s:.4f})"^^geo:wktLiteral ; wikibase:cornerNorthEast "Point({e:.4f} {n:.4f})"^^geo:wktLiteral . }} VALUES ?k {{ {' '.join('wd:' + q for q in qs)} }} ?x wdt:P31 ?t . ?t wdt:P279* ?k . ?art schema:about ?x ; schema:isPartOf <https://fr.wikipedia.org/> . OPTIONAL {{ ?x wdt:P856 ?site }} OPTIONAL {{ ?x wdt:P576|wdt:P3999|wdt:P582 ?fin }} SERVICE wikibase:label {{ bd:serviceParam wikibase:language "fr". }} }} GROUP BY ?x ?xLabel ?xDescription ?c ?art ?site ?fin'''
             r = lire('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q), 90); time.sleep(1.5)
-            if not r: print('@ Wikidata ECHEC', genre, a, b); continue
+            if not r: print('@ Wikidata ECHEC', genre, B, b); continue
             for y in json.loads(r)['results']['bindings']:
                 i = y['x']['value'].rsplit('/', 1)[-1]
                 if i in W or 'fin' in y: continue
@@ -46,7 +47,7 @@ if len(W) < 200: sys.exit('Wikidata incomplet : rien n\'est écrit.')
 DT = []; jeu = next(d for d in json.loads(lire('https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10'))['data'] if (d.get('organization') or {}).get('name') == 'ADN Tourisme')
 BON = {'CulturalSite', 'Museum', 'Castle', 'ParkAndGarden', 'RemarkableBuilding', 'NaturalHeritage', 'ReligiousSite', 'Church', 'Abbey', 'Cathedral', 'ArcheologicalSite', 'ThemePark', 'ZooAnimalPark', 'RemarkableHouse', 'CityHeritage', 'Palace', 'InterpretationCentre', 'TechnicalHeritage', 'Forest'}
 for r in jeu['resources']:
-    if r['title'] not in ('datatourisme-reg-idf.csv', 'datatourisme-reg-cvl.csv', 'datatourisme-reg-nor.csv'): continue
+    if r['title'] not in ('datatourisme-reg-idf.csv', 'datatourisme-reg-cvl.csv', 'datatourisme-reg-nor.csv', 'datatourisme-reg-bre.csv'): continue
     for x in csv.DictReader(io.StringIO(lire(r['url'], 500).decode('utf8', 'ignore'))):
         k = {c.rsplit('#', 1)[-1].rsplit('/', 1)[-1] for c in x['Categories_de_POI'].split('|')}
         if not k & BON or k & {'Accommodation', 'Hotel', 'Restaurant', 'Store', 'RentalAccommodation'}: continue

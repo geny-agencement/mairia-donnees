@@ -5,7 +5,8 @@ import datetime as dt, json, os, re, sys, time, unicodedata, urllib.error, urlli
 from concurrent.futures import ThreadPoolExecutor
 UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
 SORTIE, ETAT = 'v1/alertes.json', 'etat/alertes.json'
-DEPS = {'78': 'Yvelines', '28': 'Eure-et-Loir'}
+NOMS = {'27': 'Eure', '28': 'Eure-et-Loir', '29': 'Finistère', '77': 'Seine-et-Marne', '78': 'Yvelines'}
+DEPS = {d: NOMS[d] for d in json.load(open('zone.json'))['departements']}
 UTC = dt.timezone.utc
 COULEURS = {2: 'jaune', 3: 'orange', 4: 'rouge'}
 METEO = {1: 'vent violent', 2: 'neige et verglas', 3: 'orages', 4: 'brouillard', 5: 'canicule', 6: 'grand froid', 8: 'feux de forêt', 9: 'avalanches', 10: 'pluie et inondation', 12: 'inondation', 13: 'pluie et inondation'}
@@ -118,9 +119,9 @@ def main():
     try:
         I = lire('https://www.vigicrues.gouv.fr/services/InfoVigiCru.geojson')
         if (now - date(I['DtHrInfoVigiCru'])).total_seconds() > 36 * 3600: raise ValueError('bulletin ancien : ' + I['DtHrInfoVigiCru'])
-        if etat.get('carte_le', '') < iso(now - dt.timedelta(days=30)):
+        if etat.get('carte_le', '') < iso(now - dt.timedelta(days=30)) or etat.get('carte_deps') != sorted(DEPS):
             F = [f for d in DEPS for f in lire(f'https://geo.api.gouv.fr/departements/{d}/communes?format=geojson&geometry=contour&fields=code')['features']]
-            etat['carte'] = traverse(I['features'], F); etat['carte_le'] = iso(now); print('@ Cours d\'eau surveillés', {f['properties']['LbEntCru']: len(etat['carte'][f['properties']['CdEntCru']]) for f in I['features'] if f['properties']['CdEntCru'] in etat['carte']})
+            etat['carte'] = traverse(I['features'], F); etat['carte_le'] = iso(now); etat['carte_deps'] = sorted(DEPS); print('@ Cours d\'eau surveillés', {f['properties']['LbEntCru']: len(etat['carte'][f['properties']['CdEntCru']]) for f in I['features'] if f['properties']['CdEntCru'] in etat['carte']})
         res += crues(I, etat['carte']); sources['crues'] = iso(now)
     except Exception as e: pannes.append(('crues', repr(e)[:150])); res += garder('crues')
     if sources.get('eau', '') < iso(now - dt.timedelta(hours=20)):

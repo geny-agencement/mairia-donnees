@@ -5,7 +5,8 @@ import datetime, html, json, math, os, re, sys, time, unicodedata, urllib.parse,
 sys.path.insert(0, os.path.dirname(__file__))
 from regles import Regles
 UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
-COMMUNES = json.load(open('v1/index.json'))['communes']
+import zones
+DEPS = json.load(open('zone.json'))['departements']
 BASE, SORTIE = 'sources/cinemas-osm.json', 'v1/cinemas.json'
 JOUR = datetime.datetime.now(datetime.timezone.utc).astimezone(__import__('zoneinfo').ZoneInfo('Europe/Paris')).date()
 AVANT = json.load(open(SORTIE)) if os.path.exists(SORTIE) else {'lieux': []}
@@ -111,14 +112,16 @@ def pandora(u, c):
     return F
 
 # 1. Les lieux.
-bb = f'{min(c[4] for c in COMMUNES) - M / 111:.3f},{min(c[3] for c in COMMUNES) - M / 73:.3f},{max(c[4] for c in COMMUNES) + M / 111:.3f},{max(c[3] for c in COMMUNES) + M / 73:.3f}'
-O = None
-for k in range(2):
-    for s in ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'):
-        try: O = O or json.loads(ouvrir(s, urllib.parse.urlencode({'data': f'[out:json][timeout:80][bbox:{bb}];nwr[amenity=cinema];out tags center;'}).encode(), 100)).get('elements')
-        except Exception as e: print('!', s, repr(e)[:80])
-    if O: break
-    time.sleep(20)
+
+def overpass(q):
+    for k in range(2):
+        for s in ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'):
+            try:
+                x = json.loads(ouvrir(s, urllib.parse.urlencode({'data': q}).encode(), 100))
+                if not x.get('remark'): return x['elements']
+            except Exception as e: print('!', s, repr(e)[:80])
+        time.sleep(20)
+O = zones.par_boite(overpass, '[out:json][timeout:80][bbox:{Z}];nwr[amenity=cinema];out tags center;', M)
 if O and len(O) > 60: json.dump(sorted(O, key=lambda x: (x['type'], x['id'])), open(BASE, 'w'), ensure_ascii=False, separators=(',', ':'))
 else: O = json.load(open(BASE)); print('@ OpenStreetMap injoignable : copie précédente')
 def endroit(p):
@@ -129,9 +132,9 @@ for x in O:
     t = x['tags']; q = x if 'lat' in x else x.get('center'); i = x['type'][0] + str(x['id']); c = PLUS.get(i, {})
     if not q or c.get('x') or not t.get('name') and not c.get('n') or any(k.startswith(('disused', 'abandoned')) for k in t) or t.get('access') in ('private', 'no'): continue
     p = [round(q['lon'], 5), round(q['lat'], 5)]
-    if min(km(p, (y[3], y[4])) for y in COMMUNES) > M: continue
+    if zones.proche(p)[0] > M: continue
     v, cp, rue = endroit(p)
-    if cp.startswith('75') or (cp and cp[:2] not in ('78', '28') and min(km(p, (y[3], y[4])) for y in COMMUNES) > 6): continue
+    if cp.startswith('75') or (cp and cp[:2] not in DEPS and zones.proche(p)[0] > 6): continue
     u = c.get('u') or (t.get('website') or t.get('contact:website') or '').split(';')[0].strip(); u = u if u.startswith('http') else 'https://' + u if '.' in u else ''
     n = c.get('n') or ' '.join(html.unescape(t['name']).split())
     L.append({'i': i, 'n': n, 'p': p, 'v': c.get('v') or v or t.get('addr:city', ''), **{k: y for k, y in {'a': c['a'] if 'a' in c else ' '.join(y for y in (t.get('addr:housenumber'), t.get('addr:street')) if y) or rue, 't': c.get('t') or tel(t.get('phone') or t.get('contact:phone')), 'u': u}.items() if y}})

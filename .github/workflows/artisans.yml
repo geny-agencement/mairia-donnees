@@ -10,7 +10,7 @@ concurrency: artisans
 jobs:
   artisans:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - run: pip install -q duckdb pyproj

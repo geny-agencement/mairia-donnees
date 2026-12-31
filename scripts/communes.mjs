@@ -72,13 +72,15 @@ async function siteVivant(url) {
 }
 
 /* 3. Hameaux et quartiers (IGN) */
-const [x0, y0, x1, y1] = [0, 1, 2, 3].map((i) => communes.reduce((m, c) => Math[i < 2 ? 'min' : 'max'](m, c.b[i]), i < 2 ? Infinity : -Infinity))
-const lieux = []
-for (let debut = 0; ; debut += 1000) {
-  const q = new URLSearchParams({ service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: 'BDTOPO_V3:zone_d_habitation', outputFormat: 'application/json', srsName: 'EPSG:4326', count: '1000', startIndex: String(debut), sortBy: 'cleabs', CQL_FILTER: `BBOX(geometrie,${x0},${y0},${x1},${y1},'CRS:84')` })
-  const { features } = await lire(`https://data.geopf.fr/wfs/ows?${q}`)
-  lieux.push(...features)
-  if (features.length < 1000) break
+const lieux = [], vusIgn = new Set()
+for (const d of DEPARTEMENTS) {
+  const l = communes.filter((c) => c.code.startsWith(d)), [x0, y0, x1, y1] = [0, 1, 2, 3].map((i) => l.reduce((m, c) => Math[i < 2 ? 'min' : 'max'](m, c.b[i]), i < 2 ? Infinity : -Infinity))
+  for (let debut = 0; ; debut += 1000) {
+    const q = new URLSearchParams({ service: 'WFS', version: '2.0.0', request: 'GetFeature', typeNames: 'BDTOPO_V3:zone_d_habitation', outputFormat: 'application/json', srsName: 'EPSG:4326', count: '1000', startIndex: String(debut), sortBy: 'cleabs', CQL_FILTER: `BBOX(geometrie,${x0},${y0},${x1},${y1},'CRS:84')` })
+    const { features } = await lire(`https://data.geopf.fr/wfs/ows?${q}`)
+    for (const f of features) if (!vusIgn.has(f.id)) { vusIgn.add(f.id); lieux.push(f) }
+    if (features.length < 1000) break
+  }
 }
 const compte = {}
 for (const f of lieux) { const k = `${f.properties.nature} / ${f.properties.nature_detaillee} / ${f.properties.importance}`; compte[k] = (compte[k] ?? 0) + 1 }
