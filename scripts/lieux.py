@@ -11,7 +11,7 @@ def lire(u, t=120, essais=4, entetes={}):
         except urllib.error.HTTPError as e:
             if e.code == 404: return None
             if i == essais - 1: print('!', u[:90], e.code, flush=True)
-            time.sleep(8 * (i + 1))
+            time.sleep((30 if e.code == 429 else 8) * (i + 1))
         except Exception as e:
             if i == essais - 1: print('!', u[:90], repr(e)[:90], flush=True)
             time.sleep(8 * (i + 1))
