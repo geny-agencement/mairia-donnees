@@ -95,9 +95,9 @@ def bandes(pdf, annee, ordures, recyclables):
         if not L: continue
         n += 1; im = dessin(p)
         for j, (g, h, d, b) in L.items():
-            m = (h + b) / 2; c = (g + 1.5, m - 2.5, g + 9, m + 2.5)
-            if part(im, c, ordures) > .6: R['ordures'].add(j)
-            elif part(im, c, recyclables) > .6: R['jaune'].add(j)
+            m = (h + b) / 2; c = (g + .7, m - 2.5, g + 3.4, m + 2.5)
+            if part(im, c, ordures) > .5: R['ordures'].add(j)
+            elif part(im, c, recyclables) > .5: R['jaune'].add(j)
     return R if R else None
 def sirmotom(pdf, annee):
     L = grilles(pdf.pages[0], annee); R = collections.defaultdict(set)
@@ -124,7 +124,7 @@ def seineeure(pdf, annee):
         r, q = divmod(j.replace(day=1).weekday() + j.day - 1, 7)
         x = 246.4 + 142 * ((j.month - 1) % 4) + 17.9 * q; y = 142.4 + 133.3 * ((j.month - 1) // 4) + 13.8 * r
         c = (x - 7, y - 5.5, x + 7.5, y + 5.5)
-        if part(im, (x - 7, y - 5, x - 2, y + 5), gris) > .25: R['ordures'].add(j)
+        if part(im, (x - 9, y - 5, x - 4, y + 5), gris) > .4: R['ordures'].add(j)
         if part(im, c, jaune) > .15: R['jaune'].add(j)
         if part(im, c, sarcelle) > .12: R['vegetaux'].add(j)
     return R

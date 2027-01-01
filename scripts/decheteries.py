@@ -8,7 +8,9 @@ UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donn
 AUJ = datetime.date.today(); D = json.load(open('sources/decheteries.json')); VU = 'sources/decheteries-vu.json'
 vu = json.load(open(VU)) if os.path.exists(VU) else {}
 # Sites qui refusent les robots, ou dont la page ne contient pas les horaires en clair : contrôle à la main (rappel de la veille).
-PAGES = ('sqy', 'nogent', 'courville', 'coeur', 'villiers', 'houdan', 'ccpif', 'artenay', 'siom', 'sgbs')
+PAGES = ('sqy', 'nogent', 'courville', 'coeur', 'villiers', 'houdan', 'ccpif', 'artenay', 'siom', 'sgbs',
+         'brest', 'qbo', 'landivisiau', 'abers', 'hautleon', 'crozon', 'douarnenez', 'fouesnant', 'bigoudensud', 'hautbigouden', 'lesneven', 'arree',
+         'sietrem', 'lombric', 'smitomnord', 'sigidurs', 'sietom', 'geeode', 'valleeloing', 'epn', 'seineeure', 'sna')
 def lire(u):
     for k in range(3):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read().decode('utf8', 'ignore')
@@ -43,7 +45,7 @@ for s in D['sites']:
     for j in [*(j for p in s['h'] for j in p['j']), *(x['j'] for x in s.get('x', []) if 'j' in x)]: assert not j or HEURE.match(j), (s['i'], j)
     assert s['r'] in D['reseaux'] and ids.count(s['i']) == 1, s['i']
 assert all(i in ids for g in D['groupes'].values() for i in g)
-sans = [c[1] for c in COMMUNES if not G[c[0]]]; print('@ Déchetteries', len(ids), '; communes sans réseau connu', len(sans), sans)
+sans = [c[1] for c in COMMUNES if not G[c[0]] and c[0][:2] in ('28', '78')]; print('@ Déchetteries', len(ids), '; communes sans réseau connu', len(sans), sans, ', par département', {d: sum(1 for c, g in G.items() if c[:2] == d and not g) for d in sorted({c[:2] for c in G})})
 if len(sans) > 30: sys.exit('Trop de communes sans déchetterie : les ramassages ont dû changer.')
 json.dump({'date': str(AUJ), 'reseaux': {k: {a: b for a, b in {**r, 'c2': int('change' in vu.get(k, {}))}.items() if b} for k, r in D['reseaux'].items()},
            'sites': [{**s, 'x': [x for x in s['x'] if len(x['au']) < 10 or x['au'] >= str(AUJ)]} if 'x' in s else s for s in D['sites']], 'groupes': D['groupes'], 'communes': {c: g for c, g in G.items() if g}}, open('v1/decheteries.json', 'w'), ensure_ascii=False, separators=(',', ':'))

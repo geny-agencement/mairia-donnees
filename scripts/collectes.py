@@ -428,7 +428,7 @@ def annuels(S, U, motif, lecteur, nommer, ecart=16):
     L = [(t, u) for t, u in liens(page(U), U) if re.search(motif, unquote(u)) and '.pdf' in u.lower()]
     an = max((int(m[0]) for _, u in L if (m := re.search(r'20\d\d(?!/)(?=[^/]*$)', u))), default=0); lus = {}
     if an < AUJ.year: doute(S, 'aucun calendrier de cette année'); return
-    for t, u in L:
+    for t, u in sorted(L, key=lambda q: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', q[1])]):
         if str(an) not in u.split('/')[-1]: continue
         ou = nommer(t, unquote(u.split('/')[-1]))
         if not ou: doute(S, f'{t} {u.split("/")[-1]} : commune inconnue'); continue
@@ -441,13 +441,14 @@ def annuels(S, U, motif, lecteur, nommer, ecart=16):
             for s2, x in r:
                 x = lignes_lues(x, an, ecart) if isinstance(x, dict) else x
                 if not x: doute(S, f'{NOM[c]} {s}{s2} : calendrier illisible'); continue
-                poser(S, c, s or s2, x, U, NOM[c])
-beau = lambda s: ' '.join(m if m in ('de', 'du', 'des', 'la', 'le', 'les', 'au', 'aux') and i else m.capitalize() for i, m in enumerate(re.sub(r'[-_ ]+', ' ', s).strip().lower().split()))
+                poser(S, c, s + s2, x, U, NOM[c])
+ACCENTS = {'cavee': 'cavée', 'censuriere': 'censurière', 'leveque': "l'Évêque", 'francois': 'françois', 'foret': 'forêt', 'lepouze': 'lépouzé'}
+beau = lambda s: ' '.join(m if m in ('de', 'du', 'des', 'la', 'le', 'les', 'au', 'aux') and i else m[0].upper() + m[1:] for i, m in enumerate(ACCENTS.get(y, y) for y in re.sub(r'[-_ ]+', ' ', s).strip().lower().split()))
 def evreux(S='Évreux Portes de Normandie', U='https://www.evreuxportesdenormandie.fr/les-services-et-equipements/environnement/prevention-et-gestion-des-dechets/faire-collecter-mes-dechets/collecte-en-porte-a-porte/'):
     f = parmi('Evreux Portes')
     def n(t, u):
         u = re.sub(r'-20\d\d.*', '', u); m = re.match(r'(?i)evreux-(.+)', u); c = f('Évreux') if m else f(u); return [(c, beau(m[1]) if m else '')] if c else None
-    annuels(S, U, r'20\d\d\.pdf', grilles.evreux, n)
+    annuels(S, U, r'20\d\d\.pdf', grilles.evreux, n, 21)  # le 9 décembre 2027 manque sur deux calendriers officiels
 def seineeure(S='Agglomération Seine-Eure', U='https://www.agglo-seine-eure.fr/calendriers-collectes/'):
     f = parmi('Seine-Eure')
     def n(t, u):
@@ -464,7 +465,7 @@ def hautleon(S='Haut-Léon Communauté', U='https://www.hautleoncommunaute.bzh/e
         R = grilles.hautleon(pdf, an); R = {k: x for k, x in (R or {}).items() if x}
         if len(R) < 2: return next(iter(R.values()), None)
         return [(f"Collecte du {JOURS[collections.Counter(d.weekday() for d in x['ordures'] | x['jaune']).most_common(1)[0][0]]}", x) for x in R.values()]
-    annuels(S, U, r'calendrier-de-collecte-20\d\d', lire2, lambda t, u: [(c, '')] if (c := f(re.sub(r'.*20\d\d-|\.pdf', '', u))) else None)
+    annuels(S, U, r'calendrier-de-collecte-20\d\d', lire2, lambda t, u: [(c, '')] if (c := f(re.sub(r'.*20\d\d-|\.?V\d+\.pdf|\.pdf', '', u))) else None, 30)  # « pas de collecte » la semaine de l'Ascension
 def landerneau(S='Pays de Landerneau-Daoulas', U='https://www.pays-landerneau-daoulas.fr/collecte-des-dechets/'):
     ici = [c for c, e in EPCI_DE.items() if 'Landerneau' in e and c in NOM]
     annuels(S, U, r'SECTEUR-\d+_20\d\d', lambda p, a: grilles.bandes(p, a, grilles.ardoise, grilles.jaune), lambda t, u: [(c, f"Secteur {int(re.search(r'SECTEUR-([0-9]+)', u)[1])}") for c in ici], 20)
@@ -486,11 +487,17 @@ def geeode(S='SMETOM-GEEODE', U='https://smetom-geeode.fr/'):
             j = re.findall(rf'tous les ((?:{NOM_DU_JOUR})s?(?: et (?:les )?(?:{NOM_DU_JOUR})s?)*)', x)
             l.append(j)
         # Colonne de droite : sélective puis ordures, chacune suivie de son jour. Toute autre mise en page est écartée.
+        pv = re.search(rf'provins collecte selective tous les ({NOM_DU_JOUR})s collecte ordures menageres .*?tous les ({NOM_DU_JOUR})s pour toute la ville .*?tous les ({NOM_DU_JOUR})s uniquement pour les', x)
         k = re.search(rf'collecte selective.{{0,60}}?tous les ({NOM_DU_JOUR})s?(.*?)collecte ordures menageres.{{0,60}}?tous les ((?:{NOM_DU_JOUR})s?(?: et (?:les )?(?:{NOM_DU_JOUR})s?)*)', x)
-        if not k or len(l[0]) != 2 or 'semaine' in x.split('les jours feries')[0]: doute(S, f"{u.split('/')[-1]} : {x[:200]}"); continue
+        if not pv and (not k or len(l[0]) != 2 or 'semaine' in x.split('les jours feries')[0]): doute(S, f"{u.split('/')[-1]} : {x[:200]}"); continue
         fetes = {dt.date(a, 1, 1), dt.date(a, 5, 1), dt.date(a, 12, 25)}
         def s(jour): return [d + ((5 - d.weekday()) % 7 or 7) * JOUR if d in fetes else d for d in tous(JOURS.index(jour), None, dt.date(a, 1, 1), dt.date(a, 12, 31))]
-        fin = dt.date(a, 12, 31); r = [ligne('ordures', s(j), fin, rythme=7) for j in re.findall(NOM_DU_JOUR, k[3])] + [ligne('jaune', s(k[1]), fin, rythme=7)]
+        fin = dt.date(a, 12, 31)
+        if pv:
+            e = lambda j, t='ordures': ligne(t, s(j), fin, rythme=7)
+            for nom, js in (('Toute la ville', [pv[2]]), ('Rues du mémo collectées deux fois', [pv[2], pv[3]])): poser(S, f('Provins'), nom, [e(j) for j in js] + [e(pv[1], 'jaune')], u, 'Provins')
+            continue
+        r = [ligne('ordures', s(j), fin, rythme=7) for j in re.findall(NOM_DU_JOUR, k[3])] + [ligne('jaune', s(k[1]), fin, rythme=7)]
         for n in noms:
             c = f(n)
             if c: poser(S, c, '', r, U, n)
