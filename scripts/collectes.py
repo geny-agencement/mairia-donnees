@@ -596,6 +596,7 @@ def sudeure(S='Interco Normandie Sud Eure', U='https://www.normandiesudeure.fr/c
         for c, d in r:
             faits.add(c); poser(S, c, d, l, U, NOM[c])
     for u in L: un(u)
+    for n in ('Verneuil', 'Sainte-Marie-dAttez', 'Le-Lesme', 'Rugles'): un(f'{base}/Calendrier-de-collecte-{an}-{n}.pdf')  # absents de la page
     for c, e in EPCI_DE.items():
         if 'Normandie Sud Eure' in e and c in NOM and c not in faits:
             un(f"{base}/Calendrier-de-collecte-{an}-{re.sub(r'[^A-Za-z]+', '-', ''.join(x for x in unicodedata.normalize('NFD', NOM[c]) if not unicodedata.combining(x)))}.pdf")
@@ -806,9 +807,10 @@ def sna(S='Seine Normandie Agglomération', U='https://www.sna27.fr/'):
         if len(F) < 4: return None
         glisse = lambda l: [x + JOUR if any(h.isocalendar()[:2] == x.isocalendar()[:2] and h <= x for h in F) else x for x in l]
         fin = dt.date(an, 12, 31); an1 = dt.date(an, 1, 1); R = [('ordures', k, glisse(tous(k, None, an1, fin))) for k in o] + [('jaune', k, glisse(tous(k, None, an1, fin))) for k in j]
-        if set(lus) - {x for _, _, l in R for x in l} or not lus: return None  # un report du tableau que la règle ne donne pas
+        ete = glisse(tous(JOURS.index(plus[1].lower()), None, dt.date(an, 4, 1), dt.date(an, 10, 31))) if plus else []
+        if set(lus) - {x for _, _, l in R for x in l} - set(ete) or not lus: return None  # un report du tableau que la règle ne donne pas
         L = [ligne(a, l, fin, rythme=7) for a, _, l in R]
-        if plus: L.append(ligne('ordures', [x for x in glisse(tous(JOURS.index(plus[1].lower()), None, dt.date(an, 4, 1), dt.date(an, 10, 31)))], fin, suite=False, note="Passage en plus, d'avril à octobre"))
+        if plus: L.append(ligne('ordures', ete, fin, suite=False, note="Passage en plus, d'avril à octobre"))
         return titre, L
     for t, u in dict.fromkeys(liens(page(U), U)):
         if '/les-61-communes/' not in u or u in vus: continue
