@@ -128,3 +128,84 @@ def seineeure(pdf, annee):
         if part(im, c, jaune) > .15: R['jaune'].add(j)
         if part(im, c, sarcelle) > .12: R['vegetaux'].add(j)
     return R
+
+# ---------- Dates écrites en toutes lettres (« vendredi 08 » sous le nom du mois) ----------
+JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
+def textes(pdf, annee):
+    """[(titre, {dates})] : un bloc par série de douze mois. None si une date ne tombe pas le jour annoncé."""
+    blocs, fautes = [], []
+    for p in pdf.pages:
+        mots = p.extract_words(); mots = sorted(mots, key=lambda w: (round(w['top'] / 3), w['x0'])); mois = [(MOIS.index(plat(w['text'])) + 1, w) for w in mots if plat(w['text']) in MOIS and w['text'].isupper()]
+        paires = [(a, b) for z, a, b in zip([{'text': ''}] + mots, mots, mots[1:]) if z['text'] != 'au' and plat(a['text']) in JOURS and not a['text'].isupper() and re.fullmatch(r'\d\d?|1er', b['text']) and 0 <= b['x0'] - a['x1'] < 12 and abs(a['top'] - b['top']) < 4]
+        rangs = []  # lignes de mois
+        for m, w in mois:
+            r = next((r for r in rangs if abs(r[0] - w['top']) < 24), None)
+            if r: r[1].append((m, w))
+            else: rangs.append((w['top'], [(m, w)]))
+        rangs = sorted(((y, l) for y, l in rangs if len(l) > 1), key=lambda r: r[0]); dans = [[] for _ in rangs]
+        for a, b in paires:
+            k = [i for i, r in enumerate(rangs) if r[0] < a['bottom']]
+            if not k or a['top'] - rangs[k[-1]][0] > 110: continue
+            l = [(m, w) for m, w in rangs[k[-1]][1] if w['x0'] <= a['x0'] + 25]
+            if not l: return None
+            m = max(l, key=lambda q: q[1]['x0'])[0]
+            try: d = dt.date(annee, m, int(b['text'].replace('er', '')))
+            except ValueError: return None
+            if JOURS[d.weekday()] != plat(a['text']): fautes.append(d)
+            dans[k[-1]].append((d, a))
+        bas = 0
+        for (y, l), q in zip(rangs, dans):
+            if min(m for m, _ in l) == 1:
+                titre = ' '.join(w['text'] for w in mots if bas <= w['top'] < y - 2); blocs.append([titre, set(), set()])
+            if not blocs: return None
+            blocs[-1][1] |= {d for d, _ in q}; blocs[-1][2] |= {m for m, _ in l}; bas = max([y + 10] + [a['bottom'] for _, a in q])
+    # Une seule coquille admise (« mercredi 06 » pour le mardi 6), si la date est bien celle du jour habituel.
+    if len(fautes) > 1 or any(d.weekday() != collections.Counter(x.weekday() for x in b[1]).most_common(1)[0][0] for d in fautes for b in blocs if d in b[1]): return None
+    return [(t, d) for t, d, m in blocs if len(m) == 12] if blocs and all(len(m) == 12 for _, _, m in blocs) else None
+
+def cases(p, annee, mois):
+    """Grilles rangées dans l'ordre des mois (lignes puis colonnes), sans titre lisible : {date: case}, ou None."""
+    mots = [w for w in p.extract_words(extra_attrs=['size']) if w.get('upright', True)]; noms = {'l', 'm', 'j', 'v', 's', 'd', *JOURS, *(j[:2] for j in JOURS)}
+    L = collections.defaultdict(list)
+    for w in mots:
+        if plat(w['text']) in noms: L[round(w['top'] / 4)].append(w)
+    tetes = []
+    for l in L.values():
+        l.sort(key=lambda w: w['x0'])
+        for i in range(len(l) - 6):
+            if [plat(w['text'])[0] for w in l[i:i + 7]] == list('lmmjvsd'): tetes.append(l[i:i + 7])
+    tetes.sort(key=lambda s: s[0]['top']); y = -99
+    for s in tetes:
+        if s[0]['top'] - y > 12: y = s[0]['top']
+        s[0]['rang'] = y
+    tetes.sort(key=lambda s: (s[0]['rang'], s[0]['x0']))
+    if len(tetes) != len(mois): return None
+    nombres = [w for w in mots if re.fullmatch(r'\d{1,2}', w['text'])]; t = collections.Counter(round(w['size']) for w in nombres).most_common(1)[0][0]; nombres = [w for w in nombres if w['size'] > t * .8]; R = {}
+    for m, s in zip(mois, tetes):
+        xs = [(w['x0'] + w['x1']) / 2 for w in s]; pas = (xs[6] - xs[0]) / 6; y = s[0]['bottom']; premier = dt.date(annee, m, 1); fin = (dt.date(annee + m // 12, m % 12 + 1, 1) - dt.timedelta(1)).day; semaines = (premier.weekday() + fin + 6) // 7
+        dessous = min([q[0]['top'] for q in tetes if q[0]['top'] > y + 30 and abs(q[0]['x0'] - s[0]['x0']) < 20] or [1e9])
+        n = [w for w in nombres if xs[0] - pas / 2 < (w['x0'] + w['x1']) / 2 < xs[6] + pas / 2 and y - 1 < w['top'] < dessous]; rangs = []
+        for w in sorted(n, key=lambda w: w['top']):
+            if not rangs or w['top'] - rangs[-1] > 6: rangs.append(w['top'])
+        rangs = rangs[:semaines]
+        if len(rangs) < semaines: return None
+        h = (rangs[-1] - rangs[0]) / (semaines - 1); b = n[0]['bottom'] - n[0]['top']
+        for k in range(fin):
+            r, q = divmod(premier.weekday() + k, 7)
+            if not any(int(w['text']) == k + 1 and abs(w['top'] - rangs[r]) < 4 and abs((w['x0'] + w['x1']) / 2 - xs[q]) < pas / 2 for w in n): return None
+            R[premier + dt.timedelta(k)] = (xs[q] - pas / 2, rangs[r] + b / 2 - h / 2, xs[q] + pas / 2, rangs[r] + b / 2 + h / 2)
+    return R
+citron = lambda r, v, b: r > 215 and v > 180 and b < 115 or r > 240 and v > 215 and b < 150
+noir = lambda r, v, b: max(r, v, b) < 75
+bordeaux = lambda r, v, b: 150 < r < 205 and v < 75 and b < 100
+def pastilles(pdf, annee, par_page, couleurs, seuil=.12):
+    R = collections.defaultdict(set); m = 1
+    for p in pdf.pages:
+        if m > 12: break
+        c = cases(p, annee, list(range(m, m + par_page)))
+        if not c: return None
+        im = dessin(p); m += par_page
+        for d, x in c.items():
+            for t, f in couleurs.items():
+                if part(im, x, f) > seuil: R[t].add(d)
+    return dict(R) if m == 13 else None
