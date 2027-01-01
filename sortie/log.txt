@@ -1,0 +1,5 @@
+OK gallardon_centre_ville 2751826
+OK gallardon_secteur_1 2771318
+OK nogent_le_roi_centre_ville 2753927
+OK nogent_le_roi_secteur_1_senantes_hameau_de_chenicourt 2742513
+OK nogent_le_roi_zone_industrielle_zone_du_quai_rue_max_cousin_vaubrun 2756839
