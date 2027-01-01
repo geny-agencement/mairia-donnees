@@ -3,6 +3,6 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { pages } from './pages.mjs'
 rmSync('_site', { recursive: true, force: true }); cpSync('site/fixe', '_site', { recursive: true })
 const lire = (c) => (existsSync('v1/' + c) ? JSON.parse(readFileSync('v1/' + c, 'utf8')) : null)
-const { fichiers } = pages({ codes: ["78557","78269","77006","29150","27679"], lire, complet: false, indexable: false, adresse: "https://geny-agencement.github.io/mairia-donnees", apk: "" })
+const { fichiers } = pages({ codes: [], lire, complet: false, indexable: false, adresse: "https://geny-agencement.github.io/mairia-donnees", apk: "" })
 for (const [chemin, texte] of fichiers) { mkdirSync('_site/' + chemin.replace(/[^/]*$/, ''), { recursive: true }); writeFileSync('_site/' + chemin, texte) }
 console.log(fichiers.length, 'fichiers')
