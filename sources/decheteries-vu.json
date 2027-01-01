@@ -12,7 +12,7 @@
  "courville": {
   "releve": "2026-12-30",
   "e": "jeudi 31 décembre 8h30 12h fermée 8h30 12h fermées 8h30 11h45 fermées 1er janvier 2 janvier 1er novembre 28 février lundi 13h 17h15 mardi mercredi 13h 17h15 jeudi 8h30 12h 13h 17h15 vendredi 13h 17h15 samedi 8h30 12h 13h 17h15 1er mars lundi 13h 17h45 mardi mercredi 13h 17h45 jeudi 8h15 12h 13h 17h45 vendredi 13h 17h45 samedi 8h15 12h 13h 17h45 dimanche 9h 11h45 1er septembre 31 octobre lundi 13h 17h45 mardi mercredi 13h 17h45 jeudi 8h15 12h 13h 17h45 vendredi 13h 17h45 samedi 8h15 12h 13h 17h45 dimanche 9h 11h45 1er novembre 28 février lundi mardi 8h30 12h 13h 17h15 mercredi 13h 17h15 jeudi 13h 17h15 vendredi 13h 17h15 samedi 8h30 12h 13h 17h15 1er septembre 31 octobre lundi mardi 8h15 12h 13h 17h45 mercredi 13h 17h45 jeudi 13h 17h45 vendredi 13h 17h45 samedi 8h15 12h 13h 17h45 dimanche 9h 11h45 1er novembre 28 février lundi mardi 13h 17h15 mercredi 13h 17h15 jeudi 13h 17h15 vendredi 8h30 12h 13h 17h15 samedi 8h30 12h 13h 17h15 1er septembre 31 octobre lundi mardi 13h 17h45 mercredi 13h 17h45 jeudi 13h 17h45 vendredi 8h15 12h 13h 17h45 samedi 8h15 12h 13h 17h45 dimanche 9h 11h45 1er novembre 28 février lundi 8h30 11h45 mardi mercredi jeudi 8h30 11h45 vendredi samedi 8h30 12h 13h 17h15 1er septembre 31 octobre lundi 8h15 11h45 mardi mercredi jeudi 8h15 11h45 vendredi samedi 8h15 12h 13h 17h45 dimanche",
-  "lu": "2026-12-31"
+  "lu": "2027-01-01"
  },
  "coeur": {
   "releve": "2026-12-30",
@@ -42,12 +42,12 @@
  "siom": {
   "releve": "2026-12-30",
   "e": "31 décembre ferment 16h30 fermés 25 décembre 1er janvier lundi vendredi 9h 13h 17h30 samedi 9h 17h30 9h 12h45 fermeture fermée 1er janvier 1er mai 14 juillet 15 août 25 décembre",
-  "lu": "2026-12-31"
+  "lu": "2027-01-01"
  },
  "sgbs": {
   "releve": "2026-12-30",
   "e": "1er avril 30 septembre lundi vendredi 10h 19h samedi dimanche 9h 19h 1er octobre 31 mars lundi vendredi 10h 17h samedi dimanche 9h 17h fermetures 1er janvier 1er mai 25 décembre 30 septembre lundi dimanche 13h 19h 31 mars lundi dimanche 13h 17h fermer",
-  "lu": "2026-12-31"
+  "lu": "2027-01-01"
  },
  "brest": {
   "releve": "2027-01-01",
@@ -132,6 +132,31 @@
  "seineeure": {
   "releve": "2027-01-01",
   "e": "fermer 1er janvier fermetures jeudi fermeront 15h jeudi 31 décembre fermées samedi 26 décembre 2 janvier lundi mardi mercredi jeudi vendredi samedi 9h 12h15 13h30 17h fermee 9h 12h15 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h fermee 13h30 17h 9h 12h15 13h30 17h 13h30 17h 13h30 17h 9h 12h15 13h30 17h fermee 9h 12h15 9h 12h15 13h30 17h 9h 12h15 9h 12h15 13h30 17h 9h 12h15 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h fermee 13h30 17h 9h 12h15 13h30 17h 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 13h30 17h 9h 12h15 13h30 17h 9h 12h15 13h30 17h 13h30 17h fermee 9h 12h15 13h30 17h 13h30 17h 13h30 17h 9h 12h15 13h30 17h fermées 7h 14h",
+  "lu": "2027-01-01"
+ },
+ "abers": {
+  "releve": "2027-01-01",
+  "e": "28 décembre 10 janvier lundi mardi mercredi jeudi vendredi samedi 9h 12h 14h 18h 9h 12h 14h 18h fermé 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h fermé 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h 9h 12h 14h 18h fermé 9h 12h 14h 18h 9h 12h 14h 18h fermé fermé 9h 12h 14h 18h fermé 9h 12h 9h 12h 14h 18h fermé 9h 12h 14h 18h fermé fermé 14h 18h 9h 12h 14h 18h lundi mardi mercredi jeudi vendredi samedi 7h30 13h30 7h30 13h30 fermé 7h30 13h30 7h30 13h30 7h30 13h30 7h30 13h30 fermé 7h30 13h30 7h30 13h30 7h30 13h30 7h30 13h30 7h30 13h30 7h30 13h30 7h30 13h30 fermé 7h30 13h30 7h30 13h30 fermé fermé 7h30 13h30 fermé fermé 7h30 13h30 fermé 7h30 13h30 fermé fermé 7h30 13h30 fermé 4 septembre lundi 4 mai fermé fermer",
+  "lu": "2027-01-01"
+ },
+ "crozon": {
+  "releve": "2027-01-01",
+  "e": "lundi samedi 9h 11h45 13h30 17h45 mardi jeudi vendredi samedi 9h 11h45 13h30 17h45 lundi mercredi vendredi samedi 9h 11h45 13h30 17h45 31 mars lundi samedi 9h 11h45 13h30 16h45 mardi jeudi vendredi samedi 9h 11h45 13h30 16h45 lundi mercredi vendredi samedi 9h 11h45 13h30 16h45 fermeture dimanche lundi mercredi dimanche mardi jeudi dimanche fermeture lundi",
+  "lu": "2027-01-01"
+ },
+ "hautbigouden": {
+  "releve": "2027-01-01",
+  "e": "fermeture 16h 31 décembre fermées lundi fermé mardi 9h 12h 13h30 17h20 mercredi 9h 12h 13h30 17h20 jeudi 9h 12h 13h30 17h20 vendredi 9h 12h 13h30 17h20 samedi 9h 12h 13h30 17h20 dimanche fermé 10h30 12h 14h 16h30 1 janvier 30 décembre 23 novembre fermeture 3 décembre 20 novembre",
+  "lu": "2027-01-01"
+ },
+ "geeode": {
+  "releve": "2027-01-01",
+  "e": "fermetures mercredi vendredi lundi 13h15 17h mardi mercredi vendredi 9h 12h30 14h 17h samedi 8h30 17h fermeture jeudi dimanche fermé fermé",
+  "lu": "2027-01-01"
+ },
+ "sna": {
+  "releve": "2027-01-01",
+  "e": "1er avril 30 septembre lundi 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 14h 17h45 9h 11h45 13h30 17h45 mardi 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 fermée 9h 11h45 13h30 17h45 fermée fermée 9h 11h45 13h30 17h45 mercredi 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 14h 17h45 9h 11h45 13h30 17h45 jeudi 9h 11h45 13h30 17h45 fermée 9h 11h45 13h30 17h45 fermée 9h 11h45 13h30 17h45 fermée 9h 11h45 13h30 17h45 vendredi 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 14h 17h45 9h 11h45 13h30 17h45 samedi 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 13h30 17h45 9h 11h45 14h 17h45 9h 11h45 13h30 17h45 dimanche fermée fermée fermée fermée fermée fermée fermée 1er octobre 31 mars lundi 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 14h 16h45 9h 11h45 13h30 16h45 mardi 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 fermée 9h 11h45 13h30 16h45 fermée fermée 9h 11h45 13h30 16h45 mercredi 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 14h 16h45 9h 11h45 13h30 16h45 jeudi 9h 11h45 13h30 16h45 fermée 9h 11h45 13h30 16h45 fermée 9h 11h45 13h30 16h45 fermée 9h 11h45 13h30 16h45 vendredi 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 14h 16h45 9h 11h45 13h30 16h45 samedi 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 13h30 16h45 9h 11h45 14h 16h45 9h 11h45 13h30 16h45 dimanche fermée fermée fermée fermée fermée fermée fermée samedi 1er juillet fermer",
   "lu": "2027-01-01"
  }
 }
