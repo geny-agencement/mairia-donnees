@@ -882,12 +882,12 @@ def publier():
         try: avant[c] = json.load(open(f'v1/collectes/{c}.json'))
         except FileNotFoundError: pass
     # Un collecteur dont la page a changé ou ne répond pas : ses communes gardent leur dernier calendrier.
-    combien = lambda d: collections.Counter(x['source']['n'] for x in d.values() if x['collectes'])
+    combien = lambda d: collections.Counter(x['source']['n'] for x in d.values() if x['collectes'] or x.get('alternance'))
     neuf, vieux = combien(RES), combien(avant); pannes = {s for s, n in vieux.items() if neuf[s] < n * 0.7}
     if pannes: print('@ GARDE', ', '.join(pannes))
     for c in NOM:
         x = RES.get(c); f = f'v1/collectes/{c}.json'
-        if avant.get(c, {}).get('collectes') and avant[c]['source']['n'] in pannes: x = avant[c]
+        if (avant.get(c, {}).get('collectes') or avant.get(c, {}).get('alternance')) and avant[c]['source']['n'] in pannes: x = avant[c]
         # En décembre, un collecteur remplace souvent son calendrier par celui de l'année suivante : on garde les dernières dates de l'ancien.
         elif x and x['collectes'] and avant.get(c, {}).get('source', {}).get('n') == x['source']['n']:
             for y in x['collectes']:
@@ -896,7 +896,7 @@ def publier():
                     if (z['type'], z['secteur']) == (y['type'], y['secteur']) and y['type'] in ('ordures', 'jaune', 'verre') and debut > str(AUJ):
                         y['dates'] = sorted({*y['dates'], *[d for d in z['dates'] if str(AUJ - 7 * JOUR) <= d < debut and d <= z['confirmeJusque']]})
         # Trop vieux pour être prolongé : mieux vaut le lien seul.
-        if x and max(y['confirmeJusque'] for y in x['collectes']) < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}
+        if x and max((y['confirmeJusque'] for y in x['collectes']), default='9') < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}
         if not x:
             n = LIENS_COMMUNES.get(c) or LIENS.get(epci.get(c)); e = INTER['epci'].get(INTER['communes'].get(c)) if not n else None
             if e: n = (e['n'], e['u'])
