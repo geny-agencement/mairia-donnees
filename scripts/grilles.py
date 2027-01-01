@@ -163,9 +163,9 @@ def textes(pdf, annee):
     if len(fautes) > 1 or any(d.weekday() != collections.Counter(x.weekday() for x in b[1]).most_common(1)[0][0] for d in fautes for b in blocs if d in b[1]): return None
     return [(t, d) for t, d, m in blocs if len(m) == 12] if blocs and all(len(m) == 12 for _, _, m in blocs) else None
 
-def cases(p, annee, mois):
+def cases(p, annee, mois, serre=3):
     """Grilles rangées dans l'ordre des mois (lignes puis colonnes), sans titre lisible : {date: case}, ou None."""
-    mots = [w for w in p.extract_words(extra_attrs=['size']) if w.get('upright', True)]; noms = {'l', 'm', 'j', 'v', 's', 'd', *JOURS, *(j[:2] for j in JOURS)}
+    mots = [w for w in p.extract_words(extra_attrs=['size'], x_tolerance=serre) if w.get('upright', True)]; noms = {'l', 'm', 'j', 'v', 's', 'd', *JOURS, *(j[:2] for j in JOURS)}
     L = collections.defaultdict(list)
     for w in mots:
         if plat(w['text']) in noms: L[round(w['top'] / 4)].append(w)
