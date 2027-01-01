@@ -9,7 +9,7 @@ NOMS = {'27': 'Eure', '28': 'Eure-et-Loir', '29': 'Finistère', '77': 'Seine-et-
 DEPS = {d: NOMS[d] for d in json.load(open('zone.json'))['departements']}
 UTC = dt.timezone.utc
 COULEURS = {2: 'jaune', 3: 'orange', 4: 'rouge'}
-METEO = {1: 'vent violent', 2: 'neige et verglas', 3: 'orages', 4: 'brouillard', 5: 'canicule', 6: 'grand froid', 8: 'feux de forêt', 9: 'avalanches', 10: 'pluie et inondation', 12: 'inondation', 13: 'pluie et inondation'}
+METEO = {1: 'vent violent', 2: 'neige et verglas', 3: 'orages', 4: 'brouillard', 5: 'canicule', 6: 'grand froid', 7: 'vagues-submersion', 8: 'feux de forêt', 9: 'avalanches', 10: 'pluie et inondation', 12: 'inondation', 13: 'pluie et inondation'}
 EAU = {'vigilance': (1, 'Vigilance sécheresse', "Pas d'interdiction : il est demandé à chacun d'économiser l'eau."),
        'alerte': (3, "Sécheresse : usages de l'eau limités", 'Niveau « alerte ». Arrosage, piscine, lavage : vérifiez ce qui est encore permis chez vous.'),
        'alerte_renforcee': (3, "Sécheresse : usages de l'eau fortement limités", 'Niveau « alerte renforcée ». Arrosage, piscine, lavage : vérifiez ce qui est encore permis chez vous.'),
@@ -51,6 +51,38 @@ def meteo(flux, now):
                     'o': f"{DEPS[d]}. " + {2: 'Soyez attentif si vous pratiquez une activité sensible à la météo.', 3: 'Soyez très vigilant : des phénomènes dangereux sont prévus. Suivez les conseils officiels.', 4: 'Danger exceptionnel. Restez informé et respectez les consignes des autorités.'}[v],
                     'd': iso(min(p[0] for p in P)), 'f': iso(max(p[1] for p in P)), 'e': iso(max(p[2] for p in P)), 'dep': [d], 'u': 'https://vigilance.meteofrance.fr/fr/' + plat(DEPS[d])})
     return res
+
+# Bulletins de Météo-France, publiés en données ouvertes (Licence Ouverte 2.0) à chaque mise à jour de la vigilance.
+ARCHIVE = 'https://files.data.gouv.fr/meteofrance/data/vigilance/metropole/'
+SUIVI = {1: '1', 2: '5', 3: '3', 5: '6', 6: '7', 7: '9', 9: '8', 10: '2', 12: '2', 13: '2'} # phénomène MeteoAlarm -> phénomène du bulletin
+def dernier_bulletin(now):
+    for j in (now, now - dt.timedelta(days=1)):
+        u = f'{ARCHIVE}{j:%Y/%m/%d}/'
+        try: L = re.findall(r'/(\d{6})/"', urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code == 404: continue
+            raise
+        for h in sorted(set(L), reverse=True)[:3]:
+            try: return lire(f'{u}{h}/CDP_TEXTES_VIGILANCE.json')['product']
+            except urllib.error.HTTPError: continue
+def bulletins(alertes, T, now):
+    """Ajoute à chaque vigilance le texte du bulletin de son département : b = {le, s : situation, p : prévision, o : observations}."""
+    if not T or not now - dt.timedelta(hours=26) < date(T['update_time']) <= now + dt.timedelta(minutes=10): return
+    D = {b['domain_id']: b['bloc_items'] for b in T['text_bloc_items'] if b['bloc_id'] == 'BULLETIN_DEPARTEMENTAL'}
+    propre = lambda l: [x for x in (' '.join(y.split()) for y in l) if x]
+    for a in alertes:
+        if a['t'] != 'meteo': continue
+        b = {}
+        for i in D.get(a['dep'][0], []):
+            for t in i['text_items']:
+                if i['id'] == 'DEP_SUIVI' and t['hazard_code'] != SUIVI.get(int(a['i'].split('-')[1])): continue
+                for y in t['term_items']:
+                    if date(y['end_time']) <= now: continue
+                    for x in y['subdivision_text']:
+                        k = {'situation generale': 's', 'evolution prevue': 'p', 'observations notables': 'o'}.get(plat(x['bold_text']).strip('-').replace('-', ' '))
+                        if k: b[k] = [z for z in b.get(k, []) + propre(x['text'])]
+        # Sans le suivi du phénomène, la situation générale peut parler d'autre chose : on ne montre rien.
+        if b.get('p'): a['b'] = {'le': iso(date(T['update_time'])), **{k: list(dict.fromkeys(v)) for k, v in b.items() if v}}
 
 # --- Crues ------------------------------------------------------------------------------------------------------------
 def dedans(p, anneaux):
@@ -116,6 +148,9 @@ def main():
     garder = lambda t: [a for a in avant['alertes'] if a['t'] == t and (not a.get('f') or date(a['f']) > now)]
     try: res += meteo(lire('https://feeds.meteoalarm.org/api/v1/warnings/feeds-france'), now); sources['meteo'] = iso(now)
     except Exception as e: pannes.append(('meteo', repr(e)[:150])); res += garder('meteo')
+    if any(a['t'] == 'meteo' and a['v'] >= 3 for a in res):
+        try: bulletins(res, dernier_bulletin(now), now)
+        except Exception as e: pannes.append(('bulletins', repr(e)[:150]))
     try:
         I = lire('https://www.vigicrues.gouv.fr/services/InfoVigiCru.geojson')
         if (now - date(I['DtHrInfoVigiCru'])).total_seconds() > 36 * 3600: raise ValueError('bulletin ancien : ' + I['DtHrInfoVigiCru'])
