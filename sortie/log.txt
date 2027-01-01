@@ -1,0 +1,351 @@
+@brut brut/brv-0.json https://geo.brest-metropole.fr/arcgis/rest/services/public/GPB_ESP/MapServer/1412016/query?where=1%3D1&outFields=NOM_VOIE,COMMUNE,FREQUENCE,TEXTE,OM_TEXTE,SE_TEXTE,OM_L,OM_MA,OM_ME,OM_J,OM_V,OM_S,SE_L,SE_MA,SE_ME,SE_J,SE_V,SE_S&returnDistinctValues=true&returnGeometry=false&orderByFields=COMMUNE,NOM_VOIE&f=json&resultOffset=0 917259
+@brut brut/brv-2000.json https://geo.brest-metropole.fr/arcgis/rest/services/public/GPB_ESP/MapServer/1412016/query?where=1%3D1&outFields=NOM_VOIE,COMMUNE,FREQUENCE,TEXTE,OM_TEXTE,SE_TEXTE,OM_L,OM_MA,OM_ME,OM_J,OM_V,OM_S,SE_L,SE_MA,SE_ME,SE_J,SE_V,SE_S&returnDistinctValues=true&returnGeometry=false&orderByFields=COMMUNE,NOM_VOIE&f=json&resultOffset=2000 853712
+@brut brut/brv-4000.json https://geo.brest-metropole.fr/arcgis/rest/services/public/GPB_ESP/MapServer/1412016/query?where=1%3D1&outFields=NOM_VOIE,COMMUNE,FREQUENCE,TEXTE,OM_TEXTE,SE_TEXTE,OM_L,OM_MA,OM_ME,OM_J,OM_V,OM_S,SE_L,SE_MA,SE_ME,SE_J,SE_V,SE_S&returnDistinctValues=true&returnGeometry=false&orderByFields=COMMUNE,NOM_VOIE&f=json&resultOffset=4000 240370
+@brut web/fbl.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/ 70975
+@brut fbl/acheres-la-foret.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/acheres-la-foret/ 101834
+@brut pdf/fbl-acheres-la-foret-Acheres-la-Foret.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Acheres-la-Foret.pdf 2120555
+@brut pdf/fbl-acheres-la-foret-Acheres-la-Foret.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Acheres-la-Foret.pdf 2120555
+@brut fbl/arbonne-la-foret.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/arbonne-la-foret/ 104667
+@brut pdf/fbl-arbonne-la-foret-Arbonne-la-Foret.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Arbonne-la-Foret.pdf 2417761
+@brut pdf/fbl-arbonne-la-foret-Arbonne-la-Foret.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Arbonne-la-Foret.pdf 2417761
+@brut fbl/avon.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/avon/ 123850
+@brut pdf/fbl-avon-Avon.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Avon.pdf 2476076
+@brut pdf/fbl-avon-Avon.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Avon.pdf 2476076
+@brut pdf/fbl-avon-Avon_collectif.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Avon_collectif.pdf 2465405
+@brut pdf/fbl-avon-Avon_collectif.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Avon_collectif.pdf 2465405
+@brut fbl/barbizon.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/barbizon/ 119387
+@brut pdf/fbl-barbizon-Barbizon.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Barbizon.pdf 2420664
+@brut pdf/fbl-barbizon-Barbizon.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Barbizon.pdf 2420664
+@brut pdf/fbl-barbizon-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-barbizon-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/bois-le-roi.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/bois-le-roi/ 108435
+@brut pdf/fbl-bois-le-roi-Bois-le-Roi.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Bois-le-Roi.pdf 2460814
+@brut pdf/fbl-bois-le-roi-Bois-le-Roi.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Bois-le-Roi.pdf 2460814
+@brut fbl/boissy-aux-cailles.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/boissy-aux-cailles/ 101541
+@brut pdf/fbl-boissy-aux-cailles-Boissy-aux-Cailles.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Boissy-aux-Cailles.pdf 2308926
+@brut pdf/fbl-boissy-aux-cailles-Boissy-aux-Cailles.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Boissy-aux-Cailles.pdf 2308926
+@brut fbl/bourron-marlotte.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/bourron-marlotte/ 102963
+@brut pdf/fbl-bourron-marlotte-Bourron-Marlotte.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Bourron-Marlotte.pdf 2466818
+@brut pdf/fbl-bourron-marlotte-Bourron-Marlotte.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Bourron-Marlotte.pdf 2466818
+@brut fbl/cely-en-biere.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/cely-en-biere/ 116484
+@brut pdf/fbl-cely-en-biere-Cely-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Cely-en-Biere.pdf 2419405
+@brut pdf/fbl-cely-en-biere-Cely-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Cely-en-Biere.pdf 2419405
+@brut pdf/fbl-cely-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-cely-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/chailly-en-biere.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/chailly-en-biere/ 116523
+@brut pdf/fbl-chailly-en-biere-Chailly-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Chailly-en-Biere.pdf 2421527
+@brut pdf/fbl-chailly-en-biere-Chailly-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Chailly-en-Biere.pdf 2421527
+@brut pdf/fbl-chailly-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-chailly-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/champagne-sur-seine.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/champagne-sur-seine/ 109073
+@brut pdf/fbl-champagne-sur-seine-Champagne-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Champagne-sur-Seine.pdf 2488453
+@brut pdf/fbl-champagne-sur-seine-Champagne-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Champagne-sur-Seine.pdf 2488453
+@brut fbl/chartrettes.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/chartrettes/ 103831
+@brut pdf/fbl-chartrettes-Chartrettes.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Chartrettes.pdf 2462081
+@brut pdf/fbl-chartrettes-Chartrettes.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Chartrettes.pdf 2462081
+@brut fbl/ecuelles.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/ecuelles/ 102438
+@brut pdf/fbl-ecuelles-Ecuelles.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Ecuelles.pdf 2519538
+@brut pdf/fbl-ecuelles-Ecuelles.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Ecuelles.pdf 2519538
+@brut fbl/episy.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/episy/ 103630
+@brut pdf/fbl-episy-Episy.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Episy.pdf 2422174
+@brut pdf/fbl-episy-Episy.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Episy.pdf 2422174
+@brut fbl/fleury-en-biere.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/fleury-en-biere/ 116113
+@brut pdf/fbl-fleury-en-biere-Fleury-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fleury-en-Biere.pdf 2416417
+@brut pdf/fbl-fleury-en-biere-Fleury-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fleury-en-Biere.pdf 2416417
+@brut pdf/fbl-fleury-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-fleury-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/fontainebleau.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/fontainebleau/ 128765
+@brut pdf/fbl-fontainebleau-Fontainebleau.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fontainebleau.pdf 2670367
+@brut pdf/fbl-fontainebleau-Fontainebleau.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fontainebleau.pdf 2670367
+@brut pdf/fbl-fontainebleau-Fontainebleau_collectif.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fontainebleau_collectif.pdf 2421317
+@brut pdf/fbl-fontainebleau-Fontainebleau_collectif.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fontainebleau_collectif.pdf 2421317
+@brut fbl/fontaine-le-port.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/fontaine-le-port/ 102689
+@brut pdf/fbl-fontaine-le-port-Fontaine-le-Port.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fontaine-le-Port.pdf 2417578
+@brut pdf/fbl-fontaine-le-port-Fontaine-le-Port.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Fontaine-le-Port.pdf 2417578
+@brut fbl/hericy.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/hericy/ 103638
+@brut pdf/fbl-hericy-Hericy.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Hericy.pdf 2465422
+@brut pdf/fbl-hericy-Hericy.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Hericy.pdf 2465422
+@brut fbl/la-chapelle-la-reine.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/la-chapelle-la-reine/ 107284
+@brut pdf/fbl-la-chapelle-la-reine-La_Chapelle-la-Reine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/La_Chapelle-la-Reine.pdf 2214153
+@brut pdf/fbl-la-chapelle-la-reine-La_Chapelle-la-Reine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/La_Chapelle-la-Reine.pdf 2214153
+@brut fbl/le-vaudoue.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/le-vaudoue/ 103614
+@brut pdf/fbl-le-vaudoue-Le_Vaudoue.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Le_Vaudoue.pdf 2427812
+@brut pdf/fbl-le-vaudoue-Le_Vaudoue.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Le_Vaudoue.pdf 2427812
+@brut fbl/montarlot.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/montarlot/ 103081
+@brut pdf/fbl-montarlot-Montarlot.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Montarlot.pdf 2426171
+@brut pdf/fbl-montarlot-Montarlot.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Montarlot.pdf 2426171
+@brut fbl/montigny-sur-loing.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/montigny-sur-loing/ 122232
+@brut pdf/fbl-montigny-sur-loing-Montigny-sur-Loing.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Montigny-sur-Loing.pdf 2464182
+@brut pdf/fbl-montigny-sur-loing-Montigny-sur-Loing.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Montigny-sur-Loing.pdf 2464182
+@brut pdf/fbl-montigny-sur-loing-Montigny-sur-Loing_hypercentre.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Montigny-sur-Loing_hypercentre.pdf 2459495
+@brut pdf/fbl-montigny-sur-loing-Montigny-sur-Loing_hypercentre.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Montigny-sur-Loing_hypercentre.pdf 2459495
+@brut fbl/moret-sur-loing.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/moret-sur-loing/ 124448
+@brut pdf/fbl-moret-sur-loing-Moret-sur-Loing_extra-muros.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Moret-sur-Loing_extra-muros.pdf 2473952
+@brut pdf/fbl-moret-sur-loing-Moret-sur-Loing_extra-muros.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Moret-sur-Loing_extra-muros.pdf 2473952
+@brut pdf/fbl-moret-sur-loing-Moret-sur-Loing_intra-muros.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Moret-sur-Loing_intra-muros.pdf 2425717
+@brut pdf/fbl-moret-sur-loing-Moret-sur-Loing_intra-muros.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Moret-sur-Loing_intra-muros.pdf 2425717
+@brut fbl/noisy-sur-ecole.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/noisy-sur-ecole/ 102796
+@brut pdf/fbl-noisy-sur-ecole-Noisy-sur-Ecole.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Noisy-sur-Ecole.pdf 2431995
+@brut pdf/fbl-noisy-sur-ecole-Noisy-sur-Ecole.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Noisy-sur-Ecole.pdf 2431995
+@brut fbl/perthes-en-gatinais.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/perthes-en-gatinais/ 116136
+@brut pdf/fbl-perthes-en-gatinais-Perthes-en-Gatinais.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Perthes-en-Gatinais.pdf 2434621
+@brut pdf/fbl-perthes-en-gatinais-Perthes-en-Gatinais.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Perthes-en-Gatinais.pdf 2434621
+@brut pdf/fbl-perthes-en-gatinais-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-perthes-en-gatinais-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/recloses.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/recloses/ 101398
+@brut pdf/fbl-recloses-Recloses.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Recloses.pdf 2194696
+@brut pdf/fbl-recloses-Recloses.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Recloses.pdf 2194696
+@brut fbl/saint-germain-sur-ecole.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/saint-germain-sur-ecole/ 116297
+@brut pdf/fbl-saint-germain-sur-ecole-Saint-Germain-sur-Ecole.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Germain-sur-Ecole.pdf 2420757
+@brut pdf/fbl-saint-germain-sur-ecole-Saint-Germain-sur-Ecole.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Germain-sur-Ecole.pdf 2420757
+@brut pdf/fbl-saint-germain-sur-ecole-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-saint-germain-sur-ecole-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/saint-mammes.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/saint-mammes/ 122744
+@brut pdf/fbl-saint-mammes-Saint-Mammes.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Mammes.pdf 2470757
+@brut pdf/fbl-saint-mammes-Saint-Mammes.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Mammes.pdf 2470757
+@brut pdf/fbl-saint-mammes-Saint-Mammes_mini_benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Mammes_mini_benne.pdf 2420715
+@brut pdf/fbl-saint-mammes-Saint-Mammes_mini_benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Mammes_mini_benne.pdf 2420715
+@brut fbl/saint-martin-en-biere.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/saint-martin-en-biere/ 117842
+@brut pdf/fbl-saint-martin-en-biere-Saint-Martin-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Martin-en-Biere.pdf 2419170
+@brut pdf/fbl-saint-martin-en-biere-Saint-Martin-en-Biere.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Martin-en-Biere.pdf 2419170
+@brut pdf/fbl-saint-martin-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-saint-martin-en-biere-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/saint-sauveur-sur-ecole.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/saint-sauveur-sur-ecole/ 115089
+@brut pdf/fbl-saint-sauveur-sur-ecole-Saint-Sauveur-sur-Ecole.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Sauveur-sur-Ecole.pdf 2351495
+@brut pdf/fbl-saint-sauveur-sur-ecole-Saint-Sauveur-sur-Ecole.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Saint-Sauveur-sur-Ecole.pdf 2351495
+@brut pdf/fbl-saint-sauveur-sur-ecole-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut pdf/fbl-saint-sauveur-sur-ecole-Mini_Benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Mini_Benne.pdf 2425181
+@brut fbl/samois-sur-seine.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/samois-sur-seine/ 108669
+@brut pdf/fbl-samois-sur-seine-Samois-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Samois-sur-Seine.pdf 2471762
+@brut pdf/fbl-samois-sur-seine-Samois-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Samois-sur-Seine.pdf 2471762
+@brut fbl/samoreau.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/samoreau/ 103901
+@brut pdf/fbl-samoreau-Samoreau.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Samoreau.pdf 2466581
+@brut pdf/fbl-samoreau-Samoreau.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Samoreau.pdf 2466581
+@brut fbl/thomery.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/thomery/ 119725
+@brut pdf/fbl-thomery-Thomery.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Thomery.pdf 2433474
+@brut pdf/fbl-thomery-Thomery.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Thomery.pdf 2433474
+@brut pdf/fbl-thomery-Thomery_mini_benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Thomery_mini_benne.pdf 2435940
+@brut pdf/fbl-thomery-Thomery_mini_benne.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Thomery_mini_benne.pdf 2435940
+@brut fbl/tousson.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/tousson/ 102007
+@brut pdf/fbl-tousson-Tousson.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Tousson.pdf 2311066
+@brut pdf/fbl-tousson-Tousson.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Tousson.pdf 2311066
+@brut fbl/ury.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/ury/ 102566
+@brut pdf/fbl-ury-Ury.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Ury.pdf 2389273
+@brut pdf/fbl-ury-Ury.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Ury.pdf 2389273
+@brut fbl/veneux-les-sablons.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/veneux-les-sablons/ 109338
+@brut pdf/fbl-veneux-les-sablons-Veneux-Les_Sablons.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Veneux-Les_Sablons.pdf 2469630
+@brut pdf/fbl-veneux-les-sablons-Veneux-Les_Sablons.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Veneux-Les_Sablons.pdf 2469630
+@brut fbl/vernou-la-celle-sur-seine.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/vernou-la-celle-sur-seine/ 103811
+@brut pdf/fbl-vernou-la-celle-sur-seine-Vernou-La-Celle-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Vernou-La-Celle-sur-Seine.pdf 2455924
+@brut pdf/fbl-vernou-la-celle-sur-seine-Vernou-La-Celle-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Vernou-La-Celle-sur-Seine.pdf 2455924
+@brut fbl/villecerf.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/villecerf/ 102539
+@brut pdf/fbl-villecerf-Villecerf.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Villecerf.pdf 2416065
+@brut pdf/fbl-villecerf-Villecerf.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Villecerf.pdf 2416065
+@brut fbl/villemer.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/villemer/ 103086
+@brut pdf/fbl-villemer-Villemer.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Villemer.pdf 2421356
+@brut pdf/fbl-villemer-Villemer.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Villemer.pdf 2421356
+@brut fbl/vulaines-sur-seine.html https://www.smictom-fontainebleau.fr/la-collecte/calendriers-de-collecte/vulaines-sur-seine/ 104075
+@brut pdf/fbl-vulaines-sur-seine-Vulaines-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Vulaines-sur-Seine.pdf 2484031
+@brut pdf/fbl-vulaines-sur-seine-Vulaines-sur-Seine.pdf https://www.smictom-fontainebleau.fr/wp-content/uploads/2026/12/Vulaines-sur-Seine.pdf 2484031
+SNA aigleville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Aigleville.pdf
+@brut pdf/sna-Calendriers-A4-2027-Aigleville.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Aigleville.pdf 268017
+SNA bois-jerome-saint-ouen https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Bois-Jerome-Saint-Ouen.pdf
+@brut pdf/sna-Calendriers-A4-2027-Bois-Jerome-Saint-Ouen.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Bois-Jerome-Saint-Ouen.pdf 274012
+SNA boisset-les-prevanches https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Boisset-les-Prevanches.pdf
+@brut pdf/sna-Calendriers-A4-2027-Boisset-les-Prevanches.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Boisset-les-Prevanches.pdf 273137
+SNA breuilpont https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Breuilpont.pdf
+@brut pdf/sna-Calendriers-A4-2027-Breuilpont.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Breuilpont.pdf 269866
+SNA bueil https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Bueil.pdf
+@brut pdf/sna-Calendriers-A4-2027-Bueil.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Bueil.pdf 269146
+SNA caillouet-orgeville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Caillouet-Orgeville.pdf
+@brut pdf/sna-Calendriers-A4-2027-Caillouet-Orgeville.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Caillouet-Orgeville.pdf 264429
+SNA chaignes https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Chaignes.pdf
+@brut pdf/sna-Calendriers-A4-2027-Chaignes.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Chaignes.pdf 266775
+SNA chambray https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Chambray.pdf
+@brut pdf/sna-Calendriers-A4-2027-Chambray.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Chambray.pdf 267516
+SNA croisy-sur-eure https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Croisy-sur-Eure.pdf
+@brut pdf/sna-Calendriers-A4-2027-Croisy-sur-Eure.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Croisy-sur-Eure.pdf 268049
+SNA douains https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Douains.pdf
+@brut pdf/sna-Calendriers-A4-2027-Douains.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Douains.pdf 266770
+SNA fains https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Fains.pdf
+@brut pdf/sna-Calendriers-A4-2027-Fains.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Fains.pdf 267286
+SNA gadencourt https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Gadencourt.pdf
+@brut pdf/sna-Calendriers-A4-2027-Gadencourt.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Gadencourt.pdf 268030
+SNA gasny https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Gasny.pdf
+@brut pdf/sna-Calendriers-A4-2027-Gasny.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Gasny.pdf 266765
+SNA giverny https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Giverny.pdf
+@brut pdf/sna-Calendriers-A4-2027-Giverny.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Giverny.pdf 269927
+SNA hardencourt-cocherel https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Hardencourt-Cocherel.pdf
+@brut pdf/sna-Calendriers-A4-2027-Hardencourt-Cocherel.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Hardencourt-Cocherel.pdf 267564
+SNA heubecourt-haricourt https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Heubecourt-haricourt.pdf
+@brut pdf/sna-Calendriers-A4-2027-Heubecourt-haricourt.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Heubecourt-haricourt.pdf 268079
+SNA houlbec-cocherel https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Houlbec-cocherel.pdf
+@brut pdf/sna-Calendriers-A4-2027-Houlbec-cocherel.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Houlbec-cocherel.pdf 267544
+SNA hecourt https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Hecourt.pdf
+@brut pdf/sna-Calendriers-A4-2027-Hecourt.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Hecourt.pdf 273751
+SNA la-boissiere https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Boissiere.pdf
+@brut pdf/sna-Calendriers-A4-2027-La-Boissiere.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Boissiere.pdf 275022
+SNA la-chapelle-longueville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Chapelle-Longueville_Saint-Just_Saint-Pierre-dAutils.pdf
+@brut pdf/sna-Calendriers-A4-2027-La-Chapelle-Longueville_Saint-Just_Saint-Pierre-dAutils.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Chapelle-Longueville_Saint-Just_Saint-Pierre-dAutils.pdf 276695
+SNA la-chapelle-longueville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Chapelle-Longueville_Reanville.pdf
+@brut pdf/sna-Calendriers-A4-2027-La-Chapelle-Longueville_Reanville.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Chapelle-Longueville_Reanville.pdf 274300
+SNA la-heuniere https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Heuniere.pdf
+@brut pdf/sna-Calendriers-A4-2027-La-Heuniere.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Heuniere.pdf 272614
+SNA le-cormier https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Le-Cormier.pdf
+@brut pdf/sna-Calendriers-A4-2027-Le-Cormier.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Le-Cormier.pdf 265770
+SNA le-plessis-hebert https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Le-Plessis-Hebert.pdf
+@brut pdf/sna-Calendriers-A4-2027-Le-Plessis-Hebert.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Le-Plessis-Hebert.pdf 273107
+SNA mercey https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Mercey.pdf
+@brut pdf/sna-Calendriers-A4-2027-Mercey.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Mercey.pdf 266769
+SNA menilles https://www.sna27.fr/wp-content/uploads/2025/12/Menilles.pdf
+@brut pdf/sna-Menilles.pdf https://www.sna27.fr/wp-content/uploads/2025/12/Menilles.pdf 235713
+SNA merey https://www.sna27.fr/wp-content/uploads/2025/12/Merey.pdf
+@brut pdf/sna-Merey.pdf https://www.sna27.fr/wp-content/uploads/2025/12/Merey.pdf 254120
+SNA mezieres-en-vexin https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Mezieres-en-Vexin.pdf
+@brut pdf/sna-Calendriers-A4-2027-Mezieres-en-Vexin.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Mezieres-en-Vexin.pdf 276573
+SNA neuilly https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Neuilly.pdf
+@brut pdf/sna-Calendriers-A4-2027-Neuilly.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Neuilly.pdf 269165
+SNA pacy-sur-eure https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Pacy-sur-eure_Saint-Aquilin.pdf
+@brut pdf/sna-Calendriers-A4-2027-Pacy-sur-eure_Saint-Aquilin.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Pacy-sur-eure_Saint-Aquilin.pdf 269252
+SNA pressagny-lorgueilleux https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Pressagny-lorgueilleux.pdf
+@brut pdf/sna-Calendriers-A4-2027-Pressagny-lorgueilleux.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Pressagny-lorgueilleux.pdf 270762
+SNA rouvray https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Rouvray.pdf
+@brut pdf/sna-Calendriers-A4-2027-Rouvray.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Rouvray.pdf 266779
+SNA saint-marcel https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Saint-Marcel.pdf
+@brut pdf/sna-Calendriers-A4-2027-Saint-Marcel.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Saint-Marcel.pdf 270728
+SNA saint-vincent-des-bois https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Saint-Vincent-des-Bois.pdf
+@brut pdf/sna-Calendriers-A4-2027-Saint-Vincent-des-Bois.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Saint-Vincent-des-Bois.pdf 266846
+SNA sainte-colombre-pres-vernon https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Sainte-Colombe-pres-Vernon.pdf
+@brut pdf/sna-Calendriers-A4-2027-Sainte-Colombe-pres-Vernon.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Sainte-Colombe-pres-Vernon.pdf 267568
+SNA sainte-genevieve-les-gasny https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Sainte-Genevieve-les-Gasny.pdf
+@brut pdf/sna-Calendriers-A4-2027-Sainte-Genevieve-les-Gasny.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Sainte-Genevieve-les-Gasny.pdf 272689
+SNA tilly https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Tilly.pdf
+@brut pdf/sna-Calendriers-A4-2027-Tilly.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Tilly.pdf 270688
+SNA vaux-sur-eure https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vaux-sur-Eure.pdf
+@brut pdf/sna-Calendriers-A4-2027-Vaux-sur-Eure.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vaux-sur-Eure.pdf 266205
+SNA vernon https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vernon-collectif.pdf
+@brut pdf/sna-Calendriers-A4-2027-Vernon-collectif.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vernon-collectif.pdf 2871557
+SNA vernon https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vernon.pdf
+@brut pdf/sna-Calendriers-A4-2027-Vernon.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vernon.pdf 2874989
+SNA vexin-sur-epte https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vexin-sur-Epte.pdf
+@brut pdf/sna-Calendriers-A4-2027-Vexin-sur-Epte.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vexin-sur-Epte.pdf 404109
+SNA villez-sous-bailleul https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villez-sous-Bailleul.pdf
+@brut pdf/sna-Calendriers-A4-2027-Villez-sous-Bailleul.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villez-sous-Bailleul.pdf 268441
+SNA villiers-en-desoeuvre https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villiers-en-Desoeuvres.pdf
+@brut pdf/sna-Calendriers-A4-2027-Villiers-en-Desoeuvres.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villiers-en-Desoeuvres.pdf 270230
+SNA villegats https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villegats.pdf
+@brut pdf/sna-Calendriers-A4-2027-Villegats.pdf https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villegats.pdf 268026
+SNA aigleville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Aigleville.pdf
+SNA bois-jerome-saint-ouen https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Bois-Jerome-Saint-Ouen.pdf
+SNA boisset-les-prevanches https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Boisset-les-Prevanches.pdf
+SNA breuilpont https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Breuilpont.pdf
+SNA bueil https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Bueil.pdf
+SNA caillouet-orgeville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Caillouet-Orgeville.pdf
+SNA chaignes https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Chaignes.pdf
+SNA chambray https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Chambray.pdf
+SNA croisy-sur-eure https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Croisy-sur-Eure.pdf
+SNA douains https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Douains.pdf
+SNA fains https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Fains.pdf
+SNA gadencourt https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Gadencourt.pdf
+SNA gasny https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Gasny.pdf
+SNA giverny https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Giverny.pdf
+SNA hardencourt-cocherel https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Hardencourt-Cocherel.pdf
+SNA heubecourt-haricourt https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Heubecourt-haricourt.pdf
+SNA houlbec-cocherel https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Houlbec-cocherel.pdf
+SNA hecourt https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Hecourt.pdf
+SNA la-boissiere https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Boissiere.pdf
+SNA la-chapelle-longueville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Chapelle-Longueville_Saint-Just_Saint-Pierre-dAutils.pdf
+SNA la-chapelle-longueville https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Chapelle-Longueville_Reanville.pdf
+SNA la-heuniere https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-La-Heuniere.pdf
+SNA le-cormier https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Le-Cormier.pdf
+SNA le-plessis-hebert https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Le-Plessis-Hebert.pdf
+SNA mercey https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Mercey.pdf
+SNA menilles https://www.sna27.fr/wp-content/uploads/2025/12/Menilles.pdf
+SNA merey https://www.sna27.fr/wp-content/uploads/2025/12/Merey.pdf
+SNA mezieres-en-vexin https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Mezieres-en-Vexin.pdf
+SNA neuilly https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Neuilly.pdf
+SNA pacy-sur-eure https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Pacy-sur-eure_Saint-Aquilin.pdf
+SNA pressagny-lorgueilleux https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Pressagny-lorgueilleux.pdf
+SNA rouvray https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Rouvray.pdf
+SNA saint-marcel https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Saint-Marcel.pdf
+SNA saint-vincent-des-bois https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Saint-Vincent-des-Bois.pdf
+SNA sainte-colombre-pres-vernon https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Sainte-Colombe-pres-Vernon.pdf
+SNA sainte-genevieve-les-gasny https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Sainte-Genevieve-les-Gasny.pdf
+SNA tilly https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Tilly.pdf
+SNA vaux-sur-eure https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vaux-sur-Eure.pdf
+SNA vernon https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vernon-collectif.pdf
+SNA vernon https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vernon.pdf
+SNA vexin-sur-epte https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Vexin-sur-Epte.pdf
+SNA villez-sous-bailleul https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villez-sous-Bailleul.pdf
+SNA villiers-en-desoeuvre https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villiers-en-Desoeuvres.pdf
+SNA villegats https://www.sna27.fr/wp-content/uploads/2026/12/Calendriers-A4-2027-Villegats.pdf
+@brut pdf/nse-Rugles.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Rugles.pdf 302867
+@brut pdf/nse-Verneuil.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil.pdf 302860
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-dAvre.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Verneuil-dAvre.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-dAvre.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-dAvre-et-dIton.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Verneuil-dAvre-et-dIton.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-dAvre-et-dIton.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-d-Avre-et-d-Iton.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Verneuil-d-Avre-et-d-Iton.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-d-Avre-et-d-Iton.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-sur-Avre.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Verneuil-sur-Avre.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-sur-Avre.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-dAvre-et-dIton-1.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Verneuil-dAvre-et-dIton-1.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-dAvre-et-dIton-1.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-secteur-1.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Verneuil-secteur-1.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Verneuil-secteur-1.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Juignettes.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Juignettes.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Juignettes.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Neaufles-Auvergny.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Neaufles-Auvergny.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Neaufles-Auvergny.pdf 0
+@brut pdf/nse-Le-Lesme.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Le-Lesme.pdf 302521
+@brut pdf/nse-Sainte-Marie-dAttez.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Sainte-Marie-dAttez.pdf 302827
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Saint-Marie-dAttez.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Saint-Marie-dAttez.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Saint-Marie-dAttez.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Les-Baux-de-Breteuil.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Les-Baux-de-Breteuil.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Les-Baux-de-Breteuil.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Francheville.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Francheville.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Francheville.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-La-Gueroulde.pdf HTTP Error 404: Not Found
+@brut pdf/nse-La-Gueroulde.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-La-Gueroulde.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Conde-sur-Iton.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Conde-sur-Iton.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Conde-sur-Iton.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Mousseaux-Neuville.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Mousseaux-Neuville.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Mousseaux-Neuville.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Nonancourt.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Nonancourt.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Nonancourt.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Champignolles.pdf HTTP Error 404: Not Found
+@brut pdf/nse-Champignolles.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Champignolles.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-La-Vieille-Lyre.pdf <urlopen error timed out>
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-La-Vieille-Lyre.pdf <urlopen error timed out>
+@brut pdf/nse-La-Vieille-Lyre.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-La-Vieille-Lyre.pdf 0
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Saint-Sulpice-de-Grimbouville.pdf <urlopen error timed out>
+@ échec https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Saint-Sulpice-de-Grimbouville.pdf <urlopen error timed out>
+@brut pdf/nse-Saint-Sulpice-de-Grimbouville.pdf https://www.normandiesudeure.fr/wp-content/uploads/2026/12/Calendrier-de-collecte-2027-Saint-Sulpice-de-Grimbouville.pdf 0
+RUES {'Dammarie-lès-Lys': 241, 'Le Mée-sur-Seine': 192, 'Melun': 317, 'Saint-Fargeau-Ponthierry': 215, 'Vaux-le-Pénil': 192}
+Dammarie-lès-Lys 241 ['https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/dammarie-les-lys-secteur-limitrophe/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/dammarie-les-lys-secteur-vert/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/dammarie-les-lys/']
+Le Mée-sur-Seine 192 ['https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/le-mee-sur-seine-secteur-bleu/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/le-mee-sur-seine-secteur-jaune/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/le-mee-sur-seine/']
+Melun 317 ['https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-jaune/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-lavande/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-limitrophe/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-orange/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-rose/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-turquoise/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-vert/']
+Saint-Fargeau-Ponthierry 215 ['https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-bleu/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-limitrophe/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-rose/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-vert/']
+Vaux-le-Pénil 192 ['https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-jaune/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-lavande/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-specifique/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-vert/', 'https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil/']
+@brut lomb/dammarie-les-lys-secteur-limitrophe.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/dammarie-les-lys-secteur-limitrophe/ 94607
+@brut lomb/dammarie-les-lys-secteur-vert.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/dammarie-les-lys-secteur-vert/ 94249
+@brut lomb/dammarie-les-lys.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/dammarie-les-lys/ 94713
+@brut lomb/le-mee-sur-seine-secteur-bleu.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/le-mee-sur-seine-secteur-bleu/ 94917
+@brut lomb/le-mee-sur-seine-secteur-jaune.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/le-mee-sur-seine-secteur-jaune/ 96612
+@brut lomb/le-mee-sur-seine.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/le-mee-sur-seine/ 95472
+@brut lomb/melun-secteur-jaune.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-jaune/ 93446
+@brut lomb/melun-secteur-lavande.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-lavande/ 94017
+@brut lomb/melun-secteur-limitrophe.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-limitrophe/ 99389
+@brut lomb/melun-secteur-orange.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-orange/ 94015
+@brut lomb/melun-secteur-rose.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-rose/ 93449
+@brut lomb/melun-secteur-turquoise.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-turquoise/ 93818
+@brut lomb/melun-secteur-vert.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/melun-secteur-vert/ 93979
+@brut lomb/saint-fargeau-ponthierry-secteur-bleu.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-bleu/ 94316
+@brut lomb/saint-fargeau-ponthierry-secteur-limitrophe.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-limitrophe/ 94393
+@brut lomb/saint-fargeau-ponthierry-secteur-rose.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-rose/ 94318
+@brut lomb/saint-fargeau-ponthierry-secteur-vert.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/saint-fargeau-ponthierry-secteur-vert/ 94313
+@brut lomb/vaux-le-penil-secteur-jaune.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-jaune/ 93625
+@brut lomb/vaux-le-penil-secteur-lavande.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-lavande/ 94184
+@brut lomb/vaux-le-penil-secteur-specifique.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-specifique/ 93462
+@brut lomb/vaux-le-penil-secteur-vert.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil-secteur-vert/ 94224
+@brut lomb/vaux-le-penil.html https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/vaux-le-penil/ 94194
