@@ -1,0 +1,14 @@
+name: Sonde syndicats
+on: {push: {branches: [syndicats]}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q pdfplumber==0.11.10 playwright && playwright install --with-deps chromium >/dev/null 2>&1
+      - run: mkdir -p sortie; timeout 1800 python3 -u sonde.py > sortie/log.txt 2>&1 || true
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan synd-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin synd-r
