@@ -1,4 +1,4 @@
-# État des départements au 2026-12-31
+# État des départements au 2027-01-01
 
 Écrit chaque matin par la veille.
 
@@ -15,13 +15,11 @@
 | Laveries | 46 | 34 | 139 | 87 | 166 |
 | Randos | 204 | 187 | 236 | 273 | 185 |
 | Loisirs | 54 | 24 | 316 | 117 | 108 |
-| À visiter | 96 | 89 | 0 | 122 | 377 |
+| À visiter | 156 | 88 | 239 | 274 | 377 |
 | Cinémas | 14 | 5 | 34 | 40 | 57 |
 | Cadastre | 585 | 363 | 275 | 507 | 259 |
 | Permis | 585 | 363 | 275 | 507 | 259 |
-| Calendriers de poubelles | 0 | 153 | 0 | 0 | 132 |
-| Déchetteries | 2 | 37 | 0 | 0 | 34 |
+| Calendriers de poubelles | 134 | 153 | 45 | 135 | 132 |
+| Déchetteries | 24 | 37 | 42 | 41 | 34 |
 
-## À surveiller
-
-- **Département 29** : À visiter : rien.
+Aucun département en difficulté.
