@@ -14194,7 +14194,7 @@ var poserReleve = (id, r) => void releves.set(id, r);
 /** Secteurs du calendrier relevé, s'il y en a un. */
 var secteursReleves = (id) => {
 	const r = releves.get(id);
-	return r?.collectes.length ? r.secteurs.length ? r.secteurs : ["Toute la commune"] : void 0;
+	return r && (r.collectes.length || r.alternance) ? r.secteurs.length ? r.secteurs : ["Toute la commune"] : void 0;
 };
 /** Le relevé de la semaine, sinon le calendrier 2026 livré avec l'appli. */
 function collectesDe(id) {
