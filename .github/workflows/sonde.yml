@@ -4,28 +4,11 @@ permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+      - run: pip install -q pdfplumber==0.11.10
+      - run: mkdir -p sortie; timeout 1200 python3 -u sonde.py > sortie/log.txt 2>&1 || true
       - run: |
-          set +e; rm -rf sortie; mkdir -p sortie; cd sortie; UA="KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)"
-          g() { echo "== $1" >> geo.txt; curl -s -m 30 -A "$UA" --get --data-urlencode "q=$1" --data-urlencode "limit=2" "https://data.geopf.fr/geocodage/search" | python3 -c "import sys,json; [print(f['geometry']['coordinates'],f['properties'].get('label'),f['properties'].get('type'),round(f['properties'].get('score',0),2)) for f in json.load(sys.stdin)['features']]" >> geo.txt; }
-          g "route de Dreux 28500 Saulnières"; g "D104 28500 Saulnières"
-          for q in 'nwr(around:4000,48.668,1.262)[~"^(name|landuse|amenity|industrial)$"~"Vall|landfill|recycl|chet|waste",i]' 'nwr(around:3500,48.830,1.940)[~"^(name|amenity)$"~"recycl|chet",i]'; do curl -s -m 60 -A "$UA" --data-urlencode "data=[out:json][timeout:40];$q;out tags center;" https://overpass-api.de/api/interpreter >> osm2.txt; done
-          cd ..; python3 - <<'P'
-          import sys,re,urllib.request,html
-          sys.path.insert(0,'scripts')
-          try:
-              from regles import Regles
-              R=Regles('KoiKan') if False else None
-          except Exception as e: print(e)
-          UA={'User-Agent':'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
-          import urllib.robotparser
-          o=open('sortie/pages.txt','w')
-          for u in ['https://www.sirtom-courville.fr/les-decheteries/informations-sur-les-decheteries/','https://sirtomra.fr/dechetteries/dechetterie-orgeres-en-beauce/','https://www.cc-payshoudanais.fr/gerer-le-quotidien/dechets/']:
-              h=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode('utf8','ignore')
-              x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>',' ',h))))
-              i=max(0,re.search('(?i)horaires',x).start()-200); print(u,x[i:i+5500] if 'courville' in u else x[i:i+1500] if 'sirtomra' in u else x[x.find('Boutigny-Prou')-900:][:1800],'\n',file=o)
-          P
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan dech-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin dech-r

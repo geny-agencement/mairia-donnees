@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urljoin, urlsplit, unquote
 import pdfplumber
 from regles import Regles
+import difflib, grilles
 
 AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees)'
 AUJ = dt.date.today()
@@ -390,6 +391,328 @@ def saintquentin(S='Saint-Quentin-en-Yvelines', U='https://saint-quentin-en-yvel
             poser(S, c, 'Immeuble' + (f', secteur {s}' if s else ''), sem('ordures', oi[s] if isinstance(oi, dict) else oi) + sem('jaune', tri) + mois('verre', verre, s) + mois('encombrants', enc, s) + verts[1:], u, nom)
         if nom in SQY_PLUS: q, o, t, v, e = SQY_PLUS[nom]; poser(S, c, q, sem('ordures', o) + sem('jaune', t) + mois('verre', v, '') + mois('encombrants', e, '') + verts[1:], u, nom)
 
+# ---------- Calendriers annuels des départements 27, 29 et 77 ----------
+EPCI_DE = {c: x.get('epci') or '' for c, x in json.load(open('sources/rubriques.json'))['communes'].items()}
+def parmi(epci):
+    """Retrouve une commune de l'intercommunalité à partir d'un nom de fichier (« ST-GERMAIN-S-AVRE »)."""
+    def serre(n):
+        n = re.sub(r'\bst\b', 'saint', plat(n)); n = re.sub(r'\bste\b', 'sainte', n)
+        return re.sub(r'\b(le|la|les|l|d|de|du|des|en|sur|sous|s|aux|au)\b', '', n).replace(' ', '')
+    T = {serre(NOM[c]): c for c, e in EPCI_DE.items() if c in NOM and re.search(epci, e)}
+    def f(n):
+        k = serre({'Lorrez-le-Bocage': 'Lorrez-le-Bocage-Préaux', 'Le-Manoir-sur-Seine': 'Le Manoir', 'Vimpelles-Cutrelles': 'Vimpelles'}.get(n, n)); l = [k] if k in T else difflib.get_close_matches(k, T, 1, .88); return T[l[0]] if l else None
+    return f
+def lignes_lues(R, annee, ecart=16):
+    """Contrôle les dates lues, puis en fait des lignes. None si quelque chose cloche."""
+    fin, l = dt.date(annee, 12, 31), []
+    if not R or not R.get('ordures'): return None
+    for t in ('ordures', 'jaune', 'vegetaux'):
+        x = sorted(R.get(t, ()))
+        if not x: continue
+        if any(d.weekday() == 6 for d in x): return None
+        if t == 'vegetaux':
+            if collections.Counter(d.weekday() for d in x).most_common(1)[0][1] < .7 * len(x): return None
+            l.append(ligne(t, x, fin, suite=False)); continue
+        if len(x) < 24 or not reguliere(x, ecart) or x[0] > dt.date(annee, 1, 22) or x[-1] < dt.date(annee, 12, 12): return None
+        h = collections.Counter(d.weekday() for d in x); forts = sorted(j for j, n in h.items() if n >= 30) if len(x) > 80 else []
+        if len(forts) > 1:  # deux ou trois passages par semaine : une ligne par jour habituel
+            g = collections.defaultdict(list)
+            for d in x: g[d.weekday() if d.weekday() in forts else max([j for j in forts if j < d.weekday()] or forts[-1:])].append(d)
+            l += [ligne(t, g[j], fin, rythme=7) for j in forts]
+        else:
+            if h.most_common(1)[0][1] < .7 * len(x): return None
+            l.append(ligne(t, x, fin, rythme=7 if len(x) > 40 else 14))
+    return l
+def annuels(S, U, motif, lecteur, nommer, ecart=16):
+    """Un PDF par commune ou par secteur ; nommer(titre, adresse) -> [(commune, secteur)]. Plusieurs communes peuvent partager un PDF."""
+    L = [(t, u) for t, u in liens(page(U), U) if re.search(motif, unquote(u)) and '.pdf' in u.lower()]
+    an = max((int(m[0]) for _, u in L if (m := re.search(r'20\d\d(?!/)(?=[^/]*$)', u))), default=0); lus = {}
+    if an < AUJ.year: doute(S, 'aucun calendrier de cette année'); return
+    for t, u in sorted(L, key=lambda q: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', q[1])]):
+        if str(an) not in u.split('/')[-1]: continue
+        ou = nommer(t, unquote(u.split('/')[-1]))
+        if not ou: doute(S, f'{t} {u.split("/")[-1]} : commune inconnue'); continue
+        if u not in lus:
+            pdf = ouvrir(u)
+            try: lus[u] = lecteur(pdf, an) if pdf else None
+            except Exception as e: lus[u] = None; print('@ lecture', u, repr(e)[:120])
+        for c, s in ou:
+            r = lus[u]; r = r if isinstance(r, list) else [('', r)]
+            for s2, x in r:
+                x = lignes_lues(x, an, ecart) if isinstance(x, dict) else x
+                if not x: doute(S, f'{NOM[c]} {s}{s2} : calendrier illisible'); continue
+                poser(S, c, s + s2, x, U, NOM[c])
+ACCENTS = {'cavee': 'cavée', 'censuriere': 'censurière', 'leveque': "l'Évêque", 'francois': 'françois', 'foret': 'forêt', 'lepouze': 'lépouzé'}
+beau = lambda s: ' '.join(m if m in ('de', 'du', 'des', 'la', 'le', 'les', 'au', 'aux') and i else m[0].upper() + m[1:] for i, m in enumerate(ACCENTS.get(y, y) for y in re.sub(r'[-_ ]+', ' ', s).strip().lower().split()))
+def evreux(S='Évreux Portes de Normandie', U='https://www.evreuxportesdenormandie.fr/les-services-et-equipements/environnement/prevention-et-gestion-des-dechets/faire-collecter-mes-dechets/collecte-en-porte-a-porte/'):
+    f = parmi('Evreux Portes')
+    def n(t, u):
+        u = re.sub(r'-20\d\d.*', '', u); m = re.match(r'(?i)evreux-(.+)', u); c = f('Évreux') if m else f(u); return [(c, beau(m[1]) if m else '')] if c else None
+    annuels(S, U, r'20\d\d\.pdf', grilles.evreux, n, 21)  # le 9 décembre 2027 manque sur deux calendriers officiels
+def seineeure(S='Agglomération Seine-Eure', U='https://www.agglo-seine-eure.fr/calendriers-collectes/'):
+    f = parmi('Seine-Eure')
+    def n(t, u):
+        u = re.sub(r'.*20\d\d[_-]|\.pdf', '', u); a, _, s = u.partition('-secteur-'); c = f(a); return [(c, f'Secteur {s}' if s else '')] if c else None
+    annuels(S, U, r'Calendrier-collectes', grilles.seineeure, n)
+def sirmotom(S='SIRMOTOM', U='https://www.sirmotom.fr/?Calendriers-de-collecte-2027'):
+    U = f'https://www.sirmotom.fr/?Calendriers-de-collecte-{AUJ.year}'; f = parmi('Montereau|Bassée|Moret|Nemours|Nangis|Gâtinais|Brie'); mt = f('Montereau-Fault-Yonne')
+    def n(t, u):
+        t = re.sub(r'\s*[–-]\s*PDF.*', '', t); z = t.lower().startswith('zone'); c = mt if z else f(t); return [(c, t if z else '')] if c else None
+    annuels(S, U, r'calendrier_20\d\d', grilles.sirmotom, n)
+def hautleon(S='Haut-Léon Communauté', U='https://www.hautleoncommunaute.bzh/environnement/gestion-des-dechets/collecte-des-dechets-menagers/'):
+    f = parmi('Haut-Léon')
+    def lire2(pdf, an):
+        R = grilles.hautleon(pdf, an); R = {k: x for k, x in (R or {}).items() if x}
+        if len(R) < 2: return next(iter(R.values()), None)
+        return [(f"Collecte du {JOURS[collections.Counter(d.weekday() for d in x['ordures'] | x['jaune']).most_common(1)[0][0]]}", x) for x in R.values()]
+    annuels(S, U, r'calendrier-de-collecte-20\d\d', lire2, lambda t, u: [(c, '')] if (c := f(re.sub(r'.*20\d\d-|\.?V\d+\.pdf|\.pdf', '', u))) else None, 30)  # « pas de collecte » la semaine de l'Ascension
+def landerneau(S='Pays de Landerneau-Daoulas', U='https://www.pays-landerneau-daoulas.fr/collecte-des-dechets/'):
+    ici = [c for c, e in EPCI_DE.items() if 'Landerneau' in e and c in NOM]
+    annuels(S, U, r'SECTEUR-\d+_20\d\d', lambda p, a: grilles.bandes(p, a, grilles.ardoise, grilles.jaune), lambda t, u: [(c, f"Secteur {int(re.search(r'SECTEUR-([0-9]+)', u)[1])}") for c in ici], 20)
+def crozon(S="Presqu'île de Crozon-Aulne maritime", U='https://www.comcom-crozon.com/environnement/collecte-des-dechets/calendrier-2027/'):
+    U = f'https://www.comcom-crozon.com/environnement/collecte-des-dechets/calendrier-{AUJ.year}/'; ici = [c for c, e in EPCI_DE.items() if 'Crozon' in e and c in NOM]
+    def lire2(pdf, an):
+        x = grilles.bandes(pdf, an, grilles.vert, grilles.jaune); return [(f" : {JOURS[collections.Counter(d.weekday() for d in x['ordures']).most_common(1)[0][0]]}", x)] if x else None
+    annuels(S, U, r'Calendrier-20\d\d_A4_Secteur', lire2, lambda t, u: [(c, 'Secteur ' + re.search(r'Secteur-([0-9]+)', u)[1]) for c in ici])
+def geeode(S='SMETOM-GEEODE', U='https://smetom-geeode.fr/'):
+    f = parmi('Provinois|Nangis|Bassée|Brie|Morin|Briard'); D = {}
+    for u0 in (U, U + 'vos-dechets/', U + 'services/'):
+        for t, u in liens(page(u0), u0):
+            if 'memo_de_collecte' in u and t: D.setdefault(u, set()).add(t)
+    for u, noms in D.items():
+        m = re.search(r'collecte_(20\d\d)-(20\d\d)', u); pdf = ouvrir(u)
+        if not pdf or not m or not int(m[1]) <= AUJ.year <= int(m[2]): doute(S, u.split('/')[-1]); continue
+        x = sansaccent(re.sub(r'\s+', ' ', pdf.pages[0].extract_text() or '')); a, l = AUJ.year, []
+        for t, mot in (('ordures', 'ordures menageres'), ('jaune', 'collecte selective')):
+            j = re.findall(rf'tous les ((?:{NOM_DU_JOUR})s?(?: et (?:les )?(?:{NOM_DU_JOUR})s?)*)', x)
+            l.append(j)
+        # Colonne de droite : sélective puis ordures, chacune suivie de son jour. Toute autre mise en page est écartée.
+        pv = re.search(rf'provins collecte selective tous les ({NOM_DU_JOUR})s collecte ordures menageres .*?tous les ({NOM_DU_JOUR})s pour toute la ville .*?tous les ({NOM_DU_JOUR})s uniquement pour les', x)
+        k = re.search(rf'collecte selective.{{0,60}}?tous les ({NOM_DU_JOUR})s?(.*?)collecte ordures menageres.{{0,60}}?tous les ((?:{NOM_DU_JOUR})s?(?: et (?:les )?(?:{NOM_DU_JOUR})s?)*)', x)
+        if not pv and (not k or len(l[0]) != 2 or 'semaine' in x.split('les jours feries')[0]): doute(S, f"{u.split('/')[-1]} : {x[:200]}"); continue
+        fetes = {dt.date(a, 1, 1), dt.date(a, 5, 1), dt.date(a, 12, 25)}
+        def s(jour): return [d + ((5 - d.weekday()) % 7 or 7) * JOUR if d in fetes else d for d in tous(JOURS.index(jour), None, dt.date(a, 1, 1), dt.date(a, 12, 31))]
+        fin = dt.date(a, 12, 31)
+        if pv:
+            e = lambda j, t='ordures': ligne(t, s(j), fin, rythme=7)
+            for nom, js in (('Toute la ville', [pv[2]]), ('Rues du mémo collectées deux fois', [pv[2], pv[3]])): poser(S, f('Provins'), nom, [e(j) for j in js] + [e(pv[1], 'jaune')], u, 'Provins')
+            continue
+        r = [ligne('ordures', s(j), fin, rythme=7) for j in re.findall(NOM_DU_JOUR, k[3])] + [ligne('jaune', s(k[1]), fin, rythme=7)]
+        for n in noms:
+            c = f(n)
+            if c: poser(S, c, '', r, U, n)
+            else: doute(S, f'{n} : commune inconnue')
+
+# ---------- Syndicats qui publient un PDF par commune ou par groupe de communes ----------
+def nommees(epci):
+    """Communes citées dans un texte : [(commune, précision entre parenthèses)]. Les noms longs d'abord, pour ne pas confondre Nassandres et Nassandres-sur-Risle."""
+    serre = lambda n: re.sub(r'\b(le|la|les|l) ', '', re.sub(r'\bst\b', 'saint', re.sub(r'\bste\b', 'sainte', plat(n.replace('’', "'"))))).strip()
+    T = sorted(((serre(NOM[c]), c) for c, e in EPCI_DE.items() if c in NOM and re.search(epci, e)), key=lambda x: -len(x[0]))
+    AUTRES = {'monfort sur risle': 'montfort sur risle', 'flancourt cresy': 'flancourt crescy', 'nassandre ': 'nassandres '}
+    def f(texte):
+        details = []
+        def mettre(m): details.append(m[1].strip()); return f' zz{len(details) - 1}zz '
+        t = re.sub(r'\(((?:[^()]|\([^()]*\))*)\)', mettre, texte); t = ' ' + ' '.join(serre(x) if not re.fullmatch(r'zz\d+zz', x) else x for x in re.split(r'(zz\d+zz)', t)) + ' '
+        for a, b in AUTRES.items(): t = t.replace(a, b)
+        R = []
+        for n, c in T:
+            m = re.search(rf' {re.escape(n)}(?: zz(\d+)zz)?(?= )', t)
+            if m: R.append((c, details[int(m[1])] if m[1] else '')); t = t[:m.start()] + ' ¤' + t[m.end():]
+        return R, re.sub(r'zz\d+zz|¤|\s+', ' ', t).strip()
+    return f
+def precoval(S='PRÉCOVAL'):
+    """Affiches datées en toutes lettres ; chacune nomme ses communes. Bernay, Brionne et Mesnil-en-Ouche ont un livret par secteur."""
+    an, vues = AUJ.year, collections.defaultdict(list)
+    for s, epci in (('ibtn', 'Bernay Terres'), ('ccrs', 'Roumois Seine'), ('lpa', "Lieuvin Pays"), ('ccpavr', 'Pont-Audemer')):
+        U = f'https://www.precoval.fr/calendrier-de-collecte-{an}-{s}/'; f = nommees(epci); ici = parmi(epci)
+        for t, u in liens(page(U), U):
+            n = unquote(u.split('/')[-1])
+            if not n.lower().endswith('.pdf') or str(an) not in n or u.count('http') > 1: continue
+            pdf = ouvrir(u); blocs = grilles.textes(pdf, an) if pdf else None
+            if not blocs: doute(S, f'{n} : illisible'); continue
+            def jours2(d, sect=None):
+                l = lignes_lues({'ordures': d, 'jaune': d}, an)
+                if not l: doute(S, f'{n} {sect or ""} : dates irrégulières')
+                return l
+            if 'livret' in n:
+                if 'mesnil' in n:
+                    for x, d in blocs:
+                        if not d: continue
+                        x = re.sub(r'Votre BAC.*|Pour afficher.*?concernent|LE MÊME JOUR|Une fois.*|je rentre.*', '', x).strip(' ,'); l = jours2(d, x[:60])
+                        if l and x: vues[ici('Mesnil-en-Ouche'), U].append((re.sub(r'\s*\(.*', '', x), l))
+                        if l and 'La Soudière' in x: vues[ici('Beaumont-le-Roger'), U].append(('La Soudière', l))
+                else:
+                    c = ici('Bernay' if 'bernay' in n else 'Brionne'); R = collections.defaultdict(dict)
+                    for x, d in blocs:
+                        m = re.search(r'SECTEUR(?: (ROUGE|BLEU)|.{0,12}?(\d))|(\d) SECTEUR', x); k = (m[1] or m[2] or m[3]) if m else None
+                        if not k or 'GP' in x: continue
+                        for q in (['ordures', 'jaune'] if 'VOTRE BAC' in x else ['jaune'] if 'JAUNE' in x else ['ordures']): R[k].setdefault(q, d)
+                    for k, x in R.items():
+                        l = lignes_lues(x, an) if len(x) == 2 else None
+                        if l: vues[c, U].append((f'Secteur {k.lower()}', l))
+                        else: doute(S, f'{n} secteur {k} : illisible')
+                continue
+            p = pdf.pages[0]; w = p.extract_words(); g = p.bbox[0] + p.width * .36
+            h = max([q['bottom'] for q in w if q['text'].lower().startswith('recyclables') and q['top'] < p.height * .3] or [0]); b = min([q['top'] for q in w if q['text'] == 'sors'] or [0]); L = collections.defaultdict(list)
+            for q in w:
+                if h - 1 < q['top'] < b + 3 and q['x0'] > g: L[round(q['top'] / 5)].append(q)
+            x = re.sub(r'PAS DE SAC.*|collecté comme.*', '', ' '.join(q['text'] for k in sorted(L) for q in sorted(L[k], key=lambda q: q['x0']) if not re.fullmatch(r'[\d:]+', q['text'])))
+            if 'uniquement pour' in x: x = "Les Préaux (Route des Moulins, route des Trois Cheminées, chemin du Mont les Mares, ancienne route de Cormeilles, route du Hameau Morel)"
+            r, reste = f(x); l = jours2(blocs[0][1])
+            if re.sub(r'[, ]', '', reste): doute(S, f'{n} : reste « {reste} »')
+            if not l: continue
+            for c, d in r: vues[c, U].append((re.sub(r'^avec .*', '', d), l))
+            for d in re.findall(r'avec ([^:()]+?) :? ?Communes? de Beaumont', x): vues[ici('Beaumont-le-Roger'), U].append((d.strip(), l))
+    for (c, U), v in vues.items():
+        uniques = {json.dumps(l) for _, l in v}
+        if len(uniques) == 1: poser(S, c, '', v[0][1], U, NOM[c]); continue
+        for s, l in v: poser(S, c, s or ('Autres rues' if c == code('Les Préaux') else 'Bourg et autres hameaux'), l, U, NOM[c])
+def covaltri(S='COVALTRI 77', U='https://covaltri77.fr/calendrier'):
+    f = parmi("Coulommiers|Briard|Deux Morin|Ourcq|Meaux|Provinois|Val d'Europe|Brie|Roissy")
+    COULEURS = {'ordures': grilles.noir, 'jaune': grilles.citron, 'vegetaux': grilles.feuille}
+    for x in json.loads(lire('https://covaltri77.fr/get-calendar-cities') or b'[]'):
+        d = {y['slug']: y['value'] for y in x}; n, p = d.get('name', ''), d.get('pdf', ''); c = f(re.sub(r'(?i)la chapelle moutils', 'La Chapelle-Moutils', n).replace(' ', '-')); m = re.search(r'-(20\d\d)-', p.split('/')[-1][4:])
+        if not c: doute(S, f'{n} : commune inconnue'); continue
+        if not m or int(m[1]) < AUJ.year: doute(S, f'{n} : pas de calendrier de cette année'); continue
+        pdf = ouvrir('https://covaltri77.fr/download-calendar/' + p.replace('.pdf', '').replace('calendriers/', '', 1)); l = None
+        if pdf:
+            an = int(m[1]); R = grilles.pastilles(pdf, an, 3, COULEURS, .05); l = R and lignes_lues(R, an, 21)
+        if l: poser(S, c, '', l, U, n)
+        else: doute(S, f'{n} : illisible')
+def sudeure(S='Interco Normandie Sud Eure', U='https://www.normandiesudeure.fr/calendriers-de-collecte/'):
+    """Chaque PDF nomme ses communes ; la page n'en liste que six, les autres portent le nom de leur première commune."""
+    an, f = AUJ.year, nommees('Normandie Sud Eure'); V = 'https://www.normandiesudeure.fr/systeme/documentheque/?documents_category=198'
+    L = [u for t, u in liens(page(V), V) if re.search(rf'Calendrier-de-collecte-{an}-[^/]+\.pdf', u)]; L = list(dict.fromkeys(L)); faits = set()
+    base = L[0].rsplit('/', 1)[0] if L else None
+    if not base: doute(S, 'aucun calendrier de cette année'); return
+    def un(u):
+        pdf = ouvrir(u)
+        if not pdf: return
+        p = pdf.pages[0]; x = p.crop((p.bbox[0], p.bbox[1], p.bbox[0] + p.width * .45, p.bbox[1] + p.height * .2)).extract_text() or ''; r, reste = f(re.sub(r'(?s).*d[ée]chets', '', x, count=1).replace('∙', ', ')); R = grilles.pastilles(pdf, an, 6, {'ordures': grilles.noir, 'jaune': grilles.citron}, .25); l = R and lignes_lues(R, an, 16)
+        if not l or not r: doute(S, f"{u.split('/')[-1]} : illisible"); return
+        for c, d in r:
+            faits.add(c); poser(S, c, d, l, U, NOM[c])
+    for u in L: un(u)
+    for c, e in EPCI_DE.items():
+        if 'Normandie Sud Eure' in e and c in NOM and c not in faits:
+            un(f"{base}/Calendrier-de-collecte-{an}-{re.sub(r'[^A-Za-z]+', '-', ''.join(x for x in unicodedata.normalize('NFD', NOM[c]) if not unicodedata.combining(x)))}.pdf")
+def morlaix(S='Morlaix Communauté', U='https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/dechets'):
+    """Seules les communes en collecte alternée ont un calendrier."""
+    f = parmi('Morlaix'); an = AUJ.year
+    for t, u in liens(page(U), U):
+        m = re.search(r'/calendrier_(.+?)_\d\.pdf', unquote(u))
+        if not m: continue
+        c = f(m[1].replace('_', '-')); pdf = ouvrir(u); R = None
+        if not c or not pdf or not re.search(rf'Calendrier (?:20\d\d-)?{an}|Calendrier {an - 1}-{an % 100}', pdf.pages[0].extract_text() or ''): doute(S, f'{t} : pas de calendrier de cette année'); continue
+        R = grilles.bandes(pdf, an, grilles.bordeaux, grilles.jaune); l = R and lignes_lues(R, an, 21)
+        if not l: doute(S, f'{t} : illisible'); continue
+        seul = not re.search(r'_[12]\.pdf', u) or c in (f('Carantec'), f('Morlaix')); s = re.search(r'\((.+)\)', t); s = s[1].replace(' • ', ', ') if s else 'Campagne' if 'campagne' in t else ''
+        deux = sum(1 for _, v in liens(page_morlaix(U), U) if f'calendrier_{m[1]}_' in unquote(v)) > 1
+        poser(S, c, s or ('Bourg' if deux else ''), l, U, t)
+    for n in ('Carantec', 'Morlaix'):
+        if RES.get(f(n)): AUTRES_SECTEURS[f(n)] = ['Autres quartiers']
+PAGES = {}
+def page_morlaix(u):
+    if u not in PAGES: PAGES[u] = page(u)
+    return PAGES[u]
+def iroise(S="Communauté de communes du Pays d'Iroise", U='https://www.pays-iroise.bzh/mon-quotidien/dechets/collecte-des-dechets-et-consignes-de-tri/'):
+    """« Foyers collectés le lundi », « recyclables - semaine paire » : une page par secteur. Collecte assurée les jours fériés, sauf 1er janvier, 1er mai et 25 décembre (décalée au lendemain)."""
+    f, an, vues = parmi('Iroise'), AUJ.year, collections.defaultdict(list)
+    for t, u in liens(page(U), U):
+        if not re.search(r'/[A-Z][A-Z-]+\d?(?:-BIS|-V\d)?\.pdf$', u): continue
+        pdf = ouvrir(u)
+        for p in pdf.pages if pdf else []:
+            x = p.extract_text() or ''; m = re.search(r'(.+?) *- *Foyers collectés le (\w+)(?:\s+Secteur *:? *(.+))?', x); r = re.search(r'recyclables *- *semaine (im)?paire', x); o = re.search(r'ordures ménagères *- *semaine (im)?paire', x)
+            if f'janvier {an}' not in x: continue
+            if not m:  # titre en image : le nom vient du fichier, le jour des cases jaunes
+                k = grilles.cases(p, an, list(range(1, 13))); im = grilles.dessin(p); k = collections.Counter(d.weekday() for d, b in (k or {}).items() if grilles.part(im, b, lambda r, v, b: r > 240 and v > 240 and b < 60) > .4).most_common(1)
+                m = (None, re.sub(r'.*/|(-BIS|-V\d)?\.pdf$', '', u), JOURS[k[0][0]] if k and k[0][1] > 20 else '')
+            n = re.sub(r' (Sud|Nord)$', '', m[1].strip()); c = f('Milizac-Guipronvel' if n.lower().startswith('milizac') else n.replace(' ', '-'))
+            if not c or not r or not o or bool(r[1]) == bool(o[1]) or m[2] not in JOURS: doute(S, f'{m[1]} : illisible'); continue
+            fete = {dt.date(an, 5, 1), dt.date(an, 12, 25)}; s = lambda q: [d + JOUR if d in fete else d for d in tous(JOURS.index(m[2]), int(bool(q[1])), dt.date(an, 1, 4), dt.date(an, 12, 31))]
+            z = re.search(r'Secteur *:? *(.+)', x); z = re.sub(r'\s*-\s*', ', ', re.sub(r'\d.*', '', z[1])).strip(' ,') if z else m[1].strip().split()[-1] if n != m[1].strip() else ''
+            vues[c].append((m[2], z, [ligne(k, s(q), dt.date(an, 12, 31), rythme=14, parite=None) for k, q in (('ordures', o), ('jaune', r))]))
+    for c, v in vues.items():
+        for j, z, l in v: poser(S, c, '' if len(v) == 1 else f"{z[0].upper() + z[1:]} ({j})" if z else f'Autres rues ({j})', l, U, NOM[c])
+    if not vues: doute(S, 'aucun calendrier de cette année')
+def lesneven(S='Communauté Lesneven Côte des Légendes', U='https://www.clcl.bzh/environnement/dechets/150-collecte'):
+    """Calendrier des bacs individuels 2027, relu à l'œil : une couleur par semaine, paire ou impaire. À refaire chaque année."""
+    if AUJ.year != 2027: doute(S, 'calendrier à relire'); return
+    f = parmi('Lesneven'); P, I = 0, 1; fin = dt.date(2027, 12, 31); d = lambda t, j, p: ligne(t, tous(j, p, dt.date(2027, 1, 4), fin), fin, rythme=14)
+    for n, s, (jo, po), (jj, pj) in (('Goulven', '', (JE, I), (ME, P)), ('Guissény', '', (VE, P), (ME, I)), ('Kerlouan', 'Secteur 1', (VE, P), (ME, P)), ('Kerlouan', 'Secteur 2', (VE, I), (ME, P)), ('Kernilis', '', (VE, I), (VE, I)),
+                                     ('Kernouës', '', (MA, P), (VE, I)), ('Lanarvily', '', (LU, P), (JE, P)), ('Le-Folgoët', '', (MA, P), (LU, I)), ('Lesneven', '', (LU, P), (MA, I)), ('Ploudaniel', 'Secteur 1', (LU, P), (ME, I)), ('Ploudaniel', 'Secteur 2', (LU, I), (ME, I)),
+                                     ('Plouider', '', (JE, P), (ME, P)), ('Plounéour-Brignogan-plages', 'Plounéour-Trez', (MA, P), (JE, I)), ('Plounéour-Brignogan-plages', 'Brignogan-Plages', (MA, I), (JE, I)), ('Saint-Frégant', '', (MA, P), (LU, I)), ('Saint-Méen', '', (JE, I), (JE, P)), ('Trégarantec', '', (JE, I), (JE, P))):
+        poser(S, f(n), s, [d('ordures', jo, po), d('jaune', jj, pj)], U, n)
+def chateaulin(S='Communauté de communes Pleyben-Châteaulin-Porzay', U='https://www.ccpcp.bzh/environnement/service-dechets/carte-interactive-de-la-collecte-des-dechets/'):
+    """La carte donne, adresse par adresse, le jour et la semaine (paire ou impaire) de chaque bac. Les jours fériés sont travaillés, sauf trois."""
+    h = page(U); an = AUJ.year; C2 = collections.defaultdict(lambda: collections.defaultdict(set)); J = [u for u in re.findall(r'src="([^"]+\.js[^"]*)"', h)]
+    vu = 0
+    for u in J:
+        if 'ccpcp' not in urljoin(U, u) or re.search(r'jquery|leaflet|plugins/(?!.*carte)|wp-includes', u): continue
+        t = page(urljoin(U, html.unescape(u)))
+        for m in re.finditer(r'"address": ?"([^"]*)", ?"jouromr": ?"(\w*)", ?"semaineomr": ?"([\w ]*)", ?"jourcs": ?"(\w*)", ?"semainecs": ?"([\w ]*)".{0,400}?"id": ?"(29\d{3})_', t, re.S):
+            a, jo, so, jc, sc, c = m.groups(); vu += 1; q = tuple(sansaccent(x).strip() for x in (jo, so, jc, sc))
+            if c not in NOM or q[0] not in JOURS or q[2] not in JOURS: continue
+            rue = re.sub(r'^\s*\d+\s*(?:bis|ter|quater|[a-z])?\b\s*', '', re.sub(r'\s*29\d{3}\b.*', '', a), flags=re.I).strip()
+            if rue: C2[c][rue].add(q)
+    if not vu: doute(S, 'carte illisible'); return
+    def s(j, sem):
+        p = None if 'toutes' in sem or not sem else 1 if 'impair' in sem else 0
+        fetes = {dt.date(an, 1, 1), dt.date(an, 5, 1), dt.date(an, 12, 25)}; l = []
+        for d in tous(JOURS.index(j), p, dt.date(an, 1, 4), dt.date(an, 12, 31)):
+            k = [x for x in fetes if x.isocalendar()[:2] == d.isocalendar()[:2] and x <= d and x.weekday() < 5]; l.append(d + JOUR if k else d)
+        return ligne('', l, dt.date(an, 12, 31), rythme=7 if p is None else 14)
+    for c, R in C2.items():
+        cas = [q for q, _ in collections.Counter(q for v in R.values() for q in v).most_common()]; dit = lambda j, sem: j + ('' if 'toutes' in sem or not sem else ' (impaires)' if 'impair' in sem else ' (paires)')
+        nom = {q: f"Ordures {dit(q[0], q[1])}, tri {dit(q[2], q[3])}" for q in cas}
+        for q in cas: poser(S, c, nom[q] if len(cas) > 1 else '', [{**s(q[0], q[1]), 'type': 'ordures'}, {**s(q[2], q[3]), 'type': 'jaune'}], U, NOM[c])
+        if len(cas) > 1: RES[c]['rues'] = rues({r: [nom[q] for q in v] for r, v in R.items()}, [nom[q] for q in cas])
+VOIES = {'bd': 'Boulevard', 'bvd': 'Boulevard', 'av': 'Avenue', 'ave': 'Avenue', 'pl': 'Place', 'rte': 'Route', 'che': 'Chemin', 'chem': 'Chemin', 'ch': 'Chemin', 'imp': 'Impasse', 'all': 'Allée', 'ldt': '', 'lieu-dit': '', 'sq': 'Square', 'ven': 'Venelle', 'res': 'Résidence', 'r': 'Rue', 'crs': 'Cours', 'rpt': 'Rond-point', 'ham': 'Hameau', 'pas': 'Passage', 'rle': 'Ruelle', 'esp': 'Esplanade', 'sen': 'Sentier', 'qu': 'Quai'}
+def voie(n):
+    """« BD DE L'EUROPE » devient « Boulevard de l'Europe »."""
+    m = re.sub(r'\s+', ' ', n.strip().lower()).split(' '); m[0] = VOIES.get(m[0], m[0]); petits = ('de', 'du', 'des', 'la', 'le', 'les', 'au', 'aux', 'et', 'en', 'sur', 'sous', 'ar', 'an')
+    def g(x, i): return x if i and x in petits else x[:2] + g(x[2:], 0) if x[:2] in ("l'", "d'") and len(x) > 2 else '-'.join(y[:1].upper() + y[1:] for y in x.split('-'))
+    return ' '.join(g(x, i) for i, x in enumerate([x for x in m if x]))
+def brest(S='Brest métropole', U='https://brest.fr/gerer-mon-quotidien/dechets/la-collecte-des-dechets'):
+    """Tournées adresse par adresse (licence ouverte). Une semaine sur deux, la métropole dit « semaine A » ou « B » sans donner de date en clair :
+    l'appli connaît alors le jour, et l'habitant indique le bac de la semaine. Jour férié : la collecte glisse au lendemain, et la suite de la semaine avec."""
+    champs = 'NOM_VOIE,COMMUNE,FREQUENCE,TEXTE,OM_TEXTE,SE_TEXTE,' + ','.join(f'{k}_{j}' for k in ('OM', 'SE') for j in ('L', 'MA', 'ME', 'J', 'V', 'S'))
+    B = 'https://geo.brest-metropole.fr/arcgis/rest/services/public/GPB_ESP/MapServer/1412016/query?where=1%3D1&outFields=' + champs + '&returnDistinctValues=true&returnGeometry=false&orderByFields=COMMUNE,NOM_VOIE&f=json&resultOffset='
+    A, k, an = [], 0, AUJ.year
+    while True:
+        r = json.loads(lire(B + str(k)) or b'{}')
+        if 'features' not in r: doute(S, 'carte illisible'); return
+        A += [x['attributes'] for x in r['features']]; k += 2000
+        if not r.get('exceededTransferLimit'): break
+    f, C2, fin = parmi('Brest Métropole'), collections.defaultdict(lambda: collections.defaultdict(list)), dt.date(an, 12, 31)
+    N = ('L', 'MA', 'ME', 'J', 'V', 'S'); moment = lambda x: ' matin' if re.search('MATIN', x or '') else ' après-midi' if 'APRES' in (x or '') else ' soir' if 'SOIR' in (x or '') else ''
+    for a in A:
+        c = f((a['COMMUNE'] or '').strip().replace(' ', '-')); n = voie(a['NOM_VOIE'] or '')
+        if not c or not n: continue
+        o, e = [[i for i, j in enumerate(N) if a[f'{k}_{j}'] == 'OUI'] for k in ('OM', 'SE')]; fr = (a['FREQUENCE'] or '').replace(',', '.')
+        if fr == 'C0.5' and len(o) == 1 and o == e and (m := re.search(r'ménagères en semaine ([AB])', a['TEXTE'] or '')): q = ('alt', o[0], moment(a['TEXTE']), m[1])
+        elif fr in ('C1', 'C2') and o: q = ('fixe', tuple(o), moment(a['OM_TEXTE']), tuple(e), moment(a['SE_TEXTE']))
+        elif 'apport volontaire' in (a['TEXTE'] or '') or not o: q = ('pav',)
+        else: continue
+        C2[c][n].append(q)
+    liste = lambda l: ' et '.join(JOURS[i] for i in l)
+    def titre(q):
+        if q[0] == 'pav': return 'Points de collecte, pas de bac à sortir'
+        if q[0] == 'alt': return f"{JOURS[q[1]].capitalize()}{q[2]}, une semaine sur deux ({q[3]})"
+        return f"Ordures {liste(q[1])}{q[2]}" + (f", tri {liste(q[3])}{q[4]}" if q[3] else '')
+    s = lambda t, j: ligne(t, reporter(tous(j, None, dt.date(an, 1, 1), fin)), fin, rythme=7)
+    for c, R in C2.items():
+        cas = sorted({q for v in R.values() for q in v}, key=lambda q: (q[0] == 'pav', str(q))); x = RES[c]; x['source'] = {'n': S, 'u': U}
+        x['secteurs'] = list(dict.fromkeys(titre(q) for q in cas)); x['alternance'] = {titre(q): q[1] for q in cas if q[0] == 'alt'}; JOURNAL[S][0] += 1
+        for q in cas:
+            if q[0] == 'fixe': x['collectes'] += [{**l, 'secteur': titre(q)} for l in [s('ordures', j) for j in q[1]] + [s('jaune', j) for j in q[3]]]
+        x['rues'] = rues({r: [titre(q) for q in v] for r, v in R.items()}, x['secteurs'])
+def rues(R, secteurs):
+    """Index des rues, en clair : [[nom, [numéros de secteur]]], trié."""
+    l = collections.defaultdict(set)
+    for r, v in R.items(): l[re.sub(r'\s+', ' ', r).strip()] |= {secteurs.index(x) for x in v}
+    return [[r, sorted(v)] for r, v in sorted(l.items(), key=lambda x: plat(x[0]))]
+
 # ---------- Calendriers republiés par les mairies ----------
 def serie(jour, pas=7, du=None, annee=2027, sauf=()):
     a = dt.date(annee, 1, 1); d = dt.date.fromisoformat(du) if du else a + ((jour - a.weekday()) % 7) * JOUR; l = []
@@ -515,27 +838,56 @@ LIENS = {
     'CA de Saint Quentin en Yvelines': ('Saint-Quentin-en-Yvelines', 'https://saint-quentin-en-yvelines.fr/vivre-ici/dechets/calendriers-de-collectes/'),
     'CC Gally Mauldre': ('Communauté de communes Gally Mauldre', 'https://cc-gallymauldre.fr/article/collecte-des-dechets'),
     'CC du Grand Châteaudun': ('SICTOM de Châteaudun', 'https://sictom-chateaudun.com/calendrier-de-collecte'),
+    'Brest Métropole': ('Brest métropole', 'https://brest.fr/gerer-mon-quotidien/dechets/'),
+    'CA Quimper Bretagne Occidentale': ('Quimper Bretagne Occidentale', 'https://www.quimper-bretagne-occidentale.bzh/130-la-collecte-des-dechets.htm'),
+    'CC du Pays Fouesnantais': ('Communauté de communes du Pays Fouesnantais', 'https://www.cc-paysfouesnantais.fr/collecte-des-dechets/'),
+    'CC du Pays Bigouden Sud': ('Communauté de communes du Pays Bigouden Sud', 'https://www.ccpbs.fr/rubrique-services/dechets-gestion-des-dechets/la-collecte/informations-pratiques/'),
+    "CC du Pays d'Iroise": ("Communauté de communes du Pays d'Iroise", 'https://www.pays-iroise.bzh/mon-quotidien/dechets/collecte-des-dechets-et-consignes-de-tri/'),
+    'CA Quimperlé Communauté': ('Quimperlé Communauté', 'https://www.quimperle-communaute.bzh/vivre-ici/environnement/la-gestion-des-dechets/les-collectes-de-dechets/'),
+    'CC Pleyben-Châteaulin-Porzay': ('Communauté de communes Pleyben-Châteaulin-Porzay', 'https://www.ccpcp.bzh/environnement/service-dechets/carte-interactive-de-la-collecte-des-dechets/'),
+    'CC Douarnenez Communauté': ('Douarnenez Communauté', 'https://www.douarnenez-communaute.fr/dechets-et-proprete/dechets/sacs-collectes-et-bornes/'),
+    'CA Morlaix Communauté': ('Morlaix Communauté', 'https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/dechets'),
+    'CA Evreux Portes de Normandie': ('Évreux Portes de Normandie', 'https://www.evreuxportesdenormandie.fr/les-services-et-equipements/environnement/prevention-et-gestion-des-dechets/faire-collecter-mes-dechets/collecte-en-porte-a-porte/'),
+    'CA Seine-Eure': ('Agglomération Seine-Eure', 'https://www.agglo-seine-eure.fr/calendriers-collectes/'),
     'CA Rambouillet Territoires': ('SICTOM Sud Yvelines', 'https://www.sictomsudyvelines.fr/date-des-collectes/'),
 }
 LIENS_COMMUNES = {**{c: ('SIOM de la Vallée de Chevreuse', 'https://www.siom.fr/infos-pratiques/jours-et-points-de-collecte/') for c in ('78160', '78575')},
     '28140': LIENS['CA Rambouillet Territoires'], '78397': LIENS['CA Rambouillet Territoires'], **{c: LIENS['CC du Bonnevalais'] for c in ('28061', '28123', '28182', '28398', '28424')}}
 
-SOURCES = ['transcrits', 'mairies', 'courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif']
+def intercommunalites():
+    """À défaut de lien vers le calendrier : l'intercommunalité, compétente pour les déchets, et son site (annuaire de service-public.fr)."""
+    F = 'sources/epci.json'; D = json.load(open(F)) if os.path.exists(F) else {'date': '', 'communes': {}, 'epci': {}}
+    if D['date'] >= str(AUJ - 30 * JOUR) and all(c in D['communes'] for c in NOM): return D
+    lire = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}), timeout=60).read())
+    try:
+        C, E = {}, {}
+        for d in json.load(open('zone.json'))['departements']:
+            for x in lire(f'https://geo.api.gouv.fr/departements/{d}/communes?fields=code,codeEpci'): C[x['code']] = x.get('codeEpci') or ''
+        for i in sorted(set(C.values()) - {''}):
+            q = urllib.parse.urlencode({'where': f'siren="{i}"', 'select': 'nom,site_internet,pivot', 'limit': '20'})
+            l = [(x['nom'], json.loads(x['site_internet'] or '[]')) for x in lire('https://api-lannuaire.service-public.gouv.fr/api/explore/v2.1/catalog/datasets/api-lannuaire-administration/records?' + q)['results']]
+            l = [(n, s[0]['valeur']) for n, s in l if s and s[0].get('valeur', '').startswith('http') and re.search(r'communaut|agglom|m[ée]tropole|interco', n, re.I)]
+            if l: n, u = min(l, key=lambda x: len(x[0])); E[i] = {'n': re.sub(r'\s+-\s+', ' ', n), 'u': u}
+        print('@ Intercommunalités', len(E), 'avec site sur', len(set(C.values()) - {''}), [x['n'] for x in E.values()][:60]); D = {'date': str(AUJ), 'communes': C, 'epci': E}
+        json.dump(D, open(F, 'w'), ensure_ascii=False, separators=(',', ':'))
+    except Exception as e: print('@ ECHEC intercommunalités', repr(e)[:150])
+    return D
+SOURCES = ['transcrits', 'mairies', 'courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif', 'evreux', 'seineeure', 'sirmotom', 'geeode', 'hautleon', 'landerneau', 'crozon', 'precoval', 'covaltri', 'sudeure', 'morlaix', 'iroise', 'lesneven', 'chateaulin', 'brest']
 AFFICHES = json.load(open('sources/calendriers.json'))
 def publier():
     os.makedirs('v1/collectes', exist_ok=True)
     epci = {c: x.get('epci') for c, x in json.load(open('sources/rubriques.json'))['communes'].items()}
-    avant = {}
+    avant = {}; INTER = intercommunalites()
     for c in NOM:
         try: avant[c] = json.load(open(f'v1/collectes/{c}.json'))
         except FileNotFoundError: pass
     # Un collecteur dont la page a changé ou ne répond pas : ses communes gardent leur dernier calendrier.
-    combien = lambda d: collections.Counter(x['source']['n'] for x in d.values() if x['collectes'])
+    combien = lambda d: collections.Counter(x['source']['n'] for x in d.values() if x['collectes'] or x.get('alternance'))
     neuf, vieux = combien(RES), combien(avant); pannes = {s for s, n in vieux.items() if neuf[s] < n * 0.7}
     if pannes: print('@ GARDE', ', '.join(pannes))
     for c in NOM:
         x = RES.get(c); f = f'v1/collectes/{c}.json'
-        if avant.get(c, {}).get('collectes') and avant[c]['source']['n'] in pannes: x = avant[c]
+        if (avant.get(c, {}).get('collectes') or avant.get(c, {}).get('alternance')) and avant[c]['source']['n'] in pannes: x = avant[c]
         # En décembre, un collecteur remplace souvent son calendrier par celui de l'année suivante : on garde les dernières dates de l'ancien.
         elif x and x['collectes'] and avant.get(c, {}).get('source', {}).get('n') == x['source']['n']:
             for y in x['collectes']:
@@ -544,13 +896,14 @@ def publier():
                     if (z['type'], z['secteur']) == (y['type'], y['secteur']) and y['type'] in ('ordures', 'jaune', 'verre') and debut > str(AUJ):
                         y['dates'] = sorted({*y['dates'], *[d for d in z['dates'] if str(AUJ - 7 * JOUR) <= d < debut and d <= z['confirmeJusque']]})
         # Trop vieux pour être prolongé : mieux vaut le lien seul.
-        if x and max(y['confirmeJusque'] for y in x['collectes']) < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}
+        if x and max((y['confirmeJusque'] for y in x['collectes']), default='9') < str(AUJ - 60 * JOUR): x = {'source': x['source'], 'secteurs': [], 'collectes': []}
         if not x:
-            n = LIENS_COMMUNES.get(c) or LIENS.get(epci.get(c))
+            n = LIENS_COMMUNES.get(c) or LIENS.get(epci.get(c)); e = INTER['epci'].get(INTER['communes'].get(c)) if not n else None
+            if e: n = (e['n'], e['u'])
             if not n:
                 if c in avant: os.remove(f)
                 continue
-            x = {'source': {'n': n[0], 'u': n[1]}, 'secteurs': [], 'collectes': []}
+            x = {'source': {'n': n[0], 'u': n[1], **({'e': 1} if e else {})}, 'secteurs': [], 'collectes': []}
         if x['collectes']: x['secteurs'] = [*[s for s in x['secteurs'] if s not in AUTRES_SECTEURS.get(c, [])], *AUTRES_SECTEURS.get(c, [])]
         # Affiche recopiée à la main : elle fait foi tant que le collecteur n'a pas publié une période au moins aussi longue.
         main = AFFICHES.get(c)
