@@ -1,39 +1,45 @@
 import sys, os, re, json, html, urllib.parse, time
 sys.path.insert(0, 'scripts')
 import collectes as C
-for d in ('pdf', 'web', 'brut', 'brest'): os.makedirs('sortie/' + d, exist_ok=True)
-def garde(nom, u, maxi=9e6):
+for d in ('pdf', 'web', 'brut', 'lombric'): os.makedirs('sortie/' + d, exist_ok=True)
+def garde(nom, u, maxi=2e7):
     b = C.lire(u); print('@brut', nom, u[:200], len(b or b''))
-    if b and len(b) < maxi: open('sortie/brut/' + nom, 'wb').write(b)
+    if b and len(b) < maxi: open('sortie/' + nom, 'wb').write(b)
     return b or b''
 def page(nom, u):
     h = C.page(u); open(f'sortie/web/{nom}.html', 'w').write(h); print('##', nom, u, len(h))
-    for t, v in C.liens(h, u):
-        if re.search(r'\.pdf|calend|d[eé]ch[eè]t|wpdm|download', v, re.I): print('   L', t[:60], '|', v)
+    for t, v in dict.fromkeys(C.liens(h, u)):
+        if re.search(r'\.pdf|calend', v, re.I): print('   L', t[:60], '|', v)
     return h
-B = 'https://geo.brest-metropole.fr/arcgis/rest/services/public/GPB_ESP/MapServer/1412017/query?where=1%3D1&outFields=LIBRU,TEXTE,TEXTE2,ETIQ,FREQUENCE,CALENDRIER,URL,CAS_PARTIC&returnGeometry=true&outSR=4326&geometryPrecision=5&f=json&resultOffset='
-for k in range(0, 12000, 2000):
-    b = garde(f'brest-{k}.json', B + str(k))
-    if b'exceededTransferLimit' not in b: break
-garde('brest-zones.json', 'https://geo.brest-metropole.fr/arcgis/rest/services/public/GPB_ESP/MapServer/1412005/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&geometryPrecision=5&f=json')
-for n in range(1, 45):
-    b = C.lire(f'https://echanges.brest-metropole.fr/VIPDU72/Brestfr/dechets/Calendriers_collecte/SECTEUR_{n}.pdf')
-    if b: print('brest secteur', n, len(b)); open(f'sortie/brest/{n}.pdf', 'wb').write(b)
-Q = 'https://arcopole.quimper-bretagne-occidentale.bzh/arcgis/rest/services/extranet/L93_DECHET_APP_COLLECTE/MapServer/'
-for k in ('21', '20', '19'):
-    for e in range(4):
-        b = garde(f'quimper-{k}.geojson', Q + f'{k}/query?where=1%3D1&outFields=*&returnGeometry=true&f=geojson')
-        if b'"error"' not in b[:200]: break
-        time.sleep(20)
-for c in ('49', '35', '38'): garde(f'lombric-{c}.json', 'https://www.lombric.com/ajax/rues.php?commune=' + c)
-h = C.page('https://covaltri77.fr/calendrier')
-for s in re.findall(r'src="([^"]+\.js[^"]*)"', h):
-    if 'covaltri77' in s and not re.search('jquery|bootstrap|swiper', s): garde('cov-' + re.sub(r'[^\w.]', '_', s.split('/')[-1]), s)
-page('nse', 'https://www.normandiesudeure.fr/systeme/documentheque/?documents_category=198'); page('sna', 'https://www.sna27.fr/vivre-ici/environnement/'); page('sna2', 'https://www.sna27.fr/vivre-ici/environnement/la-collecte-des-dechets/'); page('sig27', 'https://www.sigidurs.fr/collecte-2027/'); page('pa', 'https://www.ville-pont-audemer.fr/vivre-ici/environnement-cadre-de-vie-transports/ordures-menageres/')
-page('landivisiau', 'https://www.paysdelandi.com/ma-vie-quotidienne/mes-dechets/'); page('abers', 'https://www.paysdesabers.bzh/services-et-demarches/gestion-des-dechets/'); page('clcl', 'https://www.clcl.bzh/environnement/dechets'); page('ccpbs', 'https://www.ccpbs.fr/rubrique-services/dechets-gestion-des-dechets/la-collecte/informations-pratiques/'); page('cchpb', 'https://www.cchpb.bzh/vivre-et-habiter/gestion-des-dechets/'); page('fouesnant', 'https://www.cc-paysfouesnantais.fr/collecte-des-dechets/'); page('douarnenez', 'https://www.douarnenez-communaute.fr/dechets-et-proprete/dechets/sacs-collectes-et-bornes/')
-page('iroise', 'https://www.pays-iroise.bzh/mon-quotidien/dechets/collecte-des-dechets-et-consignes-de-tri/'); page('quimperle', 'https://www.quimperle-communaute.bzh/vivre-ici/environnement/la-gestion-des-dechets/les-decheteries/'); page('crozon', 'https://www.comcom-crozon.com/environnement/collecte-des-dechets/')
-for f, p in (('https://www.pays-iroise.bzh/mon-quotidien/dechets/decheteries-et-recycleries/', 'HORAIRES A COMPTER'), ('https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/decheteries', 'Horaires d')):
-    t = C.page(f); i = t.find(p)
-    for u in dict.fromkeys(re.findall(r'(?:href|src)="([^"]+\.(?:png|jpe?g|webp))"', t[max(0, i - 2500):i + 2500])): garde('img-' + u.split('/')[-1][:60], urllib.parse.urljoin(f, u))
-page('inse', 'https://www.sirmotom.fr/?-Horaires-et-acces-'); page('sirmo', 'https://www.sirmotom.fr/?Horaires-et-acces')
-for u in ('https://www.precoval.fr/wp-content/uploads/2026/12/livret-bernay-2027.pdf', 'https://www.precoval.fr/wp-content/uploads/2026/12/IBTN-Beaumont2027.pdf', 'https://www.precoval.fr/wp-content/uploads/2026/12/PAVR2027-livret-pont-audemer-2027-ld-Copie.pdf', 'https://www.precoval.fr/wp-content/uploads/2026/12/1-Les-Preaux-2027-2027-secteur1.pdf'): garde(u.split('/')[-1], u, 2e7)
+vus = set()
+def pdfs(pre, h, u, motif):
+    for t, v in C.liens(h, u):
+        if re.search(motif, v) and v.lower().endswith('.pdf') and v not in vus:
+            vus.add(v); garde('pdf/' + pre + '-' + urllib.parse.unquote(v.split('/')[-1])[:90], v)
+for s in ('ibtn', 'ccrs', 'lpa', 'ccpavr'):
+    u = f'https://www.precoval.fr/calendrier-de-collecte-2027-{s}/'; pdfs('prec-' + s, page('prec-' + s, u), u, '2027')
+for n in range(1, 9):
+    u = 'https://www.normandiesudeure.fr/systeme/documentheque/' + (f'page/{n}/' if n > 1 else '') + '?documents_category=198'
+    a = len(vus); pdfs('nse', page(f'nse{n}', u), u, '2027')
+    if len(vus) == a: break
+u = 'https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/dechets'; pdfs('mor', page('mor', u), u, 'calendrier')
+u = 'https://www.pays-iroise.bzh/mon-quotidien/dechets/collecte-des-dechets-et-consignes-de-tri/'; pdfs('iro', page('iro', u), u, r'V\d|20(26|27)/\d\d/[A-Z]')
+b = garde('brut/cov.json', 'https://covaltri77.fr/get-calendar-cities')
+try:
+    for x in json.loads(b):
+        p = x.get('pdf') if isinstance(x, dict) else None
+        if p: garde('pdf/cov-' + p.split('/')[-1], 'https://covaltri77.fr/storage/' + p)
+except Exception as e: print('cov', e)
+h = C.page('https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/')
+if not h: h = C.page('https://www.lombric.com/collecte-des-dechets/')
+ids = re.findall(r'<option value="(\d+)"\s*>\s*([^<]+?)\s*</option>', h); L = {}
+for i, n in ids:
+    try: L[n] = json.loads(C.lire('https://www.lombric.com/ajax/rues.php?commune=' + i) or b'{}')
+    except Exception as e: L[n] = {'err': str(e)}
+json.dump(L, open('sortie/brut/lombric.json', 'w'), ensure_ascii=False); print('lombric', len(L))
+for n, d in L.items():
+    if d.get('url') and d['url'] not in vus: vus.add(d['url']); open('sortie/lombric/' + d['url'].rstrip('/').split('/')[-1] + '.html', 'w').write(C.page(d['url']))
+print('ROBOTS brest', (C.R_ if hasattr(C, 'R_') else ''))
+for nom, u in {'ccpbs': 'https://www.ccpbs.fr/rubrique-services/dechets-gestion-des-dechets/la-collecte/informations-pratiques/', 'cchpb': 'https://www.cchpb.bzh/vivre-et-habiter/gestion-des-dechets/la-collecte/', 'clcl': 'https://www.clcl.bzh/environnement/dechets/150-collecte', 'abers': 'https://www.paysdesabers.bzh/services-et-demarches/gestion-des-dechets/collecte-en-porte-a-porte/', 'abers2': 'https://www.paysdesabers.bzh/actualites/collecte-dechets-fin-annee-attention-aux-impairs/', 'sna': 'https://www.sna27.fr/vivre-ici/environnement/dechets/', 'snad': 'https://www.sna27.fr/vivre-ici/environnement/les-decheteries/', 'sirmo': 'https://www.sirmotom.fr/?horaires-dechetteries', 'sigidurs': 'https://www.sigidurs.fr/', 'sig29': 'https://www.sigidurs.fr/2026/12/29/distribution-tout-le-mois-de-decembre/', 'neub': 'https://www.paysduneubourg.fr/calendrier-de-collecte-2026/', 'neub27': 'https://www.paysduneubourg.fr/calendrier-de-collecte-2027/', 'capsizun': 'https://www.cap-sizun.bzh/transitions/dechets/', 'morde': 'https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/decheteries', 'landiv': 'https://www.paysdelandi.com/ma-vie-quotidienne/mes-dechets/', 'sietd': 'https://sietom77.com/dechetterie/', 'covd': 'https://covaltri77.fr/decheteries', 'sietrem': 'https://www.sietrem.fr/je-gere-mes-dechets/je-trie-mes-dechets/les-calendriers-de-collecte/', 'lander': 'https://www.pays-landerneau-daoulas.fr/vivre-ici/dechets/decheteries/', 'valcor': 'https://www.quimperle-communaute.bzh/vivre-ici/environnement/la-gestion-des-dechets/les-collectes-de-dechets/'}.items(): page(nom, u)
+t = C.page('https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/decheteries')
+for v in dict.fromkeys(re.findall(r'"([^"]*[Hh]oraires[^"]*\.(?:png|jpe?g|webp)[^"]*)"', t)): garde('brut/img-morlaix-' + re.sub(r'\W', '_', v.split('/')[-1])[:50] + '.png', urllib.parse.urljoin('https://www.morlaix-communaute.bzh/', html.unescape(v)))
