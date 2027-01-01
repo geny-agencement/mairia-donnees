@@ -4,11 +4,11 @@ permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - run: pip install -q pdfplumber==0.11.10
-      - run: mkdir -p sortie; timeout 1800 python3 -u sonde.py > sortie/log.txt 2>&1 || true
+      - run: mkdir -p sortie; timeout 4000 python3 -u sonde.py > sortie/log.txt 2>&1 || true
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git checkout --orphan synd-r; git reset -q; git add -f sortie; git commit -qm r; git push -qf origin synd-r
