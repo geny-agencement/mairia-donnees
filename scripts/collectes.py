@@ -572,14 +572,14 @@ def covaltri(S='COVALTRI 77', U='https://covaltri77.fr/calendrier'):
     f = parmi("Coulommiers|Briard|Deux Morin|Ourcq|Meaux|Provinois|Val d'Europe|Brie|Roissy")
     COULEURS = {'ordures': grilles.noir, 'jaune': grilles.citron, 'vegetaux': grilles.feuille}
     for x in json.loads(lire('https://covaltri77.fr/get-calendar-cities') or b'[]'):
-        d = {y['slug']: y['value'] for y in x}; n, p = d.get('name', ''), d.get('pdf', ''); c = f(re.sub(r'(?i)la chapelle moutils', 'La Chapelle-Moutils', n).replace(' ', '-')); m = re.search(r'-(20\d\d)-', p.split('/')[-1][4:])
+        d = {y['slug']: y['value'] for y in x}; n, p = d.get('name', ''), d.get('pdf', ''); c = f({'SANCY LES MEAUX': 'Sancy'}.get(n, n).replace(' ', '-')); m = re.search(r'-(20\d\d)-', p.split('/')[-1][4:])
         if not c: doute(S, f'{n} : commune inconnue'); continue
         if not m or int(m[1]) < AUJ.year: doute(S, f'{n} : pas de calendrier de cette année'); continue
         pdf = ouvrir('https://covaltri77.fr/download-calendar/' + p.replace('.pdf', '').replace('calendriers/', '', 1)); l = None
         if pdf:
-            an = int(m[1]); R = grilles.pastilles(pdf, an, 3, COULEURS); l = R and lignes_lues(R, an, 21)
+            an = int(m[1]); R = grilles.pastilles(pdf, an, 3, COULEURS); l = R and lignes_lues(R, an, 29)
             if R and not l:  # deux pastilles dans la même case : on regarde de plus près, sans croire aux ombres
-                R = grilles.pastilles(pdf, an, 3, COULEURS, .08); n_ = collections.Counter(d.weekday() for d in R['ordures']); R['ordures'] = {d for d in R['ordures'] if n_[d.weekday()] > 20 or d.weekday() == 5}; l = lignes_lues(R, an, 21)
+                R = grilles.pastilles(pdf, an, 3, COULEURS, .08); n_ = collections.Counter(d.weekday() for d in R['ordures']); R['ordures'] = {d for d in R['ordures'] if n_[d.weekday()] > 20 or d.weekday() == 5}; l = lignes_lues(R, an, 29)
         if l: poser(S, c, '', l, U, n)
         else: doute(S, f'{n} : illisible')
 def sudeure(S='Interco Normandie Sud Eure', U='https://www.normandiesudeure.fr/calendriers-de-collecte/'):
@@ -607,7 +607,7 @@ def morlaix(S='Morlaix Communauté', U='https://www.morlaix-communaute.bzh/mon-q
         if not m: continue
         c = f(m[1].replace('_', '-')); pdf = ouvrir(u); R = None
         if not c or not pdf or not re.search(rf'Calendrier (?:20\d\d-)?{an}|Calendrier {an - 1}-{an % 100}', pdf.pages[0].extract_text() or ''): doute(S, f'{t} : pas de calendrier de cette année'); continue
-        R = grilles.bandes(pdf, an, grilles.bordeaux, grilles.jaune); l = R and lignes_lues(R, an, 21)
+        R = grilles.bandes(pdf, an, grilles.bordeaux, grilles.jaune); l = R and lignes_lues(R, an, 29)
         if not l: doute(S, f'{t} : illisible'); continue
         seul = not re.search(r'_[12]\.pdf', u) or c in (f('Carantec'), f('Morlaix')); s = re.search(r'\((.+)\)', t); s = s[1].replace(' • ', ', ') if s else 'Campagne' if 'campagne' in t else ''
         deux = sum(1 for _, v in liens(page_morlaix(U), U) if f'calendrier_{m[1]}_' in unquote(v)) > 1
