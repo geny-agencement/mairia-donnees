@@ -165,7 +165,7 @@ def textes(pdf, annee):
 
 def cases(p, annee, mois, serre=3):
     """Grilles rangées dans l'ordre des mois (lignes puis colonnes), sans titre lisible : {date: case}, ou None."""
-    mots = [w for w in p.extract_words(extra_attrs=['size'], x_tolerance=serre) if w.get('upright', True)]; noms = {'l', 'm', 'j', 'v', 's', 'd', *JOURS, *(j[:2] for j in JOURS)}
+    mots = [w for w in p.extract_words(extra_attrs=['size'], x_tolerance=serre) if w.get('upright', True)]; noms = {'l', 'm', 'j', 'v', 's', 'd', *JOURS, *(j[:2] for j in JOURS), *(j[:3] for j in JOURS)}
     L = collections.defaultdict(list)
     for w in mots:
         if plat(w['text']) in noms: L[round(w['top'] / 4)].append(w)
@@ -198,6 +198,8 @@ def cases(p, annee, mois, serre=3):
 citron = lambda r, v, b: r > 215 and v > 180 and b < 115 or r > 240 and v > 215 and b < 150
 noir = lambda r, v, b: max(r, v, b) < 75
 bordeaux = lambda r, v, b: 150 < r < 205 and v < 75 and b < 100
+class Pages:
+    def __init__(self, pages): self.pages = pages
 def pastilles(pdf, annee, par_page, couleurs, seuil=.12):
     R = collections.defaultdict(set); m = 1
     for p in pdf.pages:

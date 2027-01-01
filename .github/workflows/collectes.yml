@@ -5,6 +5,10 @@ on:
     # Les calendriers de la nouvelle année paraissent en décembre et janvier : lecture plus fréquente.
     - cron: '23 2 * 1,12 1,5'
   workflow_dispatch:
+    inputs:
+      sources:
+        description: Seulement ces collecteurs (par exemple houdan portes)
+        default: ''
 permissions:
   contents: write
 concurrency: collectes
@@ -20,7 +24,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: pip install -q pdfplumber==0.11.10
-      - run: python3 scripts/collectes.py
+      - run: python3 scripts/collectes.py $SOURCES
+        env:
+          SOURCES: ${{ inputs.sources }}
       - run: node scripts/controler.mjs collectes
       - name: Enregistrer
         run: |

@@ -199,7 +199,13 @@ def portes(S='Communauté de communes des Portes Euréliennes', U='https://www.p
         if f'/{annee}/' not in u: continue
         if u not in lus:
             pdf = ouvrir(u); lus[u] = None
-            if pdf:
+            if pdf and re.search('SECTEUR :', x := pdf.pages[0].extract_text() or ''):  # présentation 2027 : pastilles de couleur, et la règle écrite en bas, qui sert de contrôle
+                grille = grilles.Pages([p.dedupe_chars() for p in pdf.pages]); T = grilles.pastilles(grille, annee, 6, {'ordures': lambda r, v, b: max(r, v, b) - min(r, v, b) < 16 and 70 < r < 130, 'jaune': grilles.jaune})
+                js, _ = regle(m[1]) if (m := re.search(r'Ordures ménagères ?:([^\n]+)', x)) else ([], 0); jt, pt = regle(m[1]) if (m := re.search(r'Tri sélectif[^:]*:([^\n]+)', x)) else ([], 0)
+                T = {k: sorted(v) for k, v in (T or {}).items()}; hab = lambda l: {j for j, n in collections.Counter(d.weekday() for d in l).items() if n > 10}
+                if len(T) == 2 and hab(T['ordures']) == set(js) and hab(T['jaune']) == set(jt) and reguliere(T['ordures'], 9) and reguliere(T['jaune'], 16) and (pt is None or sum(d.isocalendar()[1] % 2 == pt for d in T['jaune']) > .8 * len(T['jaune'])): lus[u] = T
+                else: doute(S, f"{u.split('/')[-1]} : couleurs et règle en désaccord {js} {jt} {pt} {[(k, len(v), hab(v)) for k, v in T.items()]}")
+            elif pdf:
                 mots = pdf.pages[0].extract_words(); tables = {}
                 tetes = sorted({round(w['top']) for w in mots if plat(w['text']) == 'janvier'})
                 arret = min([w['top'] for w in mots if re.match(r"MÉMO|Collectes|JOURS", w['text']) and tetes and w['top'] > tetes[-1]] or [9e9])
@@ -293,19 +299,21 @@ def artenay(S="SIRTOM de la région d'Artenay", U='https://sirtomra.fr/jours-de-
         else: poser(S, c, '', serie(js[0], note if not (x and x[2]) else ''), U, t[0])
 
 def houdan(S='Communauté de communes du Pays Houdanais', U='https://www.cc-payshoudanais.fr/gerer-le-quotidien/dechets/'):
-    l = [u for _, u in liens(page(U), U) if re.search(r'(?i)calendrier-de-collecte-20\d\d', u) and not re.search(r'(?i)voies|hameaux', u)]
-    if not l: doute(S, 'pas de PDF'); return
-    pdf = ouvrir(l[0]); texte = '\n'.join(p.extract_text() or '' for p in pdf.pages); annee = int(re.search(r'COLLECTE (20\d\d)', texte)[1]); fin = dt.date(annee, 12, 31)
-    sem = re.search(r'semaine (\d+) à (\d+)', texte); ete = re.search(r'du (\d+)/(\d+)/\d\d au (\d+)/(\d+)/\d\d', texte)
-    sans = lambda d: [x for x in d if (x.month, x.day) != (5, 1)]
-    for m in re.finditer(rf"(?im)^\d+ ([A-ZÉÈ'’ ()\-]+?) ?(\*?) ((?:{NOM_DU_JOUR})(?: et (?:{NOM_DU_JOUR}))?) ({NOM_DU_JOUR}) ({NOM_DU_JOUR}) (\d+) (?:&|et) (\d+) (\d+) (?:&|et) (\d+)", texte):
-        nom = re.sub(r'(.+) \((LA|LE)\)', r'\2 \1', m[1]).replace(' ET HAMEAU LE BREUIL', ''); a, b = dt.date(annee, 1, 1), fin
-        lg = [ligne('ordures', sans(tous(j, None, a, b)), fin, rythme=7) for j in regle(m[3])[0]] + [ligne('jaune', sans(tous(regle(m[4])[0][0], None, a, b)), fin, rythme=7)]
-        v, d1, d2 = regle(m[5])[0][0], dt.date(annee, int(ete[2]), int(ete[1])), dt.date(annee, int(ete[4]), int(ete[3]))
-        pe = [x for x in tous(v, None, a, b) if int(sem[1]) <= x.isocalendar()[1] <= int(sem[2]) and not d1 <= x <= d2] + [dt.date(annee, 7, int(m[6])), dt.date(annee, 7, int(m[7])), dt.date(annee, 8, int(m[8])), dt.date(annee, 8, int(m[9]))]
-        if all(x.weekday() == v for x in pe) and sans(pe)[-1] >= AUJ: lg.append(ligne('vegetaux', sans(pe), fin, suite=False))
+    """Un tableau pour toutes les communes. L'année n'est que dans le titre du lien ; les dates d'été vérifient le jour des végétaux."""
+    l = [(int(m[1]), u) for t, u in liens(page(U), U) if '.pdf' in u and (m := re.search(r'(?i)calendrier de collecte (20\d\d) par commune', t))]
+    pdf = ouvrir(max(l)[1]) if l else None
+    if not pdf: doute(S, 'pas de PDF'); return
+    texte = '\n'.join(p.extract_text() or '' for p in pdf.pages); annee = max(l)[0]; a, fin = dt.date(annee, 1, 1), dt.date(annee, 12, 31)
+    P = re.findall(r'(?i)du (\d\d)/(\d\d) au (\d\d)/(\d\d)', texte); J = NOM_DU_JOUR
+    f = parmi('Houdanais'); sans = lambda d: [x for x in d if (x.month, x.day) != (5, 1)]
+    for m in re.finditer(rf"(?im)^([A-ZÉÈ'’ ()\-]+?) ?(\*?) ((?:{J})(?: et (?:{J}))?) ({J}) ({J}) (\d+) et (\d+) (\d+) et (\d+)$", texte):
+        nom = re.sub(r'(.+) \((LA|LE)\)', r'\2 \1', m[1].strip()).replace(' ET HAMEAU LE BREUIL', '')
+        lg = [ligne('ordures', sans(tous(j, None, a, fin)), fin, rythme=7) for j in regle(m[3])[0]] + [ligne('jaune', sans(tous(regle(m[4])[0][0], None, a, fin)), fin, rythme=7)]
+        v = regle(m[5])[0][0]; pe = sorted([x for q in P for x in tous(v, None, dt.date(annee, int(q[1]), int(q[0])), dt.date(annee, int(q[3]), int(q[2])))] + [dt.date(annee, 7 + k // 2, int(m[6 + k])) for k in range(4)])
+        if len(P) == 2 and all(x.weekday() == v for x in pe): lg.append(ligne('vegetaux', sans(pe), fin, suite=False))
+        else: doute(S, f'{nom} : végétaux, jour et dates en désaccord')
         if m[2]: lg = [{**x, 'note': 'Sauf hameaux et voies étroites : voir le calendrier officiel'} for x in lg]
-        poser(S, code(nom), '', lg, U, nom)
+        poser(S, f(nom.replace(' ', '-')) or code(nom), '', lg, U, nom)
 
 def affiche_sudyvelines(pdf, nom, U, c=None, S='SICTOM Sud Yvelines'):
     for _ in (0,):
