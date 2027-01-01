@@ -203,6 +203,7 @@ def pastilles(pdf, annee, par_page, couleurs, seuil=.12):
     for p in pdf.pages:
         if m > 12: break
         c = cases(p, annee, list(range(m, m + par_page)))
+        if not c and m == 1 and p is not pdf.pages[-1]: continue  # feuille d'annonce avant le calendrier
         if not c: return None
         im = dessin(p); m += par_page
         for d, x in c.items():

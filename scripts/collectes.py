@@ -577,7 +577,9 @@ def covaltri(S='COVALTRI 77', U='https://covaltri77.fr/calendrier'):
         if not m or int(m[1]) < AUJ.year: doute(S, f'{n} : pas de calendrier de cette année'); continue
         pdf = ouvrir('https://covaltri77.fr/download-calendar/' + p.replace('.pdf', '').replace('calendriers/', '', 1)); l = None
         if pdf:
-            an = int(m[1]); R = grilles.pastilles(pdf, an, 3, COULEURS, .05); l = R and lignes_lues(R, an, 21)
+            an = int(m[1]); R = grilles.pastilles(pdf, an, 3, COULEURS); l = R and lignes_lues(R, an, 21)
+            if R and not l:  # deux pastilles dans la même case : on regarde de plus près, sans croire aux ombres
+                R = grilles.pastilles(pdf, an, 3, COULEURS, .08); n_ = collections.Counter(d.weekday() for d in R['ordures']); R['ordures'] = {d for d in R['ordures'] if n_[d.weekday()] > 20 or d.weekday() == 5}; l = lignes_lues(R, an, 21)
         if l: poser(S, c, '', l, U, n)
         else: doute(S, f'{n} : illisible')
 def sudeure(S='Interco Normandie Sud Eure', U='https://www.normandiesudeure.fr/calendriers-de-collecte/'):
