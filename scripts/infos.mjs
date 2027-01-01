@@ -10,6 +10,7 @@ import { DEPARTEMENTS, cadres, chercheur, communesDe, ecrireJson, km, lireJson, 
 const AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees ; annuaire de liens vers les sites de mairie)'
 const JOUR = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
 const communes = communesDe(), plusProche = chercheur(communes)
+const parCode = new Map(communes.map((c) => [c.code, c]))
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms))
 const plus = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10)
 const norme = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[-'’_]/g, ' ').replace(/\s+/g, ' ').trim()
@@ -269,6 +270,27 @@ const FICHIER = 'infos.json'
 const ancien = existsSync(FICHIER) ? JSON.parse(readFileSync(FICHIER, 'utf8')) : { communes: {}, evenements: [] }
 // Deuxième passage du jour : seulement les communes qui n'ont pas répondu au premier.
 const faites = new Set(ancien.date === JOUR ? Object.entries(ancien.communes).filter(([, x]) => x.lu === JOUR).map(([c]) => c) : [])
+// Relais actif (v1/reglages.json) : une commune est relue quand un habitant la consulte (COMMUNES), et sinon une fois par semaine environ,
+// pas toutes le même jour. Sans relais, tout est relu chaque jour.
+if (lireJson('v1/reglages.json').relais) for (const c of communes) { const x = ancien.communes[c.code]; if (x?.lu && Math.max(Date.parse(x.lu), Date.parse(x.essai ?? x.lu)) > Date.parse(JOUR) - (5 + (Number(c.code.replace(/[AB]/, '0')) % 4)) * 864e5) faites.add(c.code) }
+// COMMUNES=78557 : lecture à la demande. Seules ces communes changent ; le reste d'infos.json est repris tel quel.
+if (process.env.COMMUNES) {
+  const codes = process.env.COMMUNES.split(',').filter((c) => parCode.has(c)), fichier = process.env.LECTURE ?? 'lecture.json'
+  // Deux temps : lire une fois, puis appliquer autant de fois qu'il faut si un autre robot a publié entre-temps.
+  if (!existsSync(fichier)) { const x = {}; for (const c of codes) x[c] = await commune(parCode.get(c), ancien.communes[c]).catch((e) => ({ ok: false, note: e.message })); writeFileSync(fichier, JSON.stringify(x)) }
+  const lus = JSON.parse(readFileSync(fichier, 'utf8')), cleSimple = (e) => e.c + e.d + cleTitre(e.t).slice(0, 10)
+  for (const c of codes) {
+    const r = lus[c], v = ancien.communes[c]
+    ancien.communes[c] = r.ok ? { lu: JOUR, actus: r.actus } : { lu: v?.lu ?? '', essai: JOUR, actus: v?.actus ?? [] }
+    if (r.ok) {
+      const neufs = new Set(r.evts.map((e) => e.u)), garde = ancien.evenements.filter((e) => !(e.s === 'site' && !e.x && e.c === c && neufs.has(e.u))), pris = new Set(garde.filter((e) => e.c === c).map(cleSimple))
+      // Un événement retiré du site disparaît à la prochaine lecture complète : ici, on ajoute et on corrige seulement.
+      ancien.evenements = [...garde, ...r.evts.filter((e) => !pris.has(cleSimple(e)))].sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t))
+    }
+    ecrireJson(`v1/actus/${c}.json`, ancien.communes[c]); console.log('@ Demande', c, r.ok ? `${r.actus.length} actus, ${r.evts.length} événements` : 'ECHEC', r.note)
+  }
+  writeFileSync(FICHIER, JSON.stringify(ancien)); parZone('evenements', ancien.evenements, (e) => e.p ?? (parCode.has(e.c) ? [parCode.get(e.c).lon, parCode.get(e.c).lat] : null), 'evenements'); process.exit(0)
+}
 // DEP=29 : ne lit que les sites de ce département et dépose le résultat dans partiel/29.json. --partiels : réunit ces lectures sans rien relire.
 // Un département en panne garde ainsi ses données précédentes, et les autres sont à jour.
 const DEP = process.env.DEP ?? '', LUS = process.argv.includes('--partiels') ? { sites: {}, agendas: {} } : null
@@ -293,7 +315,7 @@ const evenements = [], sortie = {}
 for (const c of communes) {
   const r = res[c.code] ?? { ok: false, note: 'déjà lue aujourd’hui' }, v = ancien.communes[c.code]
   // Site en panne aujourd'hui : on garde la dernière lecture.
-  sortie[c.code] = r.ok ? { lu: JOUR, actus: r.actus } : { lu: v?.lu ?? '', actus: v?.actus ?? [] }
+  sortie[c.code] = r.ok ? { lu: JOUR, actus: r.actus } : { lu: v?.lu ?? '', ...(res[c.code] ? { essai: JOUR } : v?.essai && { essai: v.essai }), actus: v?.actus ?? [] }
   evenements.push(...(r.ok ? r.evts : ancien.evenements.filter((e) => e.s === 'site' && !e.x && e.c === c.code && (e.f || e.d) >= JOUR)))
   console.log(`@ ${c.nom} : ${r.ok ? `${r.actus.length} actus, ${r.evts.length} événements` : faites.has(c.code) ? 'à jour' : 'ECHEC'} [${r.note}]`)
 }
@@ -413,7 +435,6 @@ evenements.sort((a, b) => a.d.localeCompare(b.d) || a.t.localeCompare(b.t))
 writeFileSync(FICHIER, JSON.stringify({ date: JOUR, communes: sortie, agendas, evenements })) // état complet, lu aussi par les anciennes versions de l'appli
 
 /* Découpage pour l'appli : actualités par commune, événements par zone */
-const parCode = new Map(communes.map((c) => [c.code, c]))
 function parZone(dossier, liste, point, cle) {
   mkdirSync(`v1/${dossier}`, { recursive: true })
   const z = {}
@@ -561,7 +582,7 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
 {
   const F = 'sources/couverture.json', v = existsSync(F) ? lireJson(F) : [], par = {}
   for (const e of evenements) { const k = e.x ? 'autres agendas' : e.s === 'site' ? 'sites des communes' : e.s; par[k] = (par[k] ?? 0) + 1 }
-  const vues = communes.filter((c) => c.site), lues = vues.filter((c) => sortie[c.code].lu === JOUR)
+  const vues = communes.filter((c) => c.site), lues = vues.filter((c) => sortie[c.code].lu > plus(JOUR, lireJson('v1/reglages.json').relais ? -10 : -1))
   ecrireJson(F, [...v.filter((x) => x.jour !== JOUR).slice(-20), { jour: JOUR, evenements: par, actualites: Object.values(sortie).reduce((n, x) => n + x.actus.length, 0), communesLues: lues.length, communesAvecSite: vues.length, agendasLus: Object.values(agendas).filter((x) => x === JOUR).length, detournes: [...new Set([...(faites.size ? v.find((x) => x.jour === JOUR)?.detournes ?? [] : []), ...communes.filter((c) => res[c.code]?.note === 'SITE DÉTOURNÉ').map((c) => c.nom)])] }])
 }
 console.log('@ TOTAL', evenements.length, 'événements,', Object.values(sortie).reduce((n, x) => n + x.actus.length, 0), 'actualités')

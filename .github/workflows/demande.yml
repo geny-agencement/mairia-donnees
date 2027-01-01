@@ -1,0 +1,40 @@
+name: Commune à la demande
+run-name: Commune ${{ inputs.commune }}
+on:
+  workflow_dispatch:
+    inputs:
+      commune:
+        description: Numéro Insee de la commune
+        required: true
+permissions:
+  contents: write
+concurrency: demande-${{ inputs.commune }}
+jobs:
+  lecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMMUNES: ${{ inputs.commune }}
+      LECTURE: /tmp/lecture.json
+    steps:
+      - name: Vérifier le numéro
+        run: '[[ "$COMMUNES" =~ ^[0-9][0-9AB][0-9]{3}$ ]]'
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lire le site et publier
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            node scripts/infos.mjs || exit 1
+            git add -A infos.json v1/actus v1/evenements
+            git diff --cached --quiet && exit 0
+            git commit -qm "Commune $COMMUNES à la demande"
+            git push -q && exit 0
+            sleep $((RANDOM % 8 + 2)); git fetch -q --depth 1 origin main; git reset -q --hard origin/main
+          done
+          exit 1
