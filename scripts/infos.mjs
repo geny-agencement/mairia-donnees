@@ -1,6 +1,7 @@
 // Lecture quotidienne : infos.json (actualités et événements) et commerces.json.
 // Des sites de communes, on ne garde que titre, date, lieu et lien vers la page d'origine.
 // Autres sources : OpenAgenda et DATAtourisme (événements), OpenStreetMap (commerces, licence ODbL), annuaires RGE (ADEME) et Agence Bio.
+import { sansDoublons } from './doublons.mjs'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import * as cheerio from 'cheerio'
 import { analyserDate, categorieActu, categorieEvenement, cleTitre, estEvenement, propreTitre as nettoyer, titreVide } from './dates-fr.mjs'
@@ -548,9 +549,12 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
     // OpenStreetMap en panne : on garde ses commerces de la dernière fois, et on réessaie demain.
     const l = panne ? readdirSync('v1/commerces').flatMap((f) => lireJson('v1/commerces/' + f).commerces).filter((x) => /^[nwr]\d{1,12}$/.test(x.i)).map((x) => ({ ...x, n: x.n || x.k })) : lus
     l.push(...(await annuaires(l)))
-    parZone('commerces', l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
-    ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: l.length } : { date: JOUR, nombre: l.length })
-    console.log('@ Commerces', l.length)
+    const net = sansDoublons(l, communes.map((c) => [c.lon, c.lat]))
+    console.log('@ Doublons réunis', net.retires.length, JSON.stringify(net.retires.filter((_, i) => i % 40 === 0).map(([a, b, r]) => `${a.n} <= ${b.n} (${a.v ?? ''}, ${r})`)))
+    if (net.retires.length > l.length * 0.05) throw new Error(`${net.retires.length} doublons : règle trop large`)
+    parZone('commerces', net.l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
+    ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: net.l.length } : { date: JOUR, nombre: net.l.length })
+    console.log('@ Commerces', net.l.length)
   } catch (e) { console.log('@ Commerces ECHEC', e.message) }
 }
 /* Couverture : lue chaque matin par la veille, qui alerte si une source s'effondre */
