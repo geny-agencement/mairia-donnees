@@ -529,6 +529,7 @@ def precoval(S='PRÉCOVAL'):
             n = unquote(u.split('/')[-1])
             if not n.lower().endswith('.pdf') or str(an) not in n or u.count('http') > 1: continue
             pdf = ouvrir(u); blocs = grilles.textes(pdf, an) if pdf else None
+            if 'livret-pont-audemer' in n: continue  # relu à l'œil dans transcrits()
             if not blocs: doute(S, f'{n} : illisible'); continue
             def jours2(d, sect=None):
                 l = lignes_lues({'ordures': d, 'jaune': d}, an)
@@ -667,6 +668,74 @@ def chateaulin(S='Communauté de communes Pleyben-Châteaulin-Porzay', U='https:
         nom = {q: f"Ordures {dit(q[0], q[1])}, tri {dit(q[2], q[3])}" for q in cas}
         for q in cas: poser(S, c, nom[q] if len(cas) > 1 else '', [{**s(q[0], q[1]), 'type': 'ordures'}, {**s(q[2], q[3]), 'type': 'jaune'}], U, NOM[c])
         if len(cas) > 1: RES[c]['rues'] = rues({r: [nom[q] for q in v] for r, v in R.items()}, [nom[q] for q in cas])
+def regle_lombric(t):
+    """« Votre bac gris est collecté : PAVILLONS…, le MARDI, excepté rue X, le VENDREDI COLLECTIFS…, le MARDI et le VENDREDI ». Rend {secteur: [(type, jours)]}, ou None."""
+    J = 'LUNDI|MARDI|MERCREDI|JEUDI|VENDREDI|SAMEDI'; jl = lambda x: tuple(JOURS.index(j.lower()) for j in re.findall(J, x))
+    g = re.search(r"Votre bac gris est collecté(.+?)(?:\+ d|Collecte des emballages)", t); e = re.search(r"Votre bac jaune est collecté(.+?)(?:C’est un emballage|C'est un emballage|\+ d|Je dépose)", t)
+    if not g or not e or re.search(r'(?i)semaine|quinzaine', g[1] + e[1]): return None
+    def lire1(x):  # (jours, [(rues, jours)])
+        m = re.match(rf'[^A-Z]*?(?:PAVILLONS[^,]*)?,?\s*:?\s*(?:le )?((?:{J})(?:\s*,?\s*(?:et )?(?:le )?(?:{J}))*)', x.strip(' :,'))
+        if not m: return None
+        r, ex = x.strip(' :,')[m.end():], []
+        for y in re.split(r'(?:,\s*)?(?:excepté|hormis|sauf)\s*(?:pour )?', r)[1:]:
+            k = re.match(rf'(.+?)\s*,?\s*(?::\s*PAVILLONS[^,]*,\s*)?(?:le )?({J})\b', y)
+            if not k: return None
+            if 'COLLECTIFS de plus' in k[1]: ex.append((None, ())); continue
+            ex.append((re.sub(r'\s+', ' ', k[1]).strip(' ,'), jl(k[2])))
+        return jl(m[1]), ex
+    k = re.search(r'COLLECTIFS de plus|PROFESSIONNELS', g[1]); maisons, grands = lire1(g[1][:k.start()] if k else g[1]), g[1][k.start():] if k else ''; tri = lire1(e[1])
+    if not maisons or not tri: return None
+    if re.search(r'excepté|hormis', grands):
+        q = re.findall(rf'(?:excepté|hormis)\s+(?:pour\s+)?([^:]+?)\s*:\s*PAVILLONS[^,]*,\s*le ({J})', grands)
+        if not q: return None
+        maisons[1].extend((re.sub(r'\s+', ' ', a).strip(' ,'), jl(b)) for a, b in q)
+    immeubles = not tri[1]; tri = (tri[0], [x for x in tri[1] if x[0]])
+    if m := re.search(r'(?i)collecte des emballages sera réalisée le (\w+) au lieu du (\w+)', t):  # l'annonce passe avant la règle, pas encore corrigée
+        if m[1] in JOURS and tri[0] == (JOURS.index(m[2]),): tri = ((JOURS.index(m[1]),), tri[1])
+    R = {'': {'ordures': maisons[0], 'jaune': tri[0]}}
+    for quoi, l in (('ordures', maisons[1]), ('jaune', tri[1])):
+        for rues_, j in l:
+            n = next((x for x in R if x and plat(x) == plat(rues_)), rues_); R.setdefault(n, {'ordures': maisons[0], 'jaune': tri[0]})[quoi] = j
+    z = re.search(rf'COLLECTIFS de plus[^,]*,\s*(?:le )?((?:{J})(?:\s*,?\s*(?:et )?(?:le )?(?:{J}))*)', grands)
+    if z and immeubles: R['immeubles'] = {'ordures': jl(z[1]), 'jaune': tri[0]}
+    v = re.search(r'Votre bac marron est collecté (.+?)\+ d', t); veg = None
+    if v and (q := re.findall(rf'du (\d\d?)(?:er)? (\w+) au (\d\d?) (\w+)', v[1])) and len(jl(v[1])) == 1:
+        try: veg = (jl(v[1])[0], [(int(a), MOIS.index(sansaccent(b)) + 1, int(c), MOIS.index(sansaccent(d)) + 1) for a, b, c, d in q])
+        except ValueError: pass
+    return R, veg
+def lombric(S='SMITOM-LOMBRIC', U='https://www.lombric.com/trier-mes-dechets/collecte-des-dechets/'):
+    """Une page par commune, ou par secteur dans cinq villes où le secteur dépend de la rue (sources/rues-lombric.json, relevé une fois : mille rues).
+    1er janvier et 25 décembre décalés au lendemain."""
+    f, an = parmi('Melun Val|Brie des Rivières|Fontainebleau|Moret|Grand Paris Sud'), AUJ.year; fin = dt.date(an, 12, 31); fetes = {dt.date(an, 1, 1), dt.date(an, 12, 25)}
+    try: RUES = json.load(open('sources/rues-lombric.json'))
+    except FileNotFoundError: RUES = {}
+    def lignes(r, veg):
+        l = [ligne(t, [d + JOUR if d in fetes else d for d in tous(j, None, dt.date(an, 1, 1), fin)], fin, rythme=7) for t in ('ordures', 'jaune') for j in r[t]]
+        if veg: l.append(ligne('vegetaux', [d for d in tous(veg[0], None, dt.date(an, 1, 1), fin) if any(dt.date(an, b, a) <= d <= dt.date(an, y, x) for a, b, x, y in veg[1])], fin, suite=False))
+        return l
+    def une(c, u, sect):
+        t = re.sub(r'\s+', ' ', ' '.join(lignes_de(page(u)))); r = None
+        if 'Votre bac gris' not in t: return []  # collecte confiée à un autre syndicat
+        r = regle_lombric(t)
+        if not r: doute(S, f'{NOM[c]} {sect} : règle non comprise'); return []
+        R, veg = r; noms = []
+        for n, x in R.items():
+            beau2 = n[:1].upper() + n[1:]
+            s = (sect + (' : immeubles de plus de 10 logements' if n == 'immeubles' else f' : {n}' if n else '')) if sect else 'Immeubles de plus de 10 logements' if n == 'immeubles' else beau2 if n else 'Maisons et petits immeubles' if 'immeubles' in R else 'Cas général' if len(R) > 1 else ''
+            poser(S, c, s, lignes(x, veg), u, NOM[c]); noms.append(s)
+        return noms
+    for i, n in re.findall(r'<option value="(\d+)"\s*>\s*([^<]+?)\s*</option>', page(U)):
+        n = html.unescape(n); c = f(n.replace(' ', '-'))
+        if not c: doute(S, f'{n} : commune inconnue'); continue
+        R = RUES.get(n)
+        if R:
+            noms = {}
+            for v in sorted(set(R.values())):
+                m = re.search(r'secteur-(.+?)/?$', v); noms[v] = une(c, U + v + '/', 'Secteur ' + (m[1].replace('-', ' ') if m else 'bleu' if 'dammarie' in v else 'principal'))
+            if RES.get(c, {}).get('secteurs'): RES[c]['rues'] = rues({re.sub(r'^(.+?) \((.+)\)$', lambda m: voie(f'{m[2]} {m[1]}'), r): noms[v] for r, v in R.items()}, RES[c]['secteurs'])
+        else:
+            v = json.loads(lire('https://www.lombric.com/ajax/rues.php?commune=' + i) or b'{}').get('url')
+            if v: une(c, v, '')
 VOIES = {'bd': 'Boulevard', 'bvd': 'Boulevard', 'av': 'Avenue', 'ave': 'Avenue', 'pl': 'Place', 'rte': 'Route', 'che': 'Chemin', 'chem': 'Chemin', 'ch': 'Chemin', 'imp': 'Impasse', 'all': 'Allée', 'ldt': '', 'lieu-dit': '', 'sq': 'Square', 'ven': 'Venelle', 'res': 'Résidence', 'r': 'Rue', 'crs': 'Cours', 'rpt': 'Rond-point', 'ham': 'Hameau', 'pas': 'Passage', 'rle': 'Ruelle', 'esp': 'Esplanade', 'sen': 'Sentier', 'qu': 'Quai'}
 def voie(n):
     """« BD DE L'EUROPE » devient « Boulevard de l'Europe »."""
@@ -758,6 +827,13 @@ def transcrits():
     p(CM, 'Nogent-le-Phaye', '', 'https://www.nogent-le-phaye.com/evolution-des-jours-de-collecte-a-partir-du-4-janvier-2027/', ordures=h(VE, du='2027-01-08'), jaune=q(MA, '2027-01-12'))
     p(CM, 'Amilly', '', 'https://www.chartres-metropole.fr/dechets/collectes', ordures=h(ME), jaune=q(MA, '2027-01-05'))
     p(CM, 'Thivars', '', 'https://app.panneaupocket.com/ville/845760970-thivars-28630', ordures=h(ME), jaune=q(VE, '2027-01-15'), encombrants=jours('05-10', LU))
+    # Pont-Audemer : livret arrêté au 31 août 2027, la suite est donnée « à confirmer »
+    U, aout = 'https://www.precoval.fr/calendrier-de-collecte-2027-ccpavr/', dt.date(2027, 8, 31); pa = lambda t, l, r: ligne(t, [d for d in l if d <= aout], aout, rythme=r)
+    v9 = [dt.date(2027, 1, 2)] + serie(VE)[1:]
+    for n, j, du, rues_ in ((1, LU, '01-11', ''), (2, LU, '01-04', ''), (3, MA, '01-12', ' (route de Condé, Saint-Paul)'), (4, MA, '01-05', ' (côte de la Justice, le Gibet)'), (5, ME, '01-13', ' (Saint-Germain-Village)'), (6, ME, '01-06', ''), (7, JE, '01-07', ''), (8, JE, '01-14', ' (Doult-Vitran)')):
+        poser('PRÉCOVAL', code('Pont-Audemer'), f'Secteur {n}{rues_}', [pa('ordures', serie(j, sauf=('2027-03-29',)), 7), pa('jaune', serie(j, 14, '2027-' + du), 14)], U, 'Pont-Audemer')
+    poser('PRÉCOVAL', code('Pont-Audemer'), 'Secteur 9 (côte de la Lorie)', [pa('ordures', v9, 7), pa('jaune', [dt.date(2027, 1, 2)] + serie(VE, 14, '2027-01-15'), 14)], U, 'Pont-Audemer')
+    poser('PRÉCOVAL', code('Pont-Audemer'), 'Secteur 11 (hypercentre)', [pa('ordures', serie(LU), 7), pa('ordures', serie(JE), 7), pa('jaune', serie(JE), 7)], U, 'Pont-Audemer')
     # Cœur d'Yvelines : tous les jeudis, sauf le 1er mai (un samedi)
     p("Communauté de communes Cœur d'Yvelines", 'Galluis', '', 'https://galluis.fr/wp-content/uploads/2026/12/GALLUIS-dechet.pdf', ordures=h(JE), jaune=h(JE), vegetaux=[d for d in serie(ME) if '2027-03-22' <= str(d) <= '2027-12-03' and not '2027-07-05' <= str(d) <= '2027-08-27'] + jours('07-14 07-28 08-11 08-25', ME))
 
@@ -872,7 +948,7 @@ def intercommunalites():
         json.dump(D, open(F, 'w'), ensure_ascii=False, separators=(',', ':'))
     except Exception as e: print('@ ECHEC intercommunalités', repr(e)[:150])
     return D
-SOURCES = ['transcrits', 'mairies', 'courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif', 'evreux', 'seineeure', 'sirmotom', 'geeode', 'hautleon', 'landerneau', 'crozon', 'precoval', 'covaltri', 'sudeure', 'morlaix', 'iroise', 'lesneven', 'chateaulin', 'brest']
+SOURCES = ['transcrits', 'mairies', 'courville', 'portes', 'chateaudun', 'nogent', 'artenay', 'houdan', 'sudyvelines', 'coeuryvelines', 'saintquentin', 'ccpif', 'evreux', 'seineeure', 'sirmotom', 'geeode', 'hautleon', 'landerneau', 'crozon', 'precoval', 'covaltri', 'sudeure', 'morlaix', 'iroise', 'lesneven', 'chateaulin', 'brest', 'lombric']
 AFFICHES = json.load(open('sources/calendriers.json'))
 def publier():
     os.makedirs('v1/collectes', exist_ok=True)
