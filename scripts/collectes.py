@@ -204,6 +204,8 @@ def portes(S='Communauté de communes des Portes Euréliennes', U='https://www.p
                 js, _ = regle(m[1]) if (m := re.search(r'Ordures ménagères ?:([^\n]+)', x)) else ([], 0); jt, pt = regle(m[1]) if (m := re.search(r'Tri sélectif[^:]*:([^\n]+)', x)) else ([], 0)
                 T = {k: sorted(v) for k, v in (T or {}).items()}; hab = lambda l: {j for j, n in collections.Counter(d.weekday() for d in l).items() if n > 10}
                 if len(T) == 2 and hab(T['ordures']) == set(js) and hab(T['jaune']) == set(jt) and reguliere(T['ordures'], 9) and reguliere(T['jaune'], 16) and (pt is None or sum(d.isocalendar()[1] % 2 == pt for d in T['jaune']) > .8 * len(T['jaune'])): lus[u] = T
+                elif len(T) == 2 and hab(T['ordures']) == set(js) and hab(T['jaune']) == set(jt) and reguliere(T['ordures'], 9):  # la grille et la phrase se contredisent sur la semaine du tri : on ne tranche pas
+                    lus[u] = {'ordures': T['ordures']}; doute(S, f"{u.split('/')[-1]} : semaine du tri contradictoire, ordures seules")
                 else: doute(S, f"{u.split('/')[-1]} : couleurs et règle en désaccord {js} {jt} {pt} {[(k, len(v), hab(v)) for k, v in T.items()]}")
             elif pdf:
                 mots = pdf.pages[0].extract_words(); tables = {}
@@ -224,8 +226,10 @@ def portes(S='Communauté de communes des Portes Euréliennes', U='https://www.p
                 if ok and reguliere(tables['ordures'], 9) and reguliere(tables['jaune'], 16): lus[u] = tables
                 else: doute(S, f"{u.split('/')[-1]} {ok} {[(k, len(v)) for k, v in tables.items()]}")
         if not lus[u]: continue
-        for nom in ['Saint-Piat'] if u.endswith('st_piat.pdf') else re.split(r'\s*/\s*', t.replace('Bleury / Saint-Symphorien', 'Bleury-Saint-Symphorien')):
-            m = re.match(r'(.*) (C\d)$', nom); s = {'C1': 'Secteur C1', 'C2': 'Secteur C2', 'C3': 'Secteur C3'}[m[2]] if m else ''
+        for nom in ['Saint-Piat'] if u.endswith('st_piat.pdf') else (['Nogent-le-Roi : zone industrielle, zone du quai, rue Max Cousin, Vaubrun'] if 'zone_industrielle' in u else re.split(r'\s*/\s*', re.sub(r'Bleury ?/ ?Saint-Symphorien', 'Bleury-Saint-Symphorien', t))):
+            if nom.startswith('Hameau de') or nom == 'Saint-': continue  # dit dans le nom du secteur ; lien coupé en deux
+            nom = {'Nogent-le-Roi secteur 1': 'Nogent-le-Roi : secteur 1, hameau de Chenicourt', 'Nogent-le-Roi C1': 'Nogent-le-Roi : centre-ville', 'Gallardon Centre ville': 'Gallardon : centre-ville', 'Gallardon C2': 'Gallardon : secteur 1'}.get(nom, nom)
+            m = re.match(r'(.*?) ?(?:: (.+)|(C\d))$', nom); s = (m[2][0].upper() + m[2][1:] if m[2] else 'Secteur ' + m[3]) if m else ''
             fin = dt.date(annee, 12, 31)
             lg = []
             for t2, d in lus[u].items():
@@ -234,6 +238,7 @@ def portes(S='Communauté de communes des Portes Euréliennes', U='https://www.p
                 if len(js) > 1:
                     for j in js: lg.append(ligne(t2, [x for x in d if x.weekday() == j or (x.weekday() not in js and min(js, key=lambda q: (x.weekday() - q) % 7) == j)], fin, rythme=7))
                 else: lg.append(ligne(t2, d, fin))
+            if len(lus[u]) == 1: lg = [{**x, 'note': 'Bac jaune : un jeudi sur deux, mais le calendrier officiel se contredit sur la semaine. Demandez au 02 19 00 45 84'} for x in lg]
             if nom.startswith('Bleury'): s = nom  # une partie seulement de la commune nouvelle
             poser(S, code(m[1] if m else nom), s, lg, U, nom)
 
