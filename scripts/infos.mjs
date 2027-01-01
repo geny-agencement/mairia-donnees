@@ -1,10 +1,11 @@
 // Lecture quotidienne : infos.json (actualités et événements) et commerces.json.
 // Des sites de communes, on ne garde que titre, date, lieu et lien vers la page d'origine.
 // Autres sources : OpenAgenda et DATAtourisme (événements), OpenStreetMap (commerces, licence ODbL), annuaires RGE (ADEME) et Agence Bio.
+import { sansDoublons } from './doublons.mjs'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import * as cheerio from 'cheerio'
 import { analyserDate, categorieActu, categorieEvenement, cleTitre, estEvenement, propreTitre as nettoyer, titreVide } from './dates-fr.mjs'
-import { DEPARTEMENTS, cadre, chercheur, communesDe, ecrireJson, lireJson, zoneDe } from './outils.mjs'
+import { DEPARTEMENTS, cadres, chercheur, communesDe, ecrireJson, km, lireJson, zoneDe } from './outils.mjs'
 
 const AGENT = 'MairiaBot/1.0 (+https://github.com/geny-agencement/mairia-donnees ; annuaire de liens vers les sites de mairie)'
 const JOUR = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
@@ -81,16 +82,21 @@ function blocs(html, base, agenda) {
 // Retrouver la commune d'une annonce : le nom le plus long d'abord ; les noms qui sont aussi des mots courants sont écartés.
 const COURANTS = new Set(['bu', 'is', 'nonvilliers', 'marcq', 'mere', 'thoiry lumieres', 'la ville', 'fontaine', 'brou', 'vert', 'us', 'janvier', 'moisson', 'issou', 'flins', 'gilles', 'cernay', 'perche', 'la chapelle', 'chapelle'])
 const LIEUX = communes.map((c) => [norme(c.nom).replace(/^st /, 'saint '), c]).filter(([n]) => n.length > 3 && !COURANTS.has(n)).sort((a, b) => b[0].length - a[0].length).map(([n, c]) => [new RegExp(`(?<![a-z])${n.replace(/[^a-z0-9 ]/g, '.')}(?![a-z])`), c])
-const communeDans = (t) => { const x = norme(t).replace(/\bst(e?) /g, 'saint$1 '); return LIEUX.find(([re]) => re.test(x))?.[1] }
+/** `pres` : commune du site lu. Un nom porté par deux communes, ou trop loin de là, ne désigne pas n'importe laquelle. */
+const communeDans = (t, pres) => {
+  const x = norme(t).replace(/\bst(e?) /g, 'saint$1 '), l = LIEUX.filter(([re, c]) => (!pres || km(c, pres) < 60) && re.test(x)).map(([, c]) => c)
+  const m = l.filter((c) => norme(c.nom) === norme(l[0].nom))
+  return m.length < 2 ? m[0] : pres ? m.sort((a, b) => km(a, pres) - km(b, pres))[0] : undefined
+}
 const parPostal = new Map(); for (const c of communes) for (const p of c.codesPostaux) parPostal.set(p, [...(parPostal.get(p) ?? []), c])
 /** Dans la page d'une annonce : adresse déclarée, sinon code postal suivi du nom. */
-function lieuDePage(html) {
+function lieuDePage(html, pres) {
   const $ = cheerio.load(html), ville = $('[itemprop=addressLocality]').first().text() || html.match(/"addressLocality"\s*:\s*"([^"]+)"/)?.[1]
-  const v = ville && communeDans(ville)
+  const v = ville && communeDans(ville, pres)
   if (v) return v
   $('script,style,nav,footer,header,form,aside').remove()
   const t = texte($('main').html() ?? $('body').html())
-  for (const m of t.matchAll(/\b(\d{5})\b(.{0,45})/g)) { const l = parPostal.get(m[1]), c = l && (communeDans(m[2]) ?? (l.length === 1 ? l[0] : null)); if (c && l.includes(c)) return c }
+  for (const m of t.matchAll(/\b(\d{5})\b(.{0,45})/g)) { const l = parPostal.get(m[1]), c = l && (communeDans(m[2], pres ?? l[0]) ?? (l.length === 1 ? l[0] : null)); if (c && l.includes(c)) return c }
   return null
 }
 
@@ -118,7 +124,7 @@ function suivante(html, base) {
 const PIEGE = /casino|slot|togel|poker|\bbet\b|betting|\d{3}manis|judi|gacor|viagra|porn|\bsex|crypto|domain (is )?for sale|domaine (est )?(a|à) vendre|paris sportifs/i
 const TYPES_ACTU = /^(actualites?|news|a-la-une|flash-info|actus?)$/, TYPES_EVT = /^(evenements?|events?|agendas?|representations)$/
 async function commune(c, ancien) {
-  const actus = new Map(), evts = new Map(), notes = []
+  const actus = new Map(), evts = new Map(), notes = [], ici = communes.find((x) => x.code === c.code) ?? (c.p ? { lon: c.p[0], lat: c.p[1] } : undefined)
   const actu = (brut, url, date, genre) => {
     const titre = propreTitre(brut)
     if (/\b(obseques|deces|condoleances|avis de naissance|naissances|carnet)\b/.test(norme(titre))) return // vie privée : jamais republié
@@ -145,7 +151,7 @@ async function commune(c, ancien) {
     const k = d.debut + cleTitre(titre)
     if (evts.has(k)) return
     if (c.t) {
-      const v = communeDans(titre) ?? communeDans(lieu) ?? communeDans(autour)
+      const v = communeDans(titre, ici) ?? communeDans(lieu, ici) ?? communeDans(autour, ici)
       if (!v) { sansLieu.push(k) }
       evts.set(k, { t: titre.replace(/\s*[-–|]\s*([^-–|]{3,})$/, (m, x) => (v && norme(x) === norme(v.nom) ? '' : m)), d: d.debut, f: d.fin && d.fin !== d.debut ? d.fin : '', h: d.heure && d.heure >= '06' ? d.heure : '', l: lieu, c: v?.code ?? '', g: categorieEvenement(titre), u: url, s: 'site' })
       return
@@ -249,7 +255,7 @@ async function commune(c, ancien) {
   for (const [i, k] of sansLieu.entries()) {
     const e = evts.get(k), garde = i < 60 && new URL(e.u).origin === org && libre(e.u)
     let v = null
-    if (garde) try { await attendre(400); const p = await lire(e.u); if (p.ok) v = lieuDePage(p.corps) } catch { /* page injoignable */ }
+    if (garde) try { await attendre(400); const p = await lire(e.u); if (p.ok) v = lieuDePage(p.corps, ici) } catch { /* page injoignable */ }
     if (v) e.c = v.code; else { evts.delete(k); perdus++ }
   }
   if (perdus) notes.push(`sans commune ${perdus}`)
@@ -263,12 +269,26 @@ const FICHIER = 'infos.json'
 const ancien = existsSync(FICHIER) ? JSON.parse(readFileSync(FICHIER, 'utf8')) : { communes: {}, evenements: [] }
 // Deuxième passage du jour : seulement les communes qui n'ont pas répondu au premier.
 const faites = new Set(ancien.date === JOUR ? Object.entries(ancien.communes).filter(([, x]) => x.lu === JOUR).map(([c]) => c) : [])
-const res = {}, file = communes.filter((c) => !faites.has(c.code))
-await Promise.all(Array.from({ length: 24 }, async () => { for (let c; (c = file.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }))
+// DEP=29 : ne lit que les sites de ce département et dépose le résultat dans partiel/29.json. --partiels : réunit ces lectures sans rien relire.
+// Un département en panne garde ainsi ses données précédentes, et les autres sont à jour.
+const DEP = process.env.DEP ?? '', LUS = process.argv.includes('--partiels') ? { sites: {}, agendas: {} } : null
+if (LUS) for (const f of existsSync('partiel') ? readdirSync('partiel') : []) { const x = lireJson('partiel/' + f); Object.assign(LUS.sites, x.sites); Object.assign(LUS.agendas, x.agendas); console.log('@ Partie', f, Object.keys(x.sites).length, 'communes,', Object.keys(x.agendas).length, 'agendas') }
+const res = LUS ? LUS.sites : {}, file = LUS ? [] : communes.filter((c) => !faites.has(c.code) && c.code.startsWith(DEP))
+await Promise.all(Array.from({ length: 40 }, async () => { for (let c; (c = file.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) }))
 
 // Seconde chance pour les sites lents.
-await Promise.all(Array.from({ length: 12 }, ((l) => async () => { for (let c; (c = l.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) })(communes.filter((c) => res[c.code] && !res[c.code].ok && /injoignable/.test(res[c.code].note)))))
+await Promise.all(Array.from({ length: 12 }, ((l) => async () => { for (let c; (c = l.shift()); ) res[c.code] = await commune(c, ancien.communes[c.code]).catch((e) => ({ ok: false, note: e.message })) })(communes.filter((c) => !LUS && res[c.code] && !res[c.code].ok && /injoignable/.test(res[c.code].note)))))
 
+const hote = (u) => new URL(u).hostname.replace(/^www\./, '')
+const AGENDAS = existsSync('sources/agendas.json') ? lireJson('sources/agendas.json') : []
+const agendaLu = (h) => ancien.agendas?.[h] === JOUR && ancien.date === JOUR && !process.argv.includes('--agendas')
+const lireAgenda = (x) => commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t, plus: x.pages, p: x.p }).catch((e) => ({ ok: false, note: e.message }))
+if (DEP) {
+  const lus = {}, l = AGENDAS.filter((x) => (x.c || plusProche({ lon: x.p[0], lat: x.p[1] })[1]?.code || DEPARTEMENTS[0]).startsWith(DEP) && !agendaLu(hote(x.u)))
+  await Promise.all(Array.from({ length: 24 }, async () => { for (let x; (x = l.shift()); ) lus[hote(x.u)] = await lireAgenda(x) }))
+  mkdirSync('partiel', { recursive: true }); ecrireJson(`partiel/${DEP}.json`, { sites: res, agendas: lus })
+  console.log('@ Département', DEP, Object.values(res).filter((x) => x.ok).length, 'sites lus sur', Object.keys(res).length, ';', Object.values(lus).filter((x) => x.ok).length, 'agendas'); process.exit(0)
+}
 const evenements = [], sortie = {}
 for (const c of communes) {
   const r = res[c.code] ?? { ok: false, note: 'déjà lue aujourd’hui' }, v = ancien.communes[c.code]
@@ -279,15 +299,14 @@ for (const c of communes) {
 }
 
 /* Salles, musées, médiathèques, offices de tourisme, intercommunalités */
-const hote = (u) => new URL(u).hostname.replace(/^www\./, '')
-const agendas = {}, extras = [], AGENDAS = existsSync('sources/agendas.json') ? lireJson('sources/agendas.json') : []
+const agendas = {}, extras = []
 {
   const l = [...AGENDAS]
-  await Promise.all(Array.from({ length: 24 }, async () => {
+  await Promise.all(Array.from({ length: 40 }, async () => {
     for (let x; (x = l.shift()); ) {
       const h = hote(x.u), vu = ancien.agendas?.[h], garder = () => ancien.evenements.filter((e) => e.x === h && (e.f || e.d) >= JOUR)
-      if (vu === JOUR && ancien.date === JOUR && !process.argv.includes('--agendas')) { agendas[h] = vu; extras.push(...garder()); continue }
-      const r = await commune({ code: x.c, nom: x.n, site: x.u, pages: true, t: x.t, plus: x.pages }).catch((e) => ({ ok: false, note: e.message }))
+      if (agendaLu(h)) { agendas[h] = vu; extras.push(...garder()); continue }
+      const r = LUS ? LUS.agendas[h] ?? { ok: false, note: 'partie manquante' } : await lireAgenda(x)
       agendas[h] = r.ok ? JOUR : vu ?? ''
       extras.push(...(r.ok ? r.evts.map((e) => ({ ...e, ...(!x.t && { p: x.p }), ...(!x.t && !x.c && { v: x.v }), x: h })) : garder()))
       console.log(`@+ ${h} (${x.n}) : ${r.ok ? r.evts.length + ' événements' : 'ECHEC'} [${r.note}]`)
@@ -299,7 +318,8 @@ const agendas = {}, extras = [], AGENDAS = existsSync('sources/agendas.json') ? 
 /* OpenAgenda */
 let oa = []
 try {
-  const [x0, y0, x1, y1] = cadre(communes, 0.12)
+  const vusOa = new Set()
+  for (const [x0, y0, x1, y1] of cadres(communes, 0.12)) {
   const ou = encodeURIComponent(`in_bbox(location_coordinates, ${y0}, ${x0}, ${y1}, ${x1}) and lastdate_end >= date'${JOUR}'`)
   const champs = 'title_fr,longdescription_fr,location_coordinates,location_insee,location_city,location_name,timings,firstdate_begin,lastdate_end,canonicalurl'
   {
@@ -307,6 +327,8 @@ try {
     if (!r.ok) throw new Error(r.statut)
     const l = JSON.parse(r.corps)
     for (const x of l) {
+      if (vusOa.has(x.canonicalurl)) continue
+      vusOa.add(x.canonicalurl)
       if (!x.title_fr || !x.location_coordinates || /version demo|c[ée]libataires/i.test(`${x.title_fr} ${x.longdescription_fr ?? ''}`)) continue
       if (/webinaire|en ligne|appel à candidature|fermeture|sensibilisation à la sécurité|scolaires?\b|march[ée] du travail/i.test(x.title_fr) || /^(en ligne|france)$/i.test(x.location_name ?? '')) continue
       const paris = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' }).format(new Date(d))
@@ -318,11 +340,13 @@ try {
       if (proche[0] > 8) continue
       const chezNous = communes.find((c) => c.code === x.location_insee) ?? (norme(x.location_city ?? '') === norme(proche[1].nom) ? proche[1] : null)
       let t = propreTitre(x.title_fr), g = categorieEvenement(t)
+      if (!t) continue // titre fait d'une date ou d'émojis
       if (/^don du sang/i.test(t)) { t = 'Don du sang'; g = 'autre' }
       if (g === 'autre' && /th[ée][aâ]tre|sc[eè]ne|colis[ée]e|merise|barbacane|bel ebat|cultur|cin[ée]ma|mus[ée]e|galerie|chouette spec|l'atelier à spec/i.test(x.location_name ?? '') && t !== 'Don du sang') g = 'spectacle'
       const ville = (x.location_city ?? '').toLowerCase().replace(/(^|[ '-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/([ -])(Le|La|Les|Sur|Sous|En|De|Du|L)(?=[ '-])/g, (_, a, b) => a + b.toLowerCase())
       oa.push({ t, d: debut.slice(0, 10), f: fin > debut.slice(0, 10) ? fin : '', h: debut.slice(11, 16).replace('00:00', ''), l: x.location_name ?? '', c: chezNous?.code ?? '', ...(chezNous ? {} : { v: ville }), p: [+p.lon.toFixed(4), +p.lat.toFixed(4)], g, u: x.canonicalurl, s: 'openagenda' })
     }
+  }
   }
   console.log('@ OpenAgenda', oa.length)
 } catch (e) { console.log('@ OpenAgenda ECHEC', e.message); oa = ancien.evenements.filter((e) => e.s === 'openagenda' && (e.f || e.d) >= JOUR) }
@@ -339,12 +363,12 @@ try {
   const source = JSON.parse(fiche.corps).resources.find((x) => x.title === 'datatourisme-fma.csv')
   const r = await lire(source.url, 300000)
   if (!r.ok) throw new Error(r.statut)
-  const [x0, y0, x1, y1] = cadre(communes, 0.12), LOIN = plus(JOUR, 400), vus = new Set()
+  const CADRES = cadres(communes, 0.12), LOIN = plus(JOUR, 400), vus = new Set()
   for (const l of r.corps.split('\n')) {
     if (!/^("|[^,]).*datatourisme\.fr/.test(l) || l.startsWith('Nom_du_POI')) continue
     const ch = [...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2] ?? '').replace(/""/g, '"'))
     const [nom, types, lat, lon, adresse, ville, periodes, , , , , contacts] = ch, p = { lon: +lon, lat: +lat }
-    if (!nom || !(p.lon > x0 && p.lon < x1 && p.lat > y0 && p.lat < y1)) continue
+    if (!nom || !CADRES.some(([x0, y0, x1, y1]) => p.lon > x0 && p.lon < x1 && p.lat > y0 && p.lat < y1)) continue
     const proche = plusProche(p)
     if (proche[0] > 8) continue
     const nomVille = ville.split('#')[1] ?? '', chezNous = norme(nomVille) === norme(proche[1].nom) ? proche[1] : communes.find((c) => norme(c.nom) === norme(nomVille) && c.codesPostaux.includes(ville.split('#')[0])) ?? null
@@ -498,9 +522,10 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
   const NOMS = { bakery: ['Boulangerie', 'manger'], pastry: ['Pâtisserie', 'manger'], butcher: ['Boucherie', 'manger'], supermarket: ['Supermarché', 'manger'], convenience: ['Épicerie', 'manger'], farm: ['Vente à la ferme', 'manger'], greengrocer: ['Primeur', 'manger'], cheese: ['Fromagerie', 'manger'], deli: ['Traiteur', 'manger'], chocolate: ['Chocolatier', 'manger'], wine: ['Caviste', 'manger'], alcohol: ['Caviste', 'manger'], seafood: ['Poissonnerie', 'manger'], frozen_food: ['Surgelés', 'manger'], beverages: ['Boissons', 'manger'], restaurant: ['Restaurant', 'restaurant'], cafe: ['Café', 'restaurant'], bar: ['Bar', 'restaurant'], pub: ['Bar', 'restaurant'], fast_food: ['Restauration rapide', 'restaurant'], pharmacy: ['Pharmacie', 'services'], hairdresser: ['Coiffeur', 'services'], beauty: ['Institut de beauté', 'services'], optician: ['Opticien', 'services'], florist: ['Fleuriste', 'boutiques'], garden_centre: ['Jardinerie', 'boutiques'], doityourself: ['Bricolage', 'boutiques'], hardware: ['Quincaillerie', 'boutiques'], books: ['Librairie', 'boutiques'], newsagent: ['Presse', 'boutiques'], tobacco: ['Tabac', 'boutiques'], clothes: ['Vêtements', 'boutiques'], shoes: ['Chaussures', 'boutiques'], jewelry: ['Bijouterie', 'boutiques'], furniture: ['Meubles', 'boutiques'], second_hand: ['Occasion', 'boutiques'], antiques: ['Antiquités', 'boutiques'], bicycle: ['Vélos', 'boutiques'], pet: ['Animalerie', 'boutiques'], toys: ['Jouets', 'boutiques'], gift: ['Cadeaux', 'boutiques'], sports: ['Sport', 'boutiques'], car_repair: ['Garage', 'services'], laundry: ['Laverie', 'services'], dry_cleaning: ['Pressing', 'services'], travel_agency: ['Agence de voyages', 'services'], pet_grooming: ['Toilettage', 'services'], marketplace: ['Marché', 'manger'], recycling: ['Déchèterie', 'services'] }
   const METIERS = { plumber: 'Plombier', electrician: 'Électricien', carpenter: 'Menuisier', joiner: 'Menuisier', roofer: 'Couvreur', painter: 'Peintre', gardener: 'Jardinier', caterer: 'Traiteur', brewery: 'Brasserie', photographer: 'Photographe', upholsterer: 'Tapissier', dressmaker: 'Couturier', shoemaker: 'Cordonnier', window_construction: 'Fenêtres', tiler: 'Carreleur', stonemason: 'Tailleur de pierre', metal_construction: 'Métallerie', hvac: 'Chauffagiste', locksmith: 'Serrurier', pottery: 'Potier', builder: 'Maçon', beekeeper: 'Apiculteur', winery: 'Vigneron', sawmill: 'Scierie', blacksmith: 'Ferronnier', jeweller: 'Bijoutier', glaziery: 'Vitrier', handicraft: 'Artisanat', interior_decorator: 'Décorateur', chimney_sweeper: 'Ramoneur', cleaning: 'Nettoyage' }
   try {
-    const [x0, y0, x1, y1] = cadre(communes, 0.08), e = [], BANDES = 6, vus = new Set()
+    const CADRES = cadres(communes, 0.08), e = [], PAR = 4, vus = new Set()
     let panne = false
-    for (let b = 0; b < BANDES; b++) {
+    for (let k = 0; k < CADRES.length * PAR; k++) {
+      const [x0, y0, x1, y1] = CADRES[Math.floor(k / PAR)], b = k % PAR, BANDES = PAR
       const zone = `(${y0 + ((y1 - y0) * b) / BANDES},${x0},${y0 + ((y1 - y0) * (b + 1)) / BANDES},${x1})`
       const q = `[out:json][timeout:170];(nwr["shop"]["name"]${zone};nwr["craft"]["name"]${zone};nwr["amenity"~"^(restaurant|cafe|bar|pub|fast_food|pharmacy|marketplace)$"]["name"]${zone};nwr["amenity"="recycling"]["recycling_type"="centre"]${zone};);out tags center;`
       let recu
@@ -524,9 +549,12 @@ if (!vieux || vieux.date <= plus(JOUR, -7) || ajoutNeuf || process.argv.includes
     // OpenStreetMap en panne : on garde ses commerces de la dernière fois, et on réessaie demain.
     const l = panne ? readdirSync('v1/commerces').flatMap((f) => lireJson('v1/commerces/' + f).commerces).filter((x) => /^[nwr]\d{1,12}$/.test(x.i)).map((x) => ({ ...x, n: x.n || x.k })) : lus
     l.push(...(await annuaires(l)))
-    parZone('commerces', l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
-    ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: l.length } : { date: JOUR, nombre: l.length })
-    console.log('@ Commerces', l.length)
+    const net = sansDoublons(l, communes.map((c) => [c.lon, c.lat]))
+    console.log('@ Doublons réunis', net.retires.length, JSON.stringify(net.retires.filter((_, i) => i % 40 === 0).map(([a, b, r]) => `${a.n} <= ${b.n} (${a.v ?? ''}, ${r})`)))
+    if (net.retires.length > l.length * 0.05) throw new Error(`${net.retires.length} doublons : règle trop large`)
+    parZone('commerces', net.l.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== ''))), (x) => x.p, 'commerces')
+    ecrireJson(TEMOIN, panne ? { date: plus(JOUR, -7), nombre: net.l.length } : { date: JOUR, nombre: net.l.length })
+    console.log('@ Commerces', net.l.length)
   } catch (e) { console.log('@ Commerces ECHEC', e.message) }
 }
 /* Couverture : lue chaque matin par la veille, qui alerte si une source s'effondre */

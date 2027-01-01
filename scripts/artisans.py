@@ -89,7 +89,7 @@ for siret, commune, naf, affiche, nom, num, tv, voie, lx, ly, personne in lignes
         lon, lat = (round(x, 4) for x in wgs.transform(float(lx), float(ly))) if affiche else (0, 0)
     except (TypeError, ValueError):
         lon, lat = 0, 0
-    if not (0.5 < lon < 2.6 and 47.7 < lat < 49.4): lon, lat = 0, 0
+    if not (-5.2 < lon < 9.8 and 41 < lat < 51.2): lon, lat = 0, 0
     com.append([siret, nom, *COMMERCES[naf], commune, adresse, lon, lat])
 print('@ Commerces Sirene', len(lignes), 'établissements,', len(com), 'retenus, avec adresse', sum(1 for x in com if x[5]), 'avec point', sum(1 for x in com if x[6]))
 assert len(com) > 5000, 'trop peu de commerces'

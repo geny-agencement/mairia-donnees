@@ -1,20 +1,26 @@
 // Fabrique v1/relais.json : consignes et points relais colis recensés dans OpenStreetMap (ODbL).
 // Les transporteurs ne publient pas leur liste : celle-ci est partielle, et l'appli le dit.
 import { existsSync } from 'node:fs'
-import { cadre, chercheur, communesDe, ecrireJson, lireJson } from './outils.mjs'
+import { cadres, chercheur, communesDe, ecrireJson, lireJson } from './outils.mjs'
 
-const communes = communesDe(), proche = chercheur(communes), [o, s, e, n] = cadre(communes, 0.08), zone = `(${s.toFixed(3)},${o.toFixed(3)},${n.toFixed(3)},${e.toFixed(3)})`
+const communes = communesDe(), proche = chercheur(communes), ZONES = cadres(communes, 0.08).map(([o, s, e, n]) => `(${s.toFixed(3)},${o.toFixed(3)},${n.toFixed(3)},${e.toFixed(3)})`)
 const MARQUES = [[/vinted/i, 'Vinted Go'], [/mondial ?relay|inpost/i, 'Mondial Relay'], [/relais ?colis/i, 'Relais Colis'], [/amazon/i, 'Amazon Locker'], [/pick ?up|chronopost|\bdpd\b/i, 'Pickup'], [/colis ?priv[ée]/i, 'Colis Privé'], [/\bups\b/i, 'UPS'], [/\bdhl\b/i, 'DHL'], [/\bgls\b/i, 'GLS'], [/fedex/i, 'FedEx'], [/shop2shop/i, 'Pickup'], [/la ?poste|colissimo/i, 'La Poste']]
-const q = `[out:json][timeout:170];(nwr["amenity"="parcel_locker"]${zone};nwr["vending"~"parcel"]${zone};nwr["amenity"="product_pickup"]${zone};nwr["post_office"="post_partner"]${zone};nwr["post_office:brand"]["amenity"!="post_office"]${zone};nwr["post_office:service_provider"]["amenity"!="post_office"]${zone};nwr["parcel_pickup"]${zone};nwr[~"^(name|brand|operator)$"~"mondial ?relay|vinted ?go|relais ?colis|amazon (hub )?locker|pickup station|relais pickup",i]${zone};);out tags center;`
-let recu
-for (let i = 0; i < 6 && !recu; i++) {
-  const u = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'][i % 2]
-  try {
-    const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(200000), headers: { 'user-agent': 'mairia-donnees (+https://github.com/geny-agencement/mairia-donnees)', 'content-type': 'application/x-www-form-urlencoded' } })
-    if (r.ok) recu = JSON.parse(await r.text()).elements; else console.log(u, r.status)
-  } catch (x) { console.log(u, x.message) }
-  if (!recu) await new Promise((f) => setTimeout(f, 30000))
+const requete = (zone) => `[out:json][timeout:170];(nwr["amenity"="parcel_locker"]${zone};nwr["vending"~"parcel"]${zone};nwr["amenity"="product_pickup"]${zone};nwr["post_office"="post_partner"]${zone};nwr["post_office:brand"]["amenity"!="post_office"]${zone};nwr["post_office:service_provider"]["amenity"!="post_office"]${zone};nwr["parcel_pickup"]${zone};nwr[~"^(name|brand|operator)$"~"mondial ?relay|vinted ?go|relais ?colis|amazon (hub )?locker|pickup station|relais pickup",i]${zone};);out tags center;`
+let recu = new Map()
+for (const zone of ZONES) {
+  let lu
+  for (let i = 0; i < 6 && !lu; i++) {
+    const u = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'][i % 2]
+    try {
+      const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(requete(zone)), signal: AbortSignal.timeout(200000), headers: { 'user-agent': 'mairia-donnees (+https://github.com/geny-agencement/mairia-donnees)', 'content-type': 'application/x-www-form-urlencoded' } })
+      if (r.ok) lu = JSON.parse(await r.text()).elements; else console.log(u, r.status)
+    } catch (x) { console.log(u, x.message) }
+    if (!lu) await new Promise((f) => setTimeout(f, 30000))
+  }
+  if (!lu) { recu = null; break }
+  for (const x of lu) recu.set(x.type + x.id, x)
 }
+recu &&= [...recu.values()]
 if (!recu) { console.log('@ ECHEC OpenStreetMap ne répond pas : la liste précédente reste en ligne'); process.exit(1) }
 const inconnus = {}
 const points = recu.flatMap(({ type, id, lat, lon, center, tags: t }) => {

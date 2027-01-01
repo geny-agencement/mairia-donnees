@@ -4,8 +4,9 @@ FFRandonnée…) ne sont pas recopiés : l'appli y renvoie par un lien. Les trac
 import collections, csv, datetime, html, io, json, math, os, re, shutil, subprocess, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 csv.field_size_limit(10**9)
 UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import zones
 COMMUNES = json.load(open('v1/index.json'))['communes'] # code, nom, cp, lon, lat
-BBOX = (min(c[4] for c in COMMUNES) - .12, min(c[3] for c in COMMUNES) - .18, max(c[4] for c in COMMUNES) + .12, max(c[3] for c in COMMUNES) + .18)
+BOITES = zones.boites(13)
 MARGE = 12 # km autour des communes couvertes
 
 def lire(u, data=None, t=240, essais=3):
@@ -17,7 +18,7 @@ def lire(u, data=None, t=240, essais=3):
 def plat(s): return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().lower()).strip()
 def km(a, b): # lon, lat
     x = (a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)); return 111.2 * math.hypot(x, a[1] - b[1])
-def proche(p): return min(((km(p, (c[3], c[4])), c) for c in COMMUNES), key=lambda x: x[0])
+proche = zones.proche
 def niveau(l, d): return 1 if l <= 5 and d <= 80 else 2 if l <= 10 and d <= 200 else 3 if l <= 17 and d <= 400 else 4
 NIVEAUX = {'tres facile': 1, 'facile': 2, 'moyen': 3, 'moyenne': 3, 'difficile': 4, 'tres difficile': 4}
 def texte(s, n=600):
@@ -36,7 +37,7 @@ def overpass(q):
     sys.exit('OpenStreetMap injoignable : les fichiers précédents sont conservés.')
 
 # --- 1. OpenStreetMap ---------------------------------------------------------------------------------------------
-Z = ','.join(f'{x:.3f}' for x in BBOX)
+
 def simplifier(l, tol): # Douglas-Peucker, tolérance en mètres
     if len(l) < 3: return l
     k = math.cos(math.radians(l[0][1])); garde = {0, len(l) - 1}; pile = [(0, len(l) - 1)]
@@ -89,7 +90,7 @@ def denivele(morceaux):
             if v > bas + 4: total += v - bas; bas = v
             elif v < bas: bas = v
     return round(total)
-rel = overpass(f'[out:json][timeout:280][bbox:{Z}];relation[type=route][route~"^(hiking|foot|walking)$"];out geom qt;')
+rel = zones.par_boite(overpass, '[out:json][timeout:280][bbox:{Z}];relation[type=route][route~"^(hiking|foot|walking)$"];out geom qt;', 13)
 print('@ OpenStreetMap', len(rel), 'itinéraires dans la zone')
 R, details, motifs = [], {}, collections.Counter()
 SAUTER = re.compile(r'\b(acces|liaison|variante)\b')
@@ -131,7 +132,7 @@ for r in rel:
             for a, b in zip(l, l[1:]):
                 d += km(a, b)
                 if d >= 2.5: pas.append(b); d = 0
-        x['v'] = [[round(a, 3), round(b, 3)] for a, b in pas if BBOX[0] < b < BBOX[2] and BBOX[1] < a < BBOX[3]]
+        x['v'] = [[round(a, 3), round(b, 3)] for a, b in pas if zones.dans((a, b), BOITES)]
         if not x['v']: continue
     else:
         x['l'] = round(annonce if annonce and .75 < L / annonce < 1.35 else L, 1)
@@ -159,7 +160,7 @@ for x in csv.DictReader(io.StringIO(lire(fichier['datatourisme-tour.csv']['url']
     if not k & {'WalkingTour', 'EducationalTrail'} or k & {'Store', 'Rental', 'TouristInformationCenter', 'ServiceProvider', 'FluvialTour'}: continue
     try: p = (float(x['Longitude']), float(x['Latitude']))
     except ValueError: continue
-    if not (BBOX[1] < p[0] < BBOX[3] and BBOX[0] < p[1] < BBOX[2]) or proche(p)[0] > MARGE: continue
+    if not zones.dans(p, BOITES) or proche(p)[0] > MARGE: continue
     x['p'] = p; x['k'] = k; DT.append(x)
 print('@ DATAtourisme', len(DT), collections.Counter(x['Createur_de_la_donnee'] for x in DT).most_common(12))
 # Longueur et durée ne figurent que dans le fichier complet (2 Go compressés) : on ne garde que les lignes utiles.
@@ -193,7 +194,7 @@ dt = []
 for x in DT:
     q = props.get(x['URI_ID_du_POI'], {}); c = proche(x['p'])[1]; cp, _, ville = x['Code_postal_et_commune'].partition('#')
     titre = ' ' + re.sub(r'\bst\b', 'saint', plat(x['Nom_du_POI'])) + ' '; pres = [k for k in COMMUNES if km(x['p'], (k[3], k[4])) < 7]
-    cite = next((k for k in sorted(pres, key=lambda k: -len(k[1])) if len(k[1]) > 3 and ' ' + plat(k[1]) + ' ' in titre), None); v = next((k for k in COMMUNES if plat(k[1]) == plat(ville)), None)
+    cite = next((k for k in sorted(pres, key=lambda k: -len(k[1])) if len(k[1]) > 3 and ' ' + plat(k[1]) + ' ' in titre), None); v = min((k for k in COMMUNES if plat(k[1]) == plat(ville)), key=lambda k: km(x['p'], (k[3], k[4])), default=None)
     if cite: ville = cite[1]
     elif v and km(x['p'], (v[3], v[4])) > 9: ville = c[1]
     gr = bool(re.match(r'GRP?\b|GR®|GR ', x['Nom_du_POI'].strip()))
@@ -224,7 +225,7 @@ base = 'https://data.eurelien.fr/api/explore/v2.1/catalog/datasets/eure-et-loir-
 fiches = [f for o in (0, 100, 200) for f in json.loads(lire(base + str(o)) or b'{"results":[]}')['results']]
 for f in fiches:
     c = par_code.get(str(f.get('d_lieudedepart') or ''))
-    if not c: v = plat(f.get('d_villededepart')); c = next((k for k in COMMUNES if plat(k[1]) == v), None)
+    if not c: v = plat(f.get('d_villededepart')); c = next((k for k in COMMUNES if plat(k[1]) == v and k[0][:2] == '28'), None)
     if not c or 'dest' not in plat(f.get('d_type')).replace('pedestre', 'dest'): continue
     y = {'i': 'e' + re.sub(' ', '-', plat(f['title']))[:40], 'n': f['title'].strip()[:110], 'c': c[1], 'p': [c[3], c[4]], 'a': 1, 's': 'cd28', 'b': 1 if f.get('d_villededepart') == f.get('d_villedarrivee') else 0}
     if not y['b']: del y['b']
@@ -320,7 +321,7 @@ R = U; print('@ Réunis', len(R), 'dont', fusions, 'fusions')
 
 # --- 5. Où se promener : parcs, réserves, forêts nommés ----------------------------------------------------------------
 lieux = {}
-for e in overpass(f'[out:json][timeout:280][bbox:{Z}];(wr[leisure~"^(park|nature_reserve)$"][name];wr[landuse=forest][name];wr[natural=wood][name];wr["garden:type"~"arboretum|botanical"][name];);out tags bb qt;'):
+for e in zones.par_boite(overpass, '[out:json][timeout:280][bbox:{Z}];(wr[leisure~"^(park|nature_reserve)$"][name];wr[landuse=forest][name];wr[natural=wood][name];wr["garden:type"~"arboretum|botanical"][name];);out tags bb qt;', 13):
     t, b = e['tags'], e['bounds']; g = 'Parc' if t.get('leisure') == 'park' else 'Réserve naturelle' if t.get('leisure') == 'nature_reserve' else 'Arboretum' if 'garden:type' in t else 'Forêt'
     w = km((b['minlon'], b['minlat']), (b['maxlon'], b['minlat'])); h = km((b['minlon'], b['minlat']), (b['minlon'], b['maxlat']))
     if t.get('access') in ('no', 'private', 'customers') or min(w, h) < (.7 if g == 'Forêt' else .12) or re.search(r'\b(prive|chasse|lotissement|residence|golf|activites)\b', plat(t['name'])): continue

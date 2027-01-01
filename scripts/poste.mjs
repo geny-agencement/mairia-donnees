@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs'
 import { DEPARTEMENTS, communesDe, ecrireJson, km, lireJson } from './outils.mjs'
 
-const BASE = 'https://data.laposte.fr/data-fair/api/v1/datasets/', VOISINS = { 78: ['27', '91', '92', '95'], 28: ['27', '41', '45', '61', '72', '91'] }
+const BASE = 'https://data.laposte.fr/data-fair/api/v1/datasets/', VOISINS = { 27: ['14', '60', '61', '76', '95'], 29: ['22', '56'], 77: ['02', '10', '45', '51', '60', '89', '91', '93', '94', '95'], 78: ['27', '91', '92', '95'], 28: ['27', '41', '45', '61', '72', '91'] }
 const pause = (ms) => new Promise((r) => setTimeout(r, ms))
 async function lire(url) {
   for (let i = 1; ; i++) {

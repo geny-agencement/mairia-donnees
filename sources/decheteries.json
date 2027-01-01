@@ -1,0 +1,8800 @@
+{
+ "reseaux": {
+  "sitreva": {
+   "n": "SITREVA",
+   "u": "https://www.sitreva.fr/decheteries-2/les-decheteries",
+   "c": "Pass'déchèterie obligatoire, à demander à SITREVA.",
+   "t": "01 34 57 12 20",
+   "vu": "2026-12-30"
+  },
+  "chartres": {
+   "n": "Chartres Métropole",
+   "u": "https://www.chartres-metropole.fr/les-dechetteries",
+   "c": "Carte ou code-barres à demander à Chartres Métropole. Dernière entrée 15 minutes avant la fermeture.",
+   "t": "0 800 22 20 36",
+   "vu": "2026-12-30"
+  },
+  "sqy": {
+   "n": "Saint-Quentin-en-Yvelines",
+   "u": "https://saint-quentin-en-yvelines.fr/vivre-ici/dechets/dechetteries/",
+   "c": "Carte Déchets gratuite et obligatoire.",
+   "t": "0 800 078 780",
+   "vu": "2026-12-30"
+  },
+  "gpseo": {
+   "n": "Grand Paris Seine et Oise",
+   "u": "https://gpseo.fr/votre-quotidien/gerer-mes-dechets",
+   "c": "Ouvertes aux habitants des 73 communes, inscription à faire auprès de Grand Paris Seine et Oise.",
+   "t": "01 30 33 90 00",
+   "vu": "2026-12-30"
+  },
+  "vgp": {
+   "n": "Versailles Grand Parc",
+   "u": "https://www.versaillesgrandparc.fr/fileadmin/user_upload/vos_demarches/dechets/Decheteries/2026_REGLEMENT_DECHETERIES.pdf",
+   "c": "Carte d'accès à demander à Versailles Grand Parc.",
+   "vu": "2026-12-30"
+  },
+  "sgbs": {
+   "n": "Saint-Germain Boucles de Seine",
+   "u": "https://www.saintgermainbouclesdeseine.fr/vivre-ici/gerer-mes-dechets/les-dechetteries/la-dechetterie-intercommunale/",
+   "c": "Carte d'accès à demander sur sitru.fr.",
+   "t": "01 30 09 75 36",
+   "vu": "2026-12-30"
+  },
+  "coeur": {
+   "n": "Cœur d'Yvelines",
+   "u": "https://www.coeur-yvelines.fr/environnement/decheterie-mere-garancieres/",
+   "c": "Badge à demander à Cœur d'Yvelines.",
+   "vu": "2026-12-30"
+  },
+  "villiers": {
+   "n": "Cœur d'Yvelines",
+   "u": "https://www.coeur-yvelines.fr/environnement/decheterie-villiers-saint-frederic/",
+   "c": "Pièce d'identité et justificatif de domicile de moins de 6 mois.",
+   "vu": "2026-12-30"
+  },
+  "houdan": {
+   "n": "Pays Houdanais",
+   "u": "https://www.cc-payshoudanais.fr/gerer-le-quotidien/dechets/",
+   "c": "Badge à demander à la communauté de communes. Il ouvre aussi Méré et Garancières.",
+   "t": "01 30 88 76 63",
+   "vu": "2026-12-30"
+  },
+  "ccpif": {
+   "n": "Les Portes de l'Île-de-France",
+   "u": "https://www.ccpif.fr/contacts/ccpif-reglement-decheterie/",
+   "c": "Carte magnétique gratuite à demander à la communauté de communes. Portes fermées 15 minutes avant.",
+   "t": "01 30 93 16 72",
+   "vu": "2026-12-30"
+  },
+  "nogent": {
+   "n": "SICTOM de Nogent-le-Rotrou",
+   "u": "https://www.sictom-nogentlerotrou.fr/decheteries/",
+   "c": "Accès libre pour les habitants du SICTOM. L'entrée peut fermer 10 minutes avant.",
+   "t": "02 37 29 68 56",
+   "vu": "2026-12-30"
+  },
+  "courville": {
+   "n": "SIRTOM de Courville-sur-Eure",
+   "u": "https://www.sirtom-courville.fr/les-decheteries/informations-sur-les-decheteries/",
+   "c": "Carte d'accès du SIRTOM.",
+   "t": "02 37 23 32 63",
+   "vu": "2026-12-30"
+  },
+  "bbi": {
+   "n": "SICTOM Brou, Bonneval, Illiers-Combray",
+   "u": "https://sictombbi.fr/decheteries",
+   "c": "Réservées aux habitants du SICTOM.",
+   "t": "02 37 96 74 66",
+   "vu": "2026-12-30"
+  },
+  "artenay": {
+   "n": "SIRTOM de la région d'Artenay",
+   "u": "https://sirtomra.fr/dechetteries/dechetterie-orgeres-en-beauce/",
+   "c": "Le samedi est réservé aux particuliers.",
+   "t": "02 38 91 58 95",
+   "vu": "2026-12-30"
+  },
+  "siom": {
+   "n": "SIOM de la Vallée de Chevreuse",
+   "u": "https://www.siom.fr/infos-pratiques/decheterie-ressourcerie-de-villejust/",
+   "c": "Badge ou QR code du SIOM. Dernière entrée 10 minutes avant la fermeture.",
+   "t": "01 64 53 30 00",
+   "vu": "2026-12-30"
+  },
+  "brest": {
+   "n": "Brest métropole",
+   "u": "https://brest.fr/gerer-mon-quotidien/dechets/les-dechetteries-de-brest-metropole",
+   "c": "Ouvertes aux habitants de la métropole.",
+   "vu": "2027-01-01"
+  },
+  "qbo": {
+   "n": "Quimper Bretagne Occidentale",
+   "u": "https://www.quimper-bretagne-occidentale.bzh/141-aller-a-la-decheterie.htm",
+   "c": "Portail fermé 5 minutes avant la fermeture.",
+   "t": "02 98 98 89 58",
+   "vu": "2027-01-01"
+  },
+  "landivisiau": {
+   "n": "Pays de Landivisiau",
+   "u": "https://www.paysdelandi.com/ma-vie-quotidienne/mes-dechets/decheteries/",
+   "c": "Justificatif de domicile de moins de 6 mois.",
+   "vu": "2027-01-01"
+  },
+  "abers": {
+   "n": "Pays des Abers",
+   "u": "https://www.paysdesabers.bzh/services-et-demarches/gestion-des-dechets/decheteries/",
+   "c": "Réservées aux habitants du Pays des Abers.",
+   "vu": "2027-01-01"
+  },
+  "hautleon": {
+   "n": "Haut-Léon Communauté",
+   "u": "https://www.hautleoncommunaute.bzh/environnement/gestion-des-dechets/dechetteries/",
+   "c": "Pass avec QR code obligatoire, gratuit, à demander en ligne.",
+   "vu": "2027-01-01"
+  },
+  "chateaulin": {
+   "n": "Pleyben-Châteaulin-Porzay",
+   "u": "https://www.ccpcp.bzh/environnement/service-dechets/les-decheteries/",
+   "c": "Carte d'accès obligatoire, à demander à la communauté de communes.",
+   "t": "02 98 86 00 30",
+   "vu": "2027-01-01"
+  },
+  "crozon": {
+   "n": "Presqu'île de Crozon-Aulne maritime",
+   "u": "https://www.comcom-crozon.com/environnement/collecte-des-dechets/decheteries/comment-fonctionnent-les-decheteries-2/",
+   "c": "15 entrées par an comprises dans la redevance, puis payant.",
+   "vu": "2027-01-01"
+  },
+  "douarnenez": {
+   "n": "Douarnenez Communauté",
+   "u": "https://www.douarnenez-communaute.fr/dechets-et-proprete/dechets/decheteries/",
+   "c": "Badge d'accès obligatoire. Arriver au plus tard 10 minutes avant la fermeture.",
+   "vu": "2027-01-01"
+  },
+  "fouesnant": {
+   "n": "Pays Fouesnantais",
+   "u": "https://www.cc-paysfouesnantais.fr/les-dechetteries/",
+   "c": "Carte d'accès obligatoire. Payant au-delà de 26 passages par an.",
+   "vu": "2027-01-01"
+  },
+  "bigoudensud": {
+   "n": "Pays Bigouden Sud",
+   "u": "https://www.ccpbs.fr/rubrique-services/dechets-gestion-des-dechets/decheteries/informations-pratiques/",
+   "c": "Réservées aux habitants du Pays Bigouden Sud.",
+   "vu": "2027-01-01"
+  },
+  "hautbigouden": {
+   "n": "Haut Pays Bigouden",
+   "u": "https://www.cchpb.bzh/vivre-et-habiter/gestion-des-dechets/les-decheteries/",
+   "c": "Carte d'accès obligatoire.",
+   "vu": "2027-01-01"
+  },
+  "lesneven": {
+   "n": "Lesneven Côte des Légendes",
+   "u": "https://www.clcl.bzh/environnement/dechets",
+   "t": "02 98 21 87 88",
+   "vu": "2027-01-01"
+  },
+  "arree": {
+   "n": "Monts d'Arrée Communauté",
+   "u": "https://www.lesmontsdarree.fr/dechetteries/",
+   "c": "Gérées par le SIRCOB.",
+   "t": "02 98 93 36 59",
+   "vu": "2027-01-01"
+  },
+  "sietrem": {
+   "n": "SIETREM",
+   "u": "https://www.sietrem.fr/je-gere-mes-dechets/je-vais-en-dechetterie/les-dechetteries/",
+   "c": "Pièce d'identité et carte d'accès obligatoires, à demander en ligne au SIETREM.",
+   "t": "0 800 770 061",
+   "vu": "2027-01-01"
+  },
+  "lombric": {
+   "n": "SMITOM-LOMBRIC",
+   "u": "https://www.lombric.com/trier-mes-dechets/decheteries/",
+   "c": "Compte à créer en ligne : les plaques sont reconnues à l'entrée.",
+   "t": "0 800 814 910",
+   "vu": "2027-01-01"
+  },
+  "smitomnord": {
+   "n": "SMITOM du Nord Seine-et-Marne",
+   "u": "https://www.smitom-nord77.fr/les-decheteries/horaires-et-localisation-des-decheteries/",
+   "c": "Réservées aux habitants du territoire du SMITOM.",
+   "vu": "2027-01-01"
+  },
+  "sigidurs": {
+   "n": "Sigidurs",
+   "u": "https://www.sigidurs.fr/particulier/decheteries/",
+   "c": "Carte d'accès Sigidurs obligatoire.",
+   "vu": "2027-01-01"
+  },
+  "sietom": {
+   "n": "SIETOM de la région de Tournan-en-Brie",
+   "u": "https://www.agglo-pvm.fr/cadre-de-vie-mobilite/environnement/dechetteries",
+   "c": "Carte d'accès et pièce d'identité obligatoires.",
+   "vu": "2027-01-01"
+  },
+  "geeode": {
+   "n": "SMETOM-GEEODE",
+   "u": "https://smetom-geeode.fr/vos-dechets/",
+   "c": "Carte d'accès à demander au SMETOM-GEEODE.",
+   "t": "01 64 00 26 45",
+   "vu": "2027-01-01"
+  },
+  "valleeloing": {
+   "n": "SMETOM de la Vallée du Loing",
+   "u": "https://www.smictom-fontainebleau.fr/la-collecte/les-decheteries/",
+   "vu": "2027-01-01"
+  },
+  "siredom": {
+   "n": "SIREDOM",
+   "u": "https://www.smictom-fontainebleau.fr/la-collecte/les-decheteries/",
+   "c": "Accès à tous les éco-centres du SIREDOM.",
+   "t": "01 69 74 23 50",
+   "vu": "2027-01-01"
+  },
+  "epn": {
+   "n": "Évreux Portes de Normandie",
+   "u": "https://www.evreuxportesdenormandie.fr/les-services-et-equipements/environnement/prevention-et-gestion-des-dechets/les-decheteries/",
+   "c": "Carte SPI obligatoire.",
+   "t": "02 32 31 98 51",
+   "vu": "2027-01-01"
+  },
+  "seineeure": {
+   "n": "Agglomération Seine-Eure",
+   "u": "https://www.agglo-seine-eure.fr/trions-reduisons-dechets/decheteries/",
+   "c": "Carte de déchetterie obligatoire, à demander en ligne.",
+   "t": "02 32 50 85 64",
+   "vu": "2027-01-01"
+  },
+  "sna": {
+   "n": "Seine Normandie Agglomération",
+   "u": "https://www.sna27.fr/vivre-ici/environnement/les-decheteries/",
+   "c": "Vignette à coller sur le pare-brise, gratuite pour les particuliers.",
+   "t": "02 32 54 47 64",
+   "vu": "2027-01-01"
+  },
+  "precoval": {
+   "n": "PRÉCOVAL",
+   "u": "https://www.precoval.fr/decheteries/",
+   "c": "Réservées aux habitants du territoire.",
+   "vu": "2027-01-01"
+  },
+  "inse": {
+   "n": "Interco Normandie Sud Eure",
+   "u": "https://www.normandiesudeure.fr/decheteries/",
+   "c": "Véhicule à inscrire (Breteuil, Mesnils-sur-Iton) ou carte d'accès (Rugles, Verneuil).",
+   "vu": "2027-01-01"
+  },
+  "morlaix": {
+   "n": "Morlaix Communauté",
+   "u": "https://www.morlaix-communaute.bzh/mon-quotidien/les-dechets/decheteries",
+   "c": "Portail fermé 5 minutes avant la fermeture.",
+   "t": "0 800 130 132",
+   "vu": "2027-01-01"
+  },
+  "iroise": {
+   "n": "Pays d'Iroise Communauté",
+   "u": "https://www.pays-iroise.bzh/mon-quotidien/dechets/decheteries-et-recycleries/",
+   "c": "Carte d'accès obligatoire, 24 passages gratuits par an.",
+   "t": "02 98 84 41 13",
+   "vu": "2027-01-01"
+  },
+  "cca": {
+   "n": "Concarneau Cornouaille Agglomération",
+   "u": "https://www.cca.bzh/",
+   "c": "Horaires du guide de tri de la collectivité.",
+   "vu": "2027-01-01"
+  },
+  "valcor": {
+   "n": "Quimperlé Communauté (VALCOR)",
+   "u": "https://www.quimperle-communaute.bzh/vivre-ici/environnement/la-gestion-des-dechets/les-decheteries/",
+   "t": "02 98 50 50 14",
+   "vu": "2027-01-01"
+  },
+  "landerneau": {
+   "n": "Pays de Landerneau-Daoulas",
+   "u": "https://www.pays-landerneau-daoulas.fr/decheteries/",
+   "c": "Carte d'accès obligatoire, à demander en ligne.",
+   "t": "02 98 21 37 67",
+   "vu": "2027-01-01"
+  },
+  "sirmotom": {
+   "n": "SIRMOTOM",
+   "u": "https://www.sirmotom.fr/?horaires-dechetteries",
+   "c": "Carte d'accès gratuite et pièce d'identité.",
+   "t": "0 800 45 63 15",
+   "vu": "2027-01-01"
+  }
+ },
+ "sites": [
+  {
+   "i": "anet",
+   "n": "Déchetterie",
+   "v": "Anet",
+   "a": "11 allée du Brigault",
+   "r": "sitreva",
+   "p": [
+    1.45743,
+    48.86432
+   ],
+   "t": "07 57 49 41 62",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "angerville",
+   "n": "Déchetterie",
+   "v": "Angerville",
+   "a": "20 rue des Moissons",
+   "r": "sitreva",
+   "p": [
+    2.01134,
+    48.31523
+   ],
+   "t": "07 48 11 00 65",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "auffargis",
+   "n": "Déchetterie",
+   "v": "Auffargis",
+   "a": "Rue des Vaux de Cernay",
+   "r": "sitreva",
+   "p": [
+    1.89559,
+    48.70088
+   ],
+   "t": "07 48 11 00 67",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "bonnelles",
+   "n": "Déchetterie",
+   "v": "Bonnelles",
+   "a": "Route de Villevert",
+   "r": "sitreva",
+   "p": [
+    2.02837,
+    48.6262
+   ],
+   "t": "07 48 10 95 54",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "brezolles",
+   "n": "Déchetterie",
+   "v": "Brezolles",
+   "a": "Route de Beauche",
+   "r": "sitreva",
+   "p": [
+    1.05975,
+    48.68825
+   ],
+   "t": "07 57 49 41 61",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "bu",
+   "n": "Déchetterie",
+   "v": "Bû",
+   "a": "Rue d'Anet",
+   "r": "sitreva",
+   "p": [
+    1.48933,
+    48.80773
+   ],
+   "t": "07 57 49 41 69",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "chateaudun",
+   "n": "Déchetterie",
+   "v": "Châteaudun",
+   "a": "Route de Sancheville",
+   "r": "sitreva",
+   "p": [
+    1.35392,
+    48.08952
+   ],
+   "t": "06 48 12 23 85",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "chateauneuf",
+   "n": "Déchetterie",
+   "v": "Châteauneuf-en-Thymerais",
+   "a": "La Pièce de Saint-Arnoult",
+   "r": "sitreva",
+   "p": [
+    1.23538,
+    48.59458
+   ],
+   "t": "07 57 49 41 68",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "cloyes",
+   "n": "Déchetterie",
+   "v": "Cloyes-les-Trois-Rivières",
+   "a": "8 rue Saint-Séverin",
+   "r": "sitreva",
+   "p": [
+    1.24881,
+    47.98909
+   ],
+   "t": "06 48 13 18 22",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "dreux",
+   "n": "Déchetterie",
+   "v": "Dreux",
+   "a": "Chemin Notre-Dame de la Ronde",
+   "r": "sitreva",
+   "p": [
+    1.36627,
+    48.75457
+   ],
+   "t": "07 48 12 36 10",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": [
+    "05-01",
+    "07-14"
+   ],
+   "fh": "9:00-12:45",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "droue",
+   "n": "Déchetterie",
+   "v": "Droue-sur-Drouette",
+   "a": "Lieu-dit Queue d'Hirondelle",
+   "r": "sitreva",
+   "p": [
+    1.68958,
+    48.59451
+   ],
+   "t": "07 48 11 00 71",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "harleville",
+   "n": "Déchetterie",
+   "v": "Bailleau-Armenonville",
+   "a": "Harleville, route de Soulaires",
+   "r": "sitreva",
+   "p": [
+    1.62143,
+    48.52272
+   ],
+   "t": "07 48 11 00 68",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "ivry",
+   "n": "Déchetterie",
+   "v": "Ivry-la-Bataille",
+   "a": "Route de la Couture",
+   "r": "sitreva",
+   "p": [
+    1.42626,
+    48.89564
+   ],
+   "t": "07 57 49 41 65",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "janville",
+   "n": "Déchetterie",
+   "v": "Janville-en-Beauce",
+   "a": "11 rue du Boël",
+   "r": "sitreva",
+   "p": [
+    1.87986,
+    48.20593
+   ],
+   "t": "07 48 11 00 64",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "nonancourt",
+   "n": "Déchetterie",
+   "v": "La Madeleine-de-Nonancourt",
+   "a": "16 rue de Damville",
+   "r": "sitreva",
+   "p": [
+    1.19128,
+    48.77988
+   ],
+   "t": "07 57 49 41 63",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "boullay",
+   "n": "Végéterie",
+   "v": "Le Boullay-Thierry",
+   "a": "D 325",
+   "r": "sitreva",
+   "p": [
+    1.431,
+    48.6381
+   ],
+   "t": "07 57 49 41 66",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "q": 1,
+   "x": [
+    {
+     "du": "2026-12-06",
+     "au": "2027-03-16",
+     "t": "Fermée pour l'hiver jusqu'au 16 mars 2027 inclus"
+    }
+   ],
+   "m": "Végétaux seulement."
+  },
+  {
+   "i": "voves",
+   "n": "Déchetterie",
+   "v": "Les Villages Vovéens",
+   "a": "Route de Genonville",
+   "r": "sitreva",
+   "p": [
+    1.64591,
+    48.2662
+   ],
+   "t": "07 48 11 00 66",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "nogentroi",
+   "n": "Déchetterie",
+   "v": "Nogent-le-Roi",
+   "a": "ZI du Poirier, route de la Place",
+   "r": "sitreva",
+   "p": [
+    1.51358,
+    48.63252
+   ],
+   "t": "07 48 10 95 52",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "ouarville",
+   "n": "Déchetterie",
+   "v": "Ouarville",
+   "a": "Bois de la Folie",
+   "r": "sitreva",
+   "p": [
+    1.77313,
+    48.34008
+   ],
+   "t": "07 48 11 00 70",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "pierres",
+   "n": "Déchetterie",
+   "v": "Pierres",
+   "a": "2 rue du Clos de Marolles",
+   "r": "sitreva",
+   "p": [
+    1.56136,
+    48.58243
+   ],
+   "t": "07 48 10 95 53",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "rambouillet",
+   "n": "Déchetterie",
+   "v": "Rambouillet",
+   "a": "Rue Louis Gousson",
+   "r": "sitreva",
+   "p": [
+    1.84283,
+    48.65875
+   ],
+   "t": "07 48 11 00 69",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45"
+     ]
+    }
+   ],
+   "f": [
+    "05-01",
+    "07-14"
+   ],
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "starnoult",
+   "n": "Déchetterie",
+   "v": "Saint-Arnoult-en-Yvelines",
+   "a": "Route d'Ablis",
+   "r": "sitreva",
+   "p": [
+    1.91154,
+    48.55844
+   ],
+   "t": "07 48 11 00 72",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "stlubin",
+   "n": "Déchetterie",
+   "v": "Saint-Lubin-des-Joncherets",
+   "a": "Rue Descartes",
+   "r": "sitreva",
+   "p": [
+    1.20595,
+    48.75797
+   ],
+   "t": "07 57 49 41 67",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "stremy",
+   "n": "Déchetterie",
+   "v": "Saint-Rémy-sur-Avre",
+   "a": "Chemin des Bois de Chaumont",
+   "r": "sitreva",
+   "p": [
+    1.25213,
+    48.76044
+   ],
+   "t": "07 57 49 41 70",
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "m": "Pas d'appareils électriques, de cartons, de piles ni de produits chimiques.",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "saulnieres",
+   "n": "Déchetterie",
+   "v": "Saulnières",
+   "a": "La Grande Vallée, D 104",
+   "r": "sitreva",
+   "p": [
+    1.26662,
+    48.65615
+   ],
+   "t": "07 57 49 41 64",
+   "h": [
+    {
+     "j": [
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "q": 1,
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "valdyerre",
+   "n": "Déchetterie",
+   "v": "Vald'Yerre",
+   "a": "1025 Le Petit Guigny",
+   "r": "sitreva",
+   "p": [
+    1.1301,
+    48.10735
+   ],
+   "t": "06 48 07 72 80",
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      "",
+      "",
+      "9:00-12:45,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:45",
+     "t": "Ferme à 12h45 le 24 décembre"
+    },
+    {
+     "du": "2026-12-25",
+     "au": "2027-01-01",
+     "t": "Fermée pour les fêtes jusqu'au 1er janvier 2027 inclus"
+    }
+   ]
+  },
+  {
+   "i": "champhol",
+   "n": "Déchetterie",
+   "v": "Champhol",
+   "a": "Rue Fontaine Bouillant",
+   "r": "chartres",
+   "p": [
+    1.50421,
+    48.47854
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "12-24",
+     "au": "12-24",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    },
+    {
+     "du": "12-31",
+     "au": "12-31",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "chaunay",
+   "n": "Déchetterie de Chaunay",
+   "v": "Fontenay-sur-Eure",
+   "a": "D 821",
+   "r": "chartres",
+   "p": [
+    1.45434,
+    48.41162
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-11:45,14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "12-24",
+     "au": "12-24",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    },
+    {
+     "du": "12-31",
+     "au": "12-31",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "dammarie",
+   "n": "Déchetterie",
+   "v": "Dammarie",
+   "a": "D 131, le Bois de Mivoye",
+   "r": "chartres",
+   "p": [
+    1.46553,
+    48.34807
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-11:45,14:00-17:45",
+      "14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "12-24",
+     "au": "12-24",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    },
+    {
+     "du": "12-31",
+     "au": "12-31",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "roinville",
+   "n": "Déchetterie",
+   "v": "Roinville-sous-Auneau",
+   "a": "Lieu-dit Ombreville",
+   "r": "chartres",
+   "p": [
+    1.77413,
+    48.44016
+   ],
+   "t": "02 37 31 78 87",
+   "h": [
+    {
+     "j": [
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "12-24",
+     "au": "12-24",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    },
+    {
+     "du": "12-31",
+     "au": "12-31",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "staubin",
+   "n": "Déchetterie",
+   "v": "Saint-Aubin-des-Bois",
+   "a": "Lieu-dit Le Petit Chêne",
+   "r": "chartres",
+   "p": [
+    1.33652,
+    48.44756
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "12-24",
+     "au": "12-24",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    },
+    {
+     "du": "12-31",
+     "au": "12-31",
+     "j": "9:00-11:45,14:00-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "elancourt",
+   "n": "Déchetterie",
+   "v": "Élancourt",
+   "a": "ZA des Côtes, rue Jean Monnet",
+   "r": "sqy",
+   "p": [
+    1.96962,
+    48.78273
+   ],
+   "h": [
+    {
+     "du": "10-16",
+     "au": "03-14",
+     "j": [
+      "",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:00,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ]
+    },
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-13:00,14:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ],
+   "x": [
+    {
+     "du": "2026-11-16",
+     "au": "2027-01-05",
+     "s": [
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:00,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ],
+     "t": "Ouverte aussi le lundi et le mardi jusqu'au 5 janvier"
+    }
+   ]
+  },
+  {
+   "i": "maurepas",
+   "n": "Déchetterie",
+   "v": "Maurepas",
+   "a": "4 rue Alfred Kastler",
+   "r": "sqy",
+   "p": [
+    1.91564,
+    48.75872
+   ],
+   "h": [
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ],
+   "x": [
+    {
+     "du": "2026-11-16",
+     "au": "2027-01-05",
+     "t": "Fermée pour travaux jusqu'au 5 janvier 2027 inclus. Allez à Élancourt, ou à Magny depuis Le Mesnil-Saint-Denis"
+    }
+   ]
+  },
+  {
+   "i": "montigny",
+   "n": "Déchetterie",
+   "v": "Montigny-le-Bretonneux",
+   "a": "5 avenue du Parc",
+   "r": "sqy",
+   "p": [
+    2.02343,
+    48.77557
+   ],
+   "h": [
+    {
+     "du": "10-16",
+     "au": "03-14",
+     "j": [
+      "",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:00,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ]
+    },
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ]
+  },
+  {
+   "i": "guyancourt",
+   "n": "Déchetterie",
+   "v": "Guyancourt",
+   "a": "Rue Jacqueline Auriol",
+   "r": "sqy",
+   "p": [
+    2.06401,
+    48.76094
+   ],
+   "h": [
+    {
+     "du": "10-16",
+     "au": "03-14",
+     "j": [
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:30,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ]
+    },
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ]
+  },
+  {
+   "i": "magny",
+   "n": "Déchetterie",
+   "v": "Magny-les-Hameaux",
+   "a": "Rue de la Planète Bleue",
+   "r": "sqy",
+   "p": [
+    2.08177,
+    48.72917
+   ],
+   "h": [
+    {
+     "du": "10-16",
+     "au": "03-14",
+     "j": [
+      "",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:00,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ]
+    },
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-13:00,14:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ]
+  },
+  {
+   "i": "clayes",
+   "n": "Déchetterie",
+   "v": "Les Clayes-sous-Bois",
+   "a": "Rue Jacques Duclos",
+   "r": "sqy",
+   "p": [
+    1.97642,
+    48.82639
+   ],
+   "h": [
+    {
+     "du": "10-16",
+     "au": "03-14",
+     "j": [
+      "10:00-12:00,14:00-17:00",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:30,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ]
+    },
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-13:00,14:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ]
+  },
+  {
+   "i": "plaisir",
+   "n": "Déchetterie de Plaisir",
+   "v": "Thiverval-Grignon",
+   "a": "Pont Caillou, route des Nourrices",
+   "r": "sqy",
+   "p": [
+    1.92775,
+    48.83276
+   ],
+   "h": [
+    {
+     "du": "10-16",
+     "au": "03-14",
+     "j": [
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "9:30-12:30,14:00-17:00",
+      "10:00-13:00,14:00-17:00"
+     ]
+    },
+    {
+     "du": "03-15",
+     "au": "10-15",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "",
+      "",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "10:00-13:00,14:00-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ]
+  },
+  {
+   "i": "acheres",
+   "n": "Déchetterie",
+   "v": "Achères",
+   "a": "Chemin des Hautes Plaines",
+   "r": "gpseo",
+   "p": [
+    2.07899,
+    48.98185
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "aubergenville",
+   "n": "Déchetterie",
+   "v": "Aubergenville",
+   "a": "Rue du Clos Reine",
+   "r": "gpseo",
+   "p": [
+    1.84339,
+    48.96742
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      ""
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Dimanche matin : les sources officielles se contredisent, appelez avant."
+  },
+  {
+   "i": "conflans",
+   "n": "Déchetterie",
+   "v": "Conflans-Sainte-Honorine",
+   "a": "2 rue des Beaux Champs",
+   "r": "gpseo",
+   "p": [
+    2.0818,
+    49.00787
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,13:30-18:00",
+      "",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "x": [
+    {
+     "du": "2026-10-01",
+     "au": "2027-09-30",
+     "e": 1,
+     "t": "Fermée pour travaux, réouverture estimée en septembre 2027. Allez à Achères ou à Triel"
+    }
+   ]
+  },
+  {
+   "i": "epone",
+   "n": "Déchetterie",
+   "v": "Épône",
+   "a": "Route de Nézel",
+   "r": "gpseo",
+   "p": [
+    1.83226,
+    48.95599
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "",
+      "",
+      "",
+      "13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,13:30-18:00",
+      "",
+      "",
+      "",
+      "13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "gargenville",
+   "n": "Déchetterie",
+   "v": "Gargenville",
+   "a": "Rue du Docteur Roux",
+   "r": "gpseo",
+   "p": [
+    1.80171,
+    48.98172
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "mureaux",
+   "n": "Déchetterie",
+   "v": "Les Mureaux",
+   "a": "Rue de la Croix Verte",
+   "r": "gpseo",
+   "p": [
+    1.93138,
+    48.98408
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      ""
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "limay",
+   "n": "Déchetterie",
+   "v": "Limay",
+   "a": "Avenue du Val",
+   "r": "gpseo",
+   "p": [
+    1.75652,
+    48.98314
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "13:30-17:00",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "13:30-18:00",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "mantes",
+   "n": "Déchetterie",
+   "v": "Mantes-la-Jolie",
+   "a": "18 rue des Closeaux",
+   "r": "gpseo",
+   "p": [
+    1.68013,
+    48.99372
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "",
+      "13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "",
+      "13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "mantesville",
+   "n": "Déchetterie",
+   "v": "Mantes-la-Ville",
+   "a": "2 chemin des Larrons",
+   "r": "gpseo",
+   "p": [
+    1.72702,
+    48.97857
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "orgeval",
+   "n": "Déchetterie",
+   "v": "Orgeval",
+   "a": "Route départementale 45",
+   "r": "gpseo",
+   "p": [
+    1.94833,
+    48.91637
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00",
+      "",
+      "",
+      "13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00",
+      "",
+      "",
+      "13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "triel",
+   "n": "Déchetterie",
+   "v": "Triel-sur-Seine",
+   "a": "Chemin des Moines",
+   "r": "gpseo",
+   "p": [
+    2.01027,
+    48.9488
+   ],
+   "t": "01 39 70 63 61",
+   "h": [
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,13:30-18:00",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-18:00",
+      "9:00-12:00,13:30-17:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "boisdarcy",
+   "n": "Déchetterie",
+   "v": "Bois-d'Arcy",
+   "a": "Rue Abel Gance",
+   "r": "vgp",
+   "p": [
+    2.00427,
+    48.79959
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-13:00,14:00-18:00",
+      "9:00-13:00,14:00-18:00",
+      "9:00-13:00,14:00-18:00",
+      "9:00-13:00,14:00-18:00",
+      "9:00-18:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "buc",
+   "n": "Déchetterie",
+   "v": "Buc",
+   "a": "83 rue Clément Ader",
+   "r": "vgp",
+   "p": [
+    2.11779,
+    48.76131
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-13:00,14:00-18:00",
+      "",
+      "9:00-13:00,14:00-18:00",
+      "9:00-13:00,14:00-18:00",
+      "9:00-13:00,14:00-18:00",
+      "9:00-18:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "chesnay",
+   "n": "Mini-déchetterie",
+   "v": "Le Chesnay-Rocquencourt",
+   "a": "14 route de Saint-Germain",
+   "r": "vgp",
+   "p": [
+    2.11518,
+    48.82259
+   ],
+   "h": [
+    {
+     "j": [
+      "9:30-13:30",
+      "9:30-13:30",
+      "9:30-13:30",
+      "9:30-13:30",
+      "9:30-13:30",
+      "8:30-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "m": "Habitants du Chesnay-Rocquencourt, de Bougival, La Celle-Saint-Cloud et Versailles."
+  },
+  {
+   "i": "bievres",
+   "n": "Écopoint",
+   "v": "Bièvres",
+   "a": "27 route de Jouy",
+   "r": "vgp",
+   "p": [
+    2.20133,
+    48.7535
+   ],
+   "h": [
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "",
+      "",
+      "",
+      "9:30-12:30,13:30-17:00",
+      "9:30-12:30,13:30-17:00",
+      "9:30-12:30,13:30-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "",
+      "",
+      "",
+      "9:30-12:30,13:30-18:00",
+      "9:30-12:30,13:30-18:00",
+      "9:30-12:30,13:30-18:00"
+     ]
+    }
+   ],
+   "f": "tous",
+   "m": "Habitants de Bièvres et de Jouy-en-Josas."
+  },
+  {
+   "i": "velizy",
+   "n": "Mini-déchetterie",
+   "v": "Vélizy-Villacoublay",
+   "a": "23 avenue Robert Wagner",
+   "r": "vgp",
+   "p": [
+    2.17613,
+    48.78296
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "9:00-12:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "m": "Habitants de Vélizy-Villacoublay, avec un justificatif de domicile de moins de 3 mois."
+  },
+  {
+   "i": "chambourcy",
+   "n": "Déchetterie intercommunale",
+   "v": "Chambourcy",
+   "a": "4 route de Mantes",
+   "r": "sgbs",
+   "p": [
+    2.05417,
+    48.90544
+   ],
+   "h": [
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "10:00-17:00",
+      "10:00-17:00",
+      "10:00-17:00",
+      "10:00-17:00",
+      "10:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "9:00-19:00",
+      "9:00-19:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "sitru",
+   "n": "Déchetterie du SITRU",
+   "v": "Carrières-sur-Seine",
+   "a": "2 rue de l'Union",
+   "r": "sgbs",
+   "p": [
+    2.16072,
+    48.90878
+   ],
+   "t": "01 39 15 88 74",
+   "h": [
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "10:00-17:00",
+      "10:00-17:00",
+      "10:00-17:00",
+      "10:00-17:00",
+      "10:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00"
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "9:00-19:00",
+      "9:00-19:00"
+     ]
+    }
+   ],
+   "u": "https://www.saintgermainbouclesdeseine.fr/vivre-ici/gerer-mes-dechets/les-dechetteries/la-dechetterie-du-sitru/"
+  },
+  {
+   "i": "mere",
+   "n": "Déchetterie",
+   "v": "Méré",
+   "a": "11 route de la Bardelle",
+   "r": "coeur",
+   "p": [
+    1.81866,
+    48.80767
+   ],
+   "h": [
+    {
+     "j": [
+      "10:00-12:30,13:30-17:00",
+      "",
+      "",
+      "",
+      "10:00-12:30,13:30-17:00",
+      "10:00-12:30,13:30-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "garancieres",
+   "n": "Déchetterie",
+   "v": "Garancières",
+   "a": "29 bis rue de la Gare",
+   "r": "coeur",
+   "p": [
+    1.76507,
+    48.81176
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "10:00-12:30,13:30-17:00",
+      "",
+      "",
+      "10:00-12:30,13:30-17:00",
+      "10:00-12:30,13:30-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "villiers",
+   "n": "Déchetterie",
+   "v": "Villiers-Saint-Frédéric",
+   "a": "Route de Septeuil",
+   "r": "villiers",
+   "p": [
+    1.87399,
+    48.81309
+   ],
+   "t": "01 34 89 23 17",
+   "h": [
+    {
+     "j": [
+      "16:00-19:00",
+      "",
+      "16:00-19:00",
+      "",
+      "16:00-19:00",
+      "10:00-12:00,14:00-19:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "houdan",
+   "n": "Déchetterie",
+   "v": "Houdan",
+   "a": "Chemin d'Anet",
+   "r": "houdan",
+   "p": [
+    1.58811,
+    48.79927
+   ],
+   "h": [
+    {
+     "j": [
+      "10:00-12:30,13:30-17:00",
+      "",
+      "",
+      "10:00-12:30,13:30-17:00",
+      "10:00-12:30,13:30-17:00",
+      "10:00-12:30,13:30-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "boutigny",
+   "n": "Déchetterie",
+   "v": "Boutigny-Prouais",
+   "a": "Les Joncs, D 305 et D 101",
+   "r": "houdan",
+   "p": [
+    1.57861,
+    48.72955
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "10:00-12:30,13:30-17:00",
+      "10:00-12:30,13:30-17:00",
+      "",
+      "",
+      "10:00-12:30,13:30-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "freneuse",
+   "n": "Déchetterie",
+   "v": "Freneuse",
+   "a": "7 rue de la République",
+   "r": "ccpif",
+   "p": [
+    1.60546,
+    49.03686
+   ],
+   "h": [
+    {
+     "j": [
+      "8:45-12:00,13:30-17:00",
+      "8:45-12:00,13:30-17:00",
+      "13:30-17:00",
+      "8:45-12:00,13:30-17:00",
+      "8:45-12:00,13:30-17:00",
+      "8:45-12:00,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "nogent",
+   "n": "Déchetterie",
+   "v": "Nogent-le-Rotrou",
+   "a": "Les Barbaras",
+   "r": "nogent",
+   "p": [
+    0.84433,
+    48.30008
+   ],
+   "t": "02 37 52 97 21",
+   "h": [
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      "9:00-12:00,13:30-17:00",
+      ""
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-12:00,13:30-17:45",
+      "9:00-12:00,13:30-17:45",
+      "9:00-12:00,13:30-17:45",
+      "9:00-12:00,13:30-17:45",
+      "9:00-12:00,13:30-17:45",
+      "9:00-12:00,13:30-17:45",
+      ""
+     ]
+    }
+   ],
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:00,13:30-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    },
+    {
+     "du": "2026-12-31",
+     "au": "2026-12-31",
+     "j": "9:00-12:00,13:30-16:00",
+     "t": "Ferme à 16h les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "thiron",
+   "n": "Déchetterie",
+   "v": "Thiron-Gardais",
+   "a": "Rue des Tilleuls",
+   "r": "nogent",
+   "p": [
+    0.99333,
+    48.30683
+   ],
+   "t": "02 37 49 50 79",
+   "h": [
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:30",
+      "",
+      "14:00-17:30",
+      "",
+      "14:00-17:30",
+      "9:00-12:00,14:00-17:30",
+      ""
+     ]
+    },
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "14:00-17:30",
+      "",
+      "9:00-12:00,14:00-17:30",
+      "",
+      "9:00-12:00,14:00-17:30",
+      "9:00-12:00,14:00-17:30",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "charbonnieres",
+   "n": "Déchetterie",
+   "v": "Charbonnières",
+   "a": "La Ferrandière",
+   "r": "nogent",
+   "p": [
+    0.93335,
+    48.18467
+   ],
+   "t": "02 37 49 11 24",
+   "h": [
+    {
+     "j": [
+      "9:00-12:00",
+      "",
+      "13:30-17:30",
+      "",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "theil",
+   "n": "Déchetterie",
+   "v": "Val-au-Perche",
+   "a": "La Porcherie, Le Theil",
+   "r": "nogent",
+   "p": [
+    0.67648,
+    48.26078
+   ],
+   "t": "02 37 49 67 81",
+   "h": [
+    {
+     "j": [
+      "13:30-17:30",
+      "",
+      "9:00-12:00,13:30-17:30",
+      "",
+      "9:00-12:00,13:30-17:30",
+      "9:00-12:00,13:30-17:15",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "courville",
+   "n": "Déchetterie",
+   "v": "Courville-sur-Eure",
+   "a": "Rue des Métiers",
+   "r": "courville",
+   "p": [
+    1.24133,
+    48.45236
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "13:00-17:15",
+      "",
+      "13:00-17:15",
+      "8:30-12:00,13:00-17:15",
+      "13:00-17:15",
+      "8:30-12:00,13:00-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "03-01",
+     "au": "06-30",
+     "j": [
+      "13:00-17:45",
+      "",
+      "13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "9:00-11:45"
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "10-31",
+     "j": [
+      "13:00-17:45",
+      "",
+      "13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-31",
+     "au": "2026-12-31",
+     "j": "8:30-12:00",
+     "t": "Ouverte le matin seulement le 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "steliph",
+   "n": "Déchetterie",
+   "v": "Saint-Éliph",
+   "a": "Route du Pressoir",
+   "r": "courville",
+   "p": [
+    1.02597,
+    48.45317
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "",
+      "8:30-12:00,13:00-17:15",
+      "13:00-17:15",
+      "13:00-17:15",
+      "13:00-17:15",
+      "8:30-12:00,13:00-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "8:15-12:00,13:00-17:45",
+      "13:00-17:45",
+      "13:00-17:45",
+      "13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-31",
+     "au": "2026-12-31",
+     "j": "8:30-12:00",
+     "t": "Ouverte le matin seulement le 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "senonches",
+   "n": "Déchetterie",
+   "v": "Senonches",
+   "a": "Route de Gonzague Mantoue",
+   "r": "courville",
+   "p": [
+    1.04697,
+    48.55975
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "",
+      "13:00-17:15",
+      "13:00-17:15",
+      "13:00-17:15",
+      "8:30-12:00,13:00-17:15",
+      "8:30-12:00,13:00-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "13:00-17:45",
+      "13:00-17:45",
+      "13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "8:15-12:00,13:00-17:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-31",
+     "au": "2026-12-31",
+     "j": "8:30-12:00",
+     "t": "Ouverte le matin seulement le 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "lamblore",
+   "n": "Déchetterie",
+   "v": "Lamblore",
+   "a": "Route de Verneuil",
+   "r": "courville",
+   "p": [
+    0.90143,
+    48.6179
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "8:30-11:45",
+      "",
+      "",
+      "8:30-11:45",
+      "",
+      "8:30-12:00,13:00-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "10-31",
+     "j": [
+      "8:15-11:45",
+      "",
+      "",
+      "8:15-11:45",
+      "",
+      "8:15-12:00,13:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "f": "tous",
+   "x": [
+    {
+     "du": "2026-12-31",
+     "au": "2026-12-31",
+     "j": "8:30-11:45",
+     "t": "Ouverte le matin seulement le 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "brou",
+   "n": "Déchetterie",
+   "v": "Brou",
+   "a": "Route de Frazé",
+   "r": "bbi",
+   "p": [
+    1.16467,
+    48.22222
+   ],
+   "t": "07 56 25 69 30",
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "9:00-11:45,13:30-17:15",
+      "9:00-11:45",
+      "13:30-17:15",
+      "",
+      "9:00-11:45,13:30-17:15",
+      "9:00-11:45,13:30-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "03-01",
+     "au": "10-31",
+     "j": [
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45",
+      "9:00-11:45,14:00-18:15",
+      "",
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "bonneval",
+   "n": "Déchetterie",
+   "v": "Bonneval",
+   "a": "ZI, rue de Villancien",
+   "r": "bbi",
+   "p": [
+    1.4015,
+    48.2017
+   ],
+   "t": "07 56 25 69 54",
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "9:00-11:45,13:30-17:15",
+      "9:00-11:45",
+      "13:30-17:15",
+      "",
+      "9:00-11:45,13:30-17:15",
+      "9:00-11:45,13:30-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "03-01",
+     "au": "10-31",
+     "j": [
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45",
+      "9:00-11:45,14:00-18:15",
+      "",
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "illiers",
+   "n": "Déchetterie",
+   "v": "Illiers-Combray",
+   "a": "ZI, rue des Tilleuls",
+   "r": "bbi",
+   "p": [
+    1.24332,
+    48.30873
+   ],
+   "t": "07 77 08 86 10",
+   "h": [
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "9:00-11:45,13:30-17:15",
+      "",
+      "13:30-17:15",
+      "9:00-11:45",
+      "9:00-11:45,13:30-17:15",
+      "9:00-11:45,13:30-17:15",
+      ""
+     ]
+    },
+    {
+     "du": "03-01",
+     "au": "10-31",
+     "j": [
+      "9:00-11:45,14:00-18:15",
+      "",
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45",
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "orgeres",
+   "n": "Déchetterie",
+   "v": "Orgères-en-Beauce",
+   "a": "ZA du Champ Belon",
+   "r": "artenay",
+   "p": [
+    1.67041,
+    48.1424
+   ],
+   "h": [
+    {
+     "du": "11-01",
+     "au": "04-30",
+     "j": [
+      "",
+      "9:00-12:00,13:30-16:30",
+      "",
+      "",
+      "",
+      "9:00-12:00,13:30-16:30",
+      ""
+     ]
+    },
+    {
+     "du": "05-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-12:00,13:30-16:30",
+      "",
+      "13:30-16:30",
+      "",
+      "9:00-12:00,13:30-16:30",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "villejust",
+   "n": "Déchetterie-ressourcerie",
+   "v": "Villejust",
+   "a": "2 avenue des 2 Lacs",
+   "r": "siom",
+   "p": [
+    2.21618,
+    48.68521
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,13:00-17:30",
+      "9:00-12:00,13:00-17:30",
+      "9:00-12:00,13:00-17:30",
+      "9:00-12:00,13:00-17:30",
+      "9:00-12:00,13:00-17:30",
+      "9:00-17:30",
+      "9:00-12:45"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "07-14",
+    "08-15",
+    "12-25"
+   ],
+   "fh": "9:00-12:45",
+   "x": [
+    {
+     "du": "2026-12-24",
+     "au": "2026-12-24",
+     "j": "9:00-12:00,13:00-16:30",
+     "t": "Ferme à 16h30 les 24 et 31 décembre"
+    },
+    {
+     "du": "2026-12-31",
+     "au": "2026-12-31",
+     "j": "9:00-12:00,13:00-16:30",
+     "t": "Ferme à 16h30 les 24 et 31 décembre"
+    }
+   ]
+  },
+  {
+   "i": "spernot",
+   "n": "Déchetterie",
+   "v": "Brest",
+   "a": "Le Spernot",
+   "r": "brest",
+   "p": [
+    -4.51012,
+    48.41453
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,13:30-18:00"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,13:30-18:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "lavallot",
+   "n": "Déchetterie",
+   "v": "Guipavas",
+   "a": "Lavallot",
+   "r": "brest",
+   "p": [
+    -4.42506,
+    48.42277
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "levern",
+   "n": "Déchetterie",
+   "v": "Brest",
+   "a": "Le Vern",
+   "r": "brest",
+   "p": [
+    -4.54116,
+    48.39164
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "mescouezel",
+   "n": "Déchetterie",
+   "v": "Plouzané",
+   "a": "Mescouezel",
+   "r": "brest",
+   "p": [
+    -4.6059,
+    48.3762
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:30,14:00-18:30",
+      "14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "toullarrannig",
+   "n": "Déchetterie",
+   "v": "Plougastel-Daoulas",
+   "a": "Toull ar Rannig",
+   "r": "brest",
+   "p": [
+    -4.37977,
+    48.36748
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:30,14:00-18:30",
+      "14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30,14:00-18:30",
+      "9:30-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:30,14:00-18:00",
+      "14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30,14:00-18:00",
+      "9:30-12:30"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "briec",
+   "n": "Déchetterie",
+   "v": "Briec",
+   "a": "ZA de Lumunoch",
+   "r": "qbo",
+   "p": [
+    -4.02586,
+    48.1047
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "9:30-12:00,13:30-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "quimperest",
+   "n": "Déchetterie",
+   "v": "Quimper",
+   "a": "14 rue du Tro Breiz, ZA du Guélen",
+   "r": "qbo",
+   "p": [
+    -4.03469,
+    47.9858
+   ],
+   "h": [
+    {
+     "du": "03-28",
+     "au": "10-30",
+     "j": [
+      "9:00-12:00,14:00-19:00",
+      "9:00-12:00,14:00-19:00",
+      "9:00-12:00,14:00-19:00",
+      "9:00-12:00,14:00-19:00",
+      "9:00-12:00,14:00-19:00",
+      "9:00-12:00,14:00-19:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-31",
+     "au": "03-27",
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "quimpernord",
+   "n": "Déchetterie",
+   "v": "Quimper",
+   "a": "62 route de Plogonnec",
+   "r": "qbo",
+   "p": [
+    -4.10675,
+    48.02004
+   ],
+   "h": [
+    {
+     "du": "03-28",
+     "au": "10-30",
+     "j": [
+      "9:00-12:00,14:00-18:30",
+      "14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      ""
+     ]
+    },
+    {
+     "du": "10-31",
+     "au": "03-27",
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "guengat",
+   "n": "Déchetterie",
+   "v": "Guengat",
+   "a": "Kerdrein",
+   "r": "qbo",
+   "p": [
+    -4.20945,
+    48.0493
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "kerbenhir",
+   "n": "Déchetterie",
+   "v": "Pluguffan",
+   "a": "Kerbenhir",
+   "r": "qbo",
+   "p": [
+    -4.16956,
+    47.9547
+   ],
+   "h": [
+    {
+     "du": "03-28",
+     "au": "10-30",
+     "j": [
+      "9:00-12:00,14:00-18:30",
+      "14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00"
+     ]
+    },
+    {
+     "du": "10-31",
+     "au": "03-27",
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "quilihuec",
+   "n": "Déchetterie",
+   "v": "Ergué-Gabéric",
+   "a": "6 rue Gustave Eiffel, Quillihuec",
+   "r": "qbo",
+   "p": [
+    -4.02146,
+    48.00818
+   ],
+   "h": [
+    {
+     "du": "03-28",
+     "au": "10-30",
+     "j": [
+      "9:00-12:00,14:00-18:30",
+      "14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      ""
+     ]
+    },
+    {
+     "du": "10-31",
+     "au": "03-27",
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "bodilis",
+   "n": "Déchetterie",
+   "v": "Bodilis",
+   "a": "Kervennou",
+   "r": "landivisiau",
+   "p": [
+    -4.10919,
+    48.51244
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "8:30-11:45,13:30-18:15",
+      "8:30-11:45,13:30-18:15",
+      "8:30-11:45,13:30-18:15",
+      "8:30-11:45,13:30-18:15",
+      "8:30-11:45,13:30-18:15",
+      "8:30-11:45,13:30-18:15",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "8:30-11:45,13:30-17:45",
+      "8:30-11:45,13:30-17:45",
+      "8:30-12:00,13:30-17:45",
+      "8:30-11:45,13:30-17:45",
+      "8:30-11:45,13:30-17:45",
+      "8:30-11:45,13:30-17:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 68 99 99"
+  },
+  {
+   "i": "plougourvest",
+   "n": "Déchetterie",
+   "v": "Plougourvest",
+   "a": "Besmen",
+   "r": "landivisiau",
+   "p": [
+    -4.09365,
+    48.56593
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,14:00-18:15",
+      "14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      "",
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "13:30-17:45",
+      "13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 29 59 14"
+  },
+  {
+   "i": "sizun",
+   "n": "Déchetterie",
+   "v": "Sizun",
+   "a": "Croas Cabellec",
+   "r": "landivisiau",
+   "p": [
+    -4.03042,
+    48.42926
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,14:00-18:15",
+      "14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      "",
+      "9:00-11:45,14:00-18:15",
+      "9:00-11:45,14:00-18:15",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "13:30-17:45",
+      "13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 24 15 92"
+  },
+  {
+   "i": "lannilis",
+   "n": "Déchetterie",
+   "v": "Lannilis",
+   "a": "",
+   "r": "abers",
+   "p": [
+    -4.49045,
+    48.55418
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "plabennec",
+   "n": "Déchetterie",
+   "v": "Plabennec",
+   "a": "",
+   "r": "abers",
+   "p": [
+    -4.43885,
+    48.51732
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "plouguerneau",
+   "n": "Déchetterie",
+   "v": "Plouguerneau",
+   "a": "",
+   "r": "abers",
+   "p": [
+    -4.52298,
+    48.61328
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "plouguin",
+   "n": "Déchetterie",
+   "v": "Plouguin",
+   "a": "",
+   "r": "abers",
+   "p": [
+    -4.57141,
+    48.5223
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "9:00-12:00,14:00-18:00",
+      "",
+      "9:00-12:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "bourgblanc",
+   "n": "Déchetterie",
+   "v": "Bourg-Blanc",
+   "a": "",
+   "r": "abers",
+   "p": [
+    -4.48938,
+    48.49467
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:00,14:00-18:00",
+      "",
+      "",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "plougoulm",
+   "n": "Déchetterie",
+   "v": "Plougoulm",
+   "a": "Ty Korn",
+   "r": "hautleon",
+   "p": [
+    -4.04867,
+    48.643
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 29 82 11",
+   "f": "tous"
+  },
+  {
+   "i": "cleder",
+   "n": "Déchetterie",
+   "v": "Cléder",
+   "a": "Kergoal",
+   "r": "hautleon",
+   "p": [
+    -4.14721,
+    48.6493
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      "8:45-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      "8:45-11:45,13:30-17:15",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 19 54 67",
+   "f": "tous"
+  },
+  {
+   "i": "lanhouarneau",
+   "n": "Déchetterie",
+   "v": "Lanhouarneau",
+   "a": "Ruléa",
+   "r": "hautleon",
+   "p": [
+    -4.20495,
+    48.57908
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "",
+      "",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "",
+      "9:00-11:45,13:30-17:15",
+      "",
+      "",
+      "9:00-11:45,13:30-17:15",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 61 32 57",
+   "f": "tous"
+  },
+  {
+   "i": "batz",
+   "n": "Déchetterie",
+   "v": "Île-de-Batz",
+   "a": "Créac'h Vilin",
+   "r": "hautleon",
+   "p": [
+    -3.99982,
+    48.74395
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "15:30-17:30",
+      "15:30-17:30",
+      "15:30-17:30",
+      "",
+      "13:30-16:30",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "peren",
+   "n": "Déchetterie",
+   "v": "Châteaulin",
+   "a": "Péren",
+   "r": "chateaulin",
+   "p": [
+    -4.04109,
+    48.23151
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      "",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      "",
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "kozkerou",
+   "n": "Déchetterie",
+   "v": "Pleyben",
+   "a": "Kozkerou",
+   "r": "chateaulin",
+   "p": [
+    -3.9436,
+    48.26278
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:00,13:30-18:00",
+      "",
+      "",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:00,13:30-17:00",
+      "",
+      "",
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:30,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 26 67 53"
+  },
+  {
+   "i": "croixneuve",
+   "n": "Déchetterie",
+   "v": "Plonévez-Porzay",
+   "a": "Croix Neuve",
+   "r": "chateaulin",
+   "p": [
+    -4.23259,
+    48.13497
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:30-12:00,13:30-18:00",
+      "",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      "9:30-12:00,13:30-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:30-12:00,13:30-17:00",
+      "",
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      "9:30-12:00,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 92 57 58"
+  },
+  {
+   "i": "kerdanvez",
+   "n": "Déchetterie",
+   "v": "Crozon",
+   "a": "ZA de Kerdanvez",
+   "r": "crozon",
+   "p": [
+    -4.44665,
+    48.25208
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 16 01 49",
+   "f": "tous"
+  },
+  {
+   "i": "navarrou",
+   "n": "Déchetterie",
+   "v": "Camaret-sur-Mer",
+   "a": "Navarrou, Lambézen",
+   "r": "crozon",
+   "p": [
+    -4.56507,
+    48.2732
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 27 95 28",
+   "f": "tous"
+  },
+  {
+   "i": "kerguelen",
+   "n": "Déchetterie",
+   "v": "Rosnoën",
+   "a": "Kerguélen",
+   "r": "crozon",
+   "p": [
+    -4.16437,
+    48.26956
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 81 95 51",
+   "f": "tous"
+  },
+  {
+   "i": "lannugat",
+   "n": "Déchetterie",
+   "v": "Douarnenez",
+   "a": "Parc d'activités de Lannugat Nord",
+   "r": "douarnenez",
+   "p": [
+    -4.29378,
+    48.08132
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 74 64 19",
+   "f": "tous"
+  },
+  {
+   "i": "lestrivin",
+   "n": "Déchetterie",
+   "v": "Poullan-sur-Mer",
+   "a": "Lestrivin, route de Douarnenez",
+   "r": "douarnenez",
+   "p": [
+    -4.38462,
+    48.08441
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 74 53 96",
+   "f": "tous"
+  },
+  {
+   "i": "kerambris",
+   "n": "Déchetterie",
+   "v": "Fouesnant",
+   "a": "Kerambris",
+   "r": "fouesnant",
+   "p": [
+    -4.01897,
+    47.92259
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "8:30-12:00,13:30-18:00",
+      "8:30-12:00,13:30-18:00",
+      "8:30-12:00,13:30-18:00",
+      "8:30-12:00,13:30-18:00",
+      "8:30-12:00,13:30-18:00",
+      "8:30-12:00,13:30-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "8:30-12:00,13:30-17:30",
+      "8:30-12:00,13:30-17:30",
+      "8:30-12:00,13:30-17:30",
+      "8:30-12:00,13:30-17:30",
+      "8:30-12:00,13:30-17:30",
+      "8:30-12:00,13:30-17:30",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "poulpry",
+   "n": "Mini-déchetterie",
+   "v": "Bénodet",
+   "a": "Poulpry",
+   "r": "fouesnant",
+   "p": [
+    -4.09261,
+    47.8726
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "8:30-12:00,13:30-18:00",
+      "",
+      "8:30-12:00,13:30-18:00",
+      "",
+      "8:30-12:00,13:30-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "8:30-12:00,13:30-17:30",
+      "",
+      "8:30-12:00,13:30-17:30",
+      "",
+      "8:30-12:00,13:30-17:30",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "kerbenoen",
+   "n": "Déchetterie",
+   "v": "Combrit",
+   "a": "Zone d'activité de Kerbénoën",
+   "r": "bigoudensud",
+   "p": [
+    -4.16669,
+    47.88198
+   ],
+   "h": [
+    {
+     "du": "07-01",
+     "au": "08-31",
+     "j": [
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      ""
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "06-30",
+     "j": [
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "9:00-11:50,13:30-17:20",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 51 31 42",
+   "f": "tous"
+  },
+  {
+   "i": "quelarn",
+   "n": "Déchetterie",
+   "v": "Plobannalec-Lesconil",
+   "a": "8 zone artisanale de Quélarn",
+   "r": "bigoudensud",
+   "p": [
+    -4.25077,
+    47.82046
+   ],
+   "h": [
+    {
+     "du": "07-01",
+     "au": "08-31",
+     "j": [
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      ""
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "06-30",
+     "j": [
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "9:00-11:50,13:30-17:20",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 82 26 76",
+   "f": "tous"
+  },
+  {
+   "i": "lezinadou",
+   "n": "Déchetterie",
+   "v": "Plomeur",
+   "a": "Lézinadou, route de la Torche",
+   "r": "bigoudensud",
+   "p": [
+    -4.31317,
+    47.83499
+   ],
+   "h": [
+    {
+     "du": "07-01",
+     "au": "08-31",
+     "j": [
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "8:30-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      ""
+     ]
+    },
+    {
+     "du": "09-01",
+     "au": "06-30",
+     "j": [
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "8:30-11:50,13:30-17:20",
+      "9:00-11:50,13:30-17:20",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 82 10 33",
+   "f": "tous"
+  },
+  {
+   "i": "pouldreuzic",
+   "n": "Déchetterie",
+   "v": "Pouldreuzic",
+   "a": "Méot",
+   "r": "hautbigouden",
+   "p": [
+    -4.34285,
+    47.9605
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "ploneour",
+   "n": "Déchetterie",
+   "v": "Plonéour-Lanvern",
+   "a": "ZA de Kerlavar",
+   "r": "hautbigouden",
+   "p": [
+    -4.2677,
+    47.89711
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      "9:00-12:00,13:30-17:20",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "gouerven",
+   "n": "Déchetterie",
+   "v": "Lesneven",
+   "a": "Zone de Gouerven",
+   "r": "lesneven",
+   "p": [
+    -4.29176,
+    48.5725
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "t": "06 13 30 33 31",
+   "m": "Ferme à 11h le premier jeudi du mois."
+  },
+  {
+   "i": "lanveur",
+   "n": "Déchetterie",
+   "v": "Plounéour-Brignogan-Plages",
+   "a": "Zone de Lanveur",
+   "r": "lesneven",
+   "p": [
+    -4.34595,
+    48.64159
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      "9:00-12:00,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "t": "06 18 06 00 33",
+   "m": "Ferme à 11h le premier jeudi du mois."
+  },
+  {
+   "i": "vieuxtronc",
+   "n": "Déchetterie",
+   "v": "Poullaouen",
+   "a": "Zone artisanale du Vieux Tronc",
+   "r": "arree",
+   "p": [
+    -3.73679,
+    48.34743
+   ],
+   "h": [
+    {
+     "j": [
+      "9:15-12:00",
+      "",
+      "9:15-12:00,14:00-17:45",
+      "9:15-12:00,14:00-17:45",
+      "9:15-12:00,14:00-17:45",
+      "9:15-12:00,14:00-17:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 98 99 82 49"
+  },
+  {
+   "i": "scrignac",
+   "n": "Déchetterie",
+   "v": "Scrignac",
+   "a": "Rue Jean Le Fur",
+   "r": "arree",
+   "p": [
+    -3.68461,
+    48.43328
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-17:45",
+      "",
+      "14:00-17:45",
+      "",
+      "",
+      "14:00-17:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "chanteloup",
+   "n": "Déchetterie",
+   "v": "Chanteloup-en-Brie",
+   "a": "",
+   "r": "sietrem",
+   "p": [
+    2.74888,
+    48.86272
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "chelles",
+   "n": "Déchetterie",
+   "v": "Chelles",
+   "a": "",
+   "r": "sietrem",
+   "p": [
+    2.58967,
+    48.8904
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "noisiel",
+   "n": "Déchetterie",
+   "v": "Noisiel",
+   "a": "",
+   "r": "sietrem",
+   "p": [
+    2.62525,
+    48.8481
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "stthibault",
+   "n": "Déchetterie",
+   "v": "Saint-Thibault-des-Vignes",
+   "a": "",
+   "r": "sietrem",
+   "p": [
+    2.67385,
+    48.8744
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-18:30",
+      "9:00-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "croissy",
+   "n": "Déchetterie",
+   "v": "Croissy-Beaubourg",
+   "a": "",
+   "r": "sietrem",
+   "p": [
+    2.6351,
+    48.81446
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-13:00",
+      "14:30-18:30",
+      "9:00-13:00",
+      "14:30-18:30",
+      "14:30-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:30"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-13:30",
+      "13:00-17:00",
+      "9:00-13:30",
+      "13:00-17:00",
+      "13:00-17:00",
+      "9:00-12:00,13:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "orgenoy",
+   "n": "Déchetterie",
+   "v": "Boissise-le-Roi",
+   "a": "Route de Perthes, hameau d'Orgenoy",
+   "r": "lombric",
+   "p": [
+    2.56117,
+    48.49383
+   ],
+   "h": [
+    {
+     "j": [
+      "9:30-18:30",
+      "9:30-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "bourron",
+   "n": "Déchetterie",
+   "v": "Bourron-Marlotte",
+   "a": "Rue des Soixante Arpents",
+   "r": "lombric",
+   "p": [
+    2.71238,
+    48.33455
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "chatelet",
+   "n": "Déchetterie",
+   "v": "Le Châtelet-en-Brie",
+   "a": "10 rue des Prés Borets",
+   "r": "lombric",
+   "p": [
+    2.7974,
+    48.49595
+   ],
+   "h": [
+    {
+     "j": [
+      "9:30-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "dammarielys",
+   "n": "Déchetterie",
+   "v": "Dammarie-les-Lys",
+   "a": "4 rue de Seine",
+   "r": "lombric",
+   "p": [
+    2.61336,
+    48.51614
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "",
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "ecuelles",
+   "n": "Déchetterie",
+   "v": "Moret-Loing-et-Orvanne",
+   "a": "Rue Montchavant, ZI des Renardières, Écuelles",
+   "r": "lombric",
+   "p": [
+    2.8456,
+    48.36791
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "9:30-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "lemee",
+   "n": "Déchetterie",
+   "v": "Le Mée-sur-Seine",
+   "a": "Rue Robert Schuman, ZA Les Uselles",
+   "r": "lombric",
+   "p": [
+    2.61418,
+    48.5316
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "reau",
+   "n": "Déchetterie",
+   "v": "Réau",
+   "a": "Chemin des Pleins",
+   "r": "lombric",
+   "p": [
+    2.60732,
+    48.59623
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "stfargeau",
+   "n": "Déchetterie",
+   "v": "Saint-Fargeau-Ponthierry",
+   "a": "Route de Maison Rouge",
+   "r": "lombric",
+   "p": [
+    2.51918,
+    48.54065
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "savigny",
+   "n": "Déchetterie",
+   "v": "Savigny-le-Temple",
+   "a": "46 rue de l'Étain",
+   "r": "lombric",
+   "p": [
+    2.58792,
+    48.58825
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "14:00-18:30",
+      "",
+      "",
+      "9:30-18:30",
+      ""
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "vaux",
+   "n": "Déchetterie",
+   "v": "Vaux-le-Pénil",
+   "a": "Rue du Tertre de Chérisy",
+   "r": "lombric",
+   "p": [
+    2.6873,
+    48.54094
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "9:30-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "vulaines",
+   "n": "Déchetterie",
+   "v": "Vulaines-sur-Seine",
+   "a": "ZAC du Petit Rocher",
+   "r": "lombric",
+   "p": [
+    2.77155,
+    48.42646
+   ],
+   "h": [
+    {
+     "j": [
+      "14:00-18:30",
+      "14:00-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "14:00-18:30",
+      "9:30-18:30",
+      "10:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "bailly",
+   "n": "Déchetterie",
+   "v": "Bailly-Romainvilliers",
+   "a": "La Mare Houleuse, rue Saint-Jacques",
+   "r": "smitomnord",
+   "p": [
+    2.79908,
+    48.85197
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "meaux",
+   "n": "Déchetterie",
+   "v": "Meaux",
+   "a": "ZA de la Bauve, rue de la Bauve",
+   "r": "smitomnord",
+   "p": [
+    2.90529,
+    48.96304
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "monthyon",
+   "n": "Déchetterie",
+   "v": "Monthyon",
+   "a": "Rue du Chemin Vert",
+   "r": "smitomnord",
+   "p": [
+    2.82425,
+    49.01673
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "nanteuil",
+   "n": "Déchetterie",
+   "v": "Nanteuil-lès-Meaux",
+   "a": "Chemin des Bruyères",
+   "r": "smitomnord",
+   "p": [
+    2.91239,
+    48.91882
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "ocquerre",
+   "n": "Déchetterie",
+   "v": "Ocquerre",
+   "a": "ZAC Le Fond de Grand Champs, rue de Bel Air",
+   "r": "smitomnord",
+   "p": [
+    3.04029,
+    49.0222
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "jouymorin",
+   "n": "Déchetterie",
+   "v": "Jouy-sur-Morin",
+   "a": "Rue de la Ferté-Gaucher",
+   "r": "smitomnord",
+   "p": [
+    3.2814,
+    48.78739
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous",
+   "m": "Horaires élargis pendant les travaux de la déchetterie de Coulommiers, fermée pour le moment."
+  },
+  {
+   "i": "cregy",
+   "n": "Déchetterie",
+   "v": "Crégy-lès-Meaux",
+   "a": "Chemin de Meaux, le Trou de Chaillouet",
+   "r": "smitomnord",
+   "p": [
+    2.86181,
+    48.97294
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "",
+      "",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "saacy",
+   "n": "Déchetterie",
+   "v": "Saâcy-sur-Marne",
+   "a": "Les Couturelles, rue du Chemin Vert",
+   "r": "smitomnord",
+   "p": [
+    3.22289,
+    48.96855
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-11:45",
+      "14:00-16:45",
+      "9:00-11:45",
+      "14:00-16:45",
+      "9:00-16:45",
+      "9:00-16:45",
+      "9:00-11:45"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "dammartin",
+   "n": "Déchetterie",
+   "v": "Dammartin-en-Goële",
+   "a": "ZA de la Goële, rue des Prés Boucher",
+   "r": "sigidurs",
+   "p": [
+    2.69677,
+    49.06448
+   ],
+   "h": [
+    {
+     "du": "03-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-18:30",
+      "9:00-13:00"
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "11-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "mitry",
+   "n": "Déchetterie",
+   "v": "Mitry-Mory",
+   "a": "ZI de Mitry-Compans, rue Fernand Forest",
+   "r": "sigidurs",
+   "p": [
+    2.63942,
+    48.97806
+   ],
+   "h": [
+    {
+     "du": "03-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-12:00,14:00-18:30",
+      "9:00-18:30",
+      "9:00-13:00"
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "02-29",
+     "j": [
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-17:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "11-01",
+    "12-25"
+   ]
+  },
+  {
+   "i": "pontault",
+   "n": "Déchetterie",
+   "v": "Pontault-Combault",
+   "a": "",
+   "r": "sietom",
+   "p": [
+    2.61659,
+    48.77933
+   ],
+   "h": [
+    {
+     "du": "05-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "",
+      "9:00-11:45,13:30-19:00",
+      "9:00-11:45,13:30-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "9:00-13:00"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "04-30",
+     "j": [
+      "",
+      "",
+      "9:00-11:45,14:00-18:00",
+      "9:00-11:45,14:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "roissybrie",
+   "n": "Déchetterie",
+   "v": "Roissy-en-Brie",
+   "a": "",
+   "r": "sietom",
+   "p": [
+    2.63537,
+    48.7922
+   ],
+   "h": [
+    {
+     "du": "05-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-19:00",
+      "9:00-11:45,13:30-19:00",
+      "",
+      "",
+      "10:00-19:00",
+      "10:00-19:00",
+      "9:00-13:00"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "04-30",
+     "j": [
+      "9:00-11:45,14:00-18:00",
+      "9:00-11:45,14:00-18:00",
+      "",
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "beton",
+   "n": "Déchetterie",
+   "v": "Beton-Bazoches",
+   "a": "Chemin rural n° 66, dit de la Mare à Guy",
+   "r": "geeode",
+   "p": [
+    3.24204,
+    48.69653
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "bray",
+   "n": "Déchetterie",
+   "v": "Bray-sur-Seine",
+   "a": "ZI, rue Albert Einstein",
+   "r": "geeode",
+   "p": [
+    3.25066,
+    48.40917
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "gouaix",
+   "n": "Déchetterie",
+   "v": "Gouaix",
+   "a": "Rue des Sports",
+   "r": "geeode",
+   "p": [
+    3.29058,
+    48.48168
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "jouychatel",
+   "n": "Déchetterie",
+   "v": "Jouy-le-Châtel",
+   "a": "Rue du Cimetière",
+   "r": "geeode",
+   "p": [
+    3.12967,
+    48.66922
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "mormant",
+   "n": "Déchetterie",
+   "v": "Mormant",
+   "a": "ZA, rue des Frères Lumière",
+   "r": "geeode",
+   "p": [
+    2.8827,
+    48.6144
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "nangis",
+   "n": "Déchetterie",
+   "v": "Nangis",
+   "a": "Chemin de la Bouloye",
+   "r": "geeode",
+   "p": [
+    3.0257,
+    48.55393
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "provins",
+   "n": "Déchetterie",
+   "v": "Provins",
+   "a": "Chemin des Grattons",
+   "r": "geeode",
+   "p": [
+    3.29875,
+    48.54505
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "verneuil77",
+   "n": "Déchetterie",
+   "v": "Verneuil-l'Étang",
+   "a": "Rue Auguste Blanqui",
+   "r": "geeode",
+   "p": [
+    2.83024,
+    48.64043
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "villiersstg",
+   "n": "Déchetterie",
+   "v": "Villiers-Saint-Georges",
+   "a": "Rue des Marets",
+   "r": "geeode",
+   "p": [
+    3.39603,
+    48.65026
+   ],
+   "h": [
+    {
+     "j": [
+      "13:15-17:00",
+      "9:00-12:30,14:00-17:00",
+      "9:00-12:30,14:00-17:00",
+      "",
+      "9:00-12:30,14:00-17:00",
+      "8:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "m": "Des fermetures ont lieu en été et en hiver : vérifiez sur le site du SMETOM-GEEODE."
+  },
+  {
+   "i": "chapellereine",
+   "n": "Déchetterie",
+   "v": "La Chapelle-la-Reine",
+   "a": "D104, rue du Château d'eau",
+   "r": "valleeloing",
+   "p": [
+    2.58244,
+    48.32116
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "",
+      "",
+      "",
+      "9:00-11:50,14:00-17:50",
+      "9:00-11:50,14:00-17:50",
+      "9:00-12:50"
+     ]
+    }
+   ],
+   "t": "01 60 74 76 89"
+  },
+  {
+   "i": "stpierrenemours",
+   "n": "Déchetterie",
+   "v": "Saint-Pierre-lès-Nemours",
+   "a": "ZA du Port, 9 rue des Étangs",
+   "r": "valleeloing",
+   "p": [
+    2.68997,
+    48.27918
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-13:00"
+     ]
+    }
+   ],
+   "t": "01 64 28 16 44",
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "7"
+  },
+  {
+   "i": "amponville",
+   "n": "Déchetterie",
+   "v": "Amponville",
+   "a": "Chemin de Jacqueville",
+   "r": "siredom",
+   "p": [
+    2.53389,
+    48.30354
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:15,13:00-17:00",
+      "",
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "8:00-12:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "fh": "8:00-12:00"
+  },
+  {
+   "i": "milly",
+   "n": "Déchetterie",
+   "v": "Milly-la-Forêt",
+   "a": "ZI Le Chênet",
+   "r": "siredom",
+   "p": [
+    2.4694,
+    48.4036
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "9:00-12:15,13:00-17:00",
+      "8:00-12:00"
+     ]
+    }
+   ],
+   "f": [
+    "01-01",
+    "05-01",
+    "12-25"
+   ],
+   "q": 1,
+   "fh": "8:00-12:00"
+  },
+  {
+   "i": "valiton",
+   "n": "Déchetterie",
+   "v": "Évreux",
+   "a": "Rue du Val Iton, Saint-Michel",
+   "r": "epn",
+   "p": [
+    1.14961,
+    49.03469
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "guichainville",
+   "n": "Déchetterie",
+   "v": "Guichainville",
+   "a": "Route du Coudray, Saint-Laurent",
+   "r": "epn",
+   "p": [
+    1.18994,
+    48.99393
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      "9:00-12:30,13:30-19:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "standre",
+   "n": "Déchetterie",
+   "v": "Saint-André-de-l'Eure",
+   "a": "Rue d'Osmoy",
+   "r": "epn",
+   "p": [
+    1.27608,
+    48.89741
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:00-17:00",
+      "9:00-12:00,13:00-17:00",
+      "9:00-12:00,13:00-17:00",
+      "",
+      "9:00-12:00,13:00-17:00",
+      "9:00-12:00,13:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "arnieres",
+   "n": "Éco-point",
+   "v": "Arnières-sur-Iton",
+   "a": "Chemin de la Forêt",
+   "r": "epn",
+   "p": [
+    1.11095,
+    48.98639
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "8:00-12:00,13:30-18:30",
+      "",
+      "8:00-12:00,13:30-18:30",
+      "",
+      "",
+      "8:00-12:00,13:30-18:30",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:00-17:00",
+      "",
+      "9:00-12:00,13:00-17:00",
+      "",
+      "",
+      "9:00-12:00,13:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "sacquenville",
+   "n": "Éco-point",
+   "v": "Sacquenville",
+   "a": "Route de Tourneville",
+   "r": "epn",
+   "p": [
+    1.09591,
+    49.08549
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "8:00-12:00,13:30-18:30",
+      "",
+      "8:00-12:00,13:30-18:30",
+      "",
+      "8:00-12:00,13:30-18:30",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,13:00-17:00",
+      "",
+      "9:00-12:00,13:00-17:00",
+      "",
+      "9:00-12:00,13:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "stsebastien",
+   "n": "Éco-point",
+   "v": "Saint-Sébastien-de-Morsent",
+   "a": "4 chemin dit des Mareux, Morsent",
+   "r": "epn",
+   "p": [
+    1.05175,
+    49.01999
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "8:00-12:00,13:30-18:30",
+      "8:00-12:00,13:30-18:30",
+      "8:00-12:00,13:30-18:30",
+      "",
+      "8:00-12:00,13:30-18:30",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,13:00-17:00",
+      "9:00-12:00,13:00-17:00",
+      "9:00-12:00,13:00-17:00",
+      "",
+      "9:00-12:00,13:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "marcilly",
+   "n": "Éco-point",
+   "v": "Marcilly-la-Campagne",
+   "a": "ZAC de l'Arbre, rue du Verger",
+   "r": "epn",
+   "p": [
+    1.2011,
+    48.8335
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:00,13:00-19:00",
+      "",
+      "9:00-12:00,13:00-19:00",
+      "",
+      "9:00-12:00,13:00-19:00",
+      ""
+     ]
+    }
+   ],
+   "q": 1
+  },
+  {
+   "i": "alizay",
+   "n": "Déchetterie",
+   "v": "Alizay",
+   "a": "",
+   "r": "seineeure",
+   "p": [
+    1.17617,
+    49.31728
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:15,13:30-17:00",
+      "",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "06 18 31 23 12",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "hayemalherbe",
+   "n": "Déchetterie",
+   "v": "La Haye-Malherbe",
+   "a": "",
+   "r": "seineeure",
+   "p": [
+    1.08085,
+    49.23039
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 40 45 63",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "pontarche",
+   "n": "Déchetterie",
+   "v": "Pont-de-l'Arche",
+   "a": "",
+   "r": "seineeure",
+   "p": [
+    1.15372,
+    49.2961
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "9:00-12:15",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 35 91 40 66",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "valreuil",
+   "n": "Déchetterie",
+   "v": "Val-de-Reuil",
+   "a": "",
+   "r": "seineeure",
+   "p": [
+    1.20908,
+    49.27774
+   ],
+   "h": [
+    {
+     "j": [
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 59 63 17",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "vironvay",
+   "n": "Déchetterie",
+   "v": "Vironvay",
+   "a": "Allée des Frênes",
+   "r": "seineeure",
+   "p": [
+    1.21725,
+    49.19813
+   ],
+   "h": [
+    {
+     "j": [
+      "",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 40 78 28",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "louviers",
+   "n": "Déchetterie",
+   "v": "Louviers",
+   "a": "Voie du Patriote de l'Eure",
+   "r": "seineeure",
+   "p": [
+    1.14983,
+    49.2038
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 63 63 49",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "valhazey",
+   "n": "Déchetterie",
+   "v": "Le Val d'Hazey",
+   "a": "",
+   "r": "seineeure",
+   "p": [
+    1.35916,
+    49.16694
+   ],
+   "h": [
+    {
+     "j": [
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "07 88 99 61 62",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "clef",
+   "n": "Déchetterie",
+   "v": "Clef Vallée d'Eure",
+   "a": "",
+   "r": "seineeure",
+   "p": [
+    1.25507,
+    49.1055
+   ],
+   "h": [
+    {
+     "j": [
+      "13:30-17:00",
+      "",
+      "9:00-12:15,13:30-17:00",
+      "13:30-17:00",
+      "13:30-17:00",
+      "9:00-12:15,13:30-17:00",
+      ""
+     ]
+    }
+   ],
+   "t": "06 82 53 58 71",
+   "f": "tous",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    }
+   ]
+  },
+  {
+   "i": "longueville",
+   "n": "Déchetterie",
+   "v": "La Chapelle-Longueville",
+   "a": "Route du Bois de Mercey, Bois de Courcôte",
+   "r": "sna",
+   "p": [
+    1.39628,
+    49.08999
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "pacy",
+   "n": "Déchetterie",
+   "v": "Pacy-sur-Eure",
+   "a": "Chemin de Saint-André, D141",
+   "r": "sna",
+   "p": [
+    1.35008,
+    49.00273
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "gasny",
+   "n": "Déchetterie",
+   "v": "Gasny",
+   "a": "15 rue William Dian",
+   "r": "sna",
+   "p": [
+    1.61276,
+    49.09476
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "tourny",
+   "n": "Déchetterie",
+   "v": "Vexin-sur-Epte",
+   "a": "Rue du Chesnay, D3, Tourny",
+   "r": "sna",
+   "p": [
+    1.54018,
+    49.19381
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "andelys",
+   "n": "Déchetterie",
+   "v": "Les Andelys",
+   "a": "Route de Paix, ZAC de la Marguerite",
+   "r": "sna",
+   "p": [
+    1.42579,
+    49.26195
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "vernon",
+   "n": "Déchetterie",
+   "v": "Vernon",
+   "a": "Chemin du Roy, rond-point du Croquet",
+   "r": "sna",
+   "p": [
+    1.50384,
+    49.07861
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "muids",
+   "n": "Déchetterie",
+   "v": "Muids",
+   "a": "Rue des Bosquets",
+   "r": "sna",
+   "p": [
+    1.2771,
+    49.21905
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "14:00-17:45",
+      "",
+      "9:00-11:45,14:00-17:45",
+      "",
+      "14:00-17:45",
+      "9:00-11:45,14:00-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "14:00-16:45",
+      "",
+      "14:00-16:45",
+      "",
+      "14:00-16:45",
+      "9:00-11:45,14:00-16:45",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "amfreville",
+   "n": "Déchetterie",
+   "v": "Amfreville-Saint-Amand",
+   "a": "",
+   "r": "precoval",
+   "p": [
+    0.93616,
+    49.22267
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "beaumontel",
+   "n": "Déchetterie",
+   "v": "Beaumontel",
+   "a": "Le Haut de la Fresnaye",
+   "r": "precoval",
+   "p": [
+    0.81063,
+    49.10399
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "bernay",
+   "n": "Déchetterie",
+   "v": "Bernay",
+   "a": "Rond-point des Granges",
+   "r": "precoval",
+   "p": [
+    0.58836,
+    49.10837
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "beuzeville",
+   "n": "Déchetterie",
+   "v": "Beuzeville",
+   "a": "Rue du 46e Royal Marine Commando",
+   "r": "precoval",
+   "p": [
+    0.35646,
+    49.34256
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "bourgachard",
+   "n": "Déchetterie",
+   "v": "Bourg-Achard",
+   "a": "Rue du Quesnoy",
+   "r": "precoval",
+   "p": [
+    0.78785,
+    49.33944
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "brionne",
+   "n": "Déchetterie",
+   "v": "Brionne",
+   "a": "1 rue des Martinières",
+   "r": "precoval",
+   "p": [
+    0.71814,
+    49.20268
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "broglie",
+   "n": "Déchetterie",
+   "v": "Broglie",
+   "a": "Le Beauvais",
+   "r": "precoval",
+   "p": [
+    0.51734,
+    49.01172
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "cormeilles",
+   "n": "Déchetterie",
+   "v": "Cormeilles",
+   "a": "Rue de Pont-l'Évêque",
+   "r": "precoval",
+   "p": [
+    0.37827,
+    49.25548
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "drucourt",
+   "n": "Déchetterie",
+   "v": "Drucourt",
+   "a": "Le Maurey",
+   "r": "precoval",
+   "p": [
+    0.46352,
+    49.12686
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "malleville",
+   "n": "Déchetterie",
+   "v": "Malleville-sur-le-Bec",
+   "a": "Route de Pont-Authou",
+   "r": "precoval",
+   "p": [
+    0.72153,
+    49.25039
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "pontaudemer",
+   "n": "Déchetterie",
+   "v": "Pont-Audemer",
+   "a": "Rue Gustave Eiffel",
+   "r": "precoval",
+   "p": [
+    0.54621,
+    49.34545
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "stgeorgesvievre",
+   "n": "Déchetterie",
+   "v": "Saint-Georges-du-Vièvre",
+   "a": "Route de Lieurey",
+   "r": "precoval",
+   "p": [
+    0.55364,
+    49.24292
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "serquigny",
+   "n": "Déchetterie",
+   "v": "Serquigny",
+   "a": "Le Grand Hamel",
+   "r": "precoval",
+   "p": [
+    0.72309,
+    49.11155
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "trouvillehaule",
+   "n": "Déchetterie",
+   "v": "Trouville-la-Haule",
+   "a": "Route de Bourneville",
+   "r": "precoval",
+   "p": [
+    0.58971,
+    49.40336
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      "9:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      "9:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "breteuil",
+   "n": "Déchetterie",
+   "v": "Breteuil",
+   "a": "831 rue Guillaume le Conquérant",
+   "r": "inse",
+   "p": [
+    0.92212,
+    48.84399
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 32 93 01",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    },
+    {
+     "du": "2027-01-04",
+     "au": "2027-01-04",
+     "t": "Ouverte le lundi 4 janvier, à la place du samedi 2",
+     "j": "9:00-11:45,13:30-16:45"
+    }
+   ]
+  },
+  {
+   "i": "mesnils",
+   "n": "Déchetterie",
+   "v": "Mesnils-sur-Iton",
+   "a": "Chemin de l'Éteuil, Le Roncenay-Authenay",
+   "r": "inse",
+   "p": [
+    1.05608,
+    48.86924
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 32 93 01",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    },
+    {
+     "du": "2027-01-04",
+     "au": "2027-01-04",
+     "t": "Ouverte le lundi 4 janvier, à la place du samedi 2",
+     "j": "9:00-11:45,13:30-16:45"
+    }
+   ]
+  },
+  {
+   "i": "rugles",
+   "n": "Déchetterie",
+   "v": "Rugles",
+   "a": "ZA du Petit Hanoy",
+   "r": "inse",
+   "p": [
+    0.69815,
+    48.81689
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 32 93 01",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    },
+    {
+     "du": "2027-01-04",
+     "au": "2027-01-04",
+     "t": "Ouverte le lundi 4 janvier, à la place du samedi 2",
+     "j": "9:00-11:45,13:30-16:45"
+    }
+   ]
+  },
+  {
+   "i": "verneuil",
+   "n": "Déchetterie",
+   "v": "Verneuil d'Avre et d'Iton",
+   "a": "Rue Marie Harel",
+   "r": "inse",
+   "p": [
+    0.92266,
+    48.74868
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      "9:00-11:45,13:30-17:45",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      "9:00-11:45,13:30-16:45",
+      ""
+     ]
+    }
+   ],
+   "t": "02 32 32 93 01",
+   "x": [
+    {
+     "du": "2027-01-02",
+     "au": "2027-01-02",
+     "t": "Fermée le samedi 2 janvier"
+    },
+    {
+     "du": "2027-01-04",
+     "au": "2027-01-04",
+     "t": "Ouverte le lundi 4 janvier, à la place du samedi 2",
+     "j": "9:00-11:45,13:30-16:45"
+    }
+   ]
+  },
+  {
+   "i": "pilodeyer",
+   "n": "Déchetterie",
+   "v": "Morlaix",
+   "a": "Le Pilodeyer",
+   "r": "morlaix",
+   "p": [
+    -3.79385,
+    48.59065
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "lanmeur",
+   "n": "Déchetterie",
+   "v": "Lanmeur",
+   "a": "Pen ar Stang",
+   "r": "morlaix",
+   "p": [
+    -3.74073,
+    48.67615
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-12:00,13:45-18:00",
+      "",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:45-17:00",
+      "",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "taule",
+   "n": "Déchetterie",
+   "v": "Taulé",
+   "a": "Ker ar Big",
+   "r": "morlaix",
+   "p": [
+    -3.91055,
+    48.62334
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-12:00,13:45-18:00",
+      "",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      "9:00-12:00,13:45-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00,13:45-17:00",
+      "",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      "9:00-12:00,13:45-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "plougonven",
+   "n": "Déchetterie",
+   "v": "Plougonven",
+   "a": "Toulivinen",
+   "r": "morlaix",
+   "p": [
+    -3.68543,
+    48.49217
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "9:00-12:00",
+      "13:45-18:00",
+      "9:00-12:00",
+      "13:45-18:00",
+      "9:00-12:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "9:00-12:00",
+      "13:45-17:00",
+      "9:00-12:00",
+      "13:45-17:00",
+      "9:00-12:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "pleyberchrist",
+   "n": "Déchetterie",
+   "v": "Pleyber-Christ",
+   "a": "La Gare",
+   "r": "morlaix",
+   "p": [
+    -3.87901,
+    48.50962
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "",
+      "13:45-18:00",
+      "9:00-12:00",
+      "13:45-18:00",
+      "9:00-12:00",
+      "13:45-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "",
+      "13:45-17:00",
+      "9:00-12:00",
+      "13:45-17:00",
+      "9:00-12:00",
+      "13:45-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "plourinmx",
+   "n": "Déchetterie",
+   "v": "Plourin-lès-Morlaix",
+   "a": "ZI de Kersody",
+   "r": "morlaix",
+   "p": [
+    -3.80005,
+    48.53741
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "13:45-18:00",
+      "",
+      "9:00-12:00",
+      "13:45-18:00",
+      "9:00-12:00",
+      "13:45-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "13:45-17:00",
+      "",
+      "9:00-12:00",
+      "13:45-17:00",
+      "9:00-12:00",
+      "13:45-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "stthegonnec",
+   "n": "Déchetterie",
+   "v": "Saint-Thégonnec Loc-Eguiner",
+   "a": "Mes Menez",
+   "r": "morlaix",
+   "p": [
+    -3.94429,
+    48.52605
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "09-30",
+     "j": [
+      "9:00-12:00",
+      "",
+      "13:45-18:00",
+      "9:00-12:00",
+      "13:45-18:00",
+      "9:00-12:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "03-31",
+     "j": [
+      "9:00-12:00",
+      "",
+      "13:45-17:00",
+      "9:00-12:00",
+      "13:45-17:00",
+      "9:00-12:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "ploudalmezeau",
+   "n": "Déchetterie",
+   "v": "Ploudalmézeau",
+   "a": "Saint-Roch",
+   "r": "iroise",
+   "p": [
+    -4.65595,
+    48.52971
+   ],
+   "h": [
+    {
+     "du": "05-02",
+     "au": "09-30",
+     "j": [
+      "10:00-12:00,14:00-18:00",
+      "",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "05-01",
+     "j": [
+      "10:00-12:00,14:00-17:00",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "plouarzel",
+   "n": "Déchetterie",
+   "v": "Plouarzel",
+   "a": "Gavré",
+   "r": "iroise",
+   "p": [
+    -4.66844,
+    48.44397
+   ],
+   "h": [
+    {
+     "du": "05-02",
+     "au": "09-30",
+     "j": [
+      "10:00-12:00,14:00-18:00",
+      "",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "05-01",
+     "j": [
+      "10:00-12:00,14:00-17:00",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "plougonvelin",
+   "n": "Déchetterie",
+   "v": "Plougonvelin",
+   "a": "Toulibil",
+   "r": "iroise",
+   "p": [
+    -4.70453,
+    48.36343
+   ],
+   "h": [
+    {
+     "du": "05-02",
+     "au": "09-30",
+     "j": [
+      "10:00-12:00,14:00-18:00",
+      "",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00"
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "05-01",
+     "j": [
+      "10:00-12:00,14:00-17:00",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00"
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "plourin",
+   "n": "Déchetterie",
+   "v": "Plourin",
+   "a": "Keryar",
+   "r": "iroise",
+   "p": [
+    -4.69587,
+    48.49805
+   ],
+   "h": [
+    {
+     "du": "05-02",
+     "au": "09-30",
+     "j": [
+      "10:00-12:00",
+      "",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00",
+      "10:00-12:00,14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "05-01",
+     "j": [
+      "10:00-12:00",
+      "",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00",
+      "10:00-12:00,14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "milizac",
+   "n": "Déchetterie",
+   "v": "Milizac-Guipronvel",
+   "a": "Bel-Air",
+   "r": "iroise",
+   "p": [
+    -4.58044,
+    48.46216
+   ],
+   "h": [
+    {
+     "du": "05-02",
+     "au": "09-30",
+     "j": [
+      "14:00-18:00",
+      "",
+      "14:00-18:00",
+      "14:00-18:00",
+      "14:00-18:00",
+      "10:00-12:00,14:00-18:00",
+      ""
+     ]
+    },
+    {
+     "du": "10-01",
+     "au": "05-01",
+     "j": [
+      "14:00-17:00",
+      "",
+      "14:00-17:00",
+      "14:00-17:00",
+      "14:00-17:00",
+      "10:00-12:00,14:00-17:00",
+      ""
+     ]
+    }
+   ],
+   "f": "tous"
+  },
+  {
+   "i": "kersale",
+   "n": "Déchetterie",
+   "v": "Concarneau",
+   "a": "Kersalé",
+   "r": "cca",
+   "p": [
+    -3.90934,
+    47.90584
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "",
+      "9:00-11:50,13:30-17:50",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "",
+      "9:30-11:50,13:30-17:20",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "kerambars",
+   "n": "Déchetterie",
+   "v": "Elliant",
+   "a": "Kerambars",
+   "r": "cca",
+   "p": [
+    -3.90896,
+    47.99177
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-11:50,13:30-17:50",
+      "",
+      "9:00-11:50,13:30-17:50",
+      "",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:30-11:50,13:30-17:20",
+      "",
+      "9:30-11:50,13:30-17:20",
+      "",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "kerouannec",
+   "n": "Déchetterie",
+   "v": "Trégunc",
+   "a": "Kerouannec Vihan",
+   "r": "cca",
+   "p": [
+    -3.82817,
+    47.85801
+   ],
+   "h": [
+    {
+     "du": "04-01",
+     "au": "10-31",
+     "j": [
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      "9:00-11:50,13:30-17:50",
+      ""
+     ]
+    },
+    {
+     "du": "11-01",
+     "au": "03-31",
+     "j": [
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      "9:30-11:50,13:30-17:20",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "i": "quimperle",
+   "n": "Déchetterie",
+   "v": "Quimperlé",
+   "a": "",
+   "r": "valcor",
+   "p": [
+    -3.57945,
+    47.86292
+   ],
+   "h": [],
+   "t": "02 98 50 50 14"
+  },
+  {
+   "i": "moelan",
+   "n": "Déchetterie",
+   "v": "Moëlan-sur-Mer",
+   "a": "",
+   "r": "valcor",
+   "p": [
+    -3.60835,
+    47.80018
+   ],
+   "h": [],
+   "t": "02 98 50 50 14"
+  },
+  {
+   "i": "scaer",
+   "n": "Déchetterie",
+   "v": "Scaër",
+   "a": "Guerloch",
+   "r": "valcor",
+   "p": [
+    -3.72065,
+    47.99983
+   ],
+   "h": [],
+   "t": "02 98 50 50 14"
+  },
+  {
+   "i": "locunole",
+   "n": "Déchetterie",
+   "v": "Locunolé",
+   "a": "",
+   "r": "valcor",
+   "p": [
+    -3.50626,
+    47.93961
+   ],
+   "h": [],
+   "t": "02 98 50 50 14"
+  },
+  {
+   "i": "steloi",
+   "n": "Déchetterie",
+   "v": "Plouédern",
+   "a": "Saint-Éloi",
+   "r": "landerneau",
+   "p": [
+    -4.27573,
+    48.48009
+   ],
+   "h": [],
+   "t": "02 98 21 37 67"
+  },
+  {
+   "i": "daoulas",
+   "n": "Déchetterie",
+   "v": "Daoulas",
+   "a": "",
+   "r": "landerneau",
+   "p": [
+    -4.25361,
+    48.35063
+   ],
+   "h": [],
+   "t": "02 98 21 37 67"
+  },
+  {
+   "i": "montereau",
+   "n": "Déchetterie",
+   "v": "Montereau-Fault-Yonne",
+   "a": "11 rue des Prés Saint-Martin",
+   "r": "sirmotom",
+   "p": [
+    2.97185,
+    48.38416
+   ],
+   "h": []
+  },
+  {
+   "i": "voulx",
+   "n": "Déchetterie",
+   "v": "Voulx",
+   "a": "Route de Saint-Ange",
+   "r": "sirmotom",
+   "p": [
+    2.9595,
+    48.28043
+   ],
+   "h": [],
+   "t": "0800 454 315"
+  },
+  {
+   "i": "montignylencoup",
+   "n": "Déchetterie",
+   "v": "Montigny-Lencoup",
+   "a": "Rue du Cocheret",
+   "r": "sirmotom",
+   "p": [
+    3.06285,
+    48.45468
+   ],
+   "h": [],
+   "t": "0800 456 315",
+   "q": 1
+  }
+ ],
+ "groupes": {
+  "sitreva": [
+   "anet",
+   "angerville",
+   "auffargis",
+   "bonnelles",
+   "brezolles",
+   "bu",
+   "chateaudun",
+   "chateauneuf",
+   "cloyes",
+   "dreux",
+   "droue",
+   "harleville",
+   "ivry",
+   "janville",
+   "nonancourt",
+   "boullay",
+   "voves",
+   "nogentroi",
+   "ouarville",
+   "pierres",
+   "rambouillet",
+   "starnoult",
+   "stlubin",
+   "stremy",
+   "saulnieres",
+   "valdyerre"
+  ],
+  "chartres": [
+   "champhol",
+   "chaunay",
+   "dammarie",
+   "roinville",
+   "staubin"
+  ],
+  "sqy": [
+   "elancourt",
+   "maurepas",
+   "montigny",
+   "guyancourt",
+   "magny",
+   "clayes",
+   "plaisir"
+  ],
+  "gpseo": [
+   "acheres",
+   "aubergenville",
+   "conflans",
+   "epone",
+   "gargenville",
+   "mureaux",
+   "limay",
+   "mantes",
+   "mantesville",
+   "orgeval",
+   "triel"
+  ],
+  "vgp": [
+   "boisdarcy",
+   "buc"
+  ],
+  "vgp-chesnay": [
+   "boisdarcy",
+   "buc",
+   "chesnay"
+  ],
+  "vgp-ouest": [
+   "boisdarcy",
+   "buc",
+   "chesnay",
+   "sitru"
+  ],
+  "vgp-jouy": [
+   "boisdarcy",
+   "buc",
+   "bievres"
+  ],
+  "vgp-velizy": [
+   "boisdarcy",
+   "buc",
+   "velizy"
+  ],
+  "sgbs": [
+   "chambourcy",
+   "sitru"
+  ],
+  "coeur": [
+   "mere",
+   "garancieres"
+  ],
+  "villiers": [
+   "villiers"
+  ],
+  "houdan": [
+   "houdan",
+   "boutigny",
+   "mere",
+   "garancieres"
+  ],
+  "ccpif": [
+   "freneuse"
+  ],
+  "nogent": [
+   "nogent",
+   "thiron",
+   "charbonnieres",
+   "theil"
+  ],
+  "courville": [
+   "courville",
+   "steliph",
+   "senonches",
+   "lamblore"
+  ],
+  "bbi": [
+   "brou",
+   "bonneval",
+   "illiers"
+  ],
+  "artenay": [
+   "orgeres"
+  ],
+  "siom": [
+   "villejust"
+  ],
+  "mesnil": [
+   "maurepas",
+   "magny",
+   "anet",
+   "angerville",
+   "auffargis",
+   "bonnelles",
+   "brezolles",
+   "bu",
+   "chateaudun",
+   "chateauneuf",
+   "cloyes",
+   "dreux",
+   "droue",
+   "harleville",
+   "ivry",
+   "janville",
+   "nonancourt",
+   "boullay",
+   "voves",
+   "nogentroi",
+   "ouarville",
+   "pierres",
+   "rambouillet",
+   "starnoult",
+   "stlubin",
+   "stremy",
+   "saulnieres",
+   "valdyerre"
+  ],
+  "brest": [
+   "spernot",
+   "lavallot",
+   "levern",
+   "mescouezel",
+   "toullarrannig"
+  ],
+  "qbo": [
+   "briec",
+   "quimperest",
+   "quimpernord",
+   "guengat",
+   "kerbenhir",
+   "quilihuec"
+  ],
+  "landivisiau": [
+   "bodilis",
+   "plougourvest",
+   "sizun"
+  ],
+  "abers": [
+   "lannilis",
+   "plabennec",
+   "plouguerneau",
+   "plouguin",
+   "bourgblanc"
+  ],
+  "hautleon": [
+   "plougoulm",
+   "cleder",
+   "lanhouarneau",
+   "batz"
+  ],
+  "chateaulin": [
+   "peren",
+   "kozkerou",
+   "croixneuve"
+  ],
+  "crozon": [
+   "kerdanvez",
+   "navarrou",
+   "kerguelen"
+  ],
+  "douarnenez": [
+   "lannugat",
+   "lestrivin"
+  ],
+  "fouesnant": [
+   "kerambris",
+   "poulpry"
+  ],
+  "bigoudensud": [
+   "kerbenoen",
+   "quelarn",
+   "lezinadou"
+  ],
+  "hautbigouden": [
+   "pouldreuzic",
+   "ploneour"
+  ],
+  "lesneven": [
+   "gouerven",
+   "lanveur"
+  ],
+  "arree": [
+   "vieuxtronc",
+   "scrignac"
+  ],
+  "arree-ouest": [
+   "kozkerou",
+   "vieuxtronc",
+   "scrignac"
+  ],
+  "sietrem": [
+   "chanteloup",
+   "chelles",
+   "noisiel",
+   "stthibault",
+   "croissy"
+  ],
+  "lombric": [
+   "orgenoy",
+   "bourron",
+   "chatelet",
+   "dammarielys",
+   "ecuelles",
+   "lemee",
+   "reau",
+   "stfargeau",
+   "savigny",
+   "vaux",
+   "vulaines"
+  ],
+  "smitomnord": [
+   "bailly",
+   "meaux",
+   "monthyon",
+   "nanteuil",
+   "ocquerre",
+   "jouymorin",
+   "cregy",
+   "saacy"
+  ],
+  "sigidurs": [
+   "dammartin",
+   "mitry"
+  ],
+  "sietom": [
+   "pontault",
+   "roissybrie"
+  ],
+  "geeode": [
+   "beton",
+   "bray",
+   "gouaix",
+   "jouychatel",
+   "mormant",
+   "nangis",
+   "provins",
+   "verneuil77",
+   "villiersstg"
+  ],
+  "valleeloing": [
+   "chapellereine",
+   "stpierrenemours"
+  ],
+  "siredom": [
+   "amponville",
+   "milly"
+  ],
+  "epn": [
+   "valiton",
+   "guichainville",
+   "standre",
+   "arnieres",
+   "sacquenville",
+   "stsebastien",
+   "marcilly"
+  ],
+  "epn-ivry": [
+   "ivry",
+   "valiton",
+   "guichainville",
+   "standre",
+   "arnieres",
+   "sacquenville",
+   "stsebastien",
+   "marcilly"
+  ],
+  "epn-nonancourt": [
+   "nonancourt",
+   "valiton",
+   "guichainville",
+   "standre",
+   "arnieres",
+   "sacquenville",
+   "stsebastien",
+   "marcilly"
+  ],
+  "epn-dreux": [
+   "dreux",
+   "valiton",
+   "guichainville",
+   "standre",
+   "arnieres",
+   "sacquenville",
+   "stsebastien",
+   "marcilly"
+  ],
+  "epn-ivrydreux": [
+   "ivry",
+   "dreux",
+   "valiton",
+   "guichainville",
+   "standre",
+   "arnieres",
+   "sacquenville",
+   "stsebastien",
+   "marcilly"
+  ],
+  "seineeure": [
+   "alizay",
+   "hayemalherbe",
+   "pontarche",
+   "valreuil",
+   "vironvay",
+   "louviers",
+   "valhazey",
+   "clef"
+  ],
+  "sna": [
+   "longueville",
+   "pacy",
+   "gasny",
+   "tourny",
+   "andelys",
+   "vernon",
+   "muids"
+  ],
+  "precoval": [
+   "amfreville",
+   "beaumontel",
+   "bernay",
+   "beuzeville",
+   "bourgachard",
+   "brionne",
+   "broglie",
+   "cormeilles",
+   "drucourt",
+   "malleville",
+   "pontaudemer",
+   "stgeorgesvievre",
+   "serquigny",
+   "trouvillehaule"
+  ],
+  "inse": [
+   "breteuil",
+   "mesnils",
+   "rugles",
+   "verneuil"
+  ],
+  "morlaix": [
+   "pilodeyer",
+   "lanmeur",
+   "taule",
+   "plougonven",
+   "pleyberchrist",
+   "plourinmx",
+   "stthegonnec"
+  ],
+  "iroise": [
+   "ploudalmezeau",
+   "plouarzel",
+   "plougonvelin",
+   "plourin",
+   "milizac"
+  ],
+  "cca": [
+   "kersale",
+   "kerambars",
+   "kerouannec"
+  ],
+  "valcor": [
+   "quimperle",
+   "moelan",
+   "scaer",
+   "locunole"
+  ],
+  "landerneau": [
+   "steloi",
+   "daoulas"
+  ],
+  "sirmotom": [
+   "montereau",
+   "voulx",
+   "montignylencoup"
+  ]
+ },
+ "collecteurs": {
+  "Agglo du Pays de Dreux": "sitreva",
+  "SICTOM Sud Yvelines": "sitreva",
+  "SICTOM de Châteaudun": "sitreva",
+  "Communauté de communes des Portes Euréliennes": "sitreva",
+  "Chartres Métropole": "chartres",
+  "Saint-Quentin-en-Yvelines": "sqy",
+  "Grand Paris Seine et Oise": "gpseo",
+  "Versailles Grand Parc": "vgp",
+  "Saint-Germain Boucles de Seine": "sgbs",
+  "Communauté de communes Cœur d'Yvelines": "coeur",
+  "Communauté de communes du Pays Houdanais": "houdan",
+  "Communauté de communes Les Portes de l'Île-de-France": "ccpif",
+  "SICTOM de Nogent-le-Rotrou": "nogent",
+  "SIRTOM de Courville-sur-Eure": "courville",
+  "SICTOM Brou, Bonneval, Illiers-Combray": "bbi",
+  "SIRTOM de la région d'Artenay": "artenay",
+  "SIOM de la Vallée de Chevreuse": "siom",
+  "Communauté de communes Gally Mauldre": "sqy",
+  "SMETOM-GEEODE": "geeode"
+ },
+ "intercos": {
+  "CC des Portes Euréliennes d'Ile de France": "sitreva",
+  "CC Coeur de Beauce": "sitreva",
+  "Brest Métropole": "brest",
+  "CA Quimper Bretagne Occidentale": "qbo",
+  "CC du Pays de Landivisiau": "landivisiau",
+  "CC du Pays des Abers": "abers",
+  "CC Haut-Léon Communauté": "hautleon",
+  "CC Pleyben-Châteaulin-Porzay": "chateaulin",
+  "CC Presqu'île de Crozon-Aulne maritime": "crozon",
+  "CC Douarnenez Communauté": "douarnenez",
+  "CC du Pays Fouesnantais": "fouesnant",
+  "CC du Pays Bigouden Sud": "bigoudensud",
+  "CC du Haut Pays Bigouden": "hautbigouden",
+  "CC Communauté Lesneven Côte des Légendes": "lesneven",
+  "CC Monts d'Arrée Communauté": "arree",
+  "CA Marne et Gondoire": "sietrem",
+  "CA Paris - Vallée de la Marne": "sietrem",
+  "CA Melun Val de Seine": "lombric",
+  "CA du Pays de Meaux": "smitomnord",
+  "CA Coulommiers Pays de Brie": "smitomnord",
+  "CC des Deux Morin": "smitomnord",
+  "CC du Pays de l'Ourcq": "smitomnord",
+  "CA Val d'Europe Agglomération": "smitomnord",
+  "CA Roissy Pays de France": "sigidurs",
+  "CA Evreux Portes de Normandie": "epn",
+  "CA Seine-Eure": "seineeure",
+  "CA Seine Normandie Agglomération": "sna",
+  "CC Intercom Bernay Terres de Normandie": "precoval",
+  "CC Roumois Seine": "precoval",
+  "CC de Pont-Audemer / Val de Risle": "precoval",
+  "CC Lieuvin Pays d'Auge": "precoval",
+  "CC Interco Normandie Sud Eure": "inse",
+  "CA Morlaix Communauté": "morlaix",
+  "CC du Pays d'Iroise": "iroise",
+  "CA Quimperlé Communauté": "valcor",
+  "CC du Pays de Honfleur-Beuzeville": "precoval",
+  "CA Concarneau Cornouaille Agglomération": "cca",
+  "CA du Pays de Landerneau-Daoulas": "landerneau",
+  "CC Pays de Nemours": "valleeloing",
+  "CC Pays de Montereau": "sirmotom"
+ },
+ "exceptions": {
+  "78062": "villiers",
+  "78321": "villiers",
+  "78442": "villiers",
+  "78550": "villiers",
+  "78588": "villiers",
+  "78615": "villiers",
+  "78683": "villiers",
+  "78380": "gpseo",
+  "78049": "gpseo",
+  "78368": "gpseo",
+  "78415": "gpseo",
+  "78646": "vgp-chesnay",
+  "78158": "vgp-chesnay",
+  "78092": "vgp-ouest",
+  "78126": "vgp-ouest",
+  "78322": "vgp-jouy",
+  "78640": "vgp-velizy",
+  "78397": "mesnil",
+  "29016": "arree-ouest",
+  "29139": "arree-ouest",
+  "29261": "arree-ouest",
+  "77373": "sietom",
+  "77390": "sietom",
+  "77006": "lombric",
+  "77014": "lombric",
+  "77022": "lombric",
+  "77037": "lombric",
+  "77048": "lombric",
+  "77065": "lombric",
+  "77069": "lombric",
+  "77079": "lombric",
+  "77096": "lombric",
+  "77185": "lombric",
+  "77188": "lombric",
+  "77186": "lombric",
+  "77226": "lombric",
+  "77312": "lombric",
+  "77316": "lombric",
+  "77359": "lombric",
+  "77419": "lombric",
+  "77412": "lombric",
+  "77425": "lombric",
+  "77435": "lombric",
+  "77441": "lombric",
+  "77442": "lombric",
+  "77463": "lombric",
+  "77494": "lombric",
+  "77501": "lombric",
+  "77506": "lombric",
+  "77533": "lombric",
+  "77485": "siredom",
+  "77339": "siredom",
+  "77471": "siredom",
+  "77041": "siredom",
+  "77001": "valleeloing",
+  "77088": "valleeloing",
+  "77386": "valleeloing",
+  "77477": "valleeloing",
+  "27183": "epn-ivry",
+  "27220": "epn-ivry",
+  "27278": "epn-ivry",
+  "27309": "epn-ivry",
+  "27419": "epn-ivry",
+  "27421": "epn-ivry",
+  "27621": "epn-ivry",
+  "27193": "epn-ivrydreux",
+  "27391": "epn-ivrydreux",
+  "27423": "epn-dreux",
+  "27555": "epn-dreux",
+  "27002": "epn-nonancourt",
+  "27206": "epn-nonancourt",
+  "27411": "epn-nonancourt",
+  "27350": "epn-nonancourt",
+  "27181": "epn-nonancourt",
+  "27548": "epn-nonancourt",
+  "27406": "epn-nonancourt",
+  "27073": "epn-ivrydreux",
+  "77181": "",
+  "77374": "",
+  "77034": "lombric",
+  "77103": "lombric",
+  "77164": "lombric",
+  "77179": "lombric",
+  "77195": "lombric",
+  "77100": "lombric",
+  "77165": "lombric",
+  "77266": "lombric",
+  "77295": "lombric",
+  "77354": "lombric",
+  "77453": "lombric",
+  "77480": "lombric",
+  "77067": "lombric",
+  "77251": "lombric",
+  "77326": "lombric",
+  "77384": "lombric",
+  "77445": "lombric",
+  "77495": "lombric",
+  "77019": "sirmotom",
+  "77025": "sirmotom",
+  "77167": "sirmotom",
+  "77212": "sirmotom",
+  "77223": "sirmotom",
+  "77089": "sirmotom",
+  "77311": "sirmotom",
+  "77509": "sirmotom"
+ }
+}

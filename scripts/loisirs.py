@@ -3,7 +3,7 @@ Sources : Data ES (ministère des Sports), qualité des eaux de baignade (minist
 import collections, csv, datetime, html, io, json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request, zlib
 csv.field_size_limit(10**9)
 UA = {'User-Agent': 'KoiKan/1.0 (+https://github.com/geny-agencement/mairia-donnees)'}
-COMMUNES = json.load(open('v1/index.json'))['communes']
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import zones
 # Distance maximale à une commune couverte : on va plus loin pour un grand parc que pour une piscine.
 PORTEE = {'piscine': 20, 'nautique': 25, 'salle': 20, 'accro': 40, 'base': 50, 'baignade': 50, 'animaux': 70, 'parc': 90}
 def lire(u, data=None, t=240, essais=3):
@@ -13,7 +13,7 @@ def lire(u, data=None, t=240, essais=3):
     return None
 def plat(s): return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', (s or '').replace('œ', 'oe')).encode('ascii', 'ignore').decode().lower()).strip()
 def km(a, b): return 111.2 * math.hypot((a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)), a[1] - b[1])
-def proche(p): return min(((km(p, (c[3], c[4])), c) for c in COMMUNES), key=lambda x: x[0])
+proche = zones.proche
 PETITS = {'de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'sur', 'sous', 'aux', 'au', 'a', 'l', 'd', 'lès', 'les', 'un', 'une'}
 def titre(s):
     s = ' '.join(html.unescape(s or '').split()).strip(' -')
@@ -32,14 +32,16 @@ X = []
 def ajouter(g, n, p, s, **k):
     p = (round(p[0], 5), round(p[1], 5)); d = proche(p)[0]
     if d <= PORTEE[g] and n: X.append({'g': g, 'n': n[:90], 'p': list(p), 's': s, **{a: b for a, b in k.items() if b}})
-bb = lambda m: (min(c[4] for c in COMMUNES) - m / 111, min(c[3] for c in COMMUNES) - m / 73, max(c[4] for c in COMMUNES) + m / 111, max(c[3] for c in COMMUNES) + m / 73)
+
 
 # --- 1. Data ES : piscines ouvertes au public, sites nautiques -----------------------------------------------------------
-s, o, n, e = bb(25)
-q = urllib.parse.urlencode({'where': f'equip_type_famille in ("Bassin de natation","Site d\'activités aquatiques et nautiques") and in_bbox(equip_coordonnees,{s:.3f},{o:.3f},{n:.3f},{e:.3f})'})
-b = lire('https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/exports/json?' + q)
-if not b: sys.exit('Data ES injoignable : rien n\'est écrit.')
-E = json.loads(b); print('@ Data ES', len(E), collections.Counter((x['equip_type_name'], x['equip_ouv_public_bool']) for x in E).most_common(40))
+E = {}
+for s, o, n, e in zones.boites(25):
+    q = urllib.parse.urlencode({'where': f'equip_type_famille in ("Bassin de natation","Site d\'activités aquatiques et nautiques") and in_bbox(equip_coordonnees,{s:.3f},{o:.3f},{n:.3f},{e:.3f})'})
+    b = lire('https://equipements.sports.gouv.fr/api/explore/v2.1/catalog/datasets/data-es/exports/json?' + q)
+    if not b: sys.exit('Data ES injoignable : rien n\'est écrit.')
+    for x in json.loads(b): E[x.get('equip_numero') or json.dumps(x, sort_keys=True)] = x
+E = list(E.values()); print('@ Data ES', len(E), collections.Counter((x['equip_type_name'], x['equip_ouv_public_bool']) for x in E).most_common(40))
 vrai = lambda v: str(v).lower() in ('true', 'oui', '1')
 insts = collections.defaultdict(list)
 for x in E:
@@ -77,7 +79,7 @@ for r in j['resources']:
     if r['format'] != 'csv': continue
     t = lire(r['url']).decode('utf8', 'ignore')
     for x in csv.DictReader(io.StringIO(t), delimiter=';' if t[:300].count(';') > 5 else ','):
-        if x['type_eau_norm'] != 'INTERIEURE' or not x['latitude'] or re.search(r'\bCAMPING\b', x['nom_site']) or x['departement'] in ('75', '92', '93', '94') and False: continue
+        if not x['latitude'] or not x['longitude'] or re.search(r'\bCAMPING\b', x['nom_site']) or x['departement'] in ('75', '92', '93', '94') and False: continue
         if x['qualite'] == 'Insuffisant': continue # on n'envoie personne s'y baigner
         q = x['qualite'] if x['qualite'] in ('Excellent', 'Bon', 'Suffisant', 'Insuffisant') else ''
         ajouter('baignade', titre(re.sub(r'\s*No\d+\s+ZONE \w+| +$', '', x['nom_site'])).replace('Etang', 'Étang').replace('  ', ' '), (float(x['longitude']), float(x['latitude'])), 'eb', c=titre(x['libelle_geographique']) if x['libelle_geographique'].isupper() else x['libelle_geographique'], q=q)
@@ -93,7 +95,7 @@ def genre(n, k=''):
     return 'base' if BASE.search(n) else 'accro' if ACCRO.search(n) else 'salle' if SALLE.search(n) else k
 jeu = next(d for d in json.loads(lire('https://www.data.gouv.fr/api/1/datasets/?q=datatourisme&page_size=10'))['data'] if (d.get('organization') or {}).get('name') == 'ADN Tourisme')
 for r in jeu['resources']:
-    if r['title'] not in ('datatourisme-reg-idf.csv', 'datatourisme-reg-cvl.csv'): continue
+    if r['title'] not in ('datatourisme-reg-idf.csv', 'datatourisme-reg-cvl.csv', 'datatourisme-reg-nor.csv', 'datatourisme-reg-bre.csv'): continue
     for x in csv.DictReader(io.StringIO(lire(r['url'], t=400).decode('utf8', 'ignore'))):
         k = {c.rsplit('#', 1)[-1].rsplit('/', 1)[-1] for c in x['Categories_de_POI'].split('|')}
         if not k & {'ThemePark', 'ZooAnimalPark', 'AdventurePark', 'NauticalCentre', 'SwimmingPool'} or k & {'Hotel', 'Camping', 'Accommodation', 'RentalAccommodation', 'Cinema', 'Restaurant', 'Castle', 'Event'}: continue
@@ -117,10 +119,10 @@ def overpass(q, tours=3):
             if b and b[:1] == b'{' and not json.loads(b).get('remark'): return json.loads(b)['elements']
         time.sleep(30 * (k + 1))
     return None
-s, o, n, e = bb(92); O = {}; N = 3
-for a in range(N):
-    for b in range(N): # neuf petites demandes passent mieux qu'une grande
-        z = f'{s + (n - s) * a / N:.3f},{o + (e - o) * b / N:.3f},{s + (n - s) * (a + 1) / N:.3f},{o + (e - o) * (b + 1) / N:.3f}'
+O = {}; N = 3
+for s, o, n, e in zones.boites(92, True):
+    for k in range(N * N): # neuf petites demandes passent mieux qu'une grande
+        a, b = divmod(k, N); z = f'{s + (n - s) * a / N:.3f},{o + (e - o) * b / N:.3f},{s + (n - s) * (a + 1) / N:.3f},{o + (e - o) * (b + 1) / N:.3f}'
         r = overpass(f'[out:json][timeout:80][bbox:{z}];(nwr[tourism~"^(theme_park|zoo|aquarium)$"][name];nwr[leisure=water_park][name][website];);out tags center;') if O is not None else None
         O = None if r is None else {**O, **{x['type'] + str(x['id']): x for x in r}}
 if O is not None:

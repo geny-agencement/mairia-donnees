@@ -12,6 +12,8 @@ export const km = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r *
 /** Carré d'environ 37 km sur 33 km. L'appli calcule la même chose (src/donnees.ts). */
 export const zoneDe = (lon, lat) => `${Math.floor(lon / 0.5)}_${Math.floor(lat / 0.3)}`
 export const cadre = (l, marge) => { const X = l.map((c) => c.lon), Y = l.map((c) => c.lat); return [Math.min(...X) - marge, Math.min(...Y) - marge, Math.max(...X) + marge, Math.max(...Y) + marge] }
+/** Un cadre par département : un seul engloberait tout ce qui les sépare. */
+export const cadres = (l, marge) => [...new Set(l.map((c) => c.code.slice(0, 2)))].map((d) => cadre(l.filter((c) => c.code.startsWith(d)), marge))
 /** Recherche rapide de la commune la plus proche. */
 export function chercheur(communes) {
   const g = new Map(), k = (x, y) => x + ',' + y, i = (v) => Math.floor(v * 10)
